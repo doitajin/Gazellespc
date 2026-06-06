@@ -1549,6 +1549,7 @@
       "timelineLabel": "Desired Timeline",
       "timelineOptions": {
         "oneToTwoWeeks": "1-2 Weeks",
+        "twoToFourWeeks": "2-4 Weeks",
         "oneToTwoMonths": "1-2 Months",
         "threeToSixMonths": "3-6 Months",
         "sixPlusMonths": "6+ Months",
@@ -1561,7 +1562,7 @@
       "namePlaceholder": "Your Name",
       "email": "Email",
       "emailPlaceholder": "your.email@example.com",
-      "phone": "Phone (Optional)"
+      "phone": "Phone"
     },
     "step5": {
       "title": "Tell us about your project",

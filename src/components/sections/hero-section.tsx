@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -14,11 +13,6 @@ import BlurText from "@/components/ui/BlurText";
 export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
     const { resolvedTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     // Color configurations for the Gazelle brand (vibrant blue effect)
     // Light mode: Bright sky blue, electric blue, and deep royal blue
@@ -27,30 +21,28 @@ export default function HeroSection() {
     const darkColors = ["#0066FF", "#00D4FF", "#67cff8"];
 
     return (
-        <div className="relative h-screen w-full overflow-hidden">
+        <div className="relative h-screen w-full overflow-hidden" suppressHydrationWarning>
             {/* LiquidEther Background */}
             <div className="absolute inset-0 z-0">
-                {mounted && (
-                    <LiquidEther
-                        colors={resolvedTheme === 'dark' ? darkColors : lightColors}
-                        mouseForce={20}
-                        cursorSize={100}
-                        resolution={0.3}
-                        isViscous={true}
-                        viscous={30}
-                        iterationsViscous={16}
-                        iterationsPoisson={8}
-                        dt={0.016}
-                        BFECC={true}
-                        autoDemo={false}
-                        autoSpeed={0.5}
-                        autoIntensity={2.2}
-                        takeoverDuration={0.5}
-                        autoResumeDelay={2000}
-                        autoRampDuration={1.0}
-                        className="w-full h-full"
-                    />
-                )}
+                <LiquidEther
+                    colors={resolvedTheme === 'dark' ? darkColors : lightColors}
+                    mouseForce={20}
+                    cursorSize={100}
+                    resolution={0.3}
+                    isViscous={true}
+                    viscous={30}
+                    iterationsViscous={16}
+                    iterationsPoisson={8}
+                    dt={0.016}
+                    BFECC={true}
+                    autoDemo={false}
+                    autoSpeed={0.5}
+                    autoIntensity={2.2}
+                    takeoverDuration={0.5}
+                    autoResumeDelay={2000}
+                    autoRampDuration={1.0}
+                    className="w-full h-full"
+                />
             </div>
 
             {/* Gradient Overlay for better text readability with blue tint */}
