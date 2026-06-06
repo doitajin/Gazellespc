@@ -120,7 +120,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 
 async function Sidebar({ activeCategorySlug }: { activeCategorySlug?: string }) {
-    const t = await getTranslations('BlogPostPage.sidebar');
+    const t = await getTranslations('BlogPostPage');
     const recentPostsData = await getPosts(4);
     const recentPosts = recentPostsData ? recentPostsData.slice(0, 3) : [];
     const allCategoriesData = await getCategories() || [];
@@ -131,7 +131,7 @@ async function Sidebar({ activeCategorySlug }: { activeCategorySlug?: string }) 
             <GlowCard glowColor="blue" customSize={true} className="w-full">
                 <Card className="border-0 bg-transparent shadow-none">
                     <CardHeader>
-                        <CardTitle className="font-headline text-xl">{t('recentPosts')}</CardTitle>
+                        <CardTitle className="font-headline text-xl">{t('sidebar.recentPosts')}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <ul className="space-y-4">
@@ -161,7 +161,7 @@ async function Sidebar({ activeCategorySlug }: { activeCategorySlug?: string }) 
             <GlowCard glowColor="blue" customSize={true} className="w-full">
                 <Card className="border-0 bg-transparent shadow-none">
                     <CardHeader>
-                        <CardTitle className="font-headline text-xl">{t('categories')}</CardTitle>
+                        <CardTitle className="font-headline text-xl">{t('sidebar.categories')}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <ul className="space-y-2">
