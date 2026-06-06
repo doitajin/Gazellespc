@@ -1,0 +1,356 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { NAV_LINKS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
+import Logo from "./logo";
+import { ThemeToggle } from "./theme-toggle";
+import { Button } from "./ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
+import { Menu } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { services } from "@/lib/services";
+import { industries } from "@/lib/industries";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "./ui/accordion";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { ScrollArea } from "./ui/scroll-area";
+import { event } from "@/lib/analytics-events";
+import { WhatsappIcon } from "./icons";
+import LanguageSwitcher from "./language-switcher";
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from "@/navigation";
+
+const industryTranslationMap: Record<string, string> = {
+  "financial-services": "banking-and-finance",
+  "healthcare-sector": "healthcare-and-pharmaceuticals",
+  "energy-and-mining": "energy-and-mining",
+  "oil-and-gas": "oil-and-gas",
+  "manufacturing": "manufacturing",
+  "transportation-and-logistics": "transportation-and-logistics",
+  "agriculture-and-fisheries": "agriculture-and-fisheries",
+  "tourism": "tourism",
+  "construction": "construction",
+  "telecommunications": "telecommunications",
+  "real-estate": "real-estate",
+  "information-technology": "information-technology",
+  "cleaning": "cleaning",
+  "education-sector": "education-sector",
+};
+
+
+export default function Header() {
+  const [open, setOpen] = React.useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const locale = useLocale();
+  const t = useTranslations('Header');
+  const tServices = useTranslations('Services');
+  const tIndustries = useTranslations('Industries');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Check initial scroll position
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <header className={cn(
+      "fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 will-change-[transform,opacity]",
+      isScrolled
+        ? "bg-background/95 backdrop-blur-lg shadow-md"
+        : "bg-transparent"
+    )}>
+      <div className="container flex h-20 items-center justify-between">
+        <div className="flex w-full items-center justify-between lg:hidden" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+          <div className="flex-1">
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label={t('openMenu')}>
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side={locale === 'ar' ? 'right' : 'left'}
+                className="bg-background/80 backdrop-blur-lg"
+              >
+                <SheetHeader className="p-4 pb-0">
+                  <SheetTitle>
+                    <VisuallyHidden>
+                      <div>{t('mobileMenu')}</div>
+                    </VisuallyHidden>
+                  </SheetTitle>
+                  <Logo onClick={() => setOpen(false)} />
+                </SheetHeader>
+                <div className="p-4">
+                  <ScrollArea className="h-[calc(100vh-8rem)]">
+                    <nav className={cn("flex flex-col gap-4 mt-8", locale === 'ar' ? 'pl-4' : 'pr-4')}>
+                      {NAV_LINKS.map((link) => (
+                        <MobileNavLink
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setOpen(false)}
+                        >
+                          {t(link.label.toLowerCase() as any)}
+                        </MobileNavLink>
+                      ))}
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="services" className="border-b-0">
+                          <AccordionTrigger className="text-lg font-medium transition-colors hover:text-foreground/80 text-foreground/60 py-2 hover:no-underline">
+                            <span>{t('services')}</span>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className={cn("flex flex-col gap-4 mt-2", locale === 'ar' ? 'pr-4' : 'pl-4')}>
+                              {services.map((service) => (
+                                <MobileNavLink
+                                  key={service.slug}
+                                  href={`/services/${locale === 'ar' ? service.arabicSlug : service.slug}`}
+                                  onClick={() => setOpen(false)}
+                                >
+                                  {tServices(`${service.slug}.title`)}
+                                </MobileNavLink>
+                              ))}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="industries" className="border-b-0">
+                          <AccordionTrigger className="text-lg font-medium transition-colors hover:text-foreground/80 text-foreground/60 py-2 hover:no-underline">
+                            <span>{t('industries')}</span>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className={cn("flex flex-col gap-4 mt-2", locale === 'ar' ? 'pr-4' : 'pl-4')}>
+                              {industries.map((industry) => (
+                                <MobileNavLink
+                                  key={industry.slug}
+                                  href={`/industries/${locale === 'ar' ? industry.arabicSlug : industry.slug}`}
+                                  onClick={() => setOpen(false)}
+                                >
+                                  {tIndustries(`${industryTranslationMap[industry.slug] || industry.slug}.title`)}
+                                </MobileNavLink>
+                              ))}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </nav>
+                  </ScrollArea>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+          <div className="flex-1 flex justify-center">
+            <Logo />
+          </div>
+          <div className="flex flex-1 items-center justify-end gap-1">
+            <LanguageSwitcher />
+            <Button variant="ghost" size="icon" asChild>
+              <a
+                href="https://wa.me/96896259625"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('chatOnWhatsApp')}
+                onClick={() => event({ action: 'click_whatsapp', category: 'header', label: 'WhatsApp Icon' })}
+              >
+                <WhatsappIcon className="h-5 w-5" />
+              </a>
+            </Button>
+            <ThemeToggle />
+          </div>
+        </div>
+
+        <div className="hidden lg:flex items-center justify-between w-full h-full">
+          <div className="flex-1 flex justify-start">
+            <Logo />
+          </div>
+
+          <nav className="flex-none">
+            <NavigationMenu dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavLink href="/">{t('home')}</NavLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavLink href="/about">{t('about')}</NavLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>{t('services')}</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[320px] gap-1.5 p-3 sm:w-[500px] sm:grid-cols-2 lg:w-[750px] lg:grid-cols-3 xl:w-[900px] xl:grid-cols-3">
+                      {services.map((service) => (
+                        <ListItem
+                          key={service.slug}
+                          href={`/services/${locale === 'ar' ? service.arabicSlug : service.slug}`}
+                          icon={service.icon}
+                          title={tServices(`${service.slug}.title`)}
+                          description={tServices(`${service.slug}.shortDescription`)}
+                        />
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>{t('industries')}</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[320px] gap-1.5 p-3 sm:w-[500px] sm:grid-cols-2 lg:w-[750px] lg:grid-cols-3 xl:w-[900px] xl:grid-cols-3">
+                      {industries.map((industry) => (
+                        <ListItem
+                          key={industry.slug}
+                          href={`/industries/${locale === 'ar' ? industry.arabicSlug : industry.slug}`}
+                          icon={industry.icon}
+                          title={tIndustries(`${industryTranslationMap[industry.slug] || industry.slug}.title`)}
+                          description={tIndustries(`${industryTranslationMap[industry.slug] || industry.slug}.shortDescription`)}
+                        />
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavLink href="/portfolio">{t('portfolio')}</NavLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavLink href="/blog">{t('blog')}</NavLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavLink href="/contact">{t('contact')}</NavLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </nav>
+
+          <div className="flex-1 flex items-center justify-end gap-1">
+            <LanguageSwitcher />
+            <Button variant="ghost" size="icon" asChild>
+              <a
+                href="https://wa.me/96896259625"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('chatOnWhatsApp')}
+                onClick={() => event({ action: 'click_whatsapp', category: 'header', label: 'WhatsApp Icon' })}
+              >
+                <WhatsappIcon className="h-5 w-5" />
+              </a>
+            </Button>
+            <ThemeToggle />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function NavLink({
+  href,
+  children,
+}: {
+  href: React.ComponentProps<typeof Link>['href'];
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+
+  // Ensure href is a string for comparison, which is safe for static links
+  const currentPath = typeof href === 'string' ? href : (href as { pathname: string }).pathname;
+
+  const isActive = pathname === currentPath || (currentPath !== "/" && pathname.startsWith(currentPath as string));
+
+  return (
+    <NavigationMenuLink asChild active={isActive}>
+      <Link href={href} className={navigationMenuTriggerStyle()}>
+        {children}
+      </Link>
+    </NavigationMenuLink>
+  );
+}
+
+function MobileNavLink({
+  href,
+  onClick,
+  children,
+}: {
+  href: React.ComponentProps<typeof Link>['href'];
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  // Ensure href is a string for comparison
+  const currentPath = typeof href === 'string' ? href : (href as { pathname: string }).pathname;
+  const isActive = pathname === currentPath || (currentPath !== "/" && pathname.startsWith(currentPath as string));
+
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={cn(
+        "text-lg font-medium transition-colors hover:text-foreground/80",
+        isActive ? "text-foreground" : "text-foreground/60"
+      )}
+    >
+      {children}
+    </Link>
+  );
+}
+
+const ListItem = React.forwardRef<
+  HTMLAnchorElement,
+  Omit<React.ComponentPropsWithoutRef<'a'>, 'href'> & {
+    href: React.ComponentProps<typeof Link>['href'];
+    icon?: any;
+    title: string;
+    description?: string;
+  }
+>(({ className, children, href, icon: Icon, title, description, ...props }, ref) => {
+  return (
+    <li className="list-none">
+      <NavigationMenuLink asChild>
+        <Link
+          ref={ref}
+          href={href}
+          className={cn(
+            "flex items-center p-3 rounded-lg hover:bg-secondary/50 transition-all duration-200 group",
+            className
+          )}
+          {...props}
+        >
+          {Icon && (
+            <div className="flex-shrink-0 mr-4 rtl:mr-0 rtl:ml-4">
+              <Icon className="h-6 w-6 text-accent group-hover:scale-110 transition-transform duration-200" strokeWidth={1.5} />
+            </div>
+          )}
+          <div className="flex-1 min-w-0">
+            <div className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors leading-tight">
+              {title}
+            </div>
+            {description && (
+              <p className="mt-1 text-xs text-muted-foreground line-clamp-2 leading-relaxed font-normal">
+                {description}
+              </p>
+            )}
+          </div>
+        </Link>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem";

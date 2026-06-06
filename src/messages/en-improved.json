@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gazellespc.com/schemas/messages.json",
+  "title": "Internationalization Messages",
+  "description": "Complete set of localization messages for Gazelle SPC website",
+  "version": "2.0.0",
+  "lastUpdated": "2024-11-12T18:20:40.118Z",
+  "metadata": {
+    "language": "en",
+    "region": "OM",
+    "timezone": "Asia/Dubai",
+    "encoding": "UTF-8",
+    "direction": "ltr"
+  },
+  "common": {
+    "actions": {
+      "learnMore": "Learn More",
+      "contactUs": "Contact Us",
+      "viewAll": "View All",
+      "getStarted": "Get Started",
+      "readMore": "Read More",
+      "back": "Back",
+      "previous": "Previous",
+      "next": "Next",
+      "close": "Close",
+      "submit": "Submit",
+      "submitting": "Submitting...",
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "search": "Search",
+      "filter": "Filter",
+      "sort": "Sort"
+    },
+    "timeframes": {
+      "oneToTwoWeeks": "1-2 Weeks",
+      "oneToTwoMonths": "1-2 Months",
+      "threeToSixMonths": "3-6 Months",
+      "sixPlusMonths": "6+ Months",
+      "flexible": "Flexible"
+    },
+    "status": {
+      "loading": "Loading...",
+      "error": "Error",
+      "success": "Success",
+      "pending": "Pending",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "navigation": {
+      "home": "Home",
+      "about": "About",
+      "services": "Services",
+      "industries": "Industries",
+      "portfolio": "Portfolio",
+      "blog": "Blog",
+      "contact": "Contact"
+    },
+    "forms": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "company": "Company",
+      "website": "Website",
+      "budget": "Budget",
+      "timeline": "Timeline",
+      "requirements": "Requirements",
+      "placeholder": {
+        "name": "Your Name",
+        "email": "your.email@example.com",
+        "phone": "+968 XXXX XXXX",
+        "message": "Tell us more about your project...",
+        "company": "Your Company Name",
+        "website": "https://your-website.com"
+      },
+      "validation": {
+        "required": "This field is required",
+        "email": "Please enter a valid email address",
+        "phone": "Please enter a valid phone number",
+        "minLength": "Minimum length is {min} characters",
+        "maxLength": "Maximum length is {max} characters"
+      }
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Oops! Page Not Found",
+      "description": "The page you are looking for does not exist. It might have been moved or deleted.",
+      "goHome": "Go Back Home"
+    },
+    "generic": {
+      "title": "Oops! Something went wrong.",
+      "description": "An unexpected error occurred. We've been notified and are looking into it. Please try again in a moment.",
+      "tryAgain": "Try Again",
+      "goHome": "Go Back Home"
+    },
+    "validation": {
+      "title": "Validation Error",
+      "description": "Please check your input and try again.",
+      "fields": {
+        "required": "This field is required",
+        "invalid": "Invalid format",
+        "tooShort": "Text is too short",
+        "tooLong": "Text is too long"
+      }
+    },
+    "network": {
+      "title": "Connection Error",
+      "description": "Please check your internet connection and try again.",
+      "retry": "Retry"
+    }
+  },
+  "pages": {
+    "home": {
+      "meta": {
+        "title": "Digital Marketing & Web Design in Muscat, Oman | Gazelle",
+        "description": "Gazelle SPC delivers innovative digital strategies and cutting-edge technology. Your partner in web design, SEO, and digital marketing in Oman and GCC."
+      },
+      "hero": {
+        "badge": "Your Partner in Digital Excellence",
+        "title": "Build stunning digital experiences",
+        "subtitle": "Gazelle SPC delivers innovative strategies and cutting-edge technology to propel your brand forward.",
+        "actions": {
+          "primary": "Get Started",
+          "secondary": "View Portfolio"
+        },
+        "features": [
+          "Build powerful",
+          "Create stunning",
+          "Drive effective",
+          "Develop robust",
+          "Implement scalable"
+        ]
+      },
+      "services": {
+        "title": "Our Comprehensive Services",
+        "subtitle": "We provide a full suite of digital services designed to meet your unique business needs and drive success.",
+        "viewAll": "View All Services"
+      },
+      "experience": {
+        "title": "Building Digital Experiences That Convert",
+        "subtitle": "Looking to elevate your business online and capture millions of potential customers? You're in the right place.",
+        "content": {
+          "intro": "We've worked with many clients across Oman who came to us frustrated; their previous agency didn't understand their brand, their PPC budgets were wasted on underperforming campaigns, or their content wasn't guiding users anywhere meaningful.",
+          "subheading": "Where we do things differently",
+          "description": "Our team is made up of experienced professionals who truly understand Oman's digital landscape. Whether you're looking for Website Design company in Oman, SEO that actually drives traffic, smarter PPC strategies, or social media that engages the right audience, we're here to help you grow.",
+          "conclusion": "We take time to learn about your business goals, then build a digital strategy that works. From website development and reputation management to content and conversion, everything we offer is tailored to your needs. No guesswork, just results."
+        }
+      },
+      "stats": {
+        "title": "Our Track Record",
+        "items": {
+          "experience": {
+            "value": "9+",
+            "label": "Years of Experience"
+          },
+          "countries": {
+            "value": "3",
+            "label": "Countries Served"
+          },
+          "portfolio": {
+            "value": "150+",
+            "label": "Works Completed"
+          },
+          "optimized": {
+            "value": "200+",
+            "label": "Websites Optimized"
+          }
+        }
+      },
+      "process": {
+        "badge": "Working Process",
+        "title": "Our Business Working Process",
+        "subtitle": "We provide transparent and efficient processes to deliver exceptional results for startups and established businesses."
+      },
+      "testimonials": {
+        "title": "What Our Clients Say",
+        "subtitle": "We're proud to have partnered with amazing businesses across the region."
+      },
+      "cta": {
+        "title": "Ready to Elevate Your Business?",
+        "subtitle": "Let's discuss how Gazelle SPC can help you achieve your goals."
+      }
+    },
+    "about": {
+      "meta": {
+        "title": "About Gazelle SPC | Digital Experts in Oman",
+        "description": "Learn about Gazelle SPC - passionate web developers creating stunning, high-performance websites with cutting-edge technology and creative design."
+      },
+      "hero": {
+        "title": "About Gazelle SPC",
+        "subtitle": "We are passionate web developers who create stunning, high-performance websites for an outstanding user experience. We combine cutting-edge technology with creative design to build scalable and robust web solutions that deliver tangible results for every business."
+      },
+      "mission": {
+        "title": "Our Mission",
+        "description": "To empower businesses of all sizes with innovative, tailor-made digital solutions that drive growth, enhance brand presence, and create lasting value."
+      },
+      "vision": {
+        "title": "Our Vision",
+        "description": "To be the leading digital partner for ambitious brands, recognized for our creative excellence, strategic thinking, and unwavering commitment to client success."
+      },
+      "approach": {
+        "title": "Our Approach",
+        "description": "What distinguishes us is our personalized approach to every project. We invest time in understanding your specific goals and challenges, then customize our solutions to address your unique needs. From the initial consultation to the final launch, we are by your side, providing expert guidance and support throughout the process."
+      },
+      "promise": {
+        "title": "Our Promise",
+        "description": "Choosing us means securing a promise of quality, reliability, and excellence in everything we undertake. We are dedicated to your success and will go above and beyond to ensure that your website not only stands out but also drives significant business growth."
+      },
+      "team": {
+        "title": "Meet Our Team",
+        "subtitle": "The passionate minds behind our success."
+      },
+      "values": {
+        "title": "Our Core Values",
+        "subtitle": "The principles that guide our work and our relationships.",
+        "items": {
+          "clientCentric": {
+            "title": "Client-Centric",
+            "description": "Your success is our success. We build partnerships based on trust, transparency, and a deep commitment to your goals."
+          },
+          "innovation": {
+            "title": "Innovation",
+            "description": "We constantly explore new technologies and strategies to provide cutting-edge solutions that keep you ahead of the curve."
+          },
+          "resultsDriven": {
+            "title": "Results-Driven",
+            "description": "Our focus is on delivering measurable results. We set clear goals and use data to track progress and optimize for success."
+          },
+          "integrity": {
+            "title": "Integrity",
+            "description": "We operate with the highest level of integrity, ensuring that our actions are always in the best interest of our clients and our community."
+          }
+        }
+      },
+      "history": {
+        "title": "Our Journey",
+        "subtitle": "A brief history of our growth and milestones.",
+        "timeline": {
+          "2015": {
+            "title": "The Beginning",
+            "description": "Our journey began with a single developer and a powerful idea: to deliver high-quality, innovative web solutions. As <strong>Bitzburg Technology</strong>, we laid the foundation, focusing on building a reputation for technical excellence and client satisfaction one project at a time."
+          },
+          "2018": {
+            "title": "Growth Phase",
+            "description": "Fueled by growing demand, we incorporated as <strong>Bitzburg Business Solutions Pvt. Ltd.</strong> in India. This move allowed us to expand our development team, bringing in new talent and expertise to tackle larger, more complex projects and broaden our service offerings."
+          },
+          "2020": {
+            "title": "Digital Transformation",
+            "description": "The COVID-19 pandemic was a pivotal moment. As the world shifted online, we helped countless businesses adapt, launching e-commerce platforms and digital marketing strategies that were crucial for their survival and growth. This period solidified our mission to be a true digital partner."
+          },
+          "2022": {
+            "title": "International Expansion",
+            "description": "Recognizing our expanding international client base, we evolved into <strong>Gazelle SPC LLC</strong>. This step solidified our corporate structure and scaled our capabilities, allowing us to manage enterprise-level projects with a global perspective."
+          },
+          "2024": {
+            "title": "GCC Presence",
+            "description": "To better serve our clients in the GCC, we officially launched <strong>Gazelle SPC</strong> in Oman. This strategic expansion established a dedicated regional headquarters, combining local market understanding with the robust technical expertise of our India-based development center."
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "meta": {
+      "title": "Digital Services | Web Design, SEO & Marketing in Oman",
+      "description": "Comprehensive digital solutions including web design, SEO, digital marketing, e-commerce, and mobile app development for businesses in Oman and GCC."
+    },
+    "categories": {
+      "branding": {
+        "id": "branding-designs-oman",
+        "badge": "Our Services",
+        "title": "Branding Designs",
+        "shortDescription": "Crafting unique brand identities that resonate.",
+        "longDescription": "Your brand is more than a logo—it's the story, emotions, and values that connect people to your business. We craft brand identities that leave a lasting impact, build trust, and drive customer loyalty.",
+        "seo": {
+          "title": "Branding Design Agency in Oman | Logo & Identity | Gazelle",
+          "description": "Professional branding and logo design services in Muscat, Oman. We craft unique brand identities that connect with your audience and drive business growth."
+        },
+        "features": [
+          {
+            "title": "Brand Strategy & Consultation",
+            "description": "This is the critical first step. We research your brand's mission, vision, values, target audience, and market positioning to define the 'why' behind all design decisions.",
+            "items": ["Market & Audience Research", "Brand Positioning & Messaging", "Mission, Vision & Values Definition"]
+          },
+          {
+            "title": "Logo & Identity Design",
+            "description": "We create unique, professional logos and a complete visual system including color palettes, typography, and iconography to represent your brand.",
+            "items": ["Primary Logo & Secondary Submarks", "Color Palette & Typography Selection", "Imagery & Iconography Style"]
+          }
+        ]
+      },
+      "webDesign": {
+        "id": "website-design-muscat",
+        "badge": "Our Services",
+        "title": "Website Design",
+        "shortDescription": "Building beautiful, user-friendly websites.",
+        "longDescription": "Your website is your digital storefront and first impression. We design engaging, user-friendly, and fast-loading websites that convert visitors into loyal customers.",
+        "seo": {
+          "title": "Expert Website Design Services in Oman | Gazelle Solutions",
+          "description": "Looking for the best website design in Muscat? We create stunning, responsive, and SEO-friendly websites tailored to businesses in Oman. Get your free quote today."
+        }
+      },
+      "digitalMarketing": {
+        "id": "digital-marketing-oman",
+        "badge": "Our Services",
+        "title": "Digital Marketing",
+        "shortDescription": "Driving growth with targeted marketing strategies.",
+        "longDescription": "In today's competitive landscape, a strong digital presence is non-negotiable. We are a results-oriented digital marketing agency based in Oman, specializing in helping brands across the GCC reach the right audience, increase sales, and build lasting authority online.",
+        "seo": {
+          "title": "Digital Marketing Agency in Muscat, Oman | SEO & PPC | Gazelle",
+          "description": "Top digital marketing agency in Muscat, Oman offering expert SEO, PPC, social media, and content marketing services to grow your business online."
+        }
+      }
+    }
+  },
+  "industries": {
+    "meta": {
+      "title": "Industry Solutions | Specialized Digital Services by Sector",
+      "description": "Tailored digital solutions across multiple industries, helping businesses innovate, grow, and stay ahead in competitive markets."
+    },
+    "oilAndGas": {
+      "id": "oil-and-gas",
+      "title": "Oil and Gas",
+      "shortDescription": "Digital solutions for the energy sector.",
+      "longDescription": "We provide cutting-edge digital solutions for the Oil and Gas industry, including process automation, data analytics, and IoT integration to improve efficiency, safety, and operational visibility.",
+      "seo": {
+        "title": "Digital Solutions for Oil & Gas Sector in Oman | Gazelle",
+        "description": "Specialized digital transformation and software solutions for the oil and gas industry in Oman and the GCC. Enhance efficiency and safety with our expert services."
+      }
+    },
+    "manufacturing": {
+      "id": "manufacturing",
+      "title": "Manufacturing",
+      "shortDescription": "Smart manufacturing and Industry 4.0.",
+      "longDescription": "We help manufacturers embrace Industry 4.0 with solutions for smart factories, predictive maintenance, and quality control automation, driving efficiency and reducing downtime.",
+      "seo": {
+        "title": "Industry 4.0 & Smart Manufacturing Solutions Oman | Gazelle",
+        "description": "Drive efficiency in your manufacturing business in Oman with our Industry 4.0 solutions, including ERP, process automation, and predictive maintenance software."
+      }
+    }
+  },
+  "forms": {
+    "contact": {
+      "title": "Get In Touch",
+      "subtitle": "Ready to transform your digital presence? Let's discuss your project.",
+      "fields": {
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Enter your full name",
+          "required": true
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "your.email@example.com",
+          "required": true
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "+968 XXXX XXXX",
+          "required": false
+        },
+        "company": {
+          "label": "Company Name",
+          "placeholder": "Your company name",
+          "required": false
+        },
+        "message": {
+          "label": "Project Details",
+          "placeholder": "Tell us about your project requirements...",
+          "required": true
+        }
+      },
+      "actions": {
+        "submit": "Send Message",
+        "submitting": "Sending...",
+        "success": "Thank you! We'll be in touch soon.",
+        "error": "Something went wrong. Please try again."
+      }
+    },
+    "quote": {
+      "title": "Get a Custom Quote",
+      "subtitle": "Tell us about your project and we'll provide a detailed proposal.",
+      "steps": [
+        {
+          "id": 1,
+          "title": "What service(s) are you interested in?",
+          "fields": {
+            "services": {
+              "label": "Services",
+              "options": ["Web Design", "Digital Marketing", "E-commerce", "Mobile App", "SEO", "Other"]
+            }
+          }
+        },
+        {
+          "id": 2,
+          "title": "What industry are you in?",
+          "fields": {
+            "industry": {
+              "label": "Industry",
+              "options": ["Oil & Gas", "Manufacturing", "Healthcare", "Education", "Retail", "Other"]
+            }
+          }
+        },
+        {
+          "id": 3,
+          "title": "What's your budget and timeline?",
+          "fields": {
+            "budget": {
+              "label": "Estimated Budget",
+              "options": ["Under $5,000", "$5,000 - $15,000", "$15,000 - $50,000", "$50,000+", "Discuss"]
+            },
+            "timeline": {
+              "label": "Desired Timeline",
+              "options": ["1-2 Weeks", "1-2 Months", "3-6 Months", "6+ Months", "Flexible"]
+            }
+          }
+        },
+        {
+          "id": 4,
+          "title": "How can we reach you?",
+          "fields": {
+            "name": {
+              "label": "Name",
+              "placeholder": "Your Name",
+              "required": true
+            },
+            "email": {
+              "label": "Email",
+              "placeholder": "your.email@example.com",
+              "required": true
+            },
+            "phone": {
+              "label": "Phone (Optional)",
+              "placeholder": "+968 XXXX XXXX"
+            }
+          }
+        },
+        {
+          "id": 5,
+          "title": "Tell us about your project",
+          "fields": {
+            "details": {
+              "label": "Project Details",
+              "placeholder": "Tell us more about your project requirements, goals, and any other relevant information.",
+              "required": true
+            }
+          },
+          "note": "Have a requirement document? You can email it to us as a reply to the confirmation email you'll receive after submitting this form."
+        }
+      ],
+      "actions": {
+        "previous": "Previous",
+        "next": "Next",
+        "submit": "Submit Request",
+        "submitting": "Submitting..."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Gazelle SPC is your dedicated partner for navigating the digital landscape and achieving sustainable growth.",
+    "address": "South Alghubra, Bousher, Muscat Governorate, Oman",
+    "headings": {
+      "company": "Company",
+      "services": "Services",
+      "connect": "Connect With Us"
+    },
+    "links": {
+      "company": ["About", "Portfolio", "Blog", "Contact"],
+      "services": ["Web Design", "Digital Marketing", "E-commerce", "Mobile Apps"],
+      "legal": ["Privacy Policy", "Terms of Service", "Cookie Policy"]
+    },
+    "social": {
+      "title": "Follow us on social media to stay updated with our latest news and insights.",
+      "platforms": ["LinkedIn", "Twitter", "Instagram", "Facebook"]
+    },
+    "copyright": "© 2024 Gazelle SPC. All rights reserved."
+  },
+  "legal": {
+    "privacyPolicy": {
+      "title": "Privacy Policy",
+      "lastUpdated": "Last updated: {date, date, long}",
+      "sections": {
+        "introduction": {
+          "title": "Introduction",
+          "content": "Gazelle SPC (\"us\", \"we\", or \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website https://www.gazellespc.com."
+        },
+        "informationWeCollect": {
+          "title": "Information We Collect",
+          "content": "We may collect personal information from you in a variety of ways, including, but not limited to, when you visit our site, fill out a form, and in connection with other activities, services, features or resources we make available on our Site."
+        },
+        "howWeUseInformation": {
+          "title": "How We Use Your Information",
+          "content": "We may use the information we collect for various purposes including to provide and maintain our Site, to notify you about changes to our services, and to provide customer care and support."
+        },
+        "dataSecurity": {
+          "title": "Security of Data",
+          "content": "The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure."
+        },
+        "changesToPolicy": {
+          "title": "Changes to This Privacy Policy",
+          "content": "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page."
+        },
+        "contactUs": {
+          "title": "Contact Us",
+          "content": "If you have any questions about this Privacy Policy, please contact us."
+        }
+      }
+    },
+    "termsOfService": {
+      "title": "Terms of Service",
+      "lastUpdated": "Last updated: {date, date, long}",
+      "sections": {
+        "acceptance": {
+          "title": "1. Acceptance of Terms",
+          "content": "By accessing the website at https://www.gazellespc.com, you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws."
+        },
+        "license": {
+          "title": "2. Use License",
+          "content": "Permission is granted to temporarily download one copy of the materials (information or software) on Gazelle SPC' website for personal, non-commercial transitory viewing only."
+        },
+        "disclaimer": {
+          "title": "3. Disclaimer",
+          "content": "The materials on Gazelle SPC' website are provided on an 'as is' basis. Gazelle SPC makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties."
+        },
+        "limitations": {
+          "title": "4. Limitations",
+          "content": "In no event shall Gazelle SPC or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Gazelle SPC' website."
+        },
+        "governingLaw": {
+          "title": "5. Governing Law",
+          "content": "These terms and conditions are governed by and construed in accordance with the laws of Oman and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location."
+        },
+        "contact": {
+          "title": "6. Contact Us",
+          "content": "If you have any questions about these Terms of Service, please contact us."
+        }
+      }
+    }
+  },
+  "seo": {
+    "default": {
+      "title": "Gazelle SPC - Digital Marketing & Web Design in Oman",
+      "description": "Leading digital agency in Muscat, Oman offering web design, SEO, digital marketing, and mobile app development services. Transform your business with our expert solutions.",
+      "keywords": ["web design muscat", "digital marketing oman", "seo services", "mobile app development", "e-commerce development", "Gazelle SPC"]
+    },
+    "openGraph": {
+      "title": "Gazelle SPC - Digital Excellence in Oman",
+      "description": "Your partner in digital transformation. Expert web design, marketing, and development services in Oman and GCC.",
+      "image": "/images/og-image.jpg",
+      "type": "website"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Gazelle SPC - Digital Marketing Oman",
+      "description": "Leading web design & digital marketing agency in Muscat, Oman. Transform your business online."
+    }
+  }
+}

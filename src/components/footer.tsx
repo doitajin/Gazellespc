@@ -1,0 +1,124 @@
+"use client";
+
+import { Twitter, Linkedin, Facebook, Instagram, Youtube, MapPin, Phone } from "lucide-react";
+import Logo from "./logo";
+import { Link } from "@/navigation";
+import { Button } from "./ui/button";
+import { services } from "@/lib/services";
+import { event } from "@/lib/analytics-events";
+import { useLocale, useTranslations } from "next-intl";
+
+export default function Footer() {
+  const t = useTranslations('Footer');
+  const locale = useLocale();
+
+  const companyLinks = [
+    { href: "/about", label: t('links.about') },
+    { href: "/portfolio", label: t('links.portfolio') },
+    { href: "/blog", label: t('links.blog') },
+    { href: "/contact", label: t('links.contact') },
+  ];
+  const mainServices = services.slice(0, 6);
+  const tServices = useTranslations('Services');
+
+  return (
+    <footer className="border-t bg-secondary/30">
+      <div className="container py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+          <div className="md:col-span-4 flex flex-col gap-4">
+            <Logo />
+            <p className="text-muted-foreground max-w-md">
+              {t('tagline')}
+            </p>
+            <div className="mt-4 space-y-4">
+              <div className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
+                <p className="text-muted-foreground text-sm">{t('address')}</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <Phone className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
+                <a href="tel:+96879223620" className="text-muted-foreground hover:text-accent transition-colors text-sm" onClick={() => event({ action: 'click_phone', category: 'footer', label: 'Phone Number' })}>+968 79223620</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="font-semibold mb-4 font-headline text-lg">{t('headings.company')}</h3>
+            <ul className="space-y-3">
+              {companyLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href as any} className="text-muted-foreground hover:text-foreground transition-colors text-sm">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h3 className="font-semibold mb-4 font-headline text-lg">{t('headings.services')}</h3>
+            <ul className="space-y-3">
+              {mainServices.map((service) => {
+                return (
+                  <li key={service.slug}>
+                    <Link href={`/services/${locale === 'ar' ? service.arabicSlug : service.slug}`} className="text-muted-foreground hover:text-foreground transition-colors text-sm">
+                      {tServices(`${service.slug}.title`)}
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <Link href="/services/branding-designs-oman" className="text-accent hover:text-foreground transition-colors text-sm font-semibold">
+                  {t('viewAllServices')}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h3 className="font-semibold mb-4 font-headline text-lg">{t('headings.connect')}</h3>
+            <p className="text-muted-foreground text-sm mb-4">{t('connectSubtitle')}</p>
+            <div className="flex space-x-2">
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://www.facebook.com/gazellebusinesssolutions" target="_blank" rel="noopener noreferrer" aria-label="Facebook" onClick={() => event({ action: 'click_social', category: 'footer', label: 'Facebook' })}>
+                  <Facebook className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://www.instagram.com/gazellebusinesssolutions" target="_blank" rel="noopener noreferrer" aria-label="Instagram" onClick={() => event({ action: 'click_social', category: 'footer', label: 'Instagram' })}>
+                  <Instagram className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://www.linkedin.com/company/gazelle-business-solutions" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" onClick={() => event({ action: 'click_social', category: 'footer', label: 'LinkedIn' })}>
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" onClick={() => event({ action: 'click_social', category: 'footer', label: 'YouTube' })}>
+                  <Youtube className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://x.com/gazelleoman" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" onClick={() => event({ action: 'click_social', category: 'footer', label: 'X' })}>
+                  <Twitter className="h-5 w-5" />
+                </a>
+              </Button>
+            </div>
+          </div>
+
+        </div>
+        <div className="mt-12 border-t pt-8 flex flex-col sm:flex-row justify-between items-center">
+          <p className="text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} {t('copyright')}
+          </p>
+          <div className="flex gap-4 mt-4 sm:mt-0 text-sm text-muted-foreground">
+            <Link href="/privacy-policy">{t('links.privacy')}</Link>
+            <Link href="/terms-of-service">{t('links.terms')}</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

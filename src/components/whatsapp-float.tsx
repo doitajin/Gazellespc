@@ -1,0 +1,34 @@
+
+"use client";
+
+import { WhatsappIcon } from "./icons";
+import { event } from "@/lib/analytics-events";
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { useLocale } from "next-intl";
+
+export default function WhatsappFloat() {
+  const locale = useLocale();
+  const message = encodeURIComponent("Hello! I'm interested in your services and would like to know more.");
+  return (
+    <motion.a
+        href={`https://wa.me/+96879223620?text=${message}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        onClick={() => event({ action: 'click_whatsapp', category: 'floating_button', label: 'WhatsApp Float' })}
+        className={cn(
+            "fixed bottom-4 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform lg:flex",
+            "hover:scale-110 hover:bg-[#128C7E] focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+            locale === 'ar' ? "left-4" : "right-4"
+        )}
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 1, duration: 0.5, type: "spring", stiffness: 120 }}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
+    >
+      <WhatsappIcon className="h-7 w-7" />
+    </motion.a>
+  );
+}

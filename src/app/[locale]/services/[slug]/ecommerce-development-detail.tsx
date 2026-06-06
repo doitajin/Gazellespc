@@ -1,0 +1,138 @@
+
+'use client';
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { CheckCircle, Store, Settings, ShoppingCart, CreditCard, Truck, Smartphone, Globe, ShieldCheck, Rocket, Share2, GitBranch, Users, Award, Scaling } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { useTranslations } from "next-intl";
+import { CSSProperties } from "react";
+import { GlowCard } from "@/components/ui/spotlight-card";
+
+type Props = {}
+
+export default function EcommerceDevelopmentDetail({ }: Props) {
+    const t = useTranslations("Services.ecommerce-development-oman");
+
+    const strokeStyle: CSSProperties = {
+        WebkitTextStroke: '2px hsl(var(--accent))',
+        textStroke: '2px hsl(var(--accent))'
+    } as React.CSSProperties;
+
+    const coreServices = [
+        { title: t('coreServices.s1.title'), icon: Settings, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: Store, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: ShoppingCart, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: CreditCard, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: Truck, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: Globe, description: t('coreServices.s6.description') },
+    ];
+
+    const keyFeatures = [
+        { icon: <Smartphone className="h-8 w-8 text-accent" />, title: t('keyFeatures.f1') },
+        { icon: <ShieldCheck className="h-8 w-8 text-accent" />, title: t('keyFeatures.f2') },
+        { icon: <Rocket className="h-8 w-8 text-accent" />, title: t('keyFeatures.f3') },
+        { icon: <Users className="h-8 w-8 text-accent" />, title: t('keyFeatures.f4') },
+        { icon: <Share2 className="h-8 w-8 text-accent" />, title: t('keyFeatures.f5') },
+        { icon: <GitBranch className="h-8 w-8 text-accent" />, title: t('keyFeatures.f6') },
+    ];
+
+    const processSteps = [
+        { step: "01", title: t('process.step1.title'), description: t('process.step1.description') },
+        { step: "02", title: t('process.step2.title'), description: t('process.step2.description') },
+        { step: "03", title: t('process.step3.title'), description: t('process.step3.description') },
+        { step: "04", title: t('process.step4.title'), description: t('process.step4.description') },
+        { step: "05", title: t('process.step5.title'), description: t('process.step5.description') },
+    ];
+
+    const faqs = [
+        { question: t('faq.q1.question'), answer: t('faq.q1.answer') },
+        { question: t('faq.q2.question'), answer: t('faq.q2.answer') },
+        { question: t('faq.q3.question'), answer: t('faq.q3.answer') },
+        { question: t('faq.q4.question'), answer: t('faq.q4.answer') }
+    ];
+
+    return (
+        <div className="space-y-24">
+            <div>
+                <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
+                    {t('longDescription')}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {coreServices.map((service, index) => (
+                        <GlowCard key={index} glowColor="blue" customSize={true} className="w-full h-full">
+                            <Card className="text-center p-6 bg-secondary/30 h-full border-0 shadow-none">
+                                <div className="flex justify-center mb-4">
+                                    <service.icon className="h-10 w-10 text-accent" />
+                                </div>
+                                <h3 className="text-xl font-bold font-headline mb-2">{service.title}</h3>
+                                <p className="text-muted-foreground">{service.description}</p>
+                            </Card>
+                        </GlowCard>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('keyFeatures.title')}</h2>
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('keyFeatures.subtitle')}</p>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-5xl mx-auto">
+                    {keyFeatures.map((feature, index) => (
+                        <GlowCard key={index} glowColor="purple" customSize={true} className="w-full h-full">
+                            <div className="flex flex-col items-center text-center p-4 rounded-lg bg-secondary/30 h-full">
+                                {feature.icon}
+                                <h3 className="text-md font-semibold font-headline mt-3">{feature.title}</h3>
+                            </div>
+                        </GlowCard>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('process.title')}</h2>
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('process.subtitle')}</p>
+                </div>
+                <div className="max-w-4xl mx-auto space-y-12">
+                    {processSteps.map((step) => (
+                        <div key={step.step} className="flex flex-col md:flex-row gap-8 items-center">
+                            <div className="flex-shrink-0 relative h-24 w-24 flex items-center justify-center">
+                                <span
+                                    className="font-headline font-bold text-7xl text-transparent"
+                                    style={strokeStyle}
+                                >
+                                    {step.step}
+                                </span>
+                            </div>
+                            <div className="flex-grow">
+                                <h3 className="text-2xl font-bold font-headline text-accent mb-2">{step.title}</h3>
+                                <p className="text-muted-foreground text-lg">{step.description}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('faq.title')}</h2>
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('faq.subtitle')}</p>
+                </div>
+                <div className="max-w-3xl mx-auto">
+                    <GlowCard glowColor="purple" customSize={true} className="w-full">
+                        <Accordion type="single" collapsible className="w-full bg-secondary/30 rounded-lg p-6">
+                            {faqs.map((faq, index) => (
+                                <AccordionItem key={index} value={`item-${index}`} className="border-border/50">
+                                    <AccordionTrigger className="text-left font-headline text-lg hover:no-underline">{faq.question}</AccordionTrigger>
+                                    <AccordionContent className="text-base text-muted-foreground">{faq.answer}</AccordionContent>
+                                </AccordionItem>
+                            ))}
+                        </Accordion>
+                    </GlowCard>
+                </div>
+            </div>
+        </div>
+    );
+}
+

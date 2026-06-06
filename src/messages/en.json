@@ -1,0 +1,3146 @@
+{
+  "Index": {
+    "seo": {
+      "title": "Gazelle SPC - Digital Marketing & Web Design in Muscat, Oman",
+      "description": "Leading digital agency in Muscat, Oman offering web design, SEO, digital marketing, and mobile app development services. Transform your business with our expert solutions."
+    }
+  },
+  "HomePage": {
+    "Hero": {
+      "badge": "Your Partner in Digital Excellence",
+      "title": "Build stunning digital experiences",
+      "subtitle": "Gazelle SPC delivers innovative strategies and cutting-edge technology to propel your brand forward.",
+      "learnMore": "Learn More",
+      "learnMoreLabel": "Learn more about Gazelle's digital services and company expertise",
+      "contactUs": "Contact Us",
+      "build": "Build powerful",
+      "create": "Create stunning",
+      "drive": "Drive effective",
+      "develop": "Develop robust",
+      "implement": "Implement scalable"
+    },
+    "servicesTitle": "Our Comprehensive Services",
+    "servicesSubtitle": "We provide a full suite of digital services designed to meet your unique business needs and drive success.",
+    "experienceTitle": "Building Digital Experiences That Convert",
+    "experienceSubtitle": "Looking to elevate your business online and capture millions of potential customers? You’re in the right place.",
+    "experienceParagraph1": "We’ve worked with many clients across Oman who came to us frustrated; their previous agency didn’t understand their brand, their PPC budgets were wasted on underperforming campaigns, or their content wasn’t guiding users anywhere meaningful.",
+    "experienceSubheading": "Where we do things differently",
+    "experienceParagraph2": "Our team is made up of experienced professionals who truly understand Oman’s digital landscape. Whether you’re looking for Website Design company in Oman, SEO that actually drives traffic, smarter PPC strategies, or social media that engages the right audience, we’re here to help you grow.",
+    "experienceParagraph3": "We take time to learn about your business goals, then build a digital strategy that works. From website development and reputation management to content and conversion, everything we offer is tailored to your needs. No guesswork, just results.",
+    "qualityTitle": "Quality & Experience in Every Detail",
+    "nizwaTitle": "Website design Company in Muscat, Oman",
+    "expertiseSubtitle": "Extensive Industry Expertise",
+    "expertiseDescription": "We specialize in web design, speed optimization, search engine optimization, e-commerce solutions, web development, and overall web optimization. We focus on driving measurable results, ensuring your digital presence is not only visually appealing but also high-performing and easily discoverable. From initial concept to deployment and ongoing support, we provide comprehensive service to help your business thrive online. Our methodologies are data-driven and tailored to meet the unique challenges and goals of your specific industry and market.",
+    "automationTitle": "Intelligent Automation",
+    "automationDescription": "Enhance your website with smart automation features that simplify processes and improve user experiences.",
+    "clientsTitle": "Our Work & Trusted Clients",
+    "clientsSubtitle": "We've helped businesses of all sizes achieve their goals. Here's a look at some of our work and the companies we're proud to have partnered with.",
+    "viewAllProjects": "View All Projects",
+    "industriesTitle": "Industries We Serve",
+    "industriesSubtitle": "We provide tailored digital solutions across multiple industries, helping businesses innovate, grow, and stay ahead in a competitive market. From construction to healthcare, our expertise ensures cutting-edge technology and seamless user experiences.",
+    "processBadge": "Working Process",
+    "processTitle": "Our Business Working Process",
+    "processSubtitle": "We provide transparent and efficient processes to deliver exceptional results for startups and established businesses.",
+    "getStartedNow": "Get Started Now",
+    "blogTitle": "From Our Blog",
+    "blogSubtitle": "Stay updated with the latest insights, trends, and expert advice on digital strategy, design, and technology.",
+    "viewAllPosts": "View All Posts",
+    "readMore": "Read More",
+    "readMoreLabel": "Read more about {title}",
+    "Testimonials": {
+      "title": "What Our Clients Say",
+      "subtitle": "We're proud to have partnered with amazing businesses across the region.",
+      "t1": {
+        "quote": "Gazelle transformed our online presence. Their team is knowledgeable, responsive, and truly understands the digital landscape in Oman. Our web traffic has increased by over 200%!",
+        "name": "Fatma Al-Harthi",
+        "company": "CEO, Nabta Health"
+      },
+      "t2": {
+        "quote": "The best web design company in Muscat, period. They delivered a stunning and incredibly fast e-commerce site that has boosted our sales significantly. Highly recommended.",
+        "name": "Mohammed Al-Said",
+        "company": "Founder, Omani Heritage"
+      },
+      "t3": {
+        "quote": "Working with Gazelle on our SEO strategy was a game-changer. We are now ranking on the first page for all our target keywords. Their expertise is unmatched.",
+        "name": "David Smith",
+        "company": "Marketing Director, Apex Construction"
+      },
+      "t4": {
+        "quote": "Their branding service is exceptional. They took the time to understand our vision and created a brand identity that perfectly represents our values. The feedback has been amazing.",
+        "name": "Aisha Al-Balushi",
+        "company": "Owner, Modern Home Boutique"
+      },
+      "t5": {
+        "quote": "The mobile app they developed for us is flawless. It's user-friendly, fast, and has all the features we requested. The team was professional and delivered on time.",
+        "name": "Yusuf Al-Rahbi",
+        "company": "Operations Manager, City Logistics"
+      }
+    }
+  },
+  "Stats": {
+    "experience": "Years of Experience",
+    "countries": "Countries Served",
+    "portfolio": "Works Completed",
+    "optimized": "Websites Optimized"
+  },
+  "ProcessSteps": {
+    "step1Title": "Discovery & Strategy",
+    "step1Description": "We start by understanding your business, goals, and target audience to create a tailored strategy for success.",
+    "step1Detail1Title": "Initial Consultation",
+    "step1Detail1Description": "Deep dive into your objectives and challenges.",
+    "step1Detail2Title": "Market Research",
+    "step1Detail2Description": "Analyzing competitors and identifying opportunities.",
+    "step2Title": "Design & Development",
+    "step2Description": "Our team designs a user-centric interface and develops a robust, scalable solution based on the approved strategy.",
+    "step2Detail1Title": "UI/UX Design",
+    "step2Detail1Description": "Creating intuitive and beautiful user interfaces.",
+    "step2Detail2Title": "Agile Development",
+    "step2Detail2Description": "Building your project with iterative feedback.",
+    "step3Title": "Launch & Optimization",
+    "step3Description": "We deploy the project, monitor its performance, and make data-driven optimizations to ensure maximum impact.",
+    "step3Detail1Title": "Seamless Deployment",
+    "step3Detail1Description": "A smooth launch process with minimal downtime.",
+    "step3Detail2Title": "Performance Tracking",
+    "step3Detail2Description": "Ongoing analysis to drive continuous improvement."
+  },
+  "Differentiators": {
+    "d1": "Strategic Design",
+    "d2": "Targeted Marketing",
+    "d3": "Conversion Focused",
+    "d4": "Local Expertise",
+    "d5": "Tailored Solutions",
+    "d6": "Trusted Results"
+  },
+  "AboutPage": {
+    "title": "About Gazelle SPC",
+    "subtitle": "We are passionate web developers who create stunning, high-performance websites for an outstanding user experience. We combine cutting-edge technology with creative design to build scalable and robust web solutions that deliver tangible results for every business.",
+    "missionTitle": "Our Mission",
+    "missionDescription": "To empower businesses of all sizes with innovative, tailor-made digital solutions that drive growth, enhance brand presence, and create lasting value.",
+    "visionTitle": "Our Vision",
+    "visionDescription": "To be the leading digital partner for ambitious brands, recognized for our creative excellence, strategic thinking, and unwavering commitment to client success.",
+    "journeyTitle": "Our Journey",
+    "journeySubtitle": "A brief history of our growth and milestones.",
+    "approachTitle": "Our Approach",
+    "approachDescription": "What distinguishes us is our personalized approach to every project. We invest time in understanding your specific goals and challenges, then customize our solutions to address your unique needs. From the initial consultation to the final launch, we are by your side, providing expert guidance and support throughout the process.",
+    "promiseTitle": "Our Promise",
+    "promiseDescription": "Choosing us means securing a promise of quality, reliability, and excellence in everything we undertake. We are dedicated to your success and will go above and beyond to ensure that your website not only stands out but also drives significant business growth.",
+    "teamTitle": "Meet Our Team",
+    "teamSubtitle": "The passionate minds behind our success.",
+    "qualitiesTitle": "Our Team's Qualities",
+    "qualitiesSubtitle": "Our team is a dynamic mix of creatives, web developers, and problem-solvers who share a passion for all things digital. Although we come from diverse backgrounds, we are united by our common goal: to create exceptional solutions that delight our clients.",
+    "qualities": {
+      "creatives": {
+        "title": "Dedicated Creatives",
+        "description": "We bring innovation and artistic flair to every project."
+      },
+      "collaboration": {
+        "title": "Collaborative Approach",
+        "description": "We work closely with clients to ensure their vision is realized."
+      },
+      "learning": {
+        "title": "Continuous Learning",
+        "description": "We stay updated on industry trends to provide the best solutions."
+      },
+      "clientFocus": {
+        "title": "Client-Centric Focus",
+        "description": "Your needs guide our strategies and solutions."
+      },
+      "excellence": {
+        "title": "Passion for Excellence",
+        "description": "We strive for the highest standards in our work."
+      }
+    },
+    "valuesTitle": "Our Core Values",
+    "valuesSubtitle": "The principles that guide our work and our relationships.",
+    "History": {
+      "2015": "Our journey began with a single developer and a powerful idea: to deliver high-quality, innovative web solutions. As <strong>Bitzburg Technology</strong>, we laid the foundation, focusing on building a reputation for technical excellence and client satisfaction one project at a time.",
+      "2018": "Fueled by growing demand, we incorporated as <strong>Bitzburg Business Solutions Pvt. Ltd.</strong> in India. This move allowed us to expand our development team, bringing in new talent and expertise to tackle larger, more complex projects and broaden our service offerings.",
+      "2020": "The COVID-19 pandemic was a pivotal moment. As the world shifted online, we helped countless businesses adapt, launching e-commerce platforms and digital marketing strategies that were crucial for their survival and growth. This period solidified our mission to be a true digital partner.",
+      "2022": "Recognizing our expanding international client base, we evolved into <strong>Gazelle SPC LLC</strong>. This step solidified our corporate structure and scaled our capabilities, allowing us to manage enterprise-level projects with a global perspective.",
+      "2024": "To better serve our clients in the GCC, we officially launched <strong>Gazelle SPC</strong> in Oman. This strategic expansion established a dedicated regional headquarters, combining local market understanding with the robust technical expertise of our India-based development center."
+    }
+  },
+  "Team": {
+    "founder": "Founder",
+    "ceoRole": "CEO",
+    "vpRole": "Vice President",
+    "marketingPartnerRole": "Marketing Partner (Dubai)",
+    "consultantRole": "Consultant (Dubai)",
+    "leadSoftwareEngineerRole": "Lead Software Engineer",
+    "leadMobileEngineerRole": "Lead Mobile Engineer",
+    "leadProductDesignerRole": "Lead Product Designer",
+    "srWebArchitectRole": "Sr. Web Solutions Architect",
+    "ceoBio": "Ajin Ananthan leads Gazelle SPC with over 14 years of experience in the digital industry. His vision and passion for innovation drive the company's commitment to excellence and client success."
+  },
+  "Values": {
+    "clientCentric": "Client-Centric",
+    "clientCentricDesc": "Your success is our success. We build partnerships based on trust, transparency, and a deep commitment to your goals.",
+    "innovation": "Innovation",
+    "innovationDesc": "We constantly explore new technologies and strategies to provide cutting-edge solutions that keep you ahead of the curve.",
+    "resultsDriven": "Results-Driven",
+    "resultsDrivenDesc": "Our focus is on delivering measurable results. We set clear goals and use data to track progress and optimize for success.",
+    "integrity": "Integrity",
+    "integrityDesc": "We operate with the highest level of integrity, ensuring that our actions are always in the best interest of our clients and our community."
+  },
+  "Industries": {
+    "oil-and-gas": {
+      "title": "Oil and Gas",
+      "shortDescription": "Digital solutions for the energy sector.",
+      "longDescription": "We provide cutting-edge digital solutions for the Oil and Gas industry, including process automation, data analytics, and IoT integration to improve efficiency, safety, and operational visibility.",
+      "seoTitle": "Digital Solutions for Oil & Gas Sector in Oman | Gazelle",
+      "seoDescription": "Specialized digital transformation and software solutions for the oil and gas industry in Oman and the GCC. Enhance efficiency and safety with our expert services.",
+      "keyBenefits": {
+        "title": "Key Benefits of a Website for Oil and Gas Companies",
+        "subtitle": "A professional online presence is crucial for information sharing, brand credibility, and stakeholder engagement in the energy sector.",
+        "b1": {
+          "title": "Information Hub",
+          "description": "Centralizes key information about services, projects, and insights for quick access."
+        },
+        "b2": {
+          "title": "Brand Visibility",
+          "description": "Enhances brand visibility and credibility, showcasing expertise and commitment to safety."
+        },
+        "b3": {
+          "title": "Lead Generation",
+          "description": "Captures leads through contact forms, newsletters, and promotions of services."
+        },
+        "b4": {
+          "title": "Client Engagement",
+          "description": "Keeps clients informed with updates, news, and a platform for inquiries."
+        },
+        "b5": {
+          "title": "Showcase Projects",
+          "description": "Displays projects and innovations through case studies and portfolios to highlight capabilities."
+        },
+        "b6": {
+          "title": "Talent Acquisition",
+          "description": "Attracts skilled professionals by showcasing company culture, values, and career opportunities."
+        }
+      },
+      "expertise": {
+        "title": "Showcasing Expertise and Transparency",
+        "subtitle": "Build trust and credibility by clearly communicating your company's mission, operational capabilities, and commitment to responsible practices.",
+        "e1": {
+          "title": "Company Overview and Mission",
+          "description": "A clear description of company history, core values, and expertise establishes trust and credibility."
+        },
+        "e2": {
+          "title": "Operations and Services",
+          "description": "Detailed explanations of involvement in upstream, midstream, or downstream segments showcase capabilities."
+        },
+        "e3": {
+          "title": "Health, Safety, and Environment (HSE)",
+          "description": "Demonstrate a commitment to responsible practices, safety protocols, and environmental stewardship."
+        },
+        "e4": {
+          "title": "News & Media",
+          "description": "A dedicated news section for regular updates on company activities, project milestones, and press releases."
+        }
+      },
+      "investorRelations": {
+        "title": "Investor Relations and Financial Performance",
+        "description": "A well-organized investor relations portal provides easy access to financial reports, presentations, and analyst ratings. Incorporating interactive charts and graphs allows investors to explore data and visualize the company's financial health, fostering transparency and informed decision-making."
+      },
+      "projectShowcase": {
+        "title": "Project Showcase and Operational Efficiency",
+        "description": "A dedicated project portfolio with interactive maps and performance metrics showcases a proven track record. Integrating real-time dashboards demonstrates operational efficiency and positions your company as a leader in smart oilfield technology and digital transformation."
+      },
+      "collaboration": {
+        "title": "Fostering Collaboration and Partnerships",
+        "c1": {
+          "title": "Careers Section",
+          "description": "An informative careers page with clear job descriptions and employee testimonials attracts top talent."
+        },
+        "c2": {
+          "title": "Supply Chain Management",
+          "description": "A dedicated section for procurement processes streamlines supply chain management."
+        },
+        "c3": {
+          "title": "Partnerships",
+          "description": "Highlight successful collaborations to showcase teamwork and innovation."
+        }
+      },
+      "knowledge": {
+        "title": "Knowledge Sharing and Industry Insights",
+        "k1": {
+          "title": "Industry News and Analysis",
+          "description": "Curated content and expert opinions position the company as a thought leader."
+        },
+        "k2": {
+          "title": "Whitepapers and Case Studies",
+          "description": "Original research and successful project showcases establish expertise."
+        },
+        "k3": {
+          "title": "Glossary of Terms",
+          "description": "An industry-specific glossary enhances user experience and accessibility for a global audience."
+        }
+      },
+      "ux": {
+        "title": "User Experience, Security, and Technology",
+        "subtitle": "A modern oil and gas website must prioritize intuitive navigation, robust security, and cutting-edge technology to engage users and protect sensitive data.",
+        "u1": {
+          "title": "Intuitive Navigation",
+          "description": "A logical information hierarchy allows visitors to find what they need quickly and efficiently."
+        },
+        "u2": {
+          "title": "Responsive & Multilingual",
+          "description": "A seamless experience across all devices, with multilingual support for a global audience."
+        },
+        "u3": {
+          "title": "Security & Data Protection",
+          "description": "Implement robust security measures and data encryption to safeguard user data and comply with regulations."
+        },
+        "u4": {
+          "title": "Leveraging Future Tech",
+          "description": "Incorporate interactive maps, data visualization, and immersive VR/AR experiences to stay ahead."
+        }
+      }
+    },
+    "manufacturing": {
+      "title": "Manufacturing",
+      "shortDescription": "Smart manufacturing and Industry 4.0.",
+      "longDescription": "We help manufacturers embrace Industry 4.0 with solutions for smart factories, predictive maintenance, and quality control automation, driving efficiency and reducing downtime.",
+      "seoTitle": "Industry 4.0 & Smart Manufacturing Solutions Oman | Gazelle",
+      "seoDescription": "Drive efficiency in your manufacturing business in Oman with our Industry 4.0 solutions, including ERP, process automation, and predictive maintenance software.",
+      "hero": {
+        "title": "The Digital Factory Floor: Connecting with Global Partners",
+        "subtitle": "For manufacturers, a website is a critical B2B tool for showcasing technical capabilities, generating leads, and supporting complex supply chains."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Showcase Capabilities",
+          "description": "Detail your manufacturing processes, equipment, and quality control standards."
+        },
+        "b2": {
+          "title": "Generate B2B Leads",
+          "description": "Attract OEM partners and distributors searching for reliable manufacturing services."
+        },
+        "b3": {
+          "title": "Detail Product Catalogs",
+          "description": "Provide extensive product specifications, data sheets, and CAD files for download."
+        },
+        "b4": {
+          "title": "Highlight Innovation & R&D",
+          "description": "Showcase your investment in research, development, and Industry 4.0 technologies."
+        },
+        "b5": {
+          "title": "Streamline Client Support",
+          "description": "Offer support through a client portal for order tracking, documentation, and inquiries."
+        },
+        "b6": {
+          "title": "Improve Supply Chain Comm.",
+          "description": "Create a vendor portal for streamlined communication, bidding, and compliance."
+        }
+      },
+      "solutions": {
+        "title": "From Technical Specs to Business Solutions",
+        "description": "Engineers and procurement managers need detailed information. A website that provides easy access to technical data sheets, CAD drawings, and material specifications is invaluable. By presenting this information clearly, you shorten the sales cycle and position your company as a knowledgeable and reliable partner."
+      },
+      "coreFeatures": {
+        "title": "Core Components of a Manufacturing Website",
+        "subtitle": "An effective manufacturing website speaks the language of engineers while highlighting business value.",
+        "f1": {
+          "title": "Product Catalog",
+          "description": "A detailed, searchable catalog with technical specifications, high-resolution images, and datasheets."
+        },
+        "f2": {
+          "title": "Manufacturing Capabilities",
+          "description": "Information on your machinery, production capacity, materials expertise, and certifications (e.g., ISO 9001)."
+        },
+        "f3": {
+          "title": "Quality Assurance",
+          "description": "A section detailing your quality control processes, testing procedures, and commitment to standards."
+        },
+        "f4": {
+          "title": "Industries Served",
+          "description": "Highlight the specific industries you supply, such as automotive, aerospace, or medical devices."
+        },
+        "f5": {
+          "title": "Distributor/Partner Portal",
+          "description": "A secure login area for distributors to access pricing, place orders, and get marketing materials."
+        },
+        "f6": {
+          "title": "Request a Quote (RFQ) Form",
+          "description": "A detailed RFQ form that allows potential clients to upload specifications and project details."
+        }
+      },
+      "techSolutions": {
+        "title": "Embracing Industry 4.0",
+        "subtitle": "Integrate smart solutions to streamline processes and showcase your company as a leader in modern manufacturing.",
+        "s1": {
+          "title": "ERP Integration",
+          "description": "Connect your website to your ERP for real-time inventory, order, and customer data."
+        },
+        "s2": {
+          "title": "Product Configurator",
+          "description": "An interactive tool allowing clients to customize products and generate a quote automatically."
+        },
+        "s3": {
+          "title": "Industrial SEO",
+          "description": "Optimize for highly specific, technical keywords to attract engineers and procurement managers."
+        },
+        "s4": {
+          "title": "CAD File Downloads",
+          "description": "Provide downloadable CAD models of your products to make it easy for engineers to spec them in."
+        }
+      }
+    },
+    "transportation-and-logistics": {
+      "title": "Logistics & Transport",
+      "shortDescription": "Optimizing supply chains and logistics.",
+      "longDescription": "Our technology solutions for the transportation and logistics sector focus on optimizing supply chains, fleet management, and real-time tracking to reduce costs and improve delivery times.",
+      "seoTitle": "Logistics & Transportation Software Solutions in Oman | Gazelle",
+      "seoDescription": "Custom software for the logistics and transportation industry in Muscat, Oman. We build solutions for fleet management, supply chain optimization, and real-time tracking.",
+      "hero": {
+        "title": "The Digital Hub of Your Supply Chain",
+        "subtitle": "In logistics, efficiency and visibility are everything. A modern website acts as a central command center for your clients, providing tracking, quoting, and critical information 24/7."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Enhance Global Visibility",
+          "description": "Showcase your network, capabilities, and service areas to a global audience."
+        },
+        "b2": {
+          "title": "Streamline Operations",
+          "description": "Integrate tracking, quoting, and booking tools to improve efficiency for clients."
+        },
+        "b3": {
+          "title": "Improve Customer Service",
+          "description": "Provide real-time tracking portals and instant quotes to enhance the client experience."
+        },
+        "b4": {
+          "title": "Build Credibility & Trust",
+          "description": "Highlight safety records, compliance certifications, and client testimonials."
+        },
+        "b5": {
+          "title": "Generate Qualified Leads",
+          "description": "Attract businesses looking for reliable logistics partners through targeted SEO and content."
+        },
+        "b6": {
+          "title": "Simplify Documentation",
+          "description": "Offer a secure portal for clients to access bills of lading, invoices, and customs documents."
+        }
+      },
+      "realTimeVisibility": {
+        "title": "Real-Time Visibility for Clients",
+        "description": "The single most important feature for a logistics website is shipment tracking. A simple, prominent tracking tool on your homepage allows clients to get instant status updates on their cargo. This self-service capability reduces customer service calls and provides the transparency that modern supply chains demand."
+      },
+      "coreFeatures": {
+        "title": "Core Features for a Logistics Website",
+        "subtitle": "A successful logistics website combines powerful tools with clear, accessible information.",
+        "f1": {
+          "title": "Service Directory",
+          "description": "Detailed information on your services, including freight forwarding, warehousing, and last-mile delivery."
+        },
+        "f2": {
+          "title": "Real-Time Shipment Tracking",
+          "description": "A user-friendly portal for clients to track their shipments using a tracking number or reference."
+        },
+        "f3": {
+          "title": "Online Quote Request",
+          "description": "An interactive form for potential clients to get instant quotes based on origin, destination, and shipment size."
+        },
+        "f4": {
+          "title": "Network Map",
+          "description": "An interactive map showcasing your global network of routes, hubs, and service areas."
+        },
+        "f5": {
+          "title": "Compliance & Certification",
+          "description": "A dedicated section to display your adherence to industry standards like ISO, C-TPAT, and others."
+        },
+        "f6": {
+          "title": "Client Portal",
+          "description": "A secure login area for clients to manage shipments, view history, and handle billing."
+        }
+      },
+      "techSolutions": {
+        "title": "Integrating Logistics Technology",
+        "subtitle": "Showcase your company as a tech-forward leader in the logistics industry.",
+        "s1": {
+          "title": "AI-Powered Quote Engine",
+          "description": "An intelligent system that provides accurate, real-time shipping quotes based on multiple variables."
+        },
+        "s2": {
+          "title": "Route Optimization Tools",
+          "description": "Integrate APIs that show the most efficient shipping routes and estimated transit times."
+        },
+        "s3": {
+          "title": "Logistics SEO",
+          "description": "Optimize your website to rank for specific logistics keywords, such as 'freight forwarder Dubai' or 'warehousing in Oman'."
+        },
+        "s4": {
+          "title": "EDI & API Integration",
+          "description": "Highlight your ability to connect with client systems for seamless data exchange and booking."
+        }
+      }
+    },
+    "agriculture-and-fisheries": {
+      "title": "Agriculture & Fisheries",
+      "shortDescription": "Tech solutions for cultivation and harvesting.",
+      "longDescription": "We provide digital tools for the agriculture and fisheries sector to improve resource management, track yields, and optimize supply chains from farm to table.",
+      "seoTitle": "Agriculture Technology (AgriTech) in Oman | Gazelle",
+      "seoDescription": "Enhance your agricultural and fishing operations in Oman with our AgriTech solutions. We offer IoT, data analytics, and supply chain management tools.",
+      "hero": {
+        "title": "Cultivating a Digital Harvest",
+        "subtitle": "For the agriculture and fisheries industries, a digital presence helps bridge the gap between producer and consumer, promoting sustainability and improving market access."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Increased Yields & Efficiency",
+          "description": "Optimize resource usage like water and fertilizer with data-driven insights from IoT sensors."
+        },
+        "b2": {
+          "title": "Sustainable Practices",
+          "description": "Monitor environmental conditions to support sustainable farming and aquaculture."
+        },
+        "b3": {
+          "title": "Improved Supply Chain",
+          "description": "Track produce from farm-to-table for better transparency and quality control."
+        },
+        "b4": {
+          "title": "Enhanced Crop & Stock Health",
+          "description": "Use drones and sensors for early pest detection and monitoring livestock health."
+        },
+        "b5": {
+          "title": "Automated Operations",
+          "description": "Implement automation for irrigation, feeding, and harvesting to reduce labor costs."
+        },
+        "b6": {
+          "title": "Direct-to-Consumer Sales",
+          "description": "Build e-commerce platforms to sell produce directly, increasing profit margins."
+        }
+      },
+      "traceability": {
+        "title": "From Farm to Fork: Digital Traceability",
+        "description": "Consumers today demand transparency. A website featuring traceability allows customers to see the journey of their food, building unparalleled trust and brand loyalty. Showcase your commitment to quality by providing detailed information about your farming or fishing practices, certifications, and origin."
+      },
+      "coreFeatures": {
+        "title": "Essential Features for an Agri-Fisheries Website",
+        "subtitle": "Build a digital platform that showcases quality, promotes sustainability, and connects you with your market.",
+        "f1": {
+          "title": "Product Showcase",
+          "description": "A detailed catalog of your produce, seafood, or agricultural products with quality grades and origin information."
+        },
+        "f2": {
+          "title": "Sustainability & Practices",
+          "description": "A dedicated section to highlight your commitment to sustainable and organic farming or fishing methods."
+        },
+        "f3": {
+          "title": "Traceability Portal",
+          "description": "Allow consumers or B2B partners to scan a QR code and trace the origin and journey of their food."
+        },
+        "f4": {
+          "title": "Farmer/Fisherman Portal",
+          "description": "A secure area for your suppliers to manage their profiles, log catches or yields, and access information."
+        },
+        "f5": {
+          "title": "Online Ordering & Wholesale",
+          "description": "An e-commerce system for direct sales or a portal for wholesale buyers to place bulk orders."
+        },
+        "f6": {
+          "title": "Resource Library",
+          "description": "Educational content on farming techniques, fishing seasons, and recipes to engage your audience."
+        }
+      },
+      "techSolutions": {
+        "title": "Integrating Agri-Tech Solutions",
+        "subtitle": "Leverage modern technology to improve yields, ensure sustainability, and streamline your operations.",
+        "s1": {
+          "title": "IoT Sensor Integration",
+          "description": "Display real-time data from soil moisture sensors, water quality monitors, and weather stations."
+        },
+        "s2": {
+          "title": "Supply Chain Management",
+          "description": "Integrate with logistics platforms to provide real-time tracking of shipments from farm/port to destination."
+        },
+        "s3": {
+          "title": "Agri-SEO",
+          "description": "Optimize your site to attract B2B buyers searching for specific produce, seafood, or farming products."
+        },
+        "s4": {
+          "title": "AI for Yield Prediction",
+          "description": "Leverage historical data to build models that forecast crop yields or fish stock availability."
+        }
+      }
+    },
+    "tourism": {
+      "title": "Tourism",
+      "shortDescription": "Enhancing the travel and hospitality experience.",
+      "longDescription": "We develop digital platforms for the tourism industry, including booking engines, travel portals, and hospitality management systems that enhance the guest experience and streamline operations.",
+      "seoTitle": "Digital Marketing for Tourism in Oman | Hotel & Travel SEO",
+      "seoDescription": "Specialized digital marketing and web design for the Omani tourism sector. Attract more tourists with targeted SEO, social media, and booking platform solutions.",
+      "hero": {
+        "title": "Your Digital Window to the World",
+        "subtitle": "For the tourism industry, a website is a visual storytelling platform that inspires wanderlust and simplifies travel planning and booking."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Attract Global Tourists",
+          "description": "A visually stunning website is your #1 tool to capture the attention of international travelers."
+        },
+        "b2": {
+          "title": "Showcase Destinations",
+          "description": "Use high-quality imagery and video to display the beauty of your locations and experiences."
+        },
+        "b3": {
+          "title": "Drive Direct Bookings",
+          "description": "An integrated booking engine reduces reliance on third-party OTAs and increases margins."
+        },
+        "b4": {
+          "title": "Build a Traveler Community",
+          "description": "Engage travelers with blogs, reviews, and social media integration to build brand loyalty."
+        },
+        "b5": {
+          "title": "Promote Packages & Deals",
+          "description": "Effectively market special offers, seasonal packages, and unique travel experiences."
+        },
+        "b6": {
+          "title": "Gather Traveler Insights",
+          "description": "Use analytics to understand visitor behavior, popular destinations, and booking trends."
+        }
+      },
+      "inspireEngageConvert": {
+        "title": "Inspire, Engage, Convert",
+        "description": "Travel decisions are driven by emotion and inspiration. A website rich with stunning visuals, compelling travel stories, and user-generated content like reviews and photos can capture a potential traveler's imagination. By integrating a seamless booking engine, you can convert that inspiration into a confirmed booking in just a few clicks."
+      },
+      "coreFeatures": {
+        "title": "Essential Features for a Tourism Website",
+        "subtitle": "A successful tourism website must be visually captivating, highly functional, and mobile-friendly.",
+        "f1": {
+          "title": "Visual-First Design",
+          "description": "A design that prioritizes high-resolution photography and videography to create an immersive experience."
+        },
+        "f2": {
+          "title": "Integrated Booking Engine",
+          "description": "A secure, user-friendly system for booking flights, hotels, tours, and packages directly on your site."
+        },
+        "f3": {
+          "title": "Destination & Experience Guides",
+          "description": "Rich content guides on attractions, activities, and local culture to inspire travelers."
+        },
+        "f4": {
+          "title": "Interactive Maps",
+          "description": "Maps showing locations of hotels, attractions, and points of interest to help with trip planning."
+        },
+        "f5": {
+          "title": "Customer Reviews & Ratings",
+          "description": "Display reviews from past travelers to build trust and social proof."
+        },
+        "f6": {
+          "title": "Multilingual & Currency Support",
+          "description": "Cater to a global audience by offering your site in multiple languages and currencies."
+        }
+      },
+      "techSolutions": {
+        "title": "Leveraging Travel Technology",
+        "subtitle": "Incorporate modern tech solutions to create a personalized and interactive experience for every traveler.",
+        "s1": {
+          "title": "AI-Powered Trip Planner",
+          "description": "A chatbot that helps users build custom itineraries based on their interests, budget, and time."
+        },
+        "s2": {
+          "title": "360° Virtual Tours",
+          "description": "Offer immersive virtual tours of hotel rooms, resorts, and key attractions."
+        },
+        "s3": {
+          "title": "Travel & Tourism SEO",
+          "description": "Optimize for keywords like 'things to do in...', 'best hotels in...', and 'vacation packages'."
+        },
+        "s4": {
+          "title": "Dynamic Packaging",
+          "description": "Allow users to bundle flights, hotels, and activities to create their own custom travel package."
+        }
+      }
+    },
+    "energy-and-mining": {
+      "title": "Energy & Mining",
+      "shortDescription": "Bringing digital transformation to mining.",
+      "longDescription": "We assist the mining and minerals industry with digital transformation by implementing solutions for resource management, safety monitoring, and operational efficiency to maximize productivity.",
+      "seoTitle": "Digital Transformation for Mining & Energy in Oman",
+      "seoDescription": "Expert digital solutions for the energy and mining industry in Oman. We provide asset management software, safety monitoring systems, and data analytics to boost productivity.",
+      "hero": {
+        "title": "A Digital Gateway to Global Resources",
+        "subtitle": "For the mining and minerals industry, a website is a vital platform for investor relations, stakeholder communication, and demonstrating a commitment to sustainability."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Showcase Assets & Operations",
+          "description": "Clearly present your portfolio of mining assets, operational scale, and resource potential."
+        },
+        "b2": {
+          "title": "Build Investor Confidence",
+          "description": "A transparent hub for financial reports, ESG data, and operational updates builds trust."
+        },
+        "b3": {
+          "title": "Communicate ESG Commitment",
+          "description": "Detail your environmental, social, and governance initiatives to meet stakeholder expectations."
+        },
+        "b4": {
+          "title": "Engage with Stakeholders",
+          "description": "Effectively communicate with investors, local communities, and government bodies."
+        },
+        "b5": {
+          "title": "Highlight Technological Innovation",
+          "description": "Showcase your use of automation, IoT, and data analytics for efficient and safe mining."
+        },
+        "b6": {
+          "title": "Attract Strategic Partners",
+          "description": "Attract joint venture partners and investors by clearly presenting project data and potential."
+        }
+      },
+      "esg": {
+        "title": "Communicating ESG Excellence",
+        "description": "Today's investors and stakeholders place a heavy emphasis on Environmental, Social, and Governance (ESG) performance. Your website is the primary vehicle for transparently reporting on your sustainability initiatives, community engagement efforts, and safety records. A dedicated, data-rich ESG section is essential for building trust and securing social license to operate."
+      },
+      "coreFeatures": {
+        "title": "Essential Features for a Mining Website",
+        "subtitle": "A best-in-class mining website must be transparent, data-rich, and cater to a diverse audience of investors, partners, and regulators.",
+        "f1": {
+          "title": "Investor Relations Portal",
+          "description": "A secure portal with financial statements, stock information, presentations, and SEC filings."
+        },
+        "f2": {
+          "title": "ESG & Sustainability Reports",
+          "description": "A dedicated section for detailed Environmental, Social, and Governance (ESG) reports and data."
+        },
+        "f3": {
+          "title": "Project & Asset Showcase",
+          "description": "Interactive maps and detailed pages for each mining project, including resource estimates and status."
+        },
+        "f4": {
+          "title": "Community & Social Responsibility",
+          "description": "Information on community engagement programs, local employment, and social investments."
+        },
+        "f5": {
+          "title": "Health & Safety Information",
+          "description": "Clearly outline your commitment to worker safety, with details on training, procedures, and performance."
+        },
+        "f6": {
+          "title": "Careers & Procurement",
+          "description": "Sections for attracting skilled talent and for managing relationships with suppliers and contractors."
+        }
+      },
+      "techSolutions": {
+        "title": "Leveraging Technology for Transparency",
+        "subtitle": "Use digital tools to present complex data in an engaging and accessible format, enhancing communication with all stakeholders.",
+        "s1": {
+          "title": "Interactive Asset Maps",
+          "description": "Use GIS mapping to visually represent your project locations, infrastructure, and geological data."
+        },
+        "s2": {
+          "title": "Real-Time Data Dashboards",
+          "description": "Integrate with operational systems to display production data or environmental monitoring."
+        },
+        "s3": {
+          "title": "Targeted Investor Content",
+          "description": "Optimize content to attract investors searching for specific commodities or mining regions."
+        },
+        "s4": {
+          "title": "Document Repository",
+          "description": "A secure and searchable library for technical reports, feasibility studies, and regulatory filings."
+        }
+      }
+    },
+    "construction": {
+      "title": "Construction",
+      "shortDescription": "Building the future with construction tech.",
+      "longDescription": "Our solutions for the construction industry include project management software, BIM integration, and on-site safety technologies to improve project delivery and collaboration.",
+      "seoTitle": "Websites for Construction Companies in Oman | Gazelle",
+      "seoDescription": "Professional web design and digital solutions for the construction industry in Muscat. Showcase your projects and attract new clients with a powerful online presence.",
+      "hero": {
+        "title": "Digital Foundations for the Construction Industry",
+        "subtitle": "A powerful website serves as the digital blueprint for your construction company, showcasing your capabilities and building trust with clients and partners."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Improved Project Management",
+          "description": "Centralize project data for better tracking, resource allocation, and timeline management."
+        },
+        "b2": {
+          "title": "Enhanced Collaboration",
+          "description": "Facilitate seamless communication between architects, engineers, contractors, and clients."
+        },
+        "b3": {
+          "title": "Increased Safety & Compliance",
+          "description": "Showcase commitment to safety protocols and regulatory standards to build trust."
+        },
+        "b4": {
+          "title": "Stronger Brand & Credibility",
+          "description": "A professional website acts as a digital portfolio to attract high-value projects."
+        },
+        "b5": {
+          "title": "Lead Generation",
+          "description": "Capture inquiries from potential clients, subcontractors, and partners through targeted content."
+        },
+        "b6": {
+          "title": "Showcase Innovation",
+          "description": "Highlight your use of modern construction technologies like BIM, drones, and sustainable materials."
+        }
+      },
+      "masterpieces": {
+        "title": "Showcase Your Masterpieces",
+        "description": "Your project portfolio is your most valuable marketing asset. A high-quality website allows you to present your work in stunning detail, with galleries, drone footage, and virtual tours that bring your projects to life. This not only impresses potential clients but also demonstrates your company's capabilities and commitment to quality."
+      },
+      "coreFeatures": {
+        "title": "Essential Features for a Construction Website",
+        "subtitle": "Build a digital presence that works as hard as you do, with features designed for the construction industry.",
+        "f1": {
+          "title": "Project Portfolio",
+          "description": "A visually rich gallery of completed and current projects with high-resolution images, videos, and project details."
+        },
+        "f2": {
+          "title": "Services Offered",
+          "description": "Clear descriptions of your specializations, such as commercial, residential, industrial construction, or renovation."
+        },
+        "f3": {
+          "title": "Safety Program & Policies",
+          "description": "A dedicated section detailing your commitment to safety, certifications, and incident prevention measures."
+        },
+        "f4": {
+          "title": "Client Testimonials",
+          "description": "Showcase positive feedback from past clients to build credibility and trust with prospective customers."
+        },
+        "f5": {
+          "title": "Careers Portal",
+          "description": "Attract top talent with an easy-to-navigate careers section featuring job openings and company culture."
+        },
+        "f6": {
+          "title": "Subcontractor/Vendor Portal",
+          "description": "Streamline communication and pre-qualification processes with partners and suppliers."
+        }
+      },
+      "techSolutions": {
+        "title": "Leveraging Technology in Construction",
+        "subtitle": "Demonstrate your firm's innovative edge by highlighting the cutting-edge technologies you use to improve project outcomes.",
+        "s1": {
+          "title": "BIM Integration",
+          "description": "Showcase your expertise in Building Information Modeling (BIM) with project visualizations and case studies."
+        },
+        "s2": {
+          "title": "Project Management Dashboards",
+          "description": "Offer clients secure portals to view real-time project progress, reports, and photos."
+        },
+        "s3": {
+          "title": "SEO for Contractors",
+          "description": "Optimize your site to rank for local construction-related search terms, driving targeted traffic."
+        },
+        "s4": {
+          "title": "Digital Tendering & Bidding",
+          "description": "Implement a secure online system for managing tenders and receiving bids from subcontractors."
+        }
+      }
+    },
+    "banking-and-finance": {
+      "title": "Banking & Finance",
+      "shortDescription": "Secure and innovative fintech solutions.",
+      "longDescription": "For the financial services industry, we provide secure and compliant fintech solutions, including digital banking platforms, payment gateways, and blockchain applications.",
+      "seoTitle": "Fintech & Financial Services Web Development in Oman",
+      "seoDescription": "Secure web and mobile app development for the financial services industry in Muscat. We build compliant and innovative solutions for banks, insurance, and fintech startups.",
+      "hero": {
+        "title": "The Digital Cornerstone of Modern Finance",
+        "subtitle": "In the financial services industry, a website is more than a marketing tool—it's a critical platform for trust, security, and client engagement."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Build Trust and Credibility",
+          "description": "Establish confidence with a professional site that highlights security and compliance."
+        },
+        "b2": {
+          "title": "Educate and Inform Clients",
+          "description": "Use content to explain complex financial products, services, and market trends."
+        },
+        "b3": {
+          "title": "Generate High-Quality Leads",
+          "description": "Attract potential clients through calculators, whitepapers, and consultation forms."
+        },
+        "b4": {
+          "title": "Improve Client Service",
+          "description": "Provide 24/7 support with secure client portals, FAQs, and AI-powered chatbots."
+        },
+        "b5": {
+          "title": "Showcase Expertise",
+          "description": "Publish market analysis and thought leadership to position your firm as an industry authority."
+        },
+        "b6": {
+          "title": "Strengthen Partner Relations",
+          "description": "A dedicated portal for partners and advisors can streamline communication and collaboration."
+        }
+      },
+      "security": {
+        "title": "Security and Trust at the Forefront",
+        "description": "For financial institutions, demonstrating robust security is non-negotiable. A professional website with clear information on security measures, compliance with regulations like GDPR and PCI-DSS, and a secure client login area is fundamental to building the trust required to manage clients' assets."
+      },
+      "coreFeatures": {
+        "title": "Essential Features for a Financial Website",
+        "subtitle": "An effective financial services website must balance robust security with a user-friendly experience.",
+        "f1": {
+          "title": "Services & Products",
+          "description": "Clear, detailed explanations of your offerings, from investment funds to insurance policies."
+        },
+        "f2": {
+          "title": "Secure Client Portal",
+          "description": "A password-protected area for clients to view statements, manage their portfolio, and communicate securely."
+        },
+        "f3": {
+          "title": "Financial Tools & Calculators",
+          "description": "Interactive tools like mortgage, investment, or retirement calculators to engage visitors."
+        },
+        "f4": {
+          "title": "Market Insights & Blog",
+          "description": "Regularly updated content with market analysis, financial planning tips, and economic news."
+        },
+        "f5": {
+          "title": "Regulatory Compliance Information",
+          "description": "A dedicated section for disclosures, privacy policies, and other compliance-related information."
+        },
+        "f6": {
+          "title": "Team & Advisor Profiles",
+          "description": "Build personal trust by showcasing the expertise and credentials of your financial advisors."
+        }
+      },
+      "techSolutions": {
+        "title": "Integrating Fin-Tech Solutions",
+        "subtitle": "Leverage technology to enhance client services, improve efficiency, and maintain a competitive edge.",
+        "s1": {
+          "title": "AI-Powered Chatbots",
+          "description": "Assist clients with common queries, account information, and lead qualification."
+        },
+        "s2": {
+          "title": "Secure Online Forms",
+          "description": "Use encrypted forms for account opening, lead capture, and client onboarding."
+        },
+        "s3": {
+          "title": "Fin-Tech SEO",
+          "description": "Optimize for keywords related to your specific financial services to attract a qualified audience."
+        },
+        "s4": {
+          "title": "Automated Reporting",
+          "description": "Integrate with backend systems to provide clients with automated, real-time reports in their portal."
+        }
+      }
+    },
+    "telecommunications": {
+      "title": "Telecommunications",
+      "shortDescription": "Powering connectivity with robust software.",
+      "longDescription": "We build scalable software for the telecommunications sector, including customer management systems, network monitoring tools, and billing platforms to enhance service delivery.",
+      "seoTitle": "Software for Telecom Sector in Oman | Gazelle",
+      "seoDescription": "Custom software development for the telecommunications industry in Oman. We create OSS/BSS, network management, and customer portal solutions.",
+      "hero": {
+        "title": "Connecting the Future: The Digital Face of Telecom",
+        "subtitle": "For telecommunication companies, a website is the primary channel for customer acquisition, service management, and support in a highly competitive market."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Showcase Network Coverage",
+          "description": "Display interactive maps of your network infrastructure, coverage areas, and service availability."
+        },
+        "b2": {
+          "title": "Acquire & Retain Customers",
+          "description": "Streamline plan selection, sign-ups, and account management through an intuitive online portal."
+        },
+        "b3": {
+          "title": "Enhance Customer Support",
+          "description": "Reduce call center volume with AI chatbots, extensive FAQs, and self-service troubleshooting guides."
+        },
+        "b4": {
+          "title": "Promote New Services",
+          "description": "Effectively market 5G, fiber internet, and other value-added services to existing and new customers."
+        },
+        "b5": {
+          "title": "Automate Sales & Billing",
+          "description": "Implement automated systems for service provisioning, billing inquiries, and online payments."
+        },
+        "b6": {
+          "title": "Gain Market Insights",
+          "description": "Analyze user data to understand service popularity, regional demand, and customer behavior."
+        }
+      },
+      "selfService": {
+        "title": "Empowering Customers with Self-Service",
+        "description": "Modern customers expect control and convenience. A secure, intuitive self-service portal where users can manage their plans, pay bills, and track usage is no longer a luxury—it's essential. This not only improves customer satisfaction but also significantly reduces the operational load on your support centers."
+      },
+      "coreFeatures": {
+        "title": "Core Components of a Telecom Website",
+        "subtitle": "An effective telecommunications website must be clear, functional, and built for customer empowerment.",
+        "f1": {
+          "title": "Plans & Services Catalog",
+          "description": "A clear, comparable listing of all mobile, internet, and enterprise plans with detailed features and pricing."
+        },
+        "f2": {
+          "title": "Interactive Coverage Map",
+          "description": "A searchable map that allows users to check service availability and network quality at their specific address."
+        },
+        "f3": {
+          "title": "Self-Service Customer Portal",
+          "description": "A secure login area for customers to view bills, pay online, change plans, and monitor data usage."
+        },
+        "f4": {
+          "title": "Online Store for Devices",
+          "description": "An e-commerce section for selling smartphones, routers, and other hardware with plan bundles."
+        },
+        "f5": {
+          "title": "24/7 Support Center",
+          "description": "A comprehensive support section with FAQs, setup guides, troubleshooting steps, and a live chat option."
+        },
+        "f6": {
+          "title": "Business & Enterprise Solutions",
+          "description": "A dedicated portal detailing B2B services like dedicated lines, cloud services, and IoT solutions."
+        }
+      },
+      "techSolutions": {
+        "title": "Showcasing Advanced Tech Infrastructure",
+        "subtitle": "Position your company as a technology leader by highlighting the advanced infrastructure and solutions that power your network.",
+        "s1": {
+          "title": "Cloud-Native BSS/OSS",
+          "description": "Showcase your modern, scalable backend infrastructure for billing and operations support systems."
+        },
+        "s2": {
+          "title": "AI-Powered Network Monitoring",
+          "description": "Provide dashboards that display network health and predictive maintenance alerts for enterprise clients."
+        },
+        "s3": {
+          "title": "Telecom-Specific SEO",
+          "description": "Optimize for keywords like '5G plans Oman' or 'best fiber internet Muscat' to capture high-intent customers."
+        },
+        "s4": {
+          "title": "API for Service Integration",
+          "description": "Offer APIs for partners to integrate your telecom services into their own applications and products."
+        }
+      }
+    },
+    "real-estate": {
+      "title": "Real Estate",
+      "shortDescription": "Digital tools for property management and sales.",
+      "longDescription": "Our digital solutions for the real estate sector include property management systems, virtual tour integrations, and lead generation platforms for agents and developers.",
+      "seoTitle": "Real Estate Technology & Marketing in Oman | Gazelle",
+      "seoDescription": "Elevate your real estate business in Oman with our digital solutions, including property portals, CRM systems, and virtual tour integrations.",
+      "hero": {
+        "title": "Your Digital Real Estate Brokerage",
+        "subtitle": "For real estate agencies and developers, a website is the most powerful tool for showcasing properties, generating leads, and closing deals."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Generate High-Quality Leads",
+          "description": "Capture potential buyers and renters with property alerts, virtual tours, and inquiry forms."
+        },
+        "b2": {
+          "title": "Showcase Properties Effectively",
+          "description": "Display listings with high-resolution photos, videos, floor plans, and detailed descriptions."
+        },
+        "b3": {
+          "title": "Build Agent & Brand Credibility",
+          "description": "A professional website establishes trust and authority in a competitive market."
+        },
+        "b4": {
+          "title": "Educate Buyers & Sellers",
+          "description": "Provide valuable content like market reports, neighborhood guides, and buying/selling tips."
+        },
+        "b5": {
+          "title": "Automate Client Communication",
+          "description": "Use chatbots and automated emails to instantly respond to inquiries and nurture leads."
+        },
+        "b6": {
+          "title": "Analyze Market Trends",
+          "description": "Integrate with MLS/IDX data to display real-time market statistics and property values."
+        }
+      },
+      "openHouse": {
+        "title": "The 24/7 Open House",
+        "description": "A modern real estate website serves as a perpetual open house. By integrating high-quality photography and immersive 3D virtual tours, you allow potential buyers to explore a property from anywhere in the world, at any time. This pre-qualifies leads and ensures that physical viewings are with genuinely interested parties."
+      },
+      "coreFeatures": {
+        "title": "Core Components of a Real Estate Website",
+        "subtitle": "An effective real estate website combines powerful search tools with rich, visual content to convert visitors into clients.",
+        "f1": {
+          "title": "Advanced Property Search",
+          "description": "A powerful, filterable search engine for users to find properties by location, price, size, and features."
+        },
+        "f2": {
+          "title": "IDX/MLS Integration",
+          "description": "Seamlessly integrate with your Multiple Listing Service to display up-to-date property listings automatically."
+        },
+        "f3": {
+          "title": "High-Quality Listing Pages",
+          "description": "Dedicated pages for each property with a photo gallery, virtual tour, map, and detailed specifications."
+        },
+        "f4": {
+          "title": "Agent Profiles",
+          "description": "Professional pages for each agent showcasing their expertise, current listings, and client testimonials."
+        },
+        "f5": {
+          "title": "Mortgage Calculator",
+          "description": "An interactive tool to help potential buyers estimate their monthly payments and affordability."
+        },
+        "f6": {
+          "title": "Lead Capture Forms",
+          "description": "Strategically placed forms for scheduling viewings, requesting information, and subscribing to alerts."
+        }
+      },
+      "techSolutions": {
+        "title": "Integrating Prop-Tech Solutions",
+        "subtitle": "Leverage the latest property technology (Prop-Tech) to provide a superior user experience and streamline your operations.",
+        "s1": {
+          "title": "Virtual Tour Integration",
+          "description": "Embed 3D tours from platforms like Matterport to provide immersive property viewing experiences."
+        },
+        "s2": {
+          "title": "AI-Powered Chatbots",
+          "description": "Engage visitors 24/7, answer common questions, and qualify leads before passing them to an agent."
+        },
+        "s3": {
+          "title": "Hyperlocal SEO",
+          "description": "Optimize pages for neighborhood-specific keywords to attract buyers looking in very targeted areas."
+        },
+        "s4": {
+          "title": "Automated Property Alerts",
+          "description": "Allow users to save searches and receive email notifications when new matching properties are listed."
+        }
+      }
+    },
+    "information-technology": {
+      "title": "Information Technology",
+      "shortDescription": "Powering the next generation of tech.",
+      "longDescription": "For the IT industry, we provide robust infrastructure, scalable cloud solutions, and software development services to help tech companies innovate and grow.",
+      "seoTitle": "Web & Software Development for IT Companies in Oman | Gazelle",
+      "seoDescription": "Partner with Gazelle for expert web development, mobile apps, and scalable software solutions for IT service companies in Oman.",
+      "hero": {
+        "title": "Your Digital Presence: The Ultimate Sales Tool",
+        "subtitle": "For digital service providers, a website isn't just a brochure—it's a live demonstration of your capabilities, expertise, and professionalism."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Showcase Technical Expertise",
+          "description": "Demonstrate your capabilities in software development, cloud services, and cybersecurity."
+        },
+        "b2": {
+          "title": "Generate Qualified Leads",
+          "description": "Attract clients looking for specific tech solutions through targeted content and case studies."
+        },
+        "b3": {
+          "title": "Build Trust & Credibility",
+          "description": "Establish authority with whitepapers, client testimonials, and industry certifications."
+        },
+        "b4": {
+          "title": "Support Scalable Growth",
+          "description": "A well-structured site can handle increasing traffic and serve as a platform for new service offerings."
+        },
+        "b5": {
+          "title": "Attract Top Talent",
+          "description": "Highlight your company culture, tech stack, and challenging projects to recruit skilled professionals."
+        },
+        "b6": {
+          "title": "Automate Client Onboarding",
+          "description": "Use forms and client portals to streamline the process of engaging new customers."
+        }
+      },
+      "caseStudy": {
+        "title": "From Code to Case Study",
+        "description": "Your website is the best place to convert technical achievements into compelling business stories. Detailed case studies that outline a client's problem, your solution, and the measurable impact (e.g., increased efficiency, revenue growth) are powerful sales tools that build trust and demonstrate your value proposition."
+      },
+      "coreFeatures": {
+        "title": "Core Components of a Tech Website",
+        "subtitle": "A successful digital services website must communicate technical expertise while focusing on client-centric solutions.",
+        "f1": {
+          "title": "Services & Solutions",
+          "description": "Detailed pages for each service offering, including methodologies, technologies used, and benefits."
+        },
+        "f2": {
+          "title": "Case Studies & Portfolio",
+          "description": "In-depth case studies showcasing problems, solutions, and measurable results for past clients."
+        },
+        "f3": {
+          "title": "Technology Stack",
+          "description": "A dedicated section listing the programming languages, frameworks, and platforms you specialize in."
+        },
+        "f4": {
+          "title": "Blog & Insights",
+          "description": "A technical blog to share expertise, attract organic traffic, and establish thought leadership."
+        },
+        "f5": {
+          "title": "API Documentation",
+          "description": "If you offer SaaS products, clear and interactive API documentation is essential for developers."
+        },
+        "f6": {
+          "title": "Client Testimonials & Logos",
+          "description": "Social proof from satisfied clients to build trust with potential customers."
+        }
+      },
+      "techSolutions": {
+        "title": "Highlighting Advanced Technical Solutions",
+        "subtitle": "Position your company at the forefront of the industry by showcasing your expertise in cutting-edge technologies.",
+        "s1": {
+          "title": "Cloud-Native Architecture",
+          "description": "Highlight your expertise in building and deploying scalable, resilient applications on AWS, Azure, or GCP."
+        },
+        "s2": {
+          "title": "DevOps & CI/CD",
+          "description": "Showcase your approach to continuous integration and delivery, emphasizing speed and reliability."
+        },
+        "s3": {
+          "title": "AI & Machine Learning",
+          "description": "Present your capabilities in developing custom AI models, NLP, and computer vision solutions."
+        },
+        "s4": {
+          "title": "Cybersecurity as a Service",
+          "description": "Detail your offerings in security audits, penetration testing, and managed security services."
+        }
+      }
+    },
+    "healthcare-and-pharmaceuticals": {
+      "title": "Healthcare & Pharma",
+      "shortDescription": "Improving patient care with health-tech.",
+      "longDescription": "Our healthcare technology solutions focus on improving patient care and operational efficiency through electronic health records (EHR), telemedicine platforms, and hospital management systems.",
+      "seoTitle": "Healthcare Technology Solutions in Oman | Health-Tech",
+      "seoDescription": "Improve patient care with our health-tech solutions for hospitals and clinics in Oman. We develop EHR systems, telemedicine platforms, and patient portals.",
+      "hero": {
+        "title": "The Digital Front Door to Patient Care",
+        "subtitle": "For healthcare providers, a website is a critical tool for patient communication, engagement, and building trust in a sensitive field."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Enhance Patient Trust",
+          "description": "Provide clear, credible health information and showcase your facility's expertise and staff."
+        },
+        "b2": {
+          "title": "Improve Patient Engagement",
+          "description": "Offer online appointment booking, patient portals, and educational resources."
+        },
+        "b3": {
+          "title": "Streamline Operations",
+          "description": "Reduce administrative workload with online forms, appointment management, and automated reminders."
+        },
+        "b4": {
+          "title": "Educate the Community",
+          "description": "Share valuable health tips, articles, and news to establish your organization as a trusted authority."
+        },
+        "b5": {
+          "title": "Attract New Patients",
+          "description": "Optimize for local search to ensure patients can find your services when they need them most."
+        },
+        "b6": {
+          "title": "Support Public Health Initiatives",
+          "description": "Disseminate important public health information, such as vaccination campaigns or health screenings."
+        }
+      },
+      "empoweringPatients": {
+        "title": "Empowering Patients Through Technology",
+        "description": "Modern healthcare is about empowering patients. A secure patient portal where they can view lab results, request prescription refills, and communicate with their doctor gives them active control over their health journey. Integrating features like online appointment booking reduces phone call volume and provides convenience that today's patients expect."
+      },
+      "coreFeatures": {
+        "title": "Core Components of a Healthcare Website",
+        "subtitle": "A successful healthcare website must be accessible, informative, and completely secure.",
+        "f1": {
+          "title": "Doctor & Staff Profiles",
+          "description": "Detailed profiles of medical professionals with their specialties, credentials, and philosophies of care."
+        },
+        "f2": {
+          "title": "Services & Specialties",
+          "description": "A comprehensive, easy-to-navigate directory of medical services, treatments, and departments."
+        },
+        "f3": {
+          "title": "Online Appointment Booking",
+          "description": "A secure, HIPAA-compliant system for patients to book and manage their appointments online."
+        },
+        "f4": {
+          "title": "Secure Patient Portal",
+          "description": "Allow patients to access their medical records, test results, and communicate with their care team."
+        },
+        "f5": {
+          "title": "Health Information Library",
+          "description": "A library of reliable articles, videos, and resources on various health conditions and wellness topics."
+        },
+        "f6": {
+          "title": "Location & Directions",
+          "description": "Clear information for all your locations, including maps, hours, and contact details."
+        }
+      },
+      "techSolutions": {
+        "title": "Integrating Health-Tech Solutions",
+        "subtitle": "Leverage technology to provide better care, improve access, and streamline administrative processes.",
+        "s1": {
+          "title": "Telehealth Integration",
+          "description": "Embed a secure video consultation platform for remote patient appointments."
+        },
+        "s2": {
+          "title": "Symptom Checker Chatbot",
+          "description": "An AI-powered tool to help patients identify potential conditions and guide them to the right service."
+        },
+        "s3": {
+          "title": "Digital Patient Intake Forms",
+          "description": "Allow patients to fill out registration and history forms online before their visit."
+        },
+        "s4": {
+          "title": "HIPAA-Compliant Hosting",
+          "description": "Ensure your website and data are hosted in a secure, HIPAA-compliant environment."
+        }
+      }
+    },
+    "cleaning": {
+      "title": "Cleaning Services",
+      "shortDescription": "Digital solutions for the cleaning industry.",
+      "longDescription": "We offer digital tools for the cleaning industry, including booking systems, client management portals, and scheduling software to streamline operations and improve customer satisfaction.",
+      "seoTitle": "Websites for Cleaning Companies in Oman | Gazelle",
+      "seoDescription": "Get a professional website for your cleaning business in Oman. We offer online booking systems, scheduling tools, and digital marketing to help you grow.",
+      "hero": {
+        "title": "A Sparkling Digital First Impression",
+        "subtitle": "For cleaning service companies, a professional website is your most effective tool for booking clients, managing schedules, and building a trustworthy brand."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Generate New Client Leads",
+          "description": "Attract residential and commercial clients with a professional site that showcases your services."
+        },
+        "b2": {
+          "title": "Build Trust & Professionalism",
+          "description": "Display testimonials, certifications, and before-and-after photos to build credibility."
+        },
+        "b3": {
+          "title": "Streamline Booking & Scheduling",
+          "description": "An online booking system reduces phone calls and allows clients to book services 24/7."
+        },
+        "b4": {
+          "title": "Improve Customer Retention",
+          "description": "Offer client portals for managing appointments, payments, and recurring service schedules."
+        },
+        "b5": {
+          "title": "Showcase Your Specialities",
+          "description": "Highlight specialized services like deep cleaning, commercial sanitation, or eco-friendly options."
+        },
+        "b6": {
+          "title": "Optimize Your Operations",
+          "description": "Use a digital backend to manage staff schedules, client data, and invoicing efficiently."
+        }
+      },
+      "booking": {
+        "title": "Effortless Booking, Happy Clients",
+        "description": "The modern customer values convenience above all. An integrated online booking system allows clients to view your availability, select their desired service, and pay securely online in just a few clicks. This not only provides a superior customer experience but also frees up your administrative time to focus on delivering excellent service."
+      },
+      "coreFeatures": {
+        "title": "Core Components of a Cleaning Service Website",
+        "subtitle": "A successful cleaning service website must be trustworthy, easy to navigate, and highly functional.",
+        "f1": {
+          "title": "Services & Pricing",
+          "description": "A clear, detailed list of your cleaning services (residential, commercial, etc.) with transparent pricing or quote forms."
+        },
+        "f2": {
+          "title": "Online Booking System",
+          "description": "An easy-to-use booking form that allows clients to select a service, date, and time, and pay online securely."
+        },
+        "f3": {
+          "title": "Photo Gallery",
+          "description": "A before-and-after gallery to visually demonstrate the quality and effectiveness of your cleaning services."
+        },
+        "f4": {
+          "title": "Client Testimonials",
+          "description": "Showcase positive reviews from satisfied customers to build social proof and attract new clients."
+        },
+        "f5": {
+          "title": "Service Area Map",
+          "description": "An interactive map that clearly shows the geographic areas you serve."
+        },
+        "f6": {
+          "title": "FAQ Section",
+          "description": "Answer common questions about your services, booking process, and safety protocols to inform potential customers."
+        }
+      },
+      "techSolutions": {
+        "title": "Leveraging Technology for a Better Clean",
+        "subtitle": "Incorporate smart digital solutions to streamline your operations and provide a seamless customer journey from booking to billing.",
+        "s1": {
+          "title": "Instant Quote Calculator",
+          "description": "An interactive tool that provides potential clients with an instant price estimate based on their needs (e.g., home size)."
+        },
+        "s2": {
+          "title": "Automated Appointment Reminders",
+          "description": "Reduce no-shows by sending automated SMS or email reminders to clients before their scheduled service."
+        },
+        "s3": {
+          "title": "Local SEO for Cleaning",
+          "description": "Optimize your site to rank for local search terms like 'cleaning services in Muscat' to attract nearby customers."
+        },
+        "s4": {
+          "title": "Client Account Portal",
+          "description": "A secure area where recurring clients can manage their schedule, update payment info, and view service history."
+        }
+      }
+    },
+    "education-sector": {
+      "title": "Education Sector",
+      "shortDescription": "Innovating digital learning experiences.",
+      "longDescription": "We help educational institutions modernize learning experiences with e-learning platforms, student management systems, and interactive student-teacher portals.",
+      "seoTitle": "Education Sector Web Design in Oman | Gazelle",
+      "seoDescription": "Custom web development and e-learning portals for schools, universities, and educational institutions in Oman. Engage students and automate processes with our solutions.",
+      "hero": {
+        "title": "The Digital Campus: Engaging Modern Learners",
+        "subtitle": "For educational institutions, a website is the front door to your campus, serving students, faculty, and alumni alike."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Attract & Inform Students",
+          "description": "Serve as the primary information hub for prospective students and parents."
+        },
+        "b2": {
+          "title": "Engage the Community",
+          "description": "Connect with current students, faculty, alumni, and donors through news and events."
+        },
+        "b3": {
+          "title": "Showcase Academic Excellence",
+          "description": "Highlight faculty achievements, research, and unique academic programs."
+        },
+        "b4": {
+          "title": "Promote Your Brand & Values",
+          "description": "Communicate the institution's mission, vision, and unique campus culture."
+        },
+        "b5": {
+          "title": "Streamline Admissions",
+          "description": "Provide online application forms, virtual tours, and FAQ chatbots to simplify the process."
+        },
+        "b6": {
+          "title": "Support Fundraising",
+          "description": "Facilitate online donations and keep alumni engaged with targeted campaigns."
+        }
+      },
+      "virtualOpenDay": {
+        "title": "A Virtual Open Day, 24/7",
+        "description": "Your website is often the first interaction a prospective student has with your institution. A high-quality virtual tour with 360-degree photos and videos can provide an immersive experience that showcases your campus facilities, student life, and unique atmosphere, helping you stand out to applicants from around the globe."
+      },
+      "coreFeatures": {
+        "title": "Core Components of an Education Website",
+        "subtitle": "An effective education website must be informative, accessible, and engaging for a diverse audience.",
+        "f1": {
+          "title": "Academic Programs",
+          "description": "Detailed, searchable directory of degrees, courses, and departments with curriculum information."
+        },
+        "f2": {
+          "title": "Admissions & Aid",
+          "description": "A clear, step-by-step guide to the application process, financial aid, and scholarships."
+        },
+        "f3": {
+          "title": "Faculty & Staff Directory",
+          "description": "Profiles of faculty members showcasing their credentials, research, and publications."
+        },
+        "f4": {
+          "title": "News & Events Calendar",
+          "description": "Keep the community informed about campus news, upcoming events, and important dates."
+        },
+        "f5": {
+          "title": "Virtual Campus Tour",
+          "description": "An immersive virtual tour to give prospective students a feel for the campus from anywhere in the world."
+        },
+        "f6": {
+          "title": "Alumni & Giving Portal",
+          "description": "A dedicated section for alumni to connect, network, and contribute to the institution."
+        }
+      },
+      "techSolutions": {
+        "title": "Integrating Ed-Tech Solutions",
+        "subtitle": "Modernize the student experience by integrating cutting-edge educational technology directly into your website.",
+        "s1": {
+          "title": "E-Learning Platform Integration",
+          "description": "Seamlessly link to Moodle, Canvas, or other LMS platforms for student access."
+        },
+        "s2": {
+          "title": "Admissions Chatbot",
+          "description": "Implement an AI-powered chatbot to answer common admission questions 24/7."
+        },
+        "s3": {
+          "title": "Program-Specific SEO",
+          "description": "Optimize academic program pages to attract students searching for specific fields of study."
+        },
+        "s4": {
+          "title": "Online Application Systems",
+          "description": "Integrate a secure and user-friendly online application and payment portal."
+        }
+      }
+    }
+  },
+  "Step": {
+    "step": "Step"
+  },
+  "Faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Have questions? We've got answers. Here are some of the most common inquiries we receive.",
+    "q1": "What types of businesses do you work with?",
+    "a1": "We work with a diverse range of businesses, from startups and small local shops to large established corporations. Our strategies are tailored to fit the unique needs and goals of each client, regardless of their industry or size.",
+    "q2": "How long does a typical website design project take?",
+    "a2": "A typical website design project takes between 1 to 8 weeks from start to finish. This timeline can vary depending on the complexity of the site, the number of pages, and the extent of custom features required. We'll provide a detailed project timeline after our initial discovery call.",
+    "q3": "What is SEO and why is it important?",
+    "a3": "SEO stands for Search Engine Optimization. It's the practice of increasing the quantity and quality of traffic to your website through organic search engine results. It's crucial because it makes your business more visible, which leads to more traffic and more opportunities to convert prospects into customers.",
+    "q4": "Do you offer ongoing support after a project is complete?",
+    "a4": "Yes, we offer a range of ongoing support and maintenance packages to ensure your website remains secure, up-to-date, and performing optimally. We can also provide ongoing digital marketing and SEO services to continue driving growth.",
+    "q5": "How do you measure the success of a digital marketing campaign?",
+    "a5": "We measure success using a variety of key performance indicators (KPIs) tailored to your campaign goals. These can include website traffic, conversion rates, cost per acquisition (CPA), return on ad spend (ROAS), and search engine rankings. We provide regular, detailed reports to keep you informed of our progress."
+  },
+  "ContactPage": {
+    "metaTitle": "Contact Us | Digital Marketing & Web Design in Muscat",
+    "metaDescription": "Get in touch with Gazelle SPC in Muscat, Oman. We also have partners in Dubai, UAE. Call us today for a free consultation on web design, SEO, or digital marketing services.",
+    "title": "Let's Connect",
+    "subtitle": "Our team is ready to assist you from our main offices in Muscat and Nagercoil. We also collaborate with trusted partners in Dubai, UAE, extending our reach across the GCC. Whether you have a question or are ready to kickstart your project, we'd love to hear from you.",
+    "locationsTitle": "Our Locations & Partners",
+    "omanOffice": "Oman Office (HQ)",
+    "address": "Address",
+    "omanAddress": "South Alghubra, Bousher, Muscat Governorate",
+    "phone": "Phone",
+    "email": "Email",
+    "indiaOffice": "India Office (Dev Center)",
+    "indiaAddress": "Bitzburg Business solutions Pvt. Ltd. , 395/2/2, M.S.Road, Kattayanvilai, Nagercoil - 629 003. Tamil Nadu, India.",
+    "dubaiPartners": "Dubai, UAE Partners",
+    "strategicAlliance": "Strategic Alliance",
+    "strategicAllianceDesc": "Through our trusted partners in Dubai, we extend our services and support across the UAE, ensuring our clients receive top-tier digital solutions throughout the GCC region.",
+    "uaeInquiries": "Inquiries for UAE",
+    "uaeInquiriesDesc": "For projects and collaborations in the UAE, please contact our main office, and we will coordinate with our partners to best serve your needs."
+  },
+  "BlogPage": {
+    "title": "From Our Blog",
+    "subtitle": "Insights, trends, and expert advice on digital strategy, design, and technology to help your business thrive.",
+    "readMore": "Read More",
+    "sidebar": {
+      "categories": "Categories",
+      "filteredBy": "Filtered by",
+      "clearFilter": "Clear filter"
+    },
+    "noPosts": {
+      "title": "No Posts Found",
+      "description": "There are no blog posts in this category yet. Check back soon!",
+      "button": "Back to All Posts"
+    },
+    "meta": {
+      "title": "Blog | Digital Marketing & Web Tech Insights from Gazelle",
+      "description": "Explore the Gazelle SPC blog for expert insights on SEO, web design, and digital trends in Oman and the GCC."
+    }
+  },
+  "BlogPostPage": {
+    "backToBlog": "Back to Blog",
+    "sidebar": {
+      "recentPosts": "Recent Posts",
+      "categories": "Categories"
+    },
+    "relatedPosts": "Related Posts",
+    "readMore": "Read More",
+    "readMoreLabel": "Read more about {title}"
+  },
+  "PortfolioPage": {
+    "title": "Our Work",
+    "subtitle": "We've helped businesses of all sizes achieve their goals. Here's a look at some of our work and the companies we're proud to have partnered with.",
+    "all": "All",
+    "meta": {
+      "title": "Our Portfolio | Web Design & Digital Marketing Projects in Oman",
+      "description": "Browse our portfolio of web design, branding, and digital marketing projects. See how we've helped businesses in Oman achieve success."
+    }
+  },
+  "PortfolioPostPage": {
+    "otherProjects": "Other Projects",
+    "backToPortfolio": "Back to Portfolio"
+  },
+  "CtaForm": {
+    "title": "Ready to Elevate Your Business?",
+    "subtitle": "Let's discuss how Gazelle SPC can help you achieve your goals. Fill out the form below and we'll be in touch."
+  },
+  "QuoteForm": {
+    "step1": {
+      "title": "What service(s) are you interested in?"
+    },
+    "step2": {
+      "title": "What industry are you in?"
+    },
+    "step3": {
+      "title": "What's your budget and timeline?",
+      "budgetLabel": "Estimated Budget",
+      "timelineLabel": "Desired Timeline",
+      "timelineOptions": {
+        "oneToTwoWeeks": "1-2 Weeks",
+        "oneToTwoMonths": "1-2 Months",
+        "threeToSixMonths": "3-6 Months",
+        "sixPlusMonths": "6+ Months",
+        "flexible": "Flexible"
+      }
+    },
+    "step4": {
+      "title": "How can we reach you?",
+      "name": "Name",
+      "namePlaceholder": "Your Name",
+      "email": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "phone": "Phone (Optional)"
+    },
+    "step5": {
+      "title": "Tell us about your project",
+      "details": "Project Details",
+      "detailsPlaceholder": "Tell us more about your project requirements, goals, and any other relevant information.",
+      "alert": "Have a requirement document? You can email it to us as a reply to the confirmation email you'll receive after submitting this form."
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit Request",
+    "submitting": "Submitting...",
+    "close": "Close",
+    "toast": {
+      "successTitle": "Request Sent!",
+      "successDescription": "Thank you for your quote request. We'll be in touch shortly.",
+      "errorTitle": "Uh oh! Something went wrong.",
+      "errorDescription": "There was a problem with your request."
+    }
+  },
+  "Header": {
+    "home": "Home",
+    "about": "About Gazelle SPC",
+    "services": "Services",
+    "industries": "Industries",
+    "portfolio": "Portfolio",
+    "blog": "Blog",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "mobileMenu": "Mobile Menu",
+    "logoLabel": "Gazelle SPC Home",
+    "switchLanguage": "Switch to Arabic",
+    "chatOnWhatsApp": "Chat on WhatsApp"
+  },
+  "Footer": {
+    "tagline": "Gazelle SPC is your dedicated partner for navigating the digital landscape and achieving sustainable growth.",
+    "address": "South Alghubra, Bousher, Muscat Governorate, Oman",
+    "headings": {
+      "company": "Company",
+      "services": "Services",
+      "connect": "Connect With Us"
+    },
+    "links": {
+      "about": "About Gazelle SPC",
+      "portfolio": "Portfolio",
+      "blog": "Blog",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "viewAllServices": "View All Services...",
+    "connectSubtitle": "Follow us on social media to stay updated with our latest news and insights.",
+    "copyright": "Gazelle SPC. All rights reserved."
+  },
+  "BottomBar": {
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "whatsapp": "WhatsApp",
+    "getQuote": "Get a Quote"
+  },
+  "NotFoundPage": {
+    "title": "Oops! Page Not Found",
+    "description": "The page you are looking for does not exist. It might have been moved or deleted.",
+    "goHome": "Go Back Home"
+  },
+  "ErrorPage": {
+    "title": "Oops! Something went wrong.",
+    "description": "An unexpected error occurred. We've been notified and are looking into it. Please try again in a moment.",
+    "tryAgain": "Try Again",
+    "goHome": "Go Back Home"
+  },
+  "PrivacyPolicyPage": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: {date, date, long}",
+    "p1": "Gazelle SPC (\"us\", \"we\", or \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website https://www.gazellespc.com.",
+    "h2_1": "Information We Collect",
+    "p2": "We may collect personal information from you in a variety of ways, including, but not limited to, when you visit our site, fill out a form, and in connection with other activities, services, features or resources we make available on our Site. Users may be asked for, as appropriate, name, email address, phone number.",
+    "li1_strong": "Usage Data:",
+    "li1_text": "We automatically collect information on how the Site is accessed and used. This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Site that you visit, the time and date of your visit, the time spent on those pages.",
+    "li2_strong": "Tracking & Cookies Data:",
+    "li2_text": "We use cookies and similar tracking technologies to track the activity on our Site and hold certain information.",
+    "h2_2": "How We Use Your Information",
+    "p3": "We may use the information we collect for various purposes:",
+    "li3_1": "To provide and maintain our Site",
+    "li3_2": "To notify you about changes to our services",
+    "li3_3": "To provide customer care and support",
+    "li3_4": "To provide analysis or valuable information so that we can improve the Site",
+    "li3_5": "To monitor the usage of the Site",
+    "h2_3": "Security of Data",
+    "p4": "The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Information, we cannot guarantee its absolute security.",
+    "h2_4": "Changes to This Privacy Policy",
+    "p5": "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.",
+    "p6_1": "Contact Us",
+    "p6_2": "If you have any questions about this Privacy Policy, please contact us."
+  },
+  "TermsOfServicePage": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: {date, date, long}",
+    "h2_1": "1. Acceptance of Terms",
+    "p1": "By accessing the website at https://www.gazellespc.com, you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws.",
+    "h2_2": "2. Use License",
+    "p2": "Permission is granted to temporarily download one copy of the materials (information or software) on Gazelle SPC' website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title.",
+    "h2_3": "3. Disclaimer",
+    "p3": "The materials on Gazelle SPC' website are provided on an 'as is' basis. Gazelle SPC makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties.",
+    "h2_4": "4. Limitations",
+    "p4": "In no event shall Gazelle SPC or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Gazelle SPC' website.",
+    "h2_5": "5. Governing Law",
+    "p5": "These terms and conditions are governed by and construed in accordance with the laws of Oman and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location.",
+    "h2_6": "6. Contact Us",
+    "p6": "If you have any questions about these Terms of Service, please contact us.",
+    "p7_1": "",
+    "p7_2": ""
+  },
+  "Categories": {
+    "oil-and-gas": {
+      "meta": {
+        "title": "Digital Solutions for Oil & Gas | {categoryName}",
+        "description": "Explore our expertise in providing innovative digital solutions tailored for the oil and gas industry in Oman. {categoryName}."
+      }
+    }
+  },
+  "CookieConsent": {
+    "title": "We Value Your Privacy",
+    "description": "We use cookies to enhance your browsing experience and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies. Read our <link>Privacy Policy</link>.",
+    "decline": "Decline",
+    "acceptAll": "Accept All"
+  },
+  "Services": {
+    "branding-designs-oman": {
+      "badge": "Our Services",
+      "title": "Branding Designs",
+      "seo": {
+        "title": "Branding Design Agency in Oman | Logo & Identity | Gazelle",
+        "description": "Professional branding and logo design services in Muscat, Oman. We craft unique brand identities that connect with your audience and drive business growth."
+      },
+      "shortDescription": "Crafting unique brand identities that resonate.",
+      "longDescription": "Your brand is more than a logo—it’s the story, emotions, and values that connect people to your business. We craft brand identities that leave a lasting impact, build trust, and drive customer loyalty.",
+      "strategy": {
+        "title": "Brand Strategy & Consultation",
+        "description": "This is the critical first step. We research your brand's mission, vision, values, target audience, and market positioning to define the 'why' behind all design decisions.",
+        "items": {
+          "i1": "Market & Audience Research",
+          "i2": "Brand Positioning & Messaging",
+          "i3": "Mission, Vision & Values Definition"
+        }
+      },
+      "logo": {
+        "title": "Logo & Identity Design",
+        "description": "We create unique, professional logos and a complete visual system including color palettes, typography, and iconography to represent your brand.",
+        "items": {
+          "i1": "Primary Logo & Secondary Submarks",
+          "i2": "Color Palette & Typography Selection",
+          "i3": "Imagery & Iconography Style"
+        }
+      },
+      "styleGuide": {
+        "title": "Brand Style Guide",
+        "description": "A comprehensive document that serves as the 'bible' for your brand, ensuring consistency across all applications and marketing materials.",
+        "items": {
+          "i1": "Logo Usage Rules (Clear Space, Sizing)",
+          "i2": "Color & Font Hierarchy Guidelines",
+          "i3": "Tone of Voice & Messaging",
+          "i4": "Correct & Incorrect Usage Examples"
+        }
+      },
+      "collateral": {
+        "title": "Business & Marketing Collateral",
+        "description": "We design all the essential materials your business needs to present a professional and cohesive image to the world.",
+        "items": {
+          "i1": "Business Cards & Letterheads",
+          "i2": "Presentation Templates",
+          "i3": "Brochures, Flyers, and Posters",
+          "i4": "Social Media Templates"
+        }
+      },
+      "whyUs": {
+        "title": "Why Our Branding Works",
+        "subtitle": "We combine creativity with strategy to build brands that don't just look good—they perform.",
+        "w1": {
+          "title": "Unique & Tailored Design",
+          "description": "We don’t use templates. Every brand identity is custom-crafted to be unique and perfectly aligned with your business goals."
+        },
+        "w2": {
+          "title": "Consistency Across Platforms",
+          "description": "Our comprehensive brand guidelines ensure your identity is consistent across all print, digital, and social media platforms."
+        },
+        "w3": {
+          "title": "Strategic & Creative",
+          "description": "We blend creative design with a strategic approach, ensuring your brand not only looks good but also communicates the right message."
+        },
+        "w4": {
+          "title": "Scalable for Growth",
+          "description": "We design flexible brand identities that can grow and evolve with your business, supporting your long-term vision."
+        }
+      },
+      "process": {
+        "title": "Our Branding Process",
+        "subtitle": "We follow a structured and transparent process to ensure your brand identity is a perfect fit for your business.",
+        "step1": {
+          "title": "Discovery",
+          "description": "We start by deeply understanding your business, target audience, competitive landscape, and long-term goals."
+        },
+        "step2": {
+          "title": "Concept Development",
+          "description": "Our team develops initial logo concepts and visual identity proposals based on the strategy, presenting multiple creative directions."
+        },
+        "step3": {
+          "title": "Design & Refinement",
+          "description": "We finalize the chosen visual direction, refining the logo, color palette, and typography, and create the full brand guidelines."
+        },
+        "step4": {
+          "title": "Application & Delivery",
+          "description": "We apply the new branding across your required collateral and deliver a complete brand kit with all the assets and source files you need."
+        }
+      },
+      "graphicDesign": {
+        "title": "Additional Graphic Design Services",
+        "intro": "Beyond branding, our graphic design services cover a wide range of marketing and communication assets to support your business needs.",
+        "items": {
+          "i1": {
+            "title": "Marketing & Ad Graphics",
+            "description": "Digital banner ads, print ads, flyers, and posters."
+          },
+          "i2": {
+            "title": "Social Media Graphics",
+            "description": "Engaging post and story templates for Instagram, Facebook, LinkedIn, etc."
+          },
+          "i3": {
+            "title": "Publication Design",
+            "description": "Professionally designed e-books, magazines, and annual reports."
+          },
+          "i4": {
+            "title": "Packaging Design",
+            "description": "Creative and attractive packaging and label design for your products."
+          },
+          "i5": {
+            "title": "Motion Graphics",
+            "description": "Animated logos, explainer videos, and animated social media content."
+          },
+          "i6": {
+            "title": "Custom Illustrations",
+            "description": "Unique icons and illustrations for websites and marketing materials."
+          }
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "q1": {
+          "question": "How many logo concepts will I receive?",
+          "answer": "Our standard branding package includes 2-3 initial logo concepts for you to review. We then refine your chosen concept based on your feedback until it's perfect."
+        },
+        "q2": {
+          "question": "Can you create bilingual (English & Arabic) branding?",
+          "answer": "Yes, absolutely. We have extensive experience creating versatile brand identities that work seamlessly in both English and Arabic, including logo design and typography that respects both languages."
+        },
+        "q3": {
+          "question": "Do you provide editable source files?",
+          "answer": "Yes. Upon completion, we provide a full brand kit that includes all your assets in various formats, including editable vector source files (like .AI and .EPS) for your logo."
+        },
+        "q4": {
+          "question": "How long does the branding process take?",
+          "answer": "A typical branding project takes between 3 to 6 weeks, depending on the scope and the speed of feedback. A simple logo design may be quicker, while a full brand strategy and identity project will be on the longer end of that range."
+        }
+      }
+    },
+    "website-design-muscat": {
+      "badge": "Our Services",
+      "title": "Website Design",
+      "seo": {
+        "title": "Expert Website Design Services in Oman | Gazelle Solutions",
+        "description": "Looking for the best website design in Muscat? We create stunning, responsive, and SEO-friendly websites tailored to businesses in Oman. Get your free quote today."
+      },
+      "shortDescription": "Building beautiful, user-friendly websites.",
+      "longDescription": "Your website is your digital storefront and first impression. We design engaging, user-friendly, and fast-loading websites that convert visitors into loyal customers.",
+      "designServices": {
+        "title": "Types of Website Design Services",
+        "s1": {
+          "title": "Custom Website Design",
+          "items": {
+            "i1": "Tailor-made layouts aligned with your brand identity",
+            "i2": "Responsive design for mobile, tablet, and desktop"
+          }
+        },
+        "s2": {
+          "title": "UI/UX Design",
+          "items": {
+            "i1": "User-friendly interface design",
+            "i2": "Wireframes, mockups, and prototypes",
+            "i3": "Customer journey mapping for better engagement"
+          }
+        },
+        "s3": {
+          "title": "Corporate & Business Websites",
+          "items": {
+            "i1": "Professional designs for SMEs and enterprises",
+            "i2": "Multi-page company profile websites"
+          }
+        },
+        "s4": {
+          "title": "E-Commerce Website Design",
+          "items": {
+            "i1": "Product catalog design",
+            "i2": "Shopping cart & secure checkout integration",
+            "i3": "Payment gateway setup"
+          }
+        },
+        "s5": {
+          "title": "Landing Page Design",
+          "items": {
+            "i1": "Conversion-focused pages for campaigns",
+            "i2": "Optimized call-to-action placement"
+          }
+        },
+        "s6": {
+          "title": "Portfolio & Personal Websites",
+          "items": {
+            "i1": "Showcase of personal or business achievements",
+            "i2": "Creative layouts for artists, consultants, and professionals"
+          }
+        },
+        "s7": {
+          "title": "WordPress & CMS-Based Websites",
+          "items": {
+            "i1": "Custom theme design and development",
+            "i2": "Easy-to-manage admin panels"
+          }
+        },
+        "s8": {
+          "title": "Website Redesign & Revamp",
+          "items": {
+            "i1": "Modernization of outdated websites",
+            "i2": "Performance & speed optimization"
+          }
+        },
+        "s9": {
+          "title": "Multi-Language Website Design",
+          "items": {
+            "i1": "English + Arabic or other languages",
+            "i2": "RTL (Right-to-Left) layout support"
+          }
+        }
+      },
+      "keyFeatures": {
+        "title": "Key Features of Our Websites",
+        "subtitle": "Every website we build is equipped with the modern features necessary for success in today's digital landscape.",
+        "f1": "Mobile-Friendly & Responsive",
+        "f2": "SEO-Optimized Structure",
+        "f3": "Fast Loading Speed",
+        "f4": "Secure (SSL-Enabled)",
+        "f5": "Social Media Integration",
+        "f6": "Scalable for Future Growth"
+      },
+      "whyUs": {
+        "title": "Why Choose Us?",
+        "subtitle": "We combine creativity, technology, and strategy to build websites that don't just look good—they perform.",
+        "w1": {
+          "title": "Tailored Designs",
+          "description": "We don’t use templates. Every website is a custom-built masterpiece designed specifically to meet your unique business goals and reflect your brand identity."
+        },
+        "w2": {
+          "title": "User-Centric Approach",
+          "description": "Our design process is centered around your users. We focus on creating intuitive, engaging, and accessible experiences that convert visitors into loyal customers."
+        },
+        "w3": {
+          "title": "SEO-Ready from Day One",
+          "description": "We build websites with search engines in mind. From clean code and fast loading speeds to mobile-first indexing, your site will be optimized for visibility from the start."
+        },
+        "w4": {
+          "title": "Transparent Process",
+          "description": "We believe in clear and constant communication. You'll be involved at every stage, with regular updates and feedback sessions to ensure the final product exceeds your expectations."
+        },
+        "w5": {
+          "title": "Scalable Solutions",
+          "description": "Your business is going to grow, and your website should grow with it. We build on flexible, scalable platforms that make it easy to add new features and functionality in the future."
+        },
+        "w6": {
+          "title": "Proven Results",
+          "description": "We have a track record of delivering high-performance websites that drive traffic, generate leads, and increase revenue for our clients across various industries."
+        }
+      },
+      "process": {
+        "title": "Our Website Design Process",
+        "subtitle": "We follow a structured and transparent process to ensure your project is a success from start to finish.",
+        "step1": {
+          "title": "Consultation & Requirement Analysis",
+          "description": "We kick things off by diving deep into your business, target audience, and goals. This phase involves stakeholder interviews, competitor analysis, and strategic planning to create a solid foundation for your project."
+        },
+        "step2": {
+          "title": "Wireframing & UI/UX Design",
+          "description": "Next, we create wireframes and high-fidelity mockups. This is where we define the user journey and design an intuitive, visually appealing interface. You'll get to see and interact with a prototype before any code is written."
+        },
+        "step3": {
+          "title": "Development & Testing",
+          "description": "Our developers bring the designs to life using clean, efficient code. We build a responsive, fast, and secure website, conducting rigorous testing across multiple devices to ensure everything works perfectly."
+        },
+        "step4": {
+          "title": "Launch & Optimization",
+          "description": "Once everything is approved, we handle the deployment process to your live server. We manage the entire launch to ensure a smooth transition with zero downtime and optimize for performance."
+        },
+        "step5": {
+          "title": "Training, Maintenance & Support",
+          "description": "We empower you to manage your own site with training and also offer ongoing support packages to keep your website secure, updated, and running smoothly after launch."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Have questions? We've got answers. Here are some common inquiries about our website design services.",
+        "q1": {
+          "question": "How much does a new website cost?",
+          "answer": "The cost of a website can vary greatly depending on its complexity, features, and the number of pages. A simple brochure site will be less expensive than a large e-commerce platform. We provide a detailed, custom quote after our initial discovery call."
+        },
+        "q2": {
+          "question": "How long will it take to get my new website?",
+          "answer": "A typical website project takes between 6 to 12 weeks. This timeline depends on the project's scope, the speed of feedback and content delivery, and the complexity of the features required. We'll establish a clear timeline at the start of the project."
+        },
+        "q3": {
+          "question": "Will I be able to update the website myself?",
+          "answer": "Absolutely. We build our websites on user-friendly Content Management Systems (CMS) like WordPress or a headless CMS. We provide full training so you can easily update content, add blog posts, and manage your site without needing a developer."
+        },
+        "q4": {
+          "question": "Will my website work on mobile devices?",
+          "answer": "Yes, 100%. All the websites we build are fully responsive, meaning they will look great and function perfectly on all devices, including desktops, tablets, and smartphones. Mobile-friendliness is a top priority."
+        },
+        "q5": {
+          "question": "Do you offer hosting and domain support?",
+          "answer": "We offer separate hosting and maintenance packages to keep your website secure, updated, and running smoothly after launch. This includes regular backups, security scans, and software updates."
+        }
+      }
+    },
+    "digital-marketing-oman": {
+      "badge": "Our Services",
+      "title": "Digital Marketing",
+      "seo": {
+        "title": "Digital Marketing Agency in Muscat, Oman | SEO & PPC | Gazelle",
+        "description": "Top digital marketing agency in Muscat, Oman offering expert SEO, PPC, social media, and content marketing services to grow your business online."
+      },
+      "shortDescription": "Driving growth with targeted marketing strategies.",
+      "longDescription": "In today's competitive landscape, a strong digital presence is non-negotiable. We are a results-oriented digital marketing agency based in Oman, specializing in helping brands across the GCC reach the right audience, increase sales, and build lasting authority online.",
+      "coreServices": {
+        "s1": {
+          "title": "Search Engine Optimization (SEO)",
+          "description": "Boost your organic visibility and rank higher on Google with our proven SEO strategies."
+        },
+        "s2": {
+          "title": "Google Ads / PPC",
+          "description": "Drive targeted traffic and generate immediate leads with optimized pay-per-click campaigns."
+        },
+        "s3": {
+          "title": "Social Media Marketing",
+          "description": "Engage your audience and build a loyal community on platforms like Instagram, Facebook, and LinkedIn."
+        },
+        "s4": {
+          "title": "Content Marketing",
+          "description": "Attract and retain customers with high-quality, valuable content that establishes your authority."
+        },
+        "s5": {
+          "title": "Email Marketing",
+          "description": "Nurture leads and drive repeat business with personalized and automated email campaigns."
+        },
+        "s6": {
+          "title": "Analytics & Reporting",
+          "description": "Make data-driven decisions with comprehensive analytics and transparent performance reports."
+        }
+      },
+      "whyUs": {
+        "title": "Why Partner With Us?",
+        "subtitle": "We're more than just a marketing agency. We are your growth partners, committed to delivering measurable results.",
+        "w1": {
+          "title": "Data-Driven Approach",
+          "description": "We base every decision on data, ensuring your marketing budget is invested for maximum return."
+        },
+        "w2": {
+          "title": "Certified Team",
+          "description": "Our team holds certifications from Google, Meta, and HubSpot, guaranteeing expert knowledge."
+        },
+        "w3": {
+          "title": "Local & GCC Expertise",
+          "description": "We have deep expertise in the Oman and GCC markets, ensuring your campaigns resonate locally."
+        },
+        "w4": {
+          "title": "Transparent Reporting",
+          "description": "You get clear, regular reports that show exactly how your campaigns are performing."
+        },
+        "w5": {
+          "title": "Innovative Strategies",
+          "description": "We stay ahead of digital trends to implement cutting-edge strategies that keep you competitive."
+        },
+        "w6": {
+          "title": "Scalable for Growth",
+          "description": "Our solutions are designed to grow with your business, from startups to large enterprises."
+        }
+      },
+      "process": {
+        "title": "How We Work: Our Process",
+        "subtitle": "Our structured process ensures transparency and alignment at every step, from initial strategy to long-term growth.",
+        "step1": {
+          "title": "Strategy & Planning",
+          "description": "We analyze your brand, market, and goals to build a custom digital marketing roadmap."
+        },
+        "step2": {
+          "title": "Content & Creative",
+          "description": "Our team develops compelling content, ads, and creatives that capture attention and drive action."
+        },
+        "step3": {
+          "title": "Campaign Execution",
+          "description": "We launch your campaigns across the chosen channels, targeting the right audience at the right time."
+        },
+        "step4": {
+          "title": "Monitoring & Optimization",
+          "description": "We continuously monitor performance, making data-driven adjustments to optimize results and ROI."
+        },
+        "step5": {
+          "title": "Reporting & Growth",
+          "description": "You receive detailed reports and insights, which we use to refine strategies for long-term growth."
+        }
+      },
+      "marketingServices": {
+        "title": "Our Comprehensive Digital Marketing Services",
+        "subtitle": "We offer a full suite of services to cover every aspect of your digital marketing needs. Explore our core offerings and additional solutions below.",
+        "s1": {
+          "title": "Search Engine Optimization (SEO)",
+          "items": {
+            "i1": "On-page & technical SEO",
+            "i2": "Off-page SEO & backlinks",
+            "i3": "Local SEO for Google Maps ranking",
+            "i4": "Keyword research & strategy"
+          }
+        },
+        "s2": {
+          "title": "Search Engine Marketing (SEM / PPC)",
+          "items": {
+            "i1": "Google Ads campaigns (Search, Display, Shopping)",
+            "i2": "Bing Ads management",
+            "i3": "Conversion tracking & ROI optimization"
+          }
+        },
+        "s3": {
+          "title": "Social Media Marketing (SMM)",
+          "items": {
+            "i1": "Facebook, Instagram, LinkedIn, X (Twitter), TikTok campaigns",
+            "i2": "Paid social media advertising",
+            "i3": "Content creation & audience engagement"
+          }
+        }
+      },
+      "otherServices": {
+        "title": "Additional Marketing Solutions",
+        "s1": {
+          "title": "Social Media Management",
+          "items": {
+            "i1": "Content strategy & posting calendar",
+            "i2": "Creative graphics, reels, and short videos",
+            "i3": "Community management (comments, messages, engagement)"
+          }
+        },
+        "s2": {
+          "title": "Content Marketing",
+          "items": {
+            "i1": "Blog writing & article creation",
+            "i2": "Infographics, case studies, whitepapers",
+            "i3": "Video content production"
+          }
+        },
+        "s3": {
+          "title": "Email Marketing",
+          "items": {
+            "i1": "Newsletter design & automation",
+            "i2": "Lead nurturing campaigns",
+            "i3": "Analytics & A/B testing"
+          }
+        },
+        "s4": {
+          "title": "Influencer Marketing",
+          "items": {
+            "i1": "Collaboration with local & niche influencers",
+            "i2": "Campaign management & tracking",
+            "i3": "Product seeding and reviews"
+          }
+        },
+        "s5": {
+          "title": "Affiliate Marketing",
+          "items": {
+            "i1": "Partner recruitment and management",
+            "i2": "Commission structure setup",
+            "i3": "Tracking & reporting"
+          }
+        },
+        "s6": {
+          "title": "Video Marketing",
+          "items": {
+            "i1": "Corporate videos & product explainers",
+            "i2": "YouTube channel optimization",
+            "i3": "Short-form content (TikTok, Reels, Shorts)"
+          }
+        },
+        "s7": {
+          "title": "Conversion Rate Optimization (CRO)",
+          "items": {
+            "i1": "Landing page optimization",
+            "i2": "A/B testing & heatmap analysis",
+            "i3": "Funnel performance improvement"
+          }
+        },
+        "s8": {
+          "title": "Online Reputation Management (ORM)",
+          "items": {
+            "i1": "Review monitoring & response",
+            "i2": "Brand sentiment tracking",
+            "i3": "Crisis management strategies"
+          }
+        },
+        "s9": {
+          "title": "Web Analytics & Reporting",
+          "items": {
+            "i1": "Google Analytics & Tag Manager setup",
+            "i2": "Data-driven insights",
+            "i3": "Monthly/weekly reporting dashboards"
+          }
+        },
+        "s10": {
+          "title": "Marketing Automation",
+          "items": {
+            "i1": "CRM & email workflow automation",
+            "i2": "Customer journey personalization",
+            "i3": "Lead scoring & nurturing"
+          }
+        },
+        "s11": {
+          "title": "Mobile App Marketing",
+          "items": {
+            "i1": "App Store Optimization (ASO)",
+            "i2": "App install campaigns",
+            "i3": "In-app engagement strategies"
+          }
+        },
+        "s12": {
+          "title": "Multilingual Digital Marketing",
+          "items": {
+            "i1": "English + Arabic campaigns for Oman & GCC region",
+            "i2": "Localized content for target audiences"
+          }
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our digital marketing services.",
+        "q1": {
+          "question": "How long does it take to see results from SEO?",
+          "answer": "SEO is a long-term strategy. While some improvements can be seen in a few weeks, significant results like ranking on the first page typically take 4-6 months, depending on the competitiveness of your industry."
+        },
+        "q2": {
+          "question": "Do you provide monthly reports?",
+          "answer": "Yes, absolutely. We believe in full transparency. You will receive a detailed performance report every month that covers key metrics, campaign progress, and our recommendations for the upcoming month."
+        },
+        "q3": {
+          "question": "Can campaigns target both Oman and international markets?",
+          "answer": "Yes. Our team has experience running campaigns locally in Oman, across the GCC, and in international markets. We can tailor the targeting, language, and messaging to suit different geographic regions."
+        },
+        "q4": {
+          "question": "What is the difference between SEO and PPC?",
+          "answer": "SEO (Search Engine Optimization) focuses on earning organic (non-paid) traffic from search engines, which builds long-term authority. PPC (Pay-Per-Click) involves paying for ads to appear at the top of search results, which can drive immediate, targeted traffic."
+        }
+      }
+    },
+    "social-media-optimization-oman": {
+      "badge": "Our Services",
+      "title": "Social Media",
+      "seo": {
+        "title": "Social Media Marketing Agency in Oman | Gazelle",
+        "description": "Expert social media management and marketing services in Muscat, Oman. We help you engage your audience on Instagram, Facebook, and LinkedIn to build your brand."
+      },
+      "shortDescription": "Engaging your audience on social platforms.",
+      "longDescription": "Social Media Optimization is more than just being present online—it’s about strategically engaging the right audience to build a loyal community. From professional profile setup to data-driven content strategy, we help you unlock the full potential of every platform.",
+      "coreServices": {
+        "s1": {
+          "title": "Profile Setup & Optimization",
+          "description": "Professional, keyword-rich bios and branded covers to make a great first impression."
+        },
+        "s2": {
+          "title": "Content Strategy & Planning",
+          "description": "Custom content calendars, hashtag research, and trend integration to keep your content relevant."
+        },
+        "s3": {
+          "title": "Creative Content Design",
+          "description": "Eye-catching posts, stories, reels, infographics, and animations designed to stop the scroll."
+        },
+        "s4": {
+          "title": "Engagement Optimization",
+          "description": "Strategic scheduling, proactive community management, and timely replies to boost interaction."
+        },
+        "s5": {
+          "title": "Hashtag & Keyword Strategy",
+          "description": "In-depth research to improve your reach, discoverability, and connect with your target audience."
+        },
+        "s6": {
+          "title": "Analytics & Insights",
+          "description": "Monthly performance reports, competitor tracking, and data-driven insights for growth."
+        }
+      },
+      "whyUs": {
+        "title": "Why Choose Us for Social Media?",
+        "subtitle": "We are your strategic partners, dedicated to transforming your social media channels into powerful assets for business growth.",
+        "w1": {
+          "title": "Data-Driven Strategy",
+          "description": "We focus on metrics that matter, using analytics to refine our approach and maximize your ROI."
+        },
+        "w2": {
+          "title": "Local & GCC Expertise",
+          "description": "Our team has deep knowledge of the cultural nuances and market trends in Oman and the GCC region."
+        },
+        "w3": {
+          "title": "Creative Excellence",
+          "description": "We blend strategic thinking with creative design to produce content that is both effective and engaging."
+        },
+        "w4": {
+          "title": "Transparent Partnership",
+          "description": "You get clear, regular reports and a dedicated partner committed to your brand's social media success."
+        }
+      },
+      "process": {
+        "title": "Our Social Media Process",
+        "subtitle": "We follow a proven, transparent process to deliver consistent results and ensure your social media strategy is always on track.",
+        "step1": {
+          "title": "Audit & Research",
+          "description": "We analyze your current social media performance, competitors, and target audience to identify opportunities."
+        },
+        "step2": {
+          "title": "Strategy Development",
+          "description": "We create a comprehensive content plan, hashtag strategy, and posting schedule tailored to your goals."
+        },
+        "step3": {
+          "title": "Content Creation",
+          "description": "Our creative team designs and produces high-quality, branded posts, stories, reels, and videos."
+        },
+        "step4": {
+          "title": "Optimization & Posting",
+          "description": "We schedule and publish content at optimal times for maximum engagement and handle all community interaction."
+        },
+        "step5": {
+          "title": "Monitoring & Reporting",
+          "description": "You receive detailed monthly reports on performance, and we continuously refine the strategy for ongoing growth."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our social media optimization services.",
+        "q1": {
+          "question": "How many posts do you provide per month?",
+          "answer": "The number of posts depends on the package you choose. Our packages are flexible, ranging from a few posts per week to daily content. We'll recommend a frequency that best suits your goals and budget."
+        },
+        "q2": {
+          "question": "Can you create bilingual (English & Arabic) content?",
+          "answer": "Yes, absolutely. We specialize in creating and managing bilingual social media content. Our team is proficient in crafting messages that are culturally relevant and effective in both English and Arabic for the GCC market."
+        },
+        "q3": {
+          "question": "Do you manage paid social media ads?",
+          "answer": "Yes, paid advertising is a core part of our service. We can manage your ad campaigns on platforms like Instagram, Facebook, LinkedIn, and TikTok to boost reach, drive traffic, and generate leads."
+        },
+        "q4": {
+          "question": "How soon can I expect to see results?",
+          "answer": "You can typically see initial improvements in engagement and follower growth within the first 1-2 months. However, building a strong, organic social media presence is a long-term effort, with more significant results developing over 3-6 months."
+        }
+      }
+    },
+    "ecommerce-development-oman": {
+      "badge": "Our Services",
+      "title": "E-Commerce",
+      "seo": {
+        "title": "E-commerce Website Development in Oman | Shopify & WooCommerce",
+        "description": "Affordable e-commerce development in Muscat, Oman. We build secure and scalable online stores on Shopify and WooCommerce with local payment gateway integration."
+      },
+      "shortDescription": "Creating powerful online shopping experiences.",
+      "longDescription": "Whether you’re a startup or an established brand, an online store helps you reach more customers and grow sales. Our e-commerce solutions are designed to be fast, secure, user-friendly, and conversion-focused.",
+      "coreServices": {
+        "s1": {
+          "title": "Custom Development",
+          "description": "Tailor-made e-commerce sites that perfectly match your brand and business needs."
+        },
+        "s2": {
+          "title": "Platform Setup",
+          "description": "Expert setup on leading platforms like Shopify, WooCommerce, and Magento."
+        },
+        "s3": {
+          "title": "Shopping Cart & Checkout",
+          "description": "Secure, intuitive, and conversion-optimized checkout experiences."
+        },
+        "s4": {
+          "title": "Payment Gateway Integration",
+          "description": "Seamless integration with local and international payment providers like OmanNet, Stripe, and PayPal."
+        },
+        "s5": {
+          "title": "Shipping & Logistics",
+          "description": "Automated shipping rate calculation, order tracking, and logistics integration."
+        },
+        "s6": {
+          "title": "Multi-Language & Currency",
+          "description": "Reach a global audience with support for multiple languages (including Arabic RTL) and currencies."
+        }
+      },
+      "keyFeatures": {
+        "title": "Key Features of Our E-commerce Solutions",
+        "subtitle": "Every online store we build is packed with essential features to ensure a seamless shopping experience and robust performance.",
+        "f1": "Mobile-Friendly Design",
+        "f2": "Secure Transactions",
+        "f3": "Fast Loading Speed",
+        "f4": "User-Friendly Admin Panel",
+        "f5": "SEO-Ready Structure",
+        "f6": "Scalable Architecture"
+      },
+      "process": {
+        "title": "Our E-commerce Development Process",
+        "subtitle": "We follow a proven methodology to ensure your online store is built for success, from initial planning to post-launch support.",
+        "step1": {
+          "title": "Consultation & Planning",
+          "description": "We dive deep into your product catalog, target audience, and business goals to create a detailed project blueprint and strategy."
+        },
+        "step2": {
+          "title": "Design & Development",
+          "description": "Our team designs a visually appealing, user-friendly storefront and develops a robust back-end to power your operations."
+        },
+        "step3": {
+          "title": "Integration",
+          "description": "We connect all the essential third-party services, including payment gateways, shipping carriers, and analytics tools."
+        },
+        "step4": {
+          "title": "Testing & Launch",
+          "description": "Rigorous testing ensures a bug-free experience. We then manage the deployment process for a smooth, seamless launch."
+        },
+        "step5": {
+          "title": "Training & Handover",
+          "description": "We provide comprehensive training on how to manage your products, process orders, and view reports, empowering you to run your store."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our e-commerce development services.",
+        "q1": {
+          "question": "How long does it take to build an e-commerce website?",
+          "answer": "A standard e-commerce website typically takes 8 to 14 weeks to build. The timeline can vary based on the complexity of the design, the number of custom features, and the size of your product catalog."
+        },
+        "q2": {
+          "question": "Can you connect with local Oman payment gateways like OmanNet?",
+          "answer": "Yes, absolutely. We have extensive experience integrating with local Omani payment gateways, including OmanNet, as well as international providers like Stripe and PayPal, to ensure smooth and secure transactions for your customers."
+        },
+        "q3": {
+          "question": "Can I manage products and orders myself after the website is built?",
+          "answer": "Yes. All our e-commerce websites are built on user-friendly platforms with an intuitive admin panel. We provide full training so you can easily add new products, manage inventory, process orders, and run promotions yourself."
+        },
+        "q4": {
+          "question": "Do you provide bilingual (English & Arabic) e-commerce stores?",
+          "answer": "Yes, we specialize in creating bilingual e-commerce websites with full support for both English and Arabic, including right-to-left (RTL) layouts for a seamless user experience for all your customers."
+        }
+      }
+    },
+    "wordpress-development-oman": {
+      "badge": "Our Services",
+      "title": "WordPress Dev",
+      "seo": {
+        "title": "WordPress Development Company in Muscat, Oman | Gazelle",
+        "description": "Professional WordPress development services in Muscat. We build custom themes, plugins, and high-performance websites for businesses in Oman."
+      },
+      "shortDescription": "Custom WordPress themes and plugins.",
+      "longDescription": "WordPress powers over 40% of the web for a reason. It’s flexible, powerful, easy to manage, and ideal for businesses of all sizes. We create custom WordPress websites that are secure, fast, and fully optimized to help you achieve your goals.",
+      "coreServices": {
+        "s1": {
+          "title": "Custom Theme Development",
+          "description": "Tailor-made themes and layouts built from scratch to perfectly match your brand identity and goals."
+        },
+        "s2": {
+          "title": "Theme Customization",
+          "description": "Modifying and enhancing existing premium themes to align with your brand without starting from scratch."
+        },
+        "s3": {
+          "title": "Plugin Development",
+          "description": "Creating custom plugins to add unique functionality that off-the-shelf solutions can't provide."
+        },
+        "s4": {
+          "title": "WooCommerce Integration",
+          "description": "Building powerful and scalable online stores within WordPress using the flexible WooCommerce platform."
+        },
+        "s5": {
+          "title": "Performance Optimization",
+          "description": "Boosting your site’s speed with caching, image optimization, and code minification for a better user experience."
+        },
+        "s6": {
+          "title": "Security & Maintenance",
+          "description": "Protecting your site with security audits, malware protection, SSL setup, and regular maintenance plans."
+        }
+      },
+      "keyFeatures": {
+        "title": "Key Features of Our WordPress Websites",
+        "subtitle": "Every WordPress site we build is founded on principles of performance, usability, and security.",
+        "f1": "Fully Responsive Design",
+        "f2": "SEO-Optimized",
+        "f3": "User-Friendly Admin",
+        "f4": "Secure & Reliable",
+        "f5": "Scalable Architecture",
+        "f6": "Plugin Compatible"
+      },
+      "process": {
+        "title": "Our WordPress Development Process",
+        "subtitle": "We follow a structured, transparent process to ensure your WordPress project is delivered on time and to the highest standard.",
+        "step1": {
+          "title": "Consultation & Requirement Analysis",
+          "description": "We start by understanding your business, website goals, and functional requirements to create a detailed project plan."
+        },
+        "step2": {
+          "title": "Design & Prototype",
+          "description": "Our team creates wireframes and high-fidelity mockups, allowing you to review the UI/UX before development begins."
+        },
+        "step3": {
+          "title": "Development",
+          "description": "We build your custom theme, integrate necessary plugins, and develop any unique functionality your site requires."
+        },
+        "step4": {
+          "title": "Testing & Optimization",
+          "description": "Rigorous testing across browsers and devices ensures a bug-free and high-performance website before it goes live."
+        },
+        "step5": {
+          "title": "Launch & Handover",
+          "description": "We manage the entire deployment process and provide comprehensive training on how to manage your new WordPress site."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our WordPress development services.",
+        "q1": {
+          "question": "How long does it take to develop a WordPress website?",
+          "answer": "A typical custom WordPress website takes between 4 to 10 weeks, depending on the complexity of the design and the number of custom features. We provide a detailed timeline after the initial consultation."
+        },
+        "q2": {
+          "question": "Can you create a bilingual WordPress website (English & Arabic)?",
+          "answer": "Yes, we specialize in creating multi-language WordPress sites, including full support for Right-to-Left (RTL) languages like Arabic, ensuring a seamless experience for all your users."
+        },
+        "q3": {
+          "question": "Can I manage the website content myself after it's built?",
+          "answer": "Absolutely. WordPress is renowned for its user-friendly admin panel. We provide full training to empower you to easily update text, images, and blog posts on your own."
+        },
+        "q4": {
+          "question": "Do you offer hosting and domain setup?",
+          "answer": "While hosting and domain registration are typically handled by the client, we provide full guidance and support during the setup and deployment process to ensure everything is configured correctly."
+        }
+      }
+    },
+    "wordpress-optimization-muscat": {
+      "badge": "Our Services",
+      "title": "WordPress Opt.",
+      "seo": {
+        "title": "WordPress Optimization Service in Oman | Speed & Performance",
+        "description": "Speed up your website with our WordPress optimization services in Oman. We fix slow sites, improve performance, and boost your Google PageSpeed score."
+      },
+      "shortDescription": "Enhancing the performance of your WP site.",
+      "longDescription": "A slow website can drive visitors away and hurt your search rankings. Our WordPress optimization service is designed to make your website load faster, run more smoothly, and provide a superior user experience, which in turn boosts your SEO and conversion rates.",
+      "coreServices": {
+        "s1": {
+          "title": "Performance & Speed",
+          "description": "Page caching, image compression, and code minification to ensure your site loads at lightning speed."
+        },
+        "s2": {
+          "title": "Database Optimization",
+          "description": "Cleaning, indexing, and reducing overhead in your database for faster query times and a more responsive backend."
+        },
+        "s3": {
+          "title": "Plugin & Theme Review",
+          "description": "Identifying and removing unnecessary or slow plugins, and optimizing the code of your active theme."
+        },
+        "s4": {
+          "title": "Security & Malware Cleanup",
+          "description": "Fixing vulnerabilities, removing malware, and implementing security best practices to protect your site."
+        },
+        "s5": {
+          "title": "SEO Optimization",
+          "description": "Improving site structure, meta tags, and speed-related SEO factors to help you rank higher in search results."
+        },
+        "s6": {
+          "title": "CDN Integration",
+          "description": "Setting up a Content Delivery Network (CDN) to distribute your assets globally for faster delivery to all users."
+        }
+      },
+      "keyBenefits": {
+        "title": "Key Benefits of WordPress Optimization",
+        "subtitle": "Investing in performance optimization yields significant returns for your business.",
+        "b1": "Faster Page Loading",
+        "b2": "Better Google Ranking",
+        "b3": "Improved User Experience",
+        "b4": "Higher Conversion Rates",
+        "b5": "Secure & Malware-Free",
+        "b6": "Lower Bounce Rate"
+      },
+      "process": {
+        "title": "Our Optimization Process",
+        "subtitle": "We follow a proven, data-driven process to diagnose and fix performance issues, ensuring measurable improvements.",
+        "step1": {
+          "title": "Comprehensive Website Audit",
+          "description": "We begin with a deep analysis of your website's current speed, performance bottlenecks, and security vulnerabilities."
+        },
+        "step2": {
+          "title": "Strategic Optimization Plan",
+          "description": "Based on the audit, we create a detailed action plan prioritizing the most impactful tasks to achieve the best results quickly."
+        },
+        "step3": {
+          "title": "Technical Optimization",
+          "description": "Our team gets to work implementing technical fixes, from code minification to server-side enhancements."
+        },
+        "step4": {
+          "title": "Security & Backup Setup",
+          "description": "We harden your website's security, scan for malware, and configure a reliable automated backup system for peace of mind."
+        },
+        "step5": {
+          "title": "Testing & Reporting",
+          "description": "We provide comprehensive before-and-after performance reports from tools like GTmetrix and Google PageSpeed Insights to show the improvements."
+        },
+        "step6": {
+          "title": "Ongoing Monitoring (Optional)",
+          "description": "As an optional service, we offer ongoing monitoring and maintenance to ensure your site remains fast and optimized over time."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our WordPress optimization services.",
+        "q1": {
+          "question": "How much faster will my website become?",
+          "answer": "While results vary depending on the site's initial state, our clients typically see a 50-80% reduction in load time. We provide a 'before and after' report to show you the exact improvement."
+        },
+        "q2": {
+          "question": "Will optimization affect my website’s design or functionality?",
+          "answer": "No, our work is purely technical and works behind the scenes. Your website's visual design, content, and functionality will remain exactly the same, just much faster."
+        },
+        "q3": {
+          "question": "Can you optimize WooCommerce stores?",
+          "answer": "Yes, we specialize in WooCommerce optimization. We focus on speeding up product pages, category archives, and the checkout process to reduce cart abandonment and increase sales."
+        },
+        "q4": {
+          "question": "Do you offer ongoing monitoring and maintenance?",
+          "answer": "Yes, we offer optional monthly maintenance and monitoring packages to ensure your website remains fast. This includes regular checks, updates, and performance tweaks as needed."
+        }
+      }
+    },
+    "website-speed-optimization-oman": {
+      "badge": "Our Services",
+      "title": "PageSpeed Opt.",
+      "seo": {
+        "title": "PageSpeed Optimization Service in Oman | Core Web Vitals",
+        "description": "Achieve top Google PageSpeed ​​scores with our optimization services in Oman. We boost your Core Web Vitals for better SEO rankings and user experience."
+      },
+      "shortDescription": "Maximizing your site's loading speed.",
+      "longDescription": "A slow website hurts your SEO, conversions, and user experience. We help you achieve sub-second load times and top Core Web Vitals scores, ensuring your visitors get the best possible experience.",
+      "coreServices": {
+        "s1": {
+          "title": "Speed Audit & Benchmarking",
+          "description": "Analyze LCP, FID, CLS, and total load time to identify performance bottlenecks."
+        },
+        "s2": {
+          "title": "Code Minification",
+          "description": "Compressing HTML, CSS, and JavaScript files to reduce their size and improve parsing time."
+        },
+        "s3": {
+          "title": "Image Optimization",
+          "description": "Implementing lazy loading, next-gen formats like WebP, and responsive images."
+        },
+        "s4": {
+          "title": "Server & Hosting Enhancements",
+          "description": "Reducing Time to First Byte (TTFB) and optimizing database queries for faster responses."
+        },
+        "s5": {
+          "title": "Caching & CDN Setup",
+          "description": "Configuring browser caching and a Content Delivery Network (CDN) like Cloudflare for global speed."
+        },
+        "s6": {
+          "title": "Mobile Optimization",
+          "description": "Fine-tuning performance specifically for mobile devices to ensure a fast experience for all users."
+        },
+        "s7": {
+          "title": "Third-party Script Management",
+          "description": "Deferring or asynchronously loading non-critical scripts to prioritize main content rendering."
+        },
+        "s8": {
+          "title": "Core Web Vitals Compliance",
+          "description": "Targeting 90+ scores on Google PageSpeed ​​Insights to meet Google's standards for user experience."
+        }
+      },
+      "benefits": {
+        "title": "Business Benefits of Speed",
+        "subtitle": "A faster website isn't just a technical achievement—it's a direct investment in your business growth.",
+        "b1": {
+          "value": "36%",
+          "label": "Average Increase in Organic Traffic"
+        },
+        "b2": {
+          "value": "34%",
+          "label": "Lower Bounce Rate"
+        },
+        "b3": {
+          "value": "5%+",
+          "label": "Growth in Conversion Rate"
+        }
+      },
+      "process": {
+        "title": "Our Optimization Process",
+        "subtitle": "We follow a structured, data-driven process to diagnose and fix performance issues, ensuring measurable improvements.",
+        "step1": {
+          "title": "Audit & Consultation",
+          "description": "We start with a comprehensive audit of your site to identify all performance issues and discuss the findings with you."
+        },
+        "step2": {
+          "title": "Strategy Planning",
+          "description": "Based on the audit, we create a detailed, prioritized action plan to tackle the most impactful issues first."
+        },
+        "step3": {
+          "title": "Implementation & Optimization",
+          "description": "Our team gets to work implementing technical fixes, from code minification to server-side enhancements."
+        },
+        "step4": {
+          "title": "Testing & Validation",
+          "description": "We rigorously test the changes to ensure everything works perfectly and the speed improvements are significant."
+        },
+        "step5": {
+          "title": "Reporting & Handover",
+          "description": "You receive a detailed report showing before-and-after metrics, so you can see the concrete results of our work."
+        },
+        "step6": {
+          "title": "Ongoing Support (Optional)",
+          "description": "We offer optional ongoing monitoring and maintenance to keep your site fast and optimized in the long run."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our page speed optimization services.",
+        "q1": {
+          "question": "How long does the optimization process take?",
+          "answer": "A standard optimization project typically takes 1-2 weeks. For more complex sites, it might take longer. We'll provide a clear timeline after the initial audit."
+        },
+        "q2": {
+          "question": "Will optimization affect my website’s design or functionality?",
+          "answer": "No. Our work is focused on the underlying code and infrastructure. Your site's visual design and user-facing functionality will remain unchanged—just faster."
+        },
+        "q3": {
+          "question": "Can you optimize e-commerce sites like WooCommerce or multilingual sites?",
+          "answer": "Yes, we have extensive experience optimizing complex websites, including e-commerce stores and multilingual platforms, ensuring all versions are fast and responsive."
+        },
+        "q4": {
+          "question": "Do you offer ongoing performance monitoring?",
+          "answer": "Yes, we offer optional monthly maintenance and monitoring packages to ensure your website remains fast. This includes regular checks, updates, and performance tweaks as needed."
+        }
+      }
+    },
+    "ai-solutions-oman": {
+      "badge": "Our Services",
+      "title": "AI Solutions",
+      "seo": {
+        "title": "AI Development & Integration Services in Oman | Gazelle",
+        "description": "Custom AI solutions for businesses in Muscat. We offer AI strategy, machine learning, and generative AI development to automate and innovate your operations."
+      },
+      "shortDescription": "Integrating AI to automate and innovate.",
+      "longDescription": "Artificial Intelligence is no longer futuristic—it’s the engine of modern business. From chatbots to predictive analytics, AI helps companies cut costs, improve decision-making, and deliver personalized customer experiences. We design AI solutions tailored to your industry and goals.",
+      "coreServices": {
+        "s1": {
+          "title": "AI Strategy & Consulting",
+          "description": "Identify high-impact opportunities and create a roadmap for successful AI adoption in your business."
+        },
+        "s2": {
+          "title": "Custom AI Model Development",
+          "description": "Build bespoke machine learning and deep learning models tailored to your unique data and challenges."
+        },
+        "s3": {
+          "title": "Generative AI Solutions",
+          "description": "Implement advanced generative tools for content creation, intelligent chatbots, and creative automation."
+        },
+        "s4": {
+          "title": "Natural Language Processing (NLP)",
+          "description": "Develop solutions for sentiment analysis, text summarization, and sophisticated conversational AI."
+        },
+        "s5": {
+          "title": "Computer Vision",
+          "description": "Enable systems to understand and interpret visual information for image recognition and quality control."
+        },
+        "s6": {
+          "title": "Predictive Analytics",
+          "description": "Leverage your data to forecast trends, predict customer behavior, and make informed business decisions."
+        },
+        "s7": {
+          "title": "AI Integration Services",
+          "description": "Seamlessly embed AI capabilities into your existing ERP, CRM, and other core business workflows."
+        },
+        "s8": {
+          "title": "Automation & RPA",
+          "description": "Deploy intelligent automation and Robotic Process Automation (RPA) to streamline repetitive tasks."
+        }
+      },
+      "keyBenefits": {
+        "title": "Key Benefits of Our AI Solutions",
+        "subtitle": "Implementing AI delivers tangible benefits, from enhanced efficiency to a significant competitive advantage.",
+        "b1": "Data-Driven Decisions",
+        "b2": "Increased Efficiency",
+        "b3": "Personalized Experiences",
+        "b4": "Scalable Solutions",
+        "b5": "Secure & Compliant",
+        "b6": "Competitive Advantage"
+      },
+      "process": {
+        "title": "Our AI Implementation Process",
+        "subtitle": "We follow a structured and collaborative process to ensure your AI solution is a success from concept to completion.",
+        "step1": {
+          "title": "Consultation & Requirement Analysis",
+          "description": "We start by deeply understanding your business challenges and goals to identify the most valuable AI opportunities."
+        },
+        "step2": {
+          "title": "Data Assessment & Preparation",
+          "description": "Our team assesses your data infrastructure, ensuring you have clean, high-quality data ready for AI model training."
+        },
+        "step3": {
+          "title": "Model Design & Development",
+          "description": "We design and build custom AI and machine learning models tailored to solve your specific business problems."
+        },
+        "step4": {
+          "title": "Integration & Testing",
+          "description": "The AI model is seamlessly integrated into your existing systems and rigorously tested to ensure accuracy and performance."
+        },
+        "step5": {
+          "title": "Training & Handover",
+          "description": "We provide comprehensive training to your team, empowering them to leverage the new AI tools effectively."
+        },
+        "step6": {
+          "title": "Support & Optimization",
+          "description": "We offer ongoing support and continuously monitor model performance, making optimizations to ensure long-term success."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our artificial intelligence services.",
+        "q1": {
+          "question": "How much data do I need to start with an AI project?",
+          "answer": "The amount of data needed depends on the complexity of the problem. Some solutions can start with modest datasets, while others require more. We assess your data readiness during the initial consultation."
+        },
+        "q2": {
+          "question": "Can AI be integrated with my existing ERP or CRM software?",
+          "answer": "Yes, a core part of our service is integrating AI solutions seamlessly into your existing business workflows and software, including ERPs, CRMs, and other platforms."
+        },
+        "q3": {
+          "question": "Do you build custom AI models or use pre-trained ones?",
+          "answer": "We do both. We can leverage powerful pre-trained models for faster deployment or build custom models from scratch when a unique solution is required for a competitive edge."
+        },
+        "q4": {
+          "question": "How do you ensure that the AI solutions are ethical and secure?",
+          "answer": "We adhere to a strict Responsible AI framework, focusing on fairness, transparency, and security. We implement data privacy measures and build models that are explainable and compliant with industry regulations."
+        }
+      }
+    },
+    "cybersecurity": {
+      "badge": "Our Services",
+      "title": "Cybersecurity",
+      "seo": {
+        "title": "Cybersecurity Services in Muscat, Oman | Threat Protection",
+        "description": "Protect your business with top cybersecurity services in Muscat, Oman. We offer security audits, network protection, and incident response to safeguard your data."
+      },
+      "shortDescription": "Protecting your digital assets from threats.",
+      "longDescription": "Cyber threats are evolving rapidly—ransomware, phishing, and data breaches can cripple businesses. Our cybersecurity solutions are designed to protect your systems, data, and reputation.",
+      "coreServices": {
+        "s1": {
+          "title": "Security Audits & Risk Assessments",
+          "description": "Identifying vulnerabilities and assessing risks to create a robust security posture."
+        },
+        "s2": {
+          "title": "Network Security & Firewalls",
+          "description": "Protecting your network infrastructure from unauthorized access and cyber threats."
+        },
+        "s3": {
+          "title": "Endpoint Protection",
+          "description": "Securing servers, desktops, and mobile devices from malware and advanced attacks."
+        },
+        "s4": {
+          "title": "Cloud Security",
+          "description": "Ensuring your cloud environments (AWS, Azure, Google Cloud) are configured securely."
+        },
+        "s5": {
+          "title": "Data Encryption & Backup",
+          "description": "Protecting your sensitive data at rest and in transit, with reliable backup solutions."
+        },
+        "s6": {
+          "title": "Incident Response & Recovery",
+          "description": "Providing rapid response to security incidents to minimize damage and ensure business continuity."
+        }
+      },
+      "keyBenefits": {
+        "title": "Key Benefits of Our Cybersecurity Services",
+        "subtitle": "Investing in robust cybersecurity provides critical protection and peace of mind for your business.",
+        "b1": "Proactive Threat Detection",
+        "b2": "Reduced Risk of Data Breaches",
+        "b3": "Regulatory Compliance",
+        "b4": "Business Continuity",
+        "b5": "Enhanced Client Trust",
+        "b6": "Peace of Mind"
+      },
+      "process": {
+        "title": "Our Cybersecurity Process",
+        "subtitle": "We follow a methodical approach to ensure every layer of your digital presence is secure and resilient.",
+        "step1": {
+          "title": "Initial Consultation & Risk Analysis",
+          "description": "We begin by understanding your business operations, digital assets, and specific security concerns to identify key risk areas."
+        },
+        "step2": {
+          "title": "Security Audit & Gap Identification",
+          "description": "Our team conducts a thorough audit of your systems, network, and policies to uncover vulnerabilities and gaps in your current security."
+        },
+        "step3": {
+          "title": "Solution Design & Implementation",
+          "description": "We design and implement a multi-layered security solution tailored to your needs, including firewalls, endpoint protection, and encryption."
+        },
+        "step4": {
+          "title": "Monitoring & Incident Response Setup",
+          "description": "We configure 24/7 monitoring and establish a clear incident response plan to ensure rapid threat detection and remediation."
+        },
+        "step5": {
+          "title": "Training & Ongoing Support",
+          "description": "We provide security awareness training for your team and offer ongoing support to keep your defenses strong against new threats."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our cybersecurity services.",
+        "q1": {
+          "question": "What’s included in a cybersecurity audit?",
+          "answer": "A cybersecurity audit includes a comprehensive review of your IT infrastructure, policies, and procedures. We perform vulnerability scanning, risk assessment, and gap analysis to provide you with a detailed report and actionable recommendations."
+        },
+        "q2": {
+          "question": "Can you secure cloud-based systems like AWS or Azure?",
+          "answer": "Yes, we specialize in cloud security. We can help you configure your cloud environment securely, manage access controls, and monitor for threats to protect your data in the cloud."
+        },
+        "q3": {
+          "question": "Do you offer 24/7 monitoring services?",
+          "answer": "Yes, we offer 24/7 security monitoring as part of our advanced and enterprise packages. This ensures that threats are detected and responded to in real-time, day or night."
+        },
+        "q4": {
+          "question": "How do you handle a data breach or security incident?",
+          "answer": "We follow a structured incident response plan. This includes containing the threat, eradicating it from your systems, recovering affected data, and conducting a post-incident analysis to prevent future occurrences."
+        }
+      }
+    },
+    "mobile-app-development-oman": {
+      "badge": "Our Services",
+      "title": "Mobile App Dev",
+      "seo": {
+        "title": "Mobile App Development Company in Oman | iOS & Android",
+        "description": "Leading mobile app development company in Muscat, Oman. We build native and cross-platform apps for iOS and Android to elevate your business."
+      },
+      "shortDescription": "Building native and cross-platform mobile apps.",
+      "longDescription": "Mobile apps are the fastest way to connect with your customers and employees. Whether you need a customer-facing app, an enterprise solution, or a cross-platform product, we deliver secure, scalable, and user-friendly mobile applications tailored to your goals.",
+      "coreServices": {
+        "s1": {
+          "title": "iOS App Development",
+          "description": "Native apps for iPhone & iPad, optimized for performance and the latest iOS features."
+        },
+        "s2": {
+          "title": "Android App Development",
+          "description": "Custom apps built for the full range of Android devices, ensuring wide compatibility and reach."
+        },
+        "s3": {
+          "title": "Cross-Platform Development",
+          "description": "Cost-effective solutions using Flutter or React Native to target both iOS and Android with a single codebase."
+        },
+        "s4": {
+          "title": "UI/UX Design for Mobile",
+          "description": "Intuitive, user-centered interfaces designed to provide an engaging and seamless user experience."
+        },
+        "s5": {
+          "title": "Enterprise & B2B Apps",
+          "description": "Internal tools, workflow automation, and ERP/CRM integrations to streamline your business operations."
+        },
+        "s6": {
+          "title": "App Maintenance & Support",
+          "description": "Ongoing updates, bug fixes, performance monitoring, and support to keep your app running smoothly."
+        }
+      },
+      "keyBenefits": {
+        "title": "Key Benefits of Our Mobile Apps",
+        "subtitle": "Our applications are built on a foundation of performance, security, and scalability to drive business growth.",
+        "b1": "Scalable Architecture",
+        "b2": "Secure & Compliant",
+        "b3": "Optimized for Speed",
+        "b4": "Seamless Integration",
+        "b5": "Engaging UI/UX",
+        "b6": "High User Retention"
+      },
+      "process": {
+        "title": "Our App Development Process",
+        "subtitle": "We follow an agile, structured process to ensure your mobile app is delivered on time and exceeds expectations.",
+        "step1": {
+          "title": "Consultation & Requirement Analysis",
+          "description": "We define your app's goals, features, and target audience to create a detailed project roadmap."
+        },
+        "step2": {
+          "title": "Wireframing & UI/UX Design",
+          "description": "Our team creates user journeys, wireframes, and interactive prototypes for a user-centered design."
+        },
+        "step3": {
+          "title": "Development",
+          "description": "We write clean, efficient code for either native or cross-platform applications, focusing on performance."
+        },
+        "step4": {
+          "title": "Testing & QA",
+          "description": "Rigorous functional, performance, and security testing ensures your app is reliable and bug-free."
+        },
+        "step5": {
+          "title": "Deployment",
+          "description": "We manage the entire submission process for the Apple App Store and Google Play Store."
+        },
+        "step6": {
+          "title": "Support & Maintenance",
+          "description": "We provide continuous updates, monitoring, and improvements to ensure long-term success."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our mobile app development services.",
+        "q1": {
+          "question": "How long does it take to build a mobile app?",
+          "answer": "The timeline for building a mobile app can range from 3 to 9 months, depending on the complexity of the features, the platform (iOS, Android, or cross-platform), and the design requirements. We provide a detailed timeline after the initial discovery phase."
+        },
+        "q2": {
+          "question": "Do you develop for both iOS and Android?",
+          "answer": "Yes, we offer native development for both iOS and Android, as well as cross-platform development using frameworks like Flutter and React Native, which allows you to reach users on both platforms with a single codebase."
+        },
+        "q3": {
+          "question": "Can you integrate my app with my existing ERP or CRM system?",
+          "answer": "Absolutely. We specialize in creating seamless API integrations to connect your mobile app with your existing business systems, such as ERPs, CRMs, and other third-party services, ensuring smooth data flow and functionality."
+        },
+        "q4": {
+          "question": "Do you provide support after the app is launched?",
+          "answer": "Yes, we offer ongoing maintenance and support packages to ensure your app remains up-to-date with the latest OS versions, bug-free, and performing optimally. We are your long-term partners in success."
+        }
+      }
+    },
+    "erp-solutions-oman": {
+      "badge": "Our Services",
+      "title": "ERP Solutions",
+      "seo": {
+        "title": "ERPNext Solutions Provider in Oman | Custom ERP | Gazelle",
+        "description": "As a leading ERP solutions provider in Oman, we specialize in ERPNext implementation, customization, and support to streamline your business operations."
+      },
+      "shortDescription": "Streamlining your business with custom ERP.",
+      "longDescription": "Managing multiple business functions with disconnected tools creates inefficiencies, errors, and lost opportunities. Our ERP Solutions, powered by the flexible and open-source ERPNext platform, bring everything under one roof—finance, HR, sales, inventory, and more.",
+      "platformDescription": "ERPNext is trusted by thousands of businesses worldwide because it’s powerful, affordable, and designed to grow with you, whether you’re a startup, SME, or a large enterprise.",
+      "coreServices": {
+        "title": "Our Core ERPNext Services",
+        "s1": {
+          "title": "ERPNext Consulting & Strategy",
+          "description": "Identify your unique business needs and create a detailed roadmap for a successful ERPNext implementation."
+        },
+        "s2": {
+          "title": "ERPNext Implementation",
+          "description": "Manage the end-to-end setup, configuration, and deployment of ERPNext tailored to your operational workflows."
+        },
+        "s3": {
+          "title": "Customization & Development",
+          "description": "Adapt and extend ERPNext's functionality by developing custom modules and features for your specific needs."
+        },
+        "s4": {
+          "title": "Integration Services",
+          "description": "Connect ERPNext with third-party apps like Shopify, WooCommerce, CRMs, and payment gateways."
+        },
+        "s5": {
+          "title": "Data Migration",
+          "description": "Ensure a safe and accurate transfer of your critical business data from legacy systems into ERPNext."
+        },
+        "s6": {
+          "title": "Training & User Adoption",
+          "description": "Provide comprehensive, hands-on training to equip your team with the knowledge to use ERPNext effectively."
+        },
+        "s7": {
+          "title": "Support & Maintenance",
+          "description": "Offer continuous troubleshooting, updates, and Annual Maintenance Contracts (AMC) to keep your system running smoothly."
+        },
+        "s8": {
+          "title": "Hosting Solutions",
+          "description": "Provide flexible and secure hosting options, including cloud and on-premise deployments to fit your IT strategy."
+        }
+      },
+      "modules": {
+        "title": "ERPNext Functional Modules We Deliver",
+        "subtitle": "We implement a wide range of ERPNext modules to cover every aspect of your business operations.",
+        "m1": {
+          "title": "Accounting & Finance",
+          "description": "Real-time ledgers, invoicing, and tax compliance."
+        },
+        "m2": {
+          "title": "Sales & CRM",
+          "description": "Lead management, quotations, and customer portals."
+        },
+        "m3": {
+          "title": "Inventory & Warehouse",
+          "description": "Stock tracking, batch/serial management, and multi-location support."
+        },
+        "m4": {
+          "title": "Procurement",
+          "description": "Purchase orders and supplier management."
+        },
+        "m5": {
+          "title": "Manufacturing",
+          "description": "BOM, production planning, and quality control."
+        },
+        "m6": {
+          "title": "Human Resources & Payroll",
+          "description": "Employee records, attendance, and payroll automation."
+        },
+        "m7": {
+          "title": "Projects & Tasks",
+          "description": "Project tracking, timesheets, and Gantt charts."
+        },
+        "m8": {
+          "title": "E-commerce & POS",
+          "description": "Integrated online store and retail Point of Sale."
+        },
+        "m9": {
+          "title": "Healthcare & Education",
+          "description": "Industry-specific apps for healthcare and education."
+        }
+      },
+      "keyBenefits": {
+        "title": "Key Benefits of Our ERPNext Solutions",
+        "subtitle": "Leverage a unified and scalable platform to gain a competitive edge.",
+        "b1": "Unified Platform",
+        "b2": "Scalable & Flexible",
+        "b3": "Cloud or On-Premise",
+        "b4": "Cost-Effective",
+        "b5": "Mobile-Friendly",
+        "b6": "Real-time Analytics"
+      },
+      "process": {
+        "title": "Our Implementation Process",
+        "subtitle": "We follow a structured, six-step process to ensure your ERPNext implementation is seamless and successful.",
+        "step1": {
+          "title": "Discovery & Requirement Analysis",
+          "description": "We start by deeply understanding your current workflows, operational challenges, and long-term business goals."
+        },
+        "step2": {
+          "title": "ERP Blueprint & Planning",
+          "description": "Our team maps out the required ERPNext modules, integrations, and customizations to create a detailed project plan."
+        },
+        "step3": {
+          "title": "Implementation & Customization",
+          "description": "We configure ERPNext to your precise needs, developing custom scripts or modules where necessary to ensure a perfect fit."
+        },
+        "step4": {
+          "title": "Data Migration & Testing",
+          "description": "We carefully migrate your data from old systems and conduct rigorous testing to ensure system accuracy and a smooth transition."
+        },
+        "step5": {
+          "title": "Training & Go-Live",
+          "description": "We empower your team with comprehensive training on ERPNext best practices before managing the final go-live deployment."
+        },
+        "step6": {
+          "title": "Ongoing Support & Optimization",
+          "description": "After launch, we provide continuous support, monitoring, and optimization to ensure your ERP system evolves with your business."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our ERPNext services.",
+        "q1": {
+          "question": "How long does it take to implement ERPNext?",
+          "answer": "A standard implementation can take anywhere from 8 to 20 weeks, depending on the number of modules, the complexity of customization, and the amount of data to be migrated. We provide a detailed timeline after the discovery phase."
+        },
+        "q2": {
+          "question": "Can ERPNext integrate with my existing CRM and e-commerce site?",
+          "answer": "Yes, ERPNext is highly extensible. We can build custom integrations to connect it with your existing CRM, e-commerce platform (like Shopify or WooCommerce), and other third-party applications."
+        },
+        "q3": {
+          "question": "Do you provide training for our staff on how to use ERPNext?",
+          "answer": "Absolutely. User adoption is key to a successful implementation. We provide comprehensive, hands-on training for your team to ensure they are comfortable and proficient with the new system."
+        },
+        "q4": {
+          "question": "Is ERPNext suitable for a small business or just large enterprises?",
+          "answer": "ERPNext is incredibly versatile and cost-effective, making it an excellent choice for businesses of all sizes. Its modular design allows small businesses to start with core functions and add more as they grow."
+        },
+        "q5": {
+          "question": "Do you offer cloud hosting or can we deploy it on our own servers?",
+          "answer": "We offer both. You can choose to have your ERPNext instance hosted on our secure cloud servers, or we can deploy it on your own on-premise infrastructure, giving you full control."
+        }
+      }
+    }
+  }
+}

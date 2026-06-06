@@ -1,0 +1,104 @@
+
+"use client";
+
+import { usePathname as useNextIntlPathname, Link } from "@/navigation";
+import { ChevronRight } from "lucide-react";
+import { Fragment } from "react";
+import { cn } from "@/lib/utils";
+import { useNavigationContext } from "@/hooks/use-navigation-context";
+
+type BreadcrumbsProps = {
+  pageTitle?: string;
+};
+
+const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
+  const { pathname } = useNavigationContext();
+
+  if (!pathname) return null;
+
+  // Split the pathname by '/' and filter out empty segments
+  const pathSegments = pathname.split('/').filter(segment => segment);
+
+  // Don't show breadcrumbs on the homepage
+  if (pathSegments.length === 0) {
+    return null;
+  }
+
+  // A function to capitalize a string, used for generating breadcrumb labels
+  const capitalize = (str: string) => {
+    if (!str) return '';
+    return str.replace(/-/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
+  };
+
+  // Generate the breadcrumb items for schema.org structured data
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.gazellespc.com' },
+    ...pathSegments.map((segment, index) => {
+      const path = `/${pathSegments.slice(0, index + 1).join('/')}`;
+      const isLast = index === pathSegments.length - 1;
+      const name = isLast && pageTitle ? pageTitle : capitalize(segment);
+
+      return {
+        '@type': 'ListItem',
+        position: index + 2,
+        name: name,
+        item: `https://www.gazellespc.com${path}`,
+      };
+    }),
+  ];
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems,
+  };
+
+
+  return (
+    <nav aria-label="Breadcrumb">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <div className="w-full">
+        <ol className="flex items-center space-x-2 text-sm text-muted-foreground p-3 bg-background/60 backdrop-blur-sm rounded-lg border shadow-sm max-w-max">
+          <li>
+            <Link
+              href="/"
+              className="hover:text-foreground transition-colors"
+            >
+              Home
+            </Link>
+          </li>
+          {pathSegments.map((segment, index) => {
+            const path = `/${pathSegments.slice(0, index + 1).join("/")}`;
+            const isLast = index === pathSegments.length - 1;
+            const name = isLast && pageTitle ? pageTitle : capitalize(segment);
+
+            return (
+              <Fragment key={path}>
+                <li>
+                  <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+                </li>
+                <li>
+                  <Link
+                    href={path}
+                    className={cn(
+                      "hover:text-foreground transition-colors",
+                      isLast && "text-foreground font-semibold pointer-events-none"
+                    )}
+                    aria-current={isLast ? "page" : undefined}
+                  >
+                    {name}
+                  </Link>
+                </li>
+              </Fragment>
+            );
+          })}
+        </ol>
+      </div>
+    </nav>
+  );
+};
+
+export default Breadcrumbs;

@@ -1,0 +1,478 @@
+{
+  "placeholderImages": [
+    {
+      "id": "client-aurora",
+      "description": "Logo for Aurora Digital",
+      "imageUrl": "/images/clients/client-logo-1.png",
+      "imageHint": "tech logo"
+    },
+    {
+      "id": "client-summit",
+      "description": "Logo for Summit Apparel",
+      "imageUrl": "/images/clients/client-logo-2.png",
+      "imageHint": "apparel logo"
+    },
+    {
+      "id": "client-nova",
+      "description": "Logo for Nova Foods",
+      "imageUrl": "/images/clients/client-logo-3.png",
+      "imageHint": "food logo"
+    },
+    {
+      "id": "client-zenith",
+      "description": "Logo for Zenith Gadgets",
+      "imageUrl": "/images/clients/client-logo-4.png",
+      "imageHint": "gadget logo"
+    },
+    {
+      "id": "client-orion",
+      "description": "Logo for Orion Media",
+      "imageUrl": "/images/clients/client-logo-6.png",
+      "imageHint": "media company logo"
+    },
+    {
+      "id": "client-vertex",
+      "description": "Logo for Vertex Tech Solutions",
+      "imageUrl": "/images/clients/client-logo-7.png",
+      "imageHint": "technology company logo"
+    },
+    {
+      "id": "client-horizon",
+      "description": "Logo for Horizon Interiors",
+      "imageUrl": "/images/clients/client-logo-8.png",
+      "imageHint": "interior design logo"
+    },
+    {
+      "id": "client-atlas",
+      "description": "Logo for Atlas Logistics",
+      "imageUrl": "/images/clients/client-logo-9.png",
+      "imageHint": "logistics company logo"
+    },
+    {
+      "id": "client-crest",
+      "description": "Logo for Crest Healthcare",
+      "imageUrl": "/images/clients/client-logo-10.png",
+      "imageHint": "healthcare logo"
+    },
+    {
+      "id": "client-elevate",
+      "description": "Logo for Elevate Education",
+      "imageUrl": "/images/clients/client-logo-11.png",
+      "imageHint": "education company logo"
+    },
+    {
+      "id": "client-polaris",
+      "description": "Logo for Polaris Energy",
+      "imageUrl": "/images/clients/client-logo-12.png",
+      "imageHint": "energy company logo"
+    },
+    {
+     "id": "client-zenora",
+     "description": "Logo for Zenora Solutions",
+     "imageUrl": "/images/clients/client-logo-13.png",
+     "imageHint": "technology company logo"
+    },
+    {
+      "id": "team-ajin-ananthan",
+      "description": "Portrait of Ajin Ananthan",
+      "imageUrl": "/images/about/team/ajin.png",
+      "imageHint": "team member portrait"
+    },
+    {
+      "id": "team-ananthi-d",
+      "description": "Portrait of Ananthi D",
+      "imageUrl": "/images/about/team/ananthi.png",
+      "imageHint": "team member portrait"
+    },
+    {
+      "id": "team-ceryl-thompson",
+      "description": "Portrait of Ceryl Thompson",
+      "imageUrl": "/images/about/team/ceryl.png",
+      "imageHint": "team member portrait"
+    },
+    {
+      "id": "team-aravind-a",
+      "description": "Portrait of Aravind A",
+      "imageUrl": "/images/about/team/aravind.png",
+      "imageHint": "team member portrait"
+    },
+    {
+      "id": "team-sakthivel",
+      "description": "Portrait of Sakthivel",
+      "imageUrl": "/images/about/team/sakthi.png",
+      "imageHint": "team member portrait"
+    },
+    {
+      "id": "team-mary-ponsiya",
+      "description": "Portrait of Mary Ponsiya",
+      "imageUrl": "/images/about/team/ponsiya.png",
+      "imageHint": "team member portrait"
+    },
+    {
+      "id": "team-franklin",
+      "description": "Portrait of Franklin",
+      "imageUrl": "/images/about/team/franklin-vinin.png",
+      "imageHint": "team member portrait"
+    },
+    {
+      "id": "about-qualities-creatives",
+      "description": "Image for Dedicated Creatives quality",
+      "imageUrl": "/images/about/qualities/creatives.jpg",
+      "imageHint": "team brainstorming"
+    },
+    {
+      "id": "about-qualities-collaboration",
+      "description": "Image for Collaborative Approach quality",
+      "imageUrl": "/images/about/qualities/collaboration.jpg",
+      "imageHint": "team meeting"
+    },
+    {
+      "id": "about-qualities-learning",
+      "description": "Image for Continuous Learning quality",
+      "imageUrl": "/images/about/qualities/learning.jpg",
+      "imageHint": "person reading"
+    },
+    {
+      "id": "about-qualities-client-focus",
+      "description": "Image for Client-Centric Focus quality",
+      "imageUrl": "/images/about/qualities/client-focus.jpg",
+      "imageHint": "customer service"
+    },
+    {
+      "id": "about-qualities-excellence",
+      "description": "Image for Passion for Excellence quality",
+      "imageUrl": "/images/about/qualities/excellence.jpg",
+      "imageHint": "award winning"
+    },
+    {
+      "id": "about-teamwork",
+      "description": "A team collaborating on a project",
+      "imageUrl": "/images/about/teamwork.jpg",
+      "imageHint": "team collaboration"
+    },
+    {
+      "id": "home-process-1",
+      "description": "Image for the first step of the working process.",
+      "imageUrl": "/images/home/process-4.jpg",
+      "imageHint": "marketing strategy"
+    },
+    {
+      "id": "home-process-2",
+      "description": "Image for the second step of the working process.",
+      "imageUrl": "/images/home/process-2.jpg",
+      "imageHint": "website layout"
+    },
+    {
+      "id": "home-process-3",
+      "description": "Image for the third step of the working process.",
+      "imageUrl": "/images/home/process-3.jpg",
+      "imageHint": "fast"
+    },
+    {
+      "id": "home-automation",
+      "description": "Image representing intelligent automation.",
+      "imageUrl": "/images/home/automation.jpg",
+      "imageHint": "AI robot"
+    },
+    {
+      "id": "service-branding",
+      "description": "Image for branding service",
+      "imageUrl": "/images/services/branding-designs.jpg",
+      "imageHint": "brand strategy"
+    },
+    {
+      "id": "service-web-design",
+      "description": "Image for web design service",
+      "imageUrl": "/images/services/website-design.jpg",
+      "imageHint": "website layout"
+    },
+    {
+      "id": "service-marketing",
+      "description": "Image for digital marketing service",
+      "imageUrl": "/images/services/digital-marketing.jpg",
+      "imageHint": "marketing strategy"
+    },
+    {
+      "id": "service-social",
+      "description": "Image for social media service",
+      "imageUrl": "/images/services/social-media-optimization.jpg",
+      "imageHint": "social media"
+    },
+    {
+      "id": "service-ecommerce",
+      "description": "Image for e-commerce service",
+      "imageUrl": "/images/services/ecommerce.jpg",
+      "imageHint": "e-commerce"
+    },
+    {
+      "id": "service-wordpress",
+      "description": "Image for WordPress development service",
+      "imageUrl": "/images/services/wordpress.jpg",
+      "imageHint": "wordpress"
+    },
+    {
+      "id": "service-wp-opt",
+      "description": "Image for WordPress optimization service",
+      "imageUrl": "/images/services/wp-optimization.jpg",
+      "imageHint": "performance"
+    },
+    {
+      "id": "service-pagespeed",
+      "description": "Image for PageSpeed optimization service",
+      "imageUrl": "/images/services/pagespeed.jpg",
+      "imageHint": "fast"
+    },
+    {
+      "id": "service-ai",
+      "description": "Image for AI solutions service",
+      "imageUrl": "/images/services/ai-solutions.jpg",
+      "imageHint": "AI robot"
+    },
+    {
+      "id": "service-cyber",
+      "description": "Image for cybersecurity service",
+      "imageUrl": "/images/services/cybersecurity.jpg",
+      "imageHint": "cybersecurity"
+    },
+    {
+      "id": "service-mobile",
+      "description": "Image for mobile app development service",
+      "imageUrl": "/images/services/mobile-dev.jpg",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "service-erp",
+      "description": "Image for ERP solutions service",
+      "imageUrl": "/images/services/erp.jpg",
+      "imageHint": "erp software"
+    },
+    {
+      "id": "service-branding-strategy",
+      "description": "Image for branding strategy",
+      "imageUrl": "/images/services/branding/strategy.jpg",
+      "imageHint": "brand strategy"
+    },
+    {
+      "id": "service-branding-logo",
+      "description": "Image for logo design",
+      "imageUrl": "/images/services/branding/logo-design.jpg",
+      "imageHint": "logo design"
+    },
+    {
+      "id": "service-branding-style-guide",
+      "description": "Image for brand style guide",
+      "imageUrl": "/images/services/branding/style-guide.jpg",
+      "imageHint": "style guide"
+    },
+    {
+      "id": "service-branding-collateral",
+      "description": "Image for brand collateral",
+      "imageUrl": "/images/services/branding/collateral.jpg",
+      "imageHint": "brand collateral"
+    },
+    {
+      "id": "service-web-design-custom",
+      "description": "Image for custom web design",
+      "imageUrl": "/images/services/web-design/custom-design.jpg",
+      "imageHint": "web design"
+    },
+    {
+      "id": "service-web-design-ui-ux",
+      "description": "Image for UI/UX design",
+      "imageUrl": "/images/services/web-design/ui-ux.jpg",
+      "imageHint": "ui ux"
+    },
+    {
+      "id": "service-web-design-corporate",
+      "description": "Image for corporate website design",
+      "imageUrl": "/images/services/web-design/corporate.jpg",
+      "imageHint": "corporate website"
+    },
+    {
+      "id": "service-web-design-ecommerce",
+      "description": "Image for e-commerce website design",
+      "imageUrl": "/images/services/web-design/e-commerce.jpg",
+      "imageHint": "e-commerce"
+    },
+    {
+      "id": "service-web-design-landing-page",
+      "description": "Image for landing page design",
+      "imageUrl": "/images/services/web-design/landing-page.jpg",
+      "imageHint": "landing page"
+    },
+    {
+      "id": "service-web-design-portfolio",
+      "description": "Image for portfolio website design",
+      "imageUrl": "/images/services/web-design/portfolio.jpg",
+      "imageHint": "portfolio"
+    },
+    {
+      "id": "service-web-design-wordpress",
+      "description": "Image for WordPress website design",
+      "imageUrl": "/images/services/web-design/wordpress.jpg",
+      "imageHint": "wordpress"
+    },
+    {
+      "id": "service-web-design-redesign",
+      "description": "Image for website redesign",
+      "imageUrl": "/images/services/web-design/redesign.jpg",
+      "imageHint": "website redesign"
+    },
+    {
+      "id": "service-web-design-language",
+      "description": "Image for multi-language website design",
+      "imageUrl": "/images/services/web-design/language.jpg",
+      "imageHint": "multilingual"
+    },
+    {
+      "id": "service-marketing-seo",
+      "description": "Image for SEO service",
+      "imageUrl": "/images/services/marketing/seo.jpg",
+      "imageHint": "seo"
+    },
+    {
+      "id": "service-marketing-sem",
+      "description": "Image for SEM service",
+      "imageUrl": "/images/services/marketing/sem.jpg",
+      "imageHint": "sem"
+    },
+    {
+      "id": "service-marketing-smm",
+      "description": "Image for SMM service",
+      "imageUrl": "/images/services/marketing/smm.jpg",
+      "imageHint": "social media"
+    },
+    {
+      "id": "industry-agriculture-tech",
+      "description": "Image for agriculture technology",
+      "imageUrl": "/images/industries/agriculture/tech.jpg",
+      "imageHint": "agriculture technology"
+    },
+    {
+      "id": "industry-cleaning-booking",
+      "description": "Image for online booking system for cleaning services",
+      "imageUrl": "/images/industries/cleaning/booking.jpg",
+      "imageHint": "online calendar"
+    },
+    {
+      "id": "industry-construction-portfolio",
+      "description": "Image for construction project portfolio",
+      "imageUrl": "/images/industries/construction/portfolio.jpg",
+      "imageHint": "construction site"
+    },
+    {
+      "id": "industry-digital-services-case-study",
+      "description": "Image for digital services case study",
+      "imageUrl": "/images/industries/digital-services/case-study.jpg",
+      "imageHint": "code on screen"
+    },
+    {
+      "id": "industry-education-tour",
+      "description": "Image for virtual campus tour",
+      "imageUrl": "/images/industries/education/tour.jpg",
+      "imageHint": "university campus"
+    },
+    {
+      "id": "industry-finance-security",
+      "description": "Image for financial security",
+      "imageUrl": "/images/industries/finance/security.jpg",
+      "imageHint": "data security"
+    },
+    {
+      "id": "industry-healthcare-portal",
+      "description": "Image for secure patient portal",
+      "imageUrl": "/images/industries/healthcare/portal.jpg",
+      "imageHint": "patient portal screen"
+    },
+    {
+      "id": "industry-logistics-tracking",
+      "description": "Image for shipment tracking",
+      "imageUrl": "/images/industries/logistics/tracking.jpg",
+      "imageHint": "cargo ship tracking"
+    },
+    {
+      "id": "industry-manufacturing-specs",
+      "description": "Image for technical specifications",
+      "imageUrl": "/images/industries/manufacturing/specs.jpg",
+      "imageHint": "engineering blueprint"
+    },
+    {
+      "id": "industry-mining-esg",
+      "description": "Image for ESG reporting",
+      "imageUrl": "/images/industries/mining/esg.jpg",
+      "imageHint": "environmental sustainability"
+    },
+    {
+      "id": "industry-oil-gas-finance",
+      "description": "Image for financial performance in oil and gas",
+      "imageUrl": "/images/industries/oil-gas/finance.jpg",
+      "imageHint": "financial chart"
+    },
+    {
+      "id": "industry-oil-gas-project",
+      "description": "Image for oil and gas project showcase",
+      "imageUrl": "/images/industries/oil-gas/project.jpg",
+      "imageHint": "oil rig"
+    },
+    {
+      "id": "industry-real-estate-tour",
+      "description": "Image for virtual property tour",
+      "imageUrl": "/images/industries/real-estate/tour.jpg",
+      "imageHint": "modern living room"
+    },
+    {
+      "id": "industry-telecom-portal",
+      "description": "Image for customer self-service portal",
+      "imageUrl": "/images/industries/telecom/portal.jpg",
+      "imageHint": "customer dashboard"
+    },
+    {
+      "id": "industry-tourism-booking",
+      "description": "Image for travel booking",
+      "imageUrl": "/images/industries/tourism/booking.jpg",
+      "imageHint": "beautiful landscape"
+    },
+    {
+      "id": "avatar-female-1",
+      "description": "Female avatar 1",
+      "imageUrl": "/images/avatars/female-1.jpg",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-male-1",
+      "description": "Male avatar 1",
+      "imageUrl": "/images/avatars/male-1.jpg",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-male-2",
+      "description": "Male avatar 2",
+      "imageUrl": "/images/avatars/male-2.jpg",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-female-2",
+      "description": "Female avatar 2",
+      "imageUrl": "/images/avatars/female-2.jpg",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-male-3",
+      "description": "Male avatar 3",
+      "imageUrl": "/images/avatars/male-3.jpg",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "blog-placeholder",
+      "description": "Placeholder for blog images",
+      "imageUrl": "/images/blog/placeholder.jpg",
+      "imageHint": "abstract background"
+    },
+    {
+      "id": "portfolio-placeholder",
+      "description": "Placeholder for portfolio images",
+      "imageUrl": "/images/portfolio/placeholder.jpg",
+      "imageHint": "abstract background"
+    }
+  ]
+}
