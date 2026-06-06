@@ -75,7 +75,12 @@ export default function LiquidEther({
     autoResumeDelay = 1000,
     autoRampDuration = 0.6
 }: LiquidEtherProps): React.ReactElement {
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const [isMobile, setIsMobile] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsMobile(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
+    }, []);
+
     const effectiveMouseForce = isMobile ? 0 : mouseForce;
     const mountRef = useRef<HTMLDivElement | null>(null);
     const webglRef = useRef<LiquidEtherWebGL | null>(null);
@@ -1251,6 +1256,7 @@ export default function LiquidEther({
             ref={mountRef}
             className={`w-full h-full relative overflow-hidden pointer-events-none touch-none ${className || ''}`}
             style={style}
+            suppressHydrationWarning
         />
     );
 }
