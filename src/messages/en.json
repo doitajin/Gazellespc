@@ -7,12 +7,12 @@
   },
   "HomePage": {
     "Hero": {
-      "badge": "Premier Digital Agency in Oman",
-      "title": "Sculpting digital experiences from concept to execution",
-      "subtitle": "We deliver innovative strategies and cutting-edge technology that transform visions into seamless digital realities.",
-      "learnMore": "Start a Project",
+      "badge": "Oman's Trusted Digital Agency",
+      "title": "Grow Your Omani Business Online",
+      "subtitle": "Get more WhatsApp orders, rank #1 on Google in Muscat, and dominate your local market with a fully bilingual website.",
+      "learnMore": "Get a Free SEO Audit",
       "learnMoreLabel": "Learn more about Gazelle's digital services and company expertise",
-      "contactUs": "Let's Talk",
+      "contactUs": "Discuss Your Project",
       "build": "Build powerful",
       "create": "Create stunning",
       "drive": "Drive effective",
@@ -21,12 +21,12 @@
     },
     "servicesTitle": "Our Comprehensive Services",
     "servicesSubtitle": "We provide a full suite of digital services designed to meet your unique business needs and drive success.",
-    "experienceTitle": "Transforming visions into seamless digital experiences",
-    "experienceSubtitle": "Innovative solutions that exceed client goals and drive revenue.",
-    "experienceParagraph1": "We bridge the gap between innovative strategy and flawless execution. Our team of experts is dedicated to shaping your impactful campaigns and robust platforms to elevate your brand.",
-    "experienceSubheading": "Our Approach to Digital Excellence",
-    "experienceParagraph2": "Leveraging deep industry expertise and data-driven insights, we build digital strategies that work. Whether it's scalable website development, targeted SEO, or dynamic digital marketing, we focus on measurable results.",
-    "experienceParagraph3": "We invest time in understanding your specific goals, then customize our solutions to address your unique needs. No guesswork, just performance.",
+    "experienceTitle": "Digital Solutions Built for the GCC Market",
+    "experienceSubtitle": "We understand how Omani customers actually buy and search.",
+    "experienceParagraph1": "Forget generic agency jargon. We know that in Oman, business runs on WhatsApp, Instagram discovery, and flawless bilingual experiences. We track exactly what customers in Muscat are searching for and build platforms that convert visitors into real foot traffic and leads.",
+    "experienceSubheading": "Our Local Approach",
+    "experienceParagraph2": "From integrating the Thawani payment gateway for local e-commerce to ensuring your CR number and municipality requirements are clear, we handle the details that matter. Whether you need an engaging Arabic interface or targeted local SEO, our strategies are built for the Omani reality.",
+    "experienceParagraph3": "We invest time in understanding your business goals and seasonal cycles—like Ramadan and National Day—to create campaigns that maximize your ROI when it counts the most.",
     "qualityTitle": "Quality & Experience in Every Detail",
     "nizwaTitle": "Website design Company in Muscat, Oman",
     "expertiseSubtitle": "Extensive Industry Expertise",
@@ -51,19 +51,19 @@
       "title": "What Our Clients Say",
       "subtitle": "We're proud to have partnered with amazing businesses across the region.",
       "t1": {
-        "quote": "Gazelle transformed our online presence. Their team is knowledgeable, responsive, and truly understands the digital landscape in Oman. Our web traffic has increased by over 200%!",
-        "name": "Fatma Al-Harthi",
-        "company": "CEO, Nabta Health"
+        "quote": "Gazelle understood exactly what we needed. Integrating our WhatsApp Business directly into the site made booking appointments for our clinic seamless. Our local foot traffic has doubled!",
+        "name": "Dr. Fatma Al-Harthi",
+        "company": "Founder, Nabta Health Center"
       },
       "t2": {
-        "quote": "The best web design company in Muscat, period. They delivered a stunning and incredibly fast e-commerce site that has boosted our sales significantly. Highly recommended.",
-        "name": "Mohammed Al-Said",
-        "company": "Founder, Omani Heritage"
+        "quote": "They didn't just give us a generic template. They built a flawless Arabic and English e-commerce site with Thawani payment integration. It feels authentic to our brand and our customers love it.",
+        "name": "Mohammed Al-Busaidi",
+        "company": "CEO, Omani Heritage Boutique"
       },
       "t3": {
-        "quote": "Working with Gazelle on our SEO strategy was a game-changer. We are now ranking on the first page for all our target keywords. Their expertise is unmatched.",
-        "name": "David Smith",
-        "company": "Marketing Director, Apex Construction"
+        "quote": "Before Gazelle, we were invisible on Google Maps. Now, when contractors in Muscat search for construction supplies, we rank #1. Their local SEO knowledge is exactly what Oman businesses need.",
+        "name": "Khalid Al-Amri",
+        "company": "Director, Apex Construction LLC"
       },
       "t4": {
         "quote": "Their branding service is exceptional. They took the time to understand our vision and created a brand identity that perfectly represents our values. The feedback has been amazing.",
@@ -113,7 +113,7 @@
   },
   "AboutPage": {
     "title": "About Gazelle SPC",
-    "subtitle": "Gazelle SPC is Oman's premier digital transformation agency. We combine strategic foresight with cutting-edge engineering to build scalable, high-performance web solutions that drive tangible business growth.",
+    "subtitle": "Gazelle SPC is Oman's trusted digital partner. We help local businesses transition from traditional methods to highly profitable digital platforms, focusing on what works in the GCC.",
     "missionTitle": "Our Mission",
     "missionDescription": "To empower ambitious brands with innovative digital solutions that drive measurable growth, enhance market presence, and create lasting value.",
     "visionTitle": "Our Vision",
@@ -121,7 +121,7 @@
     "journeyTitle": "Our Journey",
     "journeySubtitle": "A brief history of our growth and milestones.",
     "approachTitle": "Our Approach",
-    "approachDescription": "Our personalized approach means we invest time in understanding your specific goals and challenges. We deliver end-to-end services tailored to your unique needs, providing expert guidance from concept to deployment.",
+    "approachDescription": "Our personalized approach means we don't apply cookie-cutter solutions. We sit down with you, understand your Omani customer base, and design platforms that integrate local behaviors—from Instagram to WhatsApp to secure local payments.",
     "promiseTitle": "Our Promise",
     "promiseDescription": "We promise 100% data confidentiality, easy collaboration, and quality delivered. We are dedicated to ensuring your digital presence drives significant business growth.",
     "teamTitle": "Meet Our Team",
@@ -304,7 +304,7 @@
     "manufacturing-digital-marketing-muscat": {
       "title": "Manufacturing in Muscat, Oman",
       "shortDescription": "Empowering smart factories with Industry 4.0 digital solutions.",
-      "longDescription": "We help manufacturers embrace Industry 4.0. Our solutions streamline supply chains, integrate predictive maintenance, and automate quality control to significantly reduce downtime.",
+      "longDescription": "We help manufacturers in industrial estates like Rusayl and Sohar embrace Industry 4.0. Our solutions streamline supply chains, integrate predictive maintenance, and automate quality control to significantly reduce downtime.",
       "seoTitle": "Digital Marketing for Manufacturing in Muscat",
       "seoDescription": "Drive efficiency in your manufacturing business in Oman with our Industry 4.0 solutions, including ERP, process automation, and predictive maintenance software.",
       "hero": {
@@ -358,7 +358,7 @@
         },
         "f4": {
           "title": "Industries Served",
-          "description": "Highlight the specific industries you supply, such as automotive, aerospace, or medical devices."
+          "description": "Highlight the specific sectors you supply, such as petrochemicals, cement, plastics, food processing, or building materials."
         },
         "f5": {
           "title": "Distributor/Partner Portal",
@@ -394,7 +394,7 @@
     "logistics-digital-marketing-muscat": {
       "title": "Logistics & Transport in Muscat, Oman",
       "shortDescription": "Optimizing global supply chains with real-time digital visibility.",
-      "longDescription": "We build custom technology solutions for the transportation and logistics sector. Our platforms optimize fleet management and enable real-time tracking, reducing costs and improving delivery efficiency.",
+      "longDescription": "We build custom technology solutions for the transportation and logistics sector. Our platforms optimize fleet management and enable real-time tracking, connecting you seamlessly across GCC supply chains and ports like Salalah and Sohar.",
       "seoTitle": "Digital Marketing for Logistics in Muscat, Oman",
       "seoDescription": "Custom software for the logistics and transportation industry in Muscat, Oman. We build solutions for fleet management, supply chain optimization, and real-time tracking.",
       "hero": {
@@ -574,7 +574,7 @@
     "tourism-digital-marketing-muscat": {
       "title": "Tourism in Muscat, Oman",
       "shortDescription": "Enhancing global travel experiences through immersive digital platforms.",
-      "longDescription": "We develop comprehensive digital platforms for the tourism industry. From robust booking engines to immersive travel portals, we enhance guest experiences and streamline hospitality operations.",
+      "longDescription": "We develop comprehensive digital platforms for the Omani tourism industry. From robust booking engines to immersive guides for the Khareef season or Jabal Akhdar, we enhance guest experiences and streamline operations.",
       "seoTitle": "Tourism Digital Marketing in Muscat, Oman",
       "seoDescription": "Specialized digital marketing and web design for the Omani tourism sector. Attract more tourists with targeted SEO, social media, and booking platform solutions.",
       "hero": {
@@ -662,10 +662,10 @@
       "seoKeywords": "tourism digital marketing Muscat"
     },
     "energy-digital-marketing-muscat": {
-      "title": "Energy & Mining in Muscat, Oman",
-      "shortDescription": "Accelerating digital transformation for mining and mineral sectors.",
-      "longDescription": "We assist the mining and minerals industry with profound digital transformation. Our solutions focus on resource management, safety monitoring, and operational efficiency to maximize productivity.",
-      "seoTitle": "Energy & Mining Digital Marketing in Muscat",
+      "title": "Mining & Minerals",
+      "shortDescription": "Digital solutions for Oman's mining, minerals, and resource extraction sectors.",
+      "longDescription": "We provide specialized digital marketing and web development services for Oman's mining and minerals sector. From showcasing extraction capabilities to engaging with government and private stakeholders, we build your digital presence.",
+      "seoTitle": "Mining & Minerals Digital Marketing in Muscat | Gazelle SPC",
       "seoDescription": "Expert digital solutions for the energy and mining industry in Oman. We provide asset management software, safety monitoring systems, and data analytics to boost productivity.",
       "hero": {
         "title": "A Digital Gateway to Global Resources",
@@ -706,7 +706,7 @@
         "subtitle": "A best-in-class mining website must be transparent, data-rich, and cater to a diverse audience of investors, partners, and regulators.",
         "f1": {
           "title": "Investor Relations Portal",
-          "description": "A secure portal with financial statements, stock information, presentations, and SEC filings."
+          "description": "Corporate portals aligned with Ministry of Energy and Minerals guidelines, replacing generic global frameworks."
         },
         "f2": {
           "title": "ESG & Sustainability Reports",
@@ -879,7 +879,7 @@
       },
       "security": {
         "title": "Security and Trust at the Forefront",
-        "description": "For financial institutions, demonstrating robust security is non-negotiable. A professional website with clear information on security measures, compliance with regulations like GDPR and PCI-DSS, and a secure client login area is fundamental to building the trust required to manage clients' assets."
+        "description": "For financial institutions, demonstrating robust security is non-negotiable. A professional website with clear information on security measures, compliance with regulations like the Central Bank of Oman (CBO) directives and PCI-DSS, and a secure client login area is fundamental to building trust."
       },
       "coreFeatures": {
         "title": "Essential Features for a Financial Website",
@@ -931,100 +931,10 @@
       },
       "seoKeywords": "financial digital marketing Muscat"
     },
-    "telecommunications-digital-marketing-muscat": {
-      "title": "Telecommunications in Muscat, Oman",
-      "shortDescription": "Connecting the world through robust digital telecom platforms.",
-      "longDescription": "We build dynamic digital platforms for the telecommunications industry, focusing on enhancing customer portals, streamlining billing systems, and improving overall user engagement.",
-      "seoTitle": "Telecom Digital Marketing in Muscat, Oman",
-      "seoDescription": "Custom software development for the telecommunications industry in Oman. We create OSS/BSS, network management, and customer portal solutions.",
-      "hero": {
-        "title": "Connecting the Future: The Digital Face of Telecom",
-        "subtitle": "For telecommunication companies, a website is the primary channel for customer acquisition, service management, and support in a highly competitive market."
-      },
-      "keyBenefits": {
-        "b1": {
-          "title": "Showcase Network Coverage",
-          "description": "Display interactive maps of your network infrastructure, coverage areas, and service availability."
-        },
-        "b2": {
-          "title": "Acquire & Retain Customers",
-          "description": "Streamline plan selection, sign-ups, and account management through an intuitive online portal."
-        },
-        "b3": {
-          "title": "Enhance Customer Support",
-          "description": "Reduce call center volume with AI chatbots, extensive FAQs, and self-service troubleshooting guides."
-        },
-        "b4": {
-          "title": "Promote New Services",
-          "description": "Effectively market 5G, fiber internet, and other value-added services to existing and new customers."
-        },
-        "b5": {
-          "title": "Automate Sales & Billing",
-          "description": "Implement automated systems for service provisioning, billing inquiries, and online payments."
-        },
-        "b6": {
-          "title": "Gain Market Insights",
-          "description": "Analyze user data to understand service popularity, regional demand, and customer behavior."
-        }
-      },
-      "selfService": {
-        "title": "Empowering Customers with Self-Service",
-        "description": "Modern customers expect control and convenience. A secure, intuitive self-service portal where users can manage their plans, pay bills, and track usage is no longer a luxury—it's essential. This not only improves customer satisfaction but also significantly reduces the operational load on your support centers."
-      },
-      "coreFeatures": {
-        "title": "Core Components of a Telecom Website",
-        "subtitle": "An effective telecommunications website must be clear, functional, and built for customer empowerment.",
-        "f1": {
-          "title": "Plans & Services Catalog",
-          "description": "A clear, comparable listing of all mobile, internet, and enterprise plans with detailed features and pricing."
-        },
-        "f2": {
-          "title": "Interactive Coverage Map",
-          "description": "A searchable map that allows users to check service availability and network quality at their specific address."
-        },
-        "f3": {
-          "title": "Self-Service Customer Portal",
-          "description": "A secure login area for customers to view bills, pay online, change plans, and monitor data usage."
-        },
-        "f4": {
-          "title": "Online Store for Devices",
-          "description": "An e-commerce section for selling smartphones, routers, and other hardware with plan bundles."
-        },
-        "f5": {
-          "title": "24/7 Support Center",
-          "description": "A comprehensive support section with FAQs, setup guides, troubleshooting steps, and a live chat option."
-        },
-        "f6": {
-          "title": "Business & Enterprise Solutions",
-          "description": "A dedicated portal detailing B2B services like dedicated lines, cloud services, and IoT solutions."
-        }
-      },
-      "techSolutions": {
-        "title": "Showcasing Advanced Tech Infrastructure",
-        "subtitle": "Position your company as a technology leader by highlighting the advanced infrastructure and solutions that power your network.",
-        "s1": {
-          "title": "Cloud-Native BSS/OSS",
-          "description": "Showcase your modern, scalable backend infrastructure for billing and operations support systems."
-        },
-        "s2": {
-          "title": "AI-Powered Network Monitoring",
-          "description": "Provide dashboards that display network health and predictive maintenance alerts for enterprise clients."
-        },
-        "s3": {
-          "title": "Telecom-Specific SEO",
-          "description": "Optimize for keywords like '5G plans Oman' or 'best fiber internet Muscat' to capture high-intent customers."
-        },
-        "s4": {
-          "title": "API for Service Integration",
-          "description": "Offer APIs for partners to integrate your telecom services into their own applications and products."
-        }
-      },
-      "seoKeywords": "telecom digital marketing Muscat"
-    },
     "real-estate-digital-marketing-muscat": {
       "title": "Real Estate in Muscat, Oman",
       "shortDescription": "Elevating property showcases with immersive digital experiences.",
-      "longDescription": "We transform real estate marketing with high-performance property portals, virtual tours, and CRM integrations that accelerate sales and streamline property management.",
+      "longDescription": "We transform real estate marketing with high-performance property portals and virtual tours. Whether you're selling ITC properties like Al Mouj or local rentals, our solutions accelerate sales and streamline property management.",
       "seoTitle": "Real Estate Digital Marketing in Muscat, Oman",
       "seoDescription": "Elevate your real estate business in Oman with our digital solutions, including property portals, CRM systems, and virtual tour integrations.",
       "hero": {
@@ -1112,10 +1022,10 @@
       "seoKeywords": "real estate digital marketing Muscat"
     },
     "it-digital-marketing-muscat": {
-      "title": "Information Technology in Muscat, Oman",
-      "shortDescription": "Driving B2B growth for technology and IT companies.",
-      "longDescription": "We provide specialized digital marketing and web development services for IT firms, helping them showcase their technical expertise and generate highly qualified B2B leads.",
-      "seoTitle": "IT Digital Marketing in Muscat, Oman",
+      "title": "IT & Telecommunications",
+      "shortDescription": "Marketing strategies for tech companies, IT service providers, and telecom infrastructure subcontractors in Oman.",
+      "longDescription": "We help IT and telecommunications businesses in Oman communicate their complex solutions clearly. Whether you are an IT service provider, a software company, or a telecom infrastructure subcontractor, we build digital strategies that generate B2B leads and build industry authority.",
+      "seoTitle": "IT & Telecommunications Digital Marketing in Muscat | Gazelle SPC",
       "seoDescription": "Partner with Gazelle for expert web development, mobile apps, and scalable software solutions for IT service companies in Oman.",
       "hero": {
         "title": "Your Digital Presence: The Ultimate Sales Tool",
@@ -1239,7 +1149,7 @@
       },
       "empoweringPatients": {
         "title": "Empowering Patients Through Technology",
-        "description": "Modern healthcare is about empowering patients. A secure patient portal where they can view lab results, request prescription refills, and communicate with their doctor gives them active control over their health journey. Integrating features like online appointment booking reduces phone call volume and provides convenience that today's patients expect."
+        "description": "Modern healthcare is about empowering patients. A secure patient portal where they can view lab results, request prescription refills, and communicate with their doctor gives them active control over their health journey. Integrating features like online appointment booking reduces phone call volume while strictly adhering to Oman's Personal Data Protection Law (PDPL)."
       },
       "coreFeatures": {
         "title": "Core Components of a Healthcare Website",
@@ -1254,7 +1164,7 @@
         },
         "f3": {
           "title": "Online Appointment Booking",
-          "description": "A secure, HIPAA-compliant system for patients to book and manage their appointments online."
+          "description": "A secure, PDPL-compliant system for patients to book and manage their appointments online."
         },
         "f4": {
           "title": "Secure Patient Portal",
@@ -1285,8 +1195,8 @@
           "description": "Allow patients to fill out registration and history forms online before their visit."
         },
         "s4": {
-          "title": "HIPAA-Compliant Hosting",
-          "description": "Ensure your website and data are hosted in a secure, HIPAA-compliant environment."
+          "title": "PDPL-Compliant Hosting",
+          "description": "Ensure your website and data are hosted in a secure, PDPL-compliant environment that meets Ministry of Health standards."
         }
       },
       "seoKeywords": "healthcare digital marketing Muscat"
@@ -1470,6 +1380,76 @@
         }
       },
       "seoKeywords": "education digital marketing Muscat"
+    },
+    "retail-and-fb-digital-marketing-muscat": {
+      "seoTitle": "Retail & F&B Digital Marketing in Muscat | Gazelle SPC",
+      "seoDescription": "Digital marketing and web design for retail stores, boutiques, restaurants, and cafés in Muscat, Oman.",
+      "title": "Retail & Food/Beverage",
+      "shortDescription": "Drive foot traffic and online orders for your Omani retail store or restaurant.",
+      "longDescription": "We transform how retail boutiques, restaurants, and cafés in Oman connect with their customers. From Instagram-driven sales to local SEO that drives foot traffic, and seamless e-commerce with Thawani integration, we build digital engines that grow your daily revenue.",
+      "hero": {
+        "title": "Turn Local Searches into Loyal Customers",
+        "subtitle": "A strong digital presence means your shop or restaurant is the first choice when customers search for nearby options."
+      },
+      "keyBenefits": {
+        "b1": {
+          "title": "Drive Foot Traffic",
+          "description": "Dominate Google Maps and local search to bring more customers to your physical location."
+        },
+        "b2": {
+          "title": "Grow Online Orders",
+          "description": "Seamless e-commerce and digital menus that convert browsers into buyers."
+        },
+        "b3": {
+          "title": "Build Customer Loyalty",
+          "description": "Engaging social media campaigns that keep your brand top-of-mind."
+        },
+        "b4": {
+          "title": "Increase Direct Sales",
+          "description": "Integrate WhatsApp ordering to capture direct inquiries instantly."
+        },
+        "b5": {
+          "title": "Showcase Your Vibe",
+          "description": "High-quality visual storytelling that communicates your unique atmosphere."
+        },
+        "b6": {
+          "title": "Streamline Operations",
+          "description": "POS integrations and automated booking systems for efficient management."
+        }
+      },
+      "drivingSales": {
+        "title": "Driving Daily Sales",
+        "description": "In the fast-paced retail and F&B sectors, visibility is everything. We integrate WhatsApp Business ordering, optimize for local Google Maps searches, and run high-converting social media campaigns that turn scrollers into loyal customers."
+      },
+      "coreFeatures": {
+        "title": "Core Features for Retail & F&B",
+        "subtitle": "Essential digital tools to grow your local business.",
+        "f1": {
+          "title": "Local SEO & Maps",
+          "description": "Ensure your shop or restaurant appears first when locals search for nearby options."
+        },
+        "f2": {
+          "title": "E-Commerce & Menus",
+          "description": "Seamless digital menus and online stores integrated with Thawani payment gateway."
+        },
+        "f3": {
+          "title": "Social Media Campaigns",
+          "description": "Engaging visual campaigns and influencer partnerships that drive brand awareness."
+        },
+        "f4": {
+          "title": "WhatsApp Integration",
+          "description": "Direct chat and ordering systems integrated seamlessly into your digital presence."
+        },
+        "f5": {
+          "title": "Loyalty Programs",
+          "description": "Digital rewards systems to keep your best customers coming back."
+        },
+        "f6": {
+          "title": "Review Management",
+          "description": "Automated tools to collect and highlight positive customer reviews on Google."
+        }
+      },
+      "seoKeywords": "retail digital marketing Muscat, restaurant web design Oman"
     }
   },
   "Step": {
@@ -1478,22 +1458,22 @@
   "Faq": {
     "title": "Frequently Asked Questions",
     "subtitle": "Have questions? We've got answers. Here are some of the most common inquiries we receive.",
-    "q1": "What types of businesses do you work with?",
-    "a1": "We work with a diverse range of businesses, from startups and small local shops to large established corporations. Our strategies are tailored to fit the unique needs and goals of each client, regardless of their industry or size.",
-    "q2": "How long does a typical website design project take?",
-    "a2": "A typical website design project takes between 1 to 8 weeks from start to finish. This timeline can vary depending on the complexity of the site, the number of pages, and the extent of custom features required. We'll provide a detailed project timeline after our initial discovery call.",
-    "q3": "What is SEO and why is it important?",
-    "a3": "SEO stands for Search Engine Optimization. It's the practice of increasing the quantity and quality of traffic to your website through organic search engine results. It's crucial because it makes your business more visible, which leads to more traffic and more opportunities to convert prospects into customers.",
-    "q4": "Do you offer ongoing support after a project is complete?",
-    "a4": "Yes, we offer a range of ongoing support and maintenance packages to ensure your website remains secure, up-to-date, and performing optimally. We can also provide ongoing digital marketing and SEO services to continue driving growth.",
-    "q5": "How do you measure the success of a digital marketing campaign?",
-    "a5": "We measure success using a variety of key performance indicators (KPIs) tailored to your campaign goals. These can include website traffic, conversion rates, cost per acquisition (CPA), return on ad spend (ROAS), and search engine rankings. We provide regular, detailed reports to keep you informed of our progress."
+    "q1": "Will my website be fully bilingual in Arabic and English?",
+    "a1": "Yes, absolutely. We know that Omani customers search and buy in both languages. We build seamless bilingual platforms to ensure you capture your entire market.",
+    "q2": "Do you integrate local payment gateways like Thawani?",
+    "a2": "Yes, we integrate local payment solutions like Thawani to make e-commerce transactions smooth and familiar for your customers in Oman.",
+    "q3": "Can you integrate WhatsApp Business into my site?",
+    "a3": "Definitely. Since WhatsApp is the preferred communication channel in Oman, we integrate direct chat and order buttons so your customers can reach you instantly.",
+    "q4": "Do you understand local regulations like CR and municipality requirements?",
+    "a4": "Yes, our team is highly experienced with the Omani market. We ensure your website displays necessary credentials like your CR number and complies with local digital commerce regulations.",
+    "q5": "How fast can you launch my new website?",
+    "a5": "Most projects launch within 4 to 8 weeks. We understand that time is money, and we work efficiently without compromising on the high-quality digital experience your Omani audience expects."
   },
   "ContactPage": {
     "metaTitle": "Contact Us | Digital Marketing & Web Design in Muscat",
     "metaDescription": "Get in touch with Gazelle SPC in Muscat, Oman. We also have partners in Dubai, UAE. Call us today for a free consultation on web design, SEO, or digital marketing services.",
-    "title": "Let's Connect",
-    "subtitle": "Our team is ready to assist you from our main offices in Muscat and Nagercoil. We also collaborate with trusted partners in Dubai, UAE, extending our reach across the GCC. Whether you have a question or are ready to kickstart your project, we'd love to hear from you.",
+    "title": "Let's Grow Your Business in Oman",
+    "subtitle": "Ready to get more leads, integrate WhatsApp, and dominate local search results? Our team in Muscat is ready to help you build a digital strategy that works in the GCC.",
     "locationsTitle": "Our Locations & Partners",
     "omanOffice": "Oman Office (HQ)",
     "address": "Address",
@@ -1736,8 +1716,8 @@
         "description": "Speed up your website with our WordPress optimization services in Oman. We fix slow sites, improve performance, and boost your Google PageSpeed score.",
         "keywords": "WordPress optimization Muscat, "
       },
-      "shortDescription": "Lightning-Fast Performance. Optimize your WordPress site.",
-      "longDescription": "We optimize your WordPress website for peak performance. From code minification to server caching, we ensure your site loads instantly, improving both user experience and SEO rankings.",
+      "shortDescription": "Lightning-Fast Performance for Omani Audiences.",
+      "longDescription": "We optimize your WordPress website for peak performance across Oman's mobile networks, ensuring your site loads instantly and retains local visitors.",
       "coreServices": {
         "s1": {
           "title": "Performance & Speed",
@@ -1831,8 +1811,8 @@
         "description": "Professional branding and logo design services in Muscat, Oman. We craft unique brand identities that connect with your audience and drive business growth.",
         "keywords": "branding agency Muscat, "
       },
-      "shortDescription": "Recognize, Resonate, Grow. Strategic branding solutions.",
-      "longDescription": "We build powerful brand identities that captivate audiences and inspire loyalty. From strategic positioning to visual identity, we craft brands that stand out in the competitive Omani market.",
+      "shortDescription": "Build trust with a brand identity tailored for the GCC.",
+      "longDescription": "From your logo to your corporate guidelines, we craft brand identities that resonate with local Omani culture while maintaining modern, international appeal.",
       "strategy": {
         "title": "Brand Strategy & Consultation",
         "description": "This is the critical first step. We research your brand's mission, vision, values, target audience, and market positioning to define the 'why' behind all design decisions.",
@@ -1875,8 +1855,8 @@
         "title": "Why Our Branding Works",
         "subtitle": "We combine creativity with strategy to build brands that don't just look good—they perform.",
         "w1": {
-          "title": "Unique & Tailored Design",
-          "description": "We don’t use templates. Every brand identity is custom-crafted to be unique and perfectly aligned with your business goals."
+          "title": "Cultural Resonance",
+          "description": "We don't use generic templates. We design brands that align with Omani heritage and contemporary GCC aesthetics to build immediate local trust."
         },
         "w2": {
           "title": "Consistency Across Platforms",
@@ -2134,8 +2114,8 @@
         "description": "Top digital marketing agency in Muscat, Oman offering expert SEO, PPC, social media, and content marketing services to grow your business online.",
         "keywords": "digital marketing agency Muscat, "
       },
-      "shortDescription": "Creative. Data-Driven. Digital. Performance marketing that delivers.",
-      "longDescription": "Leveraging data-driven insights and creative excellence, we build digital marketing campaigns that work. We focus on measurable results, lead generation, and maximizing your ROI.",
+      "shortDescription": "Drive targeted leads and sales in the Muscat market.",
+      "longDescription": "Our digital marketing strategies are built for the Omani reality. We optimize for local search, manage peak seasonal campaigns, and integrate WhatsApp to maximize your ROI.",
       "coreServices": {
         "s1": {
           "title": "Search Engine Optimization (SEO)",
@@ -2166,8 +2146,8 @@
         "title": "Why Partner With Us?",
         "subtitle": "We're more than just a marketing agency. We are your growth partners, committed to delivering measurable results.",
         "w1": {
-          "title": "Data-Driven Approach",
-          "description": "We base every decision on data, ensuring your marketing budget is invested for maximum return."
+          "title": "Local Campaigns & Timings",
+          "description": "We align our strategies with local purchasing behaviors, optimizing your ad spend around Friday-Saturday weekends and major events like Ramadan and National Day."
         },
         "w2": {
           "title": "Certified Team",
@@ -2370,8 +2350,8 @@
         "description": "Expert social media management and marketing services in Muscat, Oman. We help you engage your audience on Instagram, Facebook, and LinkedIn to build your brand.",
         "keywords": "social media management Muscat, "
       },
-      "shortDescription": "Engage, Influence, and Grow. Dynamic social media strategies.",
-      "longDescription": "We transform your social media presence into a powerful community. Through targeted campaigns and engaging content, we build brand loyalty and amplify your voice across all platforms.",
+      "shortDescription": "Engage your Omani audience on Instagram and WhatsApp.",
+      "longDescription": "We manage your social presence where it matters most. From Instagram discovery for retail to WhatsApp Business integration for customer service, we turn likes into leads.",
       "coreServices": {
         "s1": {
           "title": "Profile Setup & Optimization",
@@ -2402,8 +2382,8 @@
         "title": "Why Choose Us for Social Media?",
         "subtitle": "We are your strategic partners, dedicated to transforming your social media channels into powerful assets for business growth.",
         "w1": {
-          "title": "Data-Driven Strategy",
-          "description": "We focus on metrics that matter, using analytics to refine our approach and maximize your ROI."
+          "title": "Platform Focus",
+          "description": "We focus on the platforms Omani consumers actually use, creating authentic bilingual content that drives engagement and direct WhatsApp inquiries."
         },
         "w2": {
           "title": "Local & GCC Expertise",
@@ -2471,8 +2451,8 @@
         "description": "Affordable e-commerce development in Muscat, Oman. We build secure and scalable online stores on Shopify and WooCommerce with local payment gateway integration.",
         "keywords": "ecommerce development Muscat, "
       },
-      "shortDescription": "Seamless Shopping Experiences. Scalable e-commerce solutions.",
-      "longDescription": "We develop robust e-commerce platforms designed for conversion. Our solutions provide seamless shopping experiences, secure transactions, and scalable architecture to grow your online sales.",
+      "shortDescription": "Launch a high-converting online store in Oman.",
+      "longDescription": "We build robust e-commerce platforms with Thawani payment integration, OmanNet compliance, and seamless WhatsApp order processing tailored for local retail.",
       "coreServices": {
         "s1": {
           "title": "Custom Development",
@@ -2503,7 +2483,7 @@
         "title": "Key Features of Our E-commerce Solutions",
         "subtitle": "Every online store we build is packed with essential features to ensure a seamless shopping experience and robust performance.",
         "f1": "Mobile-Friendly Design",
-        "f2": "Secure Transactions",
+        "f2": "Secure Local Transactions (Thawani, OmanNet)",
         "f3": "Fast Loading Speed",
         "f4": "User-Friendly Admin Panel",
         "f5": "SEO-Ready Structure",
@@ -2562,8 +2542,8 @@
         "description": "Professional WordPress development services in Muscat. We build custom themes, plugins, and high-performance websites for businesses in Oman.",
         "keywords": "WordPress development Muscat, "
       },
-      "shortDescription": "Custom WordPress Solutions. Flexible, secure, and scalable.",
-      "longDescription": "We harness the power of WordPress to create custom, scalable, and secure websites. Our development focuses on speed, user experience, and easy content management.",
+      "shortDescription": "Custom WordPress sites built for the Oman market.",
+      "longDescription": "We create highly scalable and secure WordPress websites tailored for Omani businesses, ensuring complete bilingual support and fast loading times.",
       "coreServices": {
         "s1": {
           "title": "Custom Theme Development",
@@ -2653,8 +2633,8 @@
         "description": "Achieve top Google PageSpeed ​​scores with our optimization services in Oman. We boost your Core Web Vitals for better SEO rankings and user experience.",
         "keywords": "website speed optimization Muscat, "
       },
-      "shortDescription": "Rankings, Leads, Revenue. Speed optimization for digital growth.",
-      "longDescription": "Slow websites lose customers. We implement cutting-edge performance optimizations to ensure your digital platform operates at lightning speed, drastically reducing bounce rates and boosting conversions.",
+      "shortDescription": "Accelerate your website for better local SEO.",
+      "longDescription": "Don't lose customers to slow load times. We optimize your website's speed to improve user experience and boost your Google rankings in Muscat.",
       "coreServices": {
         "s1": {
           "title": "Speed Audit & Benchmarking",
@@ -2762,8 +2742,8 @@
         "description": "Custom AI solutions for businesses in Muscat. We offer AI strategy, machine learning, and generative AI development to automate and innovate your operations.",
         "keywords": "AI solutions Muscat, "
       },
-      "shortDescription": "Intelligent Automation. AI solutions that drive innovation.",
-      "longDescription": "Embrace the future with our AI-driven solutions. We implement intelligent automation and machine learning algorithms to streamline your operations, enhance decision-making, and unlock new growth opportunities.",
+      "shortDescription": "Secure, compliant AI solutions for GCC enterprises.",
+      "longDescription": "Automate your operations with intelligent AI tools built for the Gulf. We ensure all data processing complies with local data sovereignty requirements and ethical frameworks.",
       "coreServices": {
         "s1": {
           "title": "AI Strategy & Consulting",
@@ -2865,8 +2845,8 @@
         "description": "Protect your business with top cybersecurity services in Muscat, Oman. We offer security audits, network protection, and incident response to safeguard your data.",
         "keywords": "cybersecurity Muscat, "
       },
-      "shortDescription": "100% Data Confidentiality. Robust cybersecurity for your business.",
-      "longDescription": "We protect your digital assets with enterprise-grade cybersecurity solutions. Our proactive defense strategies ensure 100% data confidentiality, shielding your business from evolving digital threats.",
+      "shortDescription": "Protect your business data and ensure PDPL compliance.",
+      "longDescription": "We safeguard your digital assets against evolving threats while ensuring full compliance with Oman's Personal Data Protection Law (PDPL) enforced by the MTCIT.",
       "coreServices": {
         "s1": {
           "title": "Security Audits & Risk Assessments",
@@ -2956,8 +2936,8 @@
         "description": "Leading mobile app development company in Muscat, Oman. We build native and cross-platform apps for iOS and Android to elevate your business.",
         "keywords": "mobile app development Muscat, "
       },
-      "shortDescription": "Smart, Scalable, Seamless Apps. Engaging mobile experiences.",
-      "longDescription": "We engineer intuitive mobile applications that deliver flawless user experiences. Our smart, scalable apps are designed to engage your audience and provide seamless functionality on both iOS and Android.",
+      "shortDescription": "Native and cross-platform apps for GCC users.",
+      "longDescription": "We design and develop mobile applications that resonate with users in Oman and the GCC, focusing on intuitive bilingual interfaces and secure local integrations.",
       "coreServices": {
         "s1": {
           "title": "iOS App Development",
@@ -3051,9 +3031,9 @@
         "description": "As a leading ERP solutions provider in Oman, we specialize in ERPNext implementation, customization, and support to streamline your business operations.",
         "keywords": "ERP solutions Muscat, "
       },
-      "shortDescription": "Streamlined Operations. Scalable ERP systems for enterprise growth.",
-      "longDescription": "We implement robust ERP solutions that unify your business processes. Our scalable systems provide real-time insights, optimize resource management, and drive operational efficiency across your entire enterprise.",
-      "platformDescription": "ERPNext is trusted by thousands of businesses worldwide because it’s powerful, affordable, and designed to grow with you, whether you’re a startup, SME, or a large enterprise.",
+      "shortDescription": "Streamline your operations with localized ERPNext.",
+      "longDescription": "Manage your entire business from one platform. We deploy localized ERPNext solutions with built-in HR, accounting, and helpdesk modules tailored for Omani businesses.",
+      "platformDescription": "Unlike generic global software resellers, our ERPNext deployments are proven in the GCC. We have successfully launched live, comprehensive ERP systems for Muscat-based clients, including localized telephony and helpdesk integrations hosted securely in the region.",
       "coreServices": {
         "title": "Our Core ERPNext Services",
         "s1": {

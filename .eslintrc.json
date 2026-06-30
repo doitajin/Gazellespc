@@ -1,3 +1,21 @@
 {
-    "extends": "next/core-web-vitals"
+  "extends": ["next/core-web-vitals", "plugin:i18n-json/recommended"],
+  "plugins": ["i18n-json"],
+  "rules": {
+    "i18n-json/identical-keys": [
+      2,
+      {
+        "filePath": {
+          "en": "./src/messages/en.json",
+          "ar": "./src/messages/ar.json"
+        }
+      }
+    ],
+    "i18n-json/valid-message-syntax": [
+      2,
+      {
+        "syntax": "icu"
+      }
+    ]
+  }
 }

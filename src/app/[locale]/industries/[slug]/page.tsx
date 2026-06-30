@@ -14,7 +14,6 @@ import HealthcareSectorIndustryDetail from "./healthcare-sector-industry-detail"
 import Breadcrumbs from "@/components/breadcrumbs";
 import { Spotlight } from "@/components/ui/spotlight";
 import AgricultureFisheriesIndustryDetail from "./agriculture-fisheries-industry-detail";
-import TelecommunicationsIndustryDetail from "./telecommunications-industry-detail";
 import RealEstateIndustryDetail from "./real-estate-industry-detail";
 import CleaningIndustryDetail from "./cleaning-industry-detail";
 import InformationTechnologyIndustryDetail from "./information-technology-industry-detail";
@@ -179,8 +178,6 @@ export default async function IndustryPage({ params }: Props) {
         return <HealthcareSectorIndustryDetail />;
       case 'agriculture':
         return <AgricultureFisheriesIndustryDetail />;
-      case 'telecom':
-        return <TelecommunicationsIndustryDetail />;
       case 'realEstate':
         return <RealEstateIndustryDetail />;
       case 'cleaning':

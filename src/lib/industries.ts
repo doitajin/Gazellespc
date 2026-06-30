@@ -1,6 +1,5 @@
-
 import type { LucideIcon } from "lucide-react";
-import { Fuel, Truck, Plane, Gem, HardHat, Factory, Landmark, HeartPulse, Tractor, Building2, Signal, Cpu, Sparkles, GraduationCap } from "lucide-react";
+import { Fuel, Truck, Plane, Gem, HardHat, Factory, Landmark, HeartPulse, Tractor, Building2, Signal, Cpu, Sparkles, GraduationCap, Store } from "lucide-react";
 
 export interface Industry {
   slug: string;
@@ -59,10 +58,10 @@ export const industries: Industry[] = [
         icon: Landmark,
     },
     {
-        slug: "telecommunications-digital-marketing-muscat",
-        arabicSlug: "تسويق-رقمي-اتصالات-مسقط",
-        componentKey: "telecom",
-        icon: Signal,
+        slug: "retail-and-fb-digital-marketing-muscat",
+        arabicSlug: "تسويق-رقمي-تجزئة-مطاعم-مسقط",
+        componentKey: "retailAndFb",
+        icon: Store,
     },
     {
         slug: "real-estate-digital-marketing-muscat",
