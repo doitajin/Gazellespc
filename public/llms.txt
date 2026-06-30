@@ -48,11 +48,4 @@ We tailor our digital solutions to various sectors, including:
 
 ## Repository Docs
 
-- [README](/README.md.txt): Technical project overview and setup instructions.
-- [SEO Reference](/Gazelle_SPC_SEO_Pages_Reference.md.txt): Reference for AI-powered SEO and metadata.
-- [Services Analysis](/services-section-omani-market-analysis.md.txt): Omani market analysis for our services.
-- [Industries Analysis](/industries-section-omani-market-analysis.md.txt): Omani market analysis for the industries we serve.
-
-## Optional
-
-- [Localization Analysis](/gazelle-en-json-localization-analysis.md.txt): Technical analysis of English localization keys.
+- [README](https://www.gazellespc.com/README.md): Technical project overview and setup instructions.
