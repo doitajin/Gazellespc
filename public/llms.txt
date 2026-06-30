@@ -10,26 +10,49 @@ Important notes:
 ## Our Services
 
 We offer a wide array of specialized digital and IT services:
-- **Branding & Design**: Branding Agency services, Website Design
-- **Development**: Ecommerce Development, WordPress Development, Mobile App Development
-- **Marketing & Optimization**: Digital Marketing Agency services, Social Media Management, WordPress Optimization, Website Speed Optimization
-- **Technology Solutions**: AI Solutions, Cybersecurity, ERP Solutions
+- [Branding Agency Services](https://www.gazellespc.com/en/services/branding-agency-muscat): Comprehensive brand identity design, strategy, and guidelines.
+- [Website Design](https://www.gazellespc.com/en/services/web-design-company-muscat): Modern, responsive, and user-centric website design and development.
+- [Digital Marketing](https://www.gazellespc.com/en/services/digital-marketing-agency-muscat): Data-driven marketing campaigns to increase reach and conversions.
+- [Social Media Management](https://www.gazellespc.com/en/services/social-media-management-muscat): Strategic planning and management of social media platforms.
+- [Ecommerce Development](https://www.gazellespc.com/en/services/ecommerce-development-muscat): Building robust, scalable online stores for retail businesses.
+- [WordPress Development](https://www.gazellespc.com/en/services/wordpress-development-muscat): Custom theme and plugin development on the WordPress ecosystem.
+- [WordPress Optimization](https://www.gazellespc.com/en/services/wordpress-optimization-muscat): Ensuring optimal performance, security, and scalability for WordPress sites.
+- [Website Speed Optimization](https://www.gazellespc.com/en/services/website-speed-optimization-muscat): Improving load times and Core Web Vitals for better UX and SEO.
+- [AI Solutions](https://www.gazellespc.com/en/services/ai-solutions-muscat): Implementation of artificial intelligence technologies to automate and enhance business operations.
+- [Cybersecurity](https://www.gazellespc.com/en/services/cybersecurity-muscat): Comprehensive security audits, protection, and monitoring to safeguard digital assets.
+- [Mobile App Development](https://www.gazellespc.com/en/services/mobile-app-development-muscat): Creating native and cross-platform mobile applications for iOS and Android.
+- [ERP Solutions](https://www.gazellespc.com/en/services/erp-solutions-muscat): Integration and deployment of Enterprise Resource Planning systems to streamline business processes.
 
 ## Industries We Serve
 
 We tailor our digital solutions to various sectors, including:
-- Oil and Gas
-- Manufacturing
-- Logistics & Transportation
-- Agriculture
-- Tourism
-- Energy & Mining
-- Construction
-- Financial Services
-- Retail and F&B
-- Real Estate
-- Information Technology (IT)
-- Healthcare
-- Cleaning Services
-- Education
+- [Oil and Gas Digital Solutions](https://www.gazellespc.com/en/industries/oil-and-gas-digital-solutions-muscat): Digital transformation and specialized IT solutions for energy sector operations.
+- [Manufacturing Digital Marketing](https://www.gazellespc.com/en/industries/manufacturing-digital-marketing-muscat): Streamlining supply chains and marketing industrial capabilities.
+- [Logistics & Transportation Digital Marketing](https://www.gazellespc.com/en/industries/logistics-digital-marketing-muscat): Enhancing operational efficiency and digital visibility for logistics firms.
+- [Agriculture Digital Marketing](https://www.gazellespc.com/en/industries/agriculture-digital-marketing-muscat): Implementing smart digital marketing for agri-businesses.
+- [Tourism Digital Marketing](https://www.gazellespc.com/en/industries/tourism-digital-marketing-muscat): Showcasing destinations and streamlining bookings for the travel sector.
+- [Energy Digital Marketing](https://www.gazellespc.com/en/industries/energy-digital-marketing-muscat): Robust digital infrastructure for resource extraction companies.
+- [Construction Digital Marketing](https://www.gazellespc.com/en/industries/construction-digital-marketing-muscat): Creating strong digital footprints for contractors and developers.
+- [Financial Services Digital Marketing](https://www.gazellespc.com/en/industries/financial-services-digital-marketing-muscat): Secure and compliant digital solutions for banking and finance.
+- [Retail and F&B Digital Marketing](https://www.gazellespc.com/en/industries/retail-and-fb-digital-marketing-muscat): Ecommerce and marketing strategies to drive consumer sales.
+- [Real Estate Digital Marketing](https://www.gazellespc.com/en/industries/real-estate-digital-marketing-muscat): Property showcasing and lead generation platforms for realtors.
+- [IT Digital Marketing](https://www.gazellespc.com/en/industries/it-digital-marketing-muscat): Specialized B2B marketing for tech companies.
+- [Healthcare Digital Marketing](https://www.gazellespc.com/en/industries/healthcare-digital-marketing-muscat): Patient-centric digital experiences and secure data solutions.
+- [Cleaning Services Digital Marketing](https://www.gazellespc.com/en/industries/cleaning-services-digital-marketing-muscat): Lead generation and operational tools for facility management.
+- [Education Digital Marketing](https://www.gazellespc.com/en/industries/education-digital-marketing-muscat): Digital platforms and marketing for schools, universities, and ed-tech.
 
+## Additional Resources
+
+- [Home](https://www.gazellespc.com/en): Omani-focused web design and digital marketing services to help local businesses grow.
+- [Case Studies Portfolio](https://www.gazellespc.com/en/portfolio): Showcase company web development case studies and portfolio to attract potential clients.
+
+## Repository Docs
+
+- [README](/README.md.txt): Technical project overview and setup instructions.
+- [SEO Reference](/Gazelle_SPC_SEO_Pages_Reference.md.txt): Reference for AI-powered SEO and metadata.
+- [Services Analysis](/services-section-omani-market-analysis.md.txt): Omani market analysis for our services.
+- [Industries Analysis](/industries-section-omani-market-analysis.md.txt): Omani market analysis for the industries we serve.
+
+## Optional
+
+- [Localization Analysis](/gazelle-en-json-localization-analysis.md.txt): Technical analysis of English localization keys.
