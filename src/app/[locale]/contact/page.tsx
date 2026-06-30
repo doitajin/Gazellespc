@@ -8,8 +8,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'ContactPage' });
 
-  const title = t('metaTitle');
-  const description = t('metaDescription');
+  const title = t('seo.title');
+  const description = t('seo.description');
 
   return {
     title,

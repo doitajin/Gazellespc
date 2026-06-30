@@ -7,12 +7,12 @@
   },
   "HomePage": {
     "Hero": {
-      "badge": "Your Partner in Digital Excellence",
-      "title": "Build stunning digital experiences",
-      "subtitle": "Gazelle SPC delivers innovative strategies and cutting-edge technology to propel your brand forward.",
-      "learnMore": "Learn More",
+      "badge": "Premier Digital Agency in Oman",
+      "title": "Sculpting digital experiences from concept to execution",
+      "subtitle": "We deliver innovative strategies and cutting-edge technology that transform visions into seamless digital realities.",
+      "learnMore": "Start a Project",
       "learnMoreLabel": "Learn more about Gazelle's digital services and company expertise",
-      "contactUs": "Contact Us",
+      "contactUs": "Let's Talk",
       "build": "Build powerful",
       "create": "Create stunning",
       "drive": "Drive effective",
@@ -21,12 +21,12 @@
     },
     "servicesTitle": "Our Comprehensive Services",
     "servicesSubtitle": "We provide a full suite of digital services designed to meet your unique business needs and drive success.",
-    "experienceTitle": "Building Digital Experiences That Convert",
-    "experienceSubtitle": "Looking to elevate your business online and capture millions of potential customers? You’re in the right place.",
-    "experienceParagraph1": "We’ve worked with many clients across Oman who came to us frustrated; their previous agency didn’t understand their brand, their PPC budgets were wasted on underperforming campaigns, or their content wasn’t guiding users anywhere meaningful.",
-    "experienceSubheading": "Where we do things differently",
-    "experienceParagraph2": "Our team is made up of experienced professionals who truly understand Oman’s digital landscape. Whether you’re looking for Website Design company in Oman, SEO that actually drives traffic, smarter PPC strategies, or social media that engages the right audience, we’re here to help you grow.",
-    "experienceParagraph3": "We take time to learn about your business goals, then build a digital strategy that works. From website development and reputation management to content and conversion, everything we offer is tailored to your needs. No guesswork, just results.",
+    "experienceTitle": "Transforming visions into seamless digital experiences",
+    "experienceSubtitle": "Innovative solutions that exceed client goals and drive revenue.",
+    "experienceParagraph1": "We bridge the gap between innovative strategy and flawless execution. Our team of experts is dedicated to shaping your impactful campaigns and robust platforms to elevate your brand.",
+    "experienceSubheading": "Our Approach to Digital Excellence",
+    "experienceParagraph2": "Leveraging deep industry expertise and data-driven insights, we build digital strategies that work. Whether it's scalable website development, targeted SEO, or dynamic digital marketing, we focus on measurable results.",
+    "experienceParagraph3": "We invest time in understanding your specific goals, then customize our solutions to address your unique needs. No guesswork, just performance.",
     "qualityTitle": "Quality & Experience in Every Detail",
     "nizwaTitle": "Website design Company in Muscat, Oman",
     "expertiseSubtitle": "Extensive Industry Expertise",
@@ -38,9 +38,9 @@
     "viewAllProjects": "View All Projects",
     "industriesTitle": "Industries We Serve",
     "industriesSubtitle": "We provide tailored digital solutions across multiple industries, helping businesses innovate, grow, and stay ahead in a competitive market. From construction to healthcare, our expertise ensures cutting-edge technology and seamless user experiences.",
-    "processBadge": "Working Process",
-    "processTitle": "Our Business Working Process",
-    "processSubtitle": "We provide transparent and efficient processes to deliver exceptional results for startups and established businesses.",
+    "processBadge": "Our Approach",
+    "processTitle": "How We Deliver Excellence",
+    "processSubtitle": "End-to-end solutions tailored to your unique needs, delivering consistent and scalable results.",
     "getStartedNow": "Get Started Now",
     "blogTitle": "From Our Blog",
     "blogSubtitle": "Stay updated with the latest insights, trends, and expert advice on digital strategy, design, and technology.",
@@ -113,17 +113,17 @@
   },
   "AboutPage": {
     "title": "About Gazelle SPC",
-    "subtitle": "We are passionate web developers who create stunning, high-performance websites for an outstanding user experience. We combine cutting-edge technology with creative design to build scalable and robust web solutions that deliver tangible results for every business.",
+    "subtitle": "Gazelle SPC is Oman's premier digital transformation agency. We combine strategic foresight with cutting-edge engineering to build scalable, high-performance web solutions that drive tangible business growth.",
     "missionTitle": "Our Mission",
-    "missionDescription": "To empower businesses of all sizes with innovative, tailor-made digital solutions that drive growth, enhance brand presence, and create lasting value.",
+    "missionDescription": "To empower ambitious brands with innovative digital solutions that drive measurable growth, enhance market presence, and create lasting value.",
     "visionTitle": "Our Vision",
-    "visionDescription": "To be the leading digital partner for ambitious brands, recognized for our creative excellence, strategic thinking, and unwavering commitment to client success.",
+    "visionDescription": "To be the foremost digital partner in the GCC, recognized for creative excellence, strategic execution, and an unwavering commitment to client success.",
     "journeyTitle": "Our Journey",
     "journeySubtitle": "A brief history of our growth and milestones.",
     "approachTitle": "Our Approach",
-    "approachDescription": "What distinguishes us is our personalized approach to every project. We invest time in understanding your specific goals and challenges, then customize our solutions to address your unique needs. From the initial consultation to the final launch, we are by your side, providing expert guidance and support throughout the process.",
+    "approachDescription": "Our personalized approach means we invest time in understanding your specific goals and challenges. We deliver end-to-end services tailored to your unique needs, providing expert guidance from concept to deployment.",
     "promiseTitle": "Our Promise",
-    "promiseDescription": "Choosing us means securing a promise of quality, reliability, and excellence in everything we undertake. We are dedicated to your success and will go above and beyond to ensure that your website not only stands out but also drives significant business growth.",
+    "promiseDescription": "We promise 100% data confidentiality, easy collaboration, and quality delivered. We are dedicated to ensuring your digital presence drives significant business growth.",
     "teamTitle": "Meet Our Team",
     "teamSubtitle": "The passionate minds behind our success.",
     "qualitiesTitle": "Our Team's Qualities",
@@ -158,6 +158,10 @@
       "2020": "The COVID-19 pandemic was a pivotal moment. As the world shifted online, we helped countless businesses adapt, launching e-commerce platforms and digital marketing strategies that were crucial for their survival and growth. This period solidified our mission to be a true digital partner.",
       "2022": "Recognizing our expanding international client base, we evolved into <strong>Gazelle SPC LLC</strong>. This step solidified our corporate structure and scaled our capabilities, allowing us to manage enterprise-level projects with a global perspective.",
       "2024": "To better serve our clients in the GCC, we officially launched <strong>Gazelle SPC</strong> in Oman. This strategic expansion established a dedicated regional headquarters, combining local market understanding with the robust technical expertise of our India-based development center."
+    },
+    "seo": {
+      "title": "About Gazelle SPC - Leading Digital Agency in Muscat",
+      "description": "Learn about Gazelle SPC, our team, mission, and how we deliver cutting-edge digital transformation services in Oman."
     }
   },
   "Team": {
@@ -183,11 +187,11 @@
     "integrityDesc": "We operate with the highest level of integrity, ensuring that our actions are always in the best interest of our clients and our community."
   },
   "Industries": {
-    "oil-and-gas": {
-      "title": "Oil and Gas",
-      "shortDescription": "Digital solutions for the energy sector.",
-      "longDescription": "We provide cutting-edge digital solutions for the Oil and Gas industry, including process automation, data analytics, and IoT integration to improve efficiency, safety, and operational visibility.",
-      "seoTitle": "Digital Solutions for Oil & Gas Sector in Oman | Gazelle",
+    "oil-and-gas-digital-solutions-muscat": {
+      "title": "Oil and Gas in Muscat, Oman",
+      "shortDescription": "Driving digital transformation and operational efficiency in the energy sector.",
+      "longDescription": "We deliver cutting-edge digital solutions for the Oil and Gas industry. From process automation to advanced data analytics, we enhance operational visibility and drive sustainable efficiency.",
+      "seoTitle": "Digital Solutions for Oil & Gas in Muscat, Oman",
       "seoDescription": "Specialized digital transformation and software solutions for the oil and gas industry in Oman and the GCC. Enhance efficiency and safety with our expert services.",
       "keyBenefits": {
         "title": "Key Benefits of a Website for Oil and Gas Companies",
@@ -294,13 +298,14 @@
           "title": "Leveraging Future Tech",
           "description": "Incorporate interactive maps, data visualization, and immersive VR/AR experiences to stay ahead."
         }
-      }
+      },
+      "seoKeywords": "oil gas digital solutions Muscat"
     },
-    "manufacturing": {
-      "title": "Manufacturing",
-      "shortDescription": "Smart manufacturing and Industry 4.0.",
-      "longDescription": "We help manufacturers embrace Industry 4.0 with solutions for smart factories, predictive maintenance, and quality control automation, driving efficiency and reducing downtime.",
-      "seoTitle": "Industry 4.0 & Smart Manufacturing Solutions Oman | Gazelle",
+    "manufacturing-digital-marketing-muscat": {
+      "title": "Manufacturing in Muscat, Oman",
+      "shortDescription": "Empowering smart factories with Industry 4.0 digital solutions.",
+      "longDescription": "We help manufacturers embrace Industry 4.0. Our solutions streamline supply chains, integrate predictive maintenance, and automate quality control to significantly reduce downtime.",
+      "seoTitle": "Digital Marketing for Manufacturing in Muscat",
       "seoDescription": "Drive efficiency in your manufacturing business in Oman with our Industry 4.0 solutions, including ERP, process automation, and predictive maintenance software.",
       "hero": {
         "title": "The Digital Factory Floor: Connecting with Global Partners",
@@ -383,13 +388,14 @@
           "title": "CAD File Downloads",
           "description": "Provide downloadable CAD models of your products to make it easy for engineers to spec them in."
         }
-      }
+      },
+      "seoKeywords": "manufacturing digital marketing Muscat"
     },
-    "transportation-and-logistics": {
-      "title": "Logistics & Transport",
-      "shortDescription": "Optimizing supply chains and logistics.",
-      "longDescription": "Our technology solutions for the transportation and logistics sector focus on optimizing supply chains, fleet management, and real-time tracking to reduce costs and improve delivery times.",
-      "seoTitle": "Logistics & Transportation Software Solutions in Oman | Gazelle",
+    "logistics-digital-marketing-muscat": {
+      "title": "Logistics & Transport in Muscat, Oman",
+      "shortDescription": "Optimizing global supply chains with real-time digital visibility.",
+      "longDescription": "We build custom technology solutions for the transportation and logistics sector. Our platforms optimize fleet management and enable real-time tracking, reducing costs and improving delivery efficiency.",
+      "seoTitle": "Digital Marketing for Logistics in Muscat, Oman",
       "seoDescription": "Custom software for the logistics and transportation industry in Muscat, Oman. We build solutions for fleet management, supply chain optimization, and real-time tracking.",
       "hero": {
         "title": "The Digital Hub of Your Supply Chain",
@@ -472,13 +478,14 @@
           "title": "EDI & API Integration",
           "description": "Highlight your ability to connect with client systems for seamless data exchange and booking."
         }
-      }
+      },
+      "seoKeywords": "logistics digital marketing Muscat"
     },
-    "agriculture-and-fisheries": {
-      "title": "Agriculture & Fisheries",
-      "shortDescription": "Tech solutions for cultivation and harvesting.",
-      "longDescription": "We provide digital tools for the agriculture and fisheries sector to improve resource management, track yields, and optimize supply chains from farm to table.",
-      "seoTitle": "Agriculture Technology (AgriTech) in Oman | Gazelle",
+    "agriculture-digital-marketing-muscat": {
+      "title": "Agriculture & Fisheries in Muscat, Oman",
+      "shortDescription": "Cultivating sustainable growth with intelligent AgriTech solutions.",
+      "longDescription": "We provide digital tools for the agriculture and fisheries sectors that optimize resource management, track yields accurately, and ensure supply chain transparency from farm to table.",
+      "seoTitle": "Agriculture Digital Marketing in Muscat, Oman",
       "seoDescription": "Enhance your agricultural and fishing operations in Oman with our AgriTech solutions. We offer IoT, data analytics, and supply chain management tools.",
       "hero": {
         "title": "Cultivating a Digital Harvest",
@@ -561,13 +568,14 @@
           "title": "AI for Yield Prediction",
           "description": "Leverage historical data to build models that forecast crop yields or fish stock availability."
         }
-      }
+      },
+      "seoKeywords": "agriculture digital marketing Muscat"
     },
-    "tourism": {
-      "title": "Tourism",
-      "shortDescription": "Enhancing the travel and hospitality experience.",
-      "longDescription": "We develop digital platforms for the tourism industry, including booking engines, travel portals, and hospitality management systems that enhance the guest experience and streamline operations.",
-      "seoTitle": "Digital Marketing for Tourism in Oman | Hotel & Travel SEO",
+    "tourism-digital-marketing-muscat": {
+      "title": "Tourism in Muscat, Oman",
+      "shortDescription": "Enhancing global travel experiences through immersive digital platforms.",
+      "longDescription": "We develop comprehensive digital platforms for the tourism industry. From robust booking engines to immersive travel portals, we enhance guest experiences and streamline hospitality operations.",
+      "seoTitle": "Tourism Digital Marketing in Muscat, Oman",
       "seoDescription": "Specialized digital marketing and web design for the Omani tourism sector. Attract more tourists with targeted SEO, social media, and booking platform solutions.",
       "hero": {
         "title": "Your Digital Window to the World",
@@ -650,13 +658,14 @@
           "title": "Dynamic Packaging",
           "description": "Allow users to bundle flights, hotels, and activities to create their own custom travel package."
         }
-      }
+      },
+      "seoKeywords": "tourism digital marketing Muscat"
     },
-    "energy-and-mining": {
-      "title": "Energy & Mining",
-      "shortDescription": "Bringing digital transformation to mining.",
-      "longDescription": "We assist the mining and minerals industry with digital transformation by implementing solutions for resource management, safety monitoring, and operational efficiency to maximize productivity.",
-      "seoTitle": "Digital Transformation for Mining & Energy in Oman",
+    "energy-digital-marketing-muscat": {
+      "title": "Energy & Mining in Muscat, Oman",
+      "shortDescription": "Accelerating digital transformation for mining and mineral sectors.",
+      "longDescription": "We assist the mining and minerals industry with profound digital transformation. Our solutions focus on resource management, safety monitoring, and operational efficiency to maximize productivity.",
+      "seoTitle": "Energy & Mining Digital Marketing in Muscat",
       "seoDescription": "Expert digital solutions for the energy and mining industry in Oman. We provide asset management software, safety monitoring systems, and data analytics to boost productivity.",
       "hero": {
         "title": "A Digital Gateway to Global Resources",
@@ -739,13 +748,14 @@
           "title": "Document Repository",
           "description": "A secure and searchable library for technical reports, feasibility studies, and regulatory filings."
         }
-      }
+      },
+      "seoKeywords": "energy digital marketing Muscat"
     },
-    "construction": {
-      "title": "Construction",
-      "shortDescription": "Building the future with construction tech.",
-      "longDescription": "Our solutions for the construction industry include project management software, BIM integration, and on-site safety technologies to improve project delivery and collaboration.",
-      "seoTitle": "Websites for Construction Companies in Oman | Gazelle",
+    "construction-digital-marketing-muscat": {
+      "title": "Construction in Muscat, Oman",
+      "shortDescription": "Building the future with connected construction technology.",
+      "longDescription": "We empower construction firms with digital tools that enhance project management, streamline communication, and ensure precise resource allocation for large-scale developments.",
+      "seoTitle": "Construction Digital Marketing in Muscat, Oman",
       "seoDescription": "Professional web design and digital solutions for the construction industry in Muscat. Showcase your projects and attract new clients with a powerful online presence.",
       "hero": {
         "title": "Digital Foundations for the Construction Industry",
@@ -828,13 +838,14 @@
           "title": "Digital Tendering & Bidding",
           "description": "Implement a secure online system for managing tenders and receiving bids from subcontractors."
         }
-      }
+      },
+      "seoKeywords": "construction digital marketing Muscat"
     },
-    "banking-and-finance": {
-      "title": "Banking & Finance",
-      "shortDescription": "Secure and innovative fintech solutions.",
-      "longDescription": "For the financial services industry, we provide secure and compliant fintech solutions, including digital banking platforms, payment gateways, and blockchain applications.",
-      "seoTitle": "Fintech & Financial Services Web Development in Oman",
+    "financial-services-digital-marketing-muscat": {
+      "title": "Banking & Finance in Muscat, Oman",
+      "shortDescription": "Secure, scalable FinTech solutions for modern banking.",
+      "longDescription": "We deliver highly secure and scalable digital solutions for the financial sector. From banking portals to payment integrations, we ensure seamless and compliant financial experiences.",
+      "seoTitle": "Financial Services Digital Marketing in Muscat",
       "seoDescription": "Secure web and mobile app development for the financial services industry in Muscat. We build compliant and innovative solutions for banks, insurance, and fintech startups.",
       "hero": {
         "title": "The Digital Cornerstone of Modern Finance",
@@ -917,13 +928,14 @@
           "title": "Automated Reporting",
           "description": "Integrate with backend systems to provide clients with automated, real-time reports in their portal."
         }
-      }
+      },
+      "seoKeywords": "financial digital marketing Muscat"
     },
-    "telecommunications": {
-      "title": "Telecommunications",
-      "shortDescription": "Powering connectivity with robust software.",
-      "longDescription": "We build scalable software for the telecommunications sector, including customer management systems, network monitoring tools, and billing platforms to enhance service delivery.",
-      "seoTitle": "Software for Telecom Sector in Oman | Gazelle",
+    "telecommunications-digital-marketing-muscat": {
+      "title": "Telecommunications in Muscat, Oman",
+      "shortDescription": "Connecting the world through robust digital telecom platforms.",
+      "longDescription": "We build dynamic digital platforms for the telecommunications industry, focusing on enhancing customer portals, streamlining billing systems, and improving overall user engagement.",
+      "seoTitle": "Telecom Digital Marketing in Muscat, Oman",
       "seoDescription": "Custom software development for the telecommunications industry in Oman. We create OSS/BSS, network management, and customer portal solutions.",
       "hero": {
         "title": "Connecting the Future: The Digital Face of Telecom",
@@ -1006,13 +1018,14 @@
           "title": "API for Service Integration",
           "description": "Offer APIs for partners to integrate your telecom services into their own applications and products."
         }
-      }
+      },
+      "seoKeywords": "telecom digital marketing Muscat"
     },
-    "real-estate": {
-      "title": "Real Estate",
-      "shortDescription": "Digital tools for property management and sales.",
-      "longDescription": "Our digital solutions for the real estate sector include property management systems, virtual tour integrations, and lead generation platforms for agents and developers.",
-      "seoTitle": "Real Estate Technology & Marketing in Oman | Gazelle",
+    "real-estate-digital-marketing-muscat": {
+      "title": "Real Estate in Muscat, Oman",
+      "shortDescription": "Elevating property showcases with immersive digital experiences.",
+      "longDescription": "We transform real estate marketing with high-performance property portals, virtual tours, and CRM integrations that accelerate sales and streamline property management.",
+      "seoTitle": "Real Estate Digital Marketing in Muscat, Oman",
       "seoDescription": "Elevate your real estate business in Oman with our digital solutions, including property portals, CRM systems, and virtual tour integrations.",
       "hero": {
         "title": "Your Digital Real Estate Brokerage",
@@ -1095,13 +1108,14 @@
           "title": "Automated Property Alerts",
           "description": "Allow users to save searches and receive email notifications when new matching properties are listed."
         }
-      }
+      },
+      "seoKeywords": "real estate digital marketing Muscat"
     },
-    "information-technology": {
-      "title": "Information Technology",
-      "shortDescription": "Powering the next generation of tech.",
-      "longDescription": "For the IT industry, we provide robust infrastructure, scalable cloud solutions, and software development services to help tech companies innovate and grow.",
-      "seoTitle": "Web & Software Development for IT Companies in Oman | Gazelle",
+    "it-digital-marketing-muscat": {
+      "title": "Information Technology in Muscat, Oman",
+      "shortDescription": "Driving B2B growth for technology and IT companies.",
+      "longDescription": "We provide specialized digital marketing and web development services for IT firms, helping them showcase their technical expertise and generate highly qualified B2B leads.",
+      "seoTitle": "IT Digital Marketing in Muscat, Oman",
       "seoDescription": "Partner with Gazelle for expert web development, mobile apps, and scalable software solutions for IT service companies in Oman.",
       "hero": {
         "title": "Your Digital Presence: The Ultimate Sales Tool",
@@ -1184,13 +1198,14 @@
           "title": "Cybersecurity as a Service",
           "description": "Detail your offerings in security audits, penetration testing, and managed security services."
         }
-      }
+      },
+      "seoKeywords": "IT digital marketing Muscat"
     },
-    "healthcare-and-pharmaceuticals": {
-      "title": "Healthcare & Pharma",
-      "shortDescription": "Improving patient care with health-tech.",
-      "longDescription": "Our healthcare technology solutions focus on improving patient care and operational efficiency through electronic health records (EHR), telemedicine platforms, and hospital management systems.",
-      "seoTitle": "Healthcare Technology Solutions in Oman | Health-Tech",
+    "healthcare-digital-marketing-muscat": {
+      "title": "Healthcare & Pharma in Muscat, Oman",
+      "shortDescription": "Advancing patient care through secure digital health solutions.",
+      "longDescription": "We develop secure, compliant digital platforms for the healthcare sector. Our solutions improve patient engagement, streamline appointment scheduling, and enhance telemedicine capabilities.",
+      "seoTitle": "Healthcare Digital Marketing in Muscat, Oman",
       "seoDescription": "Improve patient care with our health-tech solutions for hospitals and clinics in Oman. We develop EHR systems, telemedicine platforms, and patient portals.",
       "hero": {
         "title": "The Digital Front Door to Patient Care",
@@ -1273,13 +1288,14 @@
           "title": "HIPAA-Compliant Hosting",
           "description": "Ensure your website and data are hosted in a secure, HIPAA-compliant environment."
         }
-      }
+      },
+      "seoKeywords": "healthcare digital marketing Muscat"
     },
-    "cleaning": {
-      "title": "Cleaning Services",
-      "shortDescription": "Digital solutions for the cleaning industry.",
-      "longDescription": "We offer digital tools for the cleaning industry, including booking systems, client management portals, and scheduling software to streamline operations and improve customer satisfaction.",
-      "seoTitle": "Websites for Cleaning Companies in Oman | Gazelle",
+    "cleaning-services-digital-marketing-muscat": {
+      "title": "Cleaning Services in Muscat, Oman",
+      "shortDescription": "Streamlining bookings and operations for cleaning businesses.",
+      "longDescription": "We create intuitive digital platforms for cleaning services, enabling easy online bookings, automated scheduling, and enhanced visibility to attract more residential and commercial clients.",
+      "seoTitle": "Cleaning Services Digital Marketing in Muscat",
       "seoDescription": "Get a professional website for your cleaning business in Oman. We offer online booking systems, scheduling tools, and digital marketing to help you grow.",
       "hero": {
         "title": "A Sparkling Digital First Impression",
@@ -1362,13 +1378,14 @@
           "title": "Client Account Portal",
           "description": "A secure area where recurring clients can manage their schedule, update payment info, and view service history."
         }
-      }
+      },
+      "seoKeywords": "cleaning digital marketing Muscat"
     },
-    "education-sector": {
-      "title": "Education Sector",
-      "shortDescription": "Innovating digital learning experiences.",
-      "longDescription": "We help educational institutions modernize learning experiences with e-learning platforms, student management systems, and interactive student-teacher portals.",
-      "seoTitle": "Education Sector Web Design in Oman | Gazelle",
+    "education-digital-marketing-muscat": {
+      "title": "Education Sector in Muscat, Oman",
+      "shortDescription": "Empowering digital learning environments for the future.",
+      "longDescription": "We build comprehensive digital solutions for the education sector, from robust e-learning portals to student management systems that facilitate engaging and accessible education.",
+      "seoTitle": "Education Digital Marketing in Muscat, Oman",
       "seoDescription": "Custom web development and e-learning portals for schools, universities, and educational institutions in Oman. Engage students and automate processes with our solutions.",
       "hero": {
         "title": "The Digital Campus: Engaging Modern Learners",
@@ -1451,7 +1468,8 @@
           "title": "Online Application Systems",
           "description": "Integrate a secure and user-friendly online application and payment portal."
         }
-      }
+      },
+      "seoKeywords": "education digital marketing Muscat"
     }
   },
   "Step": {
@@ -1488,7 +1506,11 @@
     "strategicAlliance": "Strategic Alliance",
     "strategicAllianceDesc": "Through our trusted partners in Dubai, we extend our services and support across the UAE, ensuring our clients receive top-tier digital solutions throughout the GCC region.",
     "uaeInquiries": "Inquiries for UAE",
-    "uaeInquiriesDesc": "For projects and collaborations in the UAE, please contact our main office, and we will coordinate with our partners to best serve your needs."
+    "uaeInquiriesDesc": "For projects and collaborations in the UAE, please contact our main office, and we will coordinate with our partners to best serve your needs.",
+    "seo": {
+      "title": "Contact Us - Gazelle SPC",
+      "description": "Get in touch with Gazelle SPC to discuss your digital marketing, web design, or app development project in Oman."
+    }
   },
   "BlogPage": {
     "title": "From Our Blog",
@@ -1507,6 +1529,10 @@
     "meta": {
       "title": "Blog | Digital Marketing & Web Tech Insights from Gazelle",
       "description": "Explore the Gazelle SPC blog for expert insights on SEO, web design, and digital trends in Oman and the GCC."
+    },
+    "seo": {
+      "title": "Gazelle SPC Blog - Digital Insights & News",
+      "description": "Stay updated with the latest digital marketing trends, web design tips, and technology news from Gazelle SPC experts."
     }
   },
   "BlogPostPage": {
@@ -1526,6 +1552,10 @@
     "meta": {
       "title": "Our Portfolio | Web Design & Digital Marketing Projects in Oman",
       "description": "Browse our portfolio of web design, branding, and digital marketing projects. See how we've helped businesses in Oman achieve success."
+    },
+    "seo": {
+      "title": "Our Portfolio - Web Design & Marketing Work",
+      "description": "Explore our successful projects in web development, branding, and digital marketing across various industries in Oman."
     }
   },
   "PortfolioPostPage": {
@@ -1655,7 +1685,11 @@
     "h2_4": "Changes to This Privacy Policy",
     "p5": "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.",
     "p6_1": "Contact Us",
-    "p6_2": "If you have any questions about this Privacy Policy, please contact us."
+    "p6_2": "If you have any questions about this Privacy Policy, please contact us.",
+    "seo": {
+      "title": "Privacy Policy - Gazelle SPC",
+      "description": "Read the Privacy Policy for Gazelle SPC to understand how we protect and manage your data."
+    }
   },
   "TermsOfServicePage": {
     "title": "Terms of Service",
@@ -1673,7 +1707,11 @@
     "h2_6": "6. Contact Us",
     "p6": "If you have any questions about these Terms of Service, please contact us.",
     "p7_1": "",
-    "p7_2": ""
+    "p7_2": "",
+    "seo": {
+      "title": "Terms of Service - Gazelle SPC",
+      "description": "Read the Terms of Service for Gazelle SPC before using our website and services."
+    }
   },
   "Categories": {
     "oil-and-gas": {
@@ -1690,15 +1728,111 @@
     "acceptAll": "Accept All"
   },
   "Services": {
-    "branding-designs-oman": {
+    "wordpress-optimization-muscat": {
       "badge": "Our Services",
-      "title": "Branding Designs",
+      "title": "WordPress Opt. in Muscat, Oman",
       "seo": {
-        "title": "Branding Design Agency in Oman | Logo & Identity | Gazelle",
-        "description": "Professional branding and logo design services in Muscat, Oman. We craft unique brand identities that connect with your audience and drive business growth."
+        "title": "WordPress Optimization in Muscat, Oman | Gazelle SPC",
+        "description": "Speed up your website with our WordPress optimization services in Oman. We fix slow sites, improve performance, and boost your Google PageSpeed score.",
+        "keywords": "WordPress optimization Muscat, "
       },
-      "shortDescription": "Crafting unique brand identities that resonate.",
-      "longDescription": "Your brand is more than a logo—it’s the story, emotions, and values that connect people to your business. We craft brand identities that leave a lasting impact, build trust, and drive customer loyalty.",
+      "shortDescription": "Lightning-Fast Performance. Optimize your WordPress site.",
+      "longDescription": "We optimize your WordPress website for peak performance. From code minification to server caching, we ensure your site loads instantly, improving both user experience and SEO rankings.",
+      "coreServices": {
+        "s1": {
+          "title": "Performance & Speed",
+          "description": "Page caching, image compression, and code minification to ensure your site loads at lightning speed."
+        },
+        "s2": {
+          "title": "Database Optimization",
+          "description": "Cleaning, indexing, and reducing overhead in your database for faster query times and a more responsive backend."
+        },
+        "s3": {
+          "title": "Plugin & Theme Review",
+          "description": "Identifying and removing unnecessary or slow plugins, and optimizing the code of your active theme."
+        },
+        "s4": {
+          "title": "Security & Malware Cleanup",
+          "description": "Fixing vulnerabilities, removing malware, and implementing security best practices to protect your site."
+        },
+        "s5": {
+          "title": "SEO Optimization",
+          "description": "Improving site structure, meta tags, and speed-related SEO factors to help you rank higher in search results."
+        },
+        "s6": {
+          "title": "CDN Integration",
+          "description": "Setting up a Content Delivery Network (CDN) to distribute your assets globally for faster delivery to all users."
+        }
+      },
+      "keyBenefits": {
+        "title": "Key Benefits of WordPress Optimization",
+        "subtitle": "Investing in performance optimization yields significant returns for your business.",
+        "b1": "Faster Page Loading",
+        "b2": "Better Google Ranking",
+        "b3": "Improved User Experience",
+        "b4": "Higher Conversion Rates",
+        "b5": "Secure & Malware-Free",
+        "b6": "Lower Bounce Rate"
+      },
+      "process": {
+        "title": "Our Optimization Process",
+        "subtitle": "We follow a proven, data-driven process to diagnose and fix performance issues, ensuring measurable improvements.",
+        "step1": {
+          "title": "Comprehensive Website Audit",
+          "description": "We begin with a deep analysis of your website's current speed, performance bottlenecks, and security vulnerabilities."
+        },
+        "step2": {
+          "title": "Strategic Optimization Plan",
+          "description": "Based on the audit, we create a detailed action plan prioritizing the most impactful tasks to achieve the best results quickly."
+        },
+        "step3": {
+          "title": "Technical Optimization",
+          "description": "Our team gets to work implementing technical fixes, from code minification to server-side enhancements."
+        },
+        "step4": {
+          "title": "Security & Backup Setup",
+          "description": "We harden your website's security, scan for malware, and configure a reliable automated backup system for peace of mind."
+        },
+        "step5": {
+          "title": "Testing & Reporting",
+          "description": "We provide comprehensive before-and-after performance reports from tools like GTmetrix and Google PageSpeed Insights to show the improvements."
+        },
+        "step6": {
+          "title": "Ongoing Monitoring (Optional)",
+          "description": "As an optional service, we offer ongoing monitoring and maintenance to ensure your site remains fast and optimized over time."
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find answers to common questions about our WordPress optimization services.",
+        "q1": {
+          "question": "How much faster will my website become?",
+          "answer": "While results vary depending on the site's initial state, our clients typically see a 50-80% reduction in load time. We provide a 'before and after' report to show you the exact improvement."
+        },
+        "q2": {
+          "question": "Will optimization affect my website’s design or functionality?",
+          "answer": "No, our work is purely technical and works behind the scenes. Your website's visual design, content, and functionality will remain exactly the same, just much faster."
+        },
+        "q3": {
+          "question": "Can you optimize WooCommerce stores?",
+          "answer": "Yes, we specialize in WooCommerce optimization. We focus on speeding up product pages, category archives, and the checkout process to reduce cart abandonment and increase sales."
+        },
+        "q4": {
+          "question": "Do you offer ongoing monitoring and maintenance?",
+          "answer": "Yes, we offer optional monthly maintenance and monitoring packages to ensure your website remains fast. This includes regular checks, updates, and performance tweaks as needed."
+        }
+      }
+    },
+    "branding-agency-muscat": {
+      "badge": "Our Services",
+      "title": "Branding Designs in Muscat, Oman",
+      "seo": {
+        "title": "Branding Agency in Muscat, Oman | Gazelle SPC",
+        "description": "Professional branding and logo design services in Muscat, Oman. We craft unique brand identities that connect with your audience and drive business growth.",
+        "keywords": "branding agency Muscat, "
+      },
+      "shortDescription": "Recognize, Resonate, Grow. Strategic branding solutions.",
+      "longDescription": "We build powerful brand identities that captivate audiences and inspire loyalty. From strategic positioning to visual identity, we craft brands that stand out in the competitive Omani market.",
       "strategy": {
         "title": "Brand Strategy & Consultation",
         "description": "This is the critical first step. We research your brand's mission, vision, values, target audience, and market positioning to define the 'why' behind all design decisions.",
@@ -1827,15 +1961,16 @@
         }
       }
     },
-    "website-design-muscat": {
+    "web-design-company-muscat": {
       "badge": "Our Services",
-      "title": "Website Design",
+      "title": "Website Design in Muscat, Oman",
       "seo": {
-        "title": "Expert Website Design Services in Oman | Gazelle Solutions",
-        "description": "Looking for the best website design in Muscat? We create stunning, responsive, and SEO-friendly websites tailored to businesses in Oman. Get your free quote today."
+        "title": "Web Design Company in Muscat, Oman | Gazelle SPC",
+        "description": "Looking for the best website design in Muscat? We create stunning, responsive, and SEO-friendly websites tailored to businesses in Oman. Get your free quote today.",
+        "keywords": "web design company Muscat, "
       },
-      "shortDescription": "Building beautiful, user-friendly websites.",
-      "longDescription": "Your website is your digital storefront and first impression. We design engaging, user-friendly, and fast-loading websites that convert visitors into loyal customers.",
+      "shortDescription": "Crafting Websites that Inspire. User-centric design for digital success.",
+      "longDescription": "We engineer intuitive, high-performance websites that deliver flawless user experiences. Our digital platforms are built to engage, influence, and drive scalable growth for your business.",
       "designServices": {
         "title": "Types of Website Design Services",
         "s1": {
@@ -1991,15 +2126,16 @@
         }
       }
     },
-    "digital-marketing-oman": {
+    "digital-marketing-agency-muscat": {
       "badge": "Our Services",
-      "title": "Digital Marketing",
+      "title": "Digital Marketing in Muscat, Oman",
       "seo": {
-        "title": "Digital Marketing Agency in Muscat, Oman | SEO & PPC | Gazelle",
-        "description": "Top digital marketing agency in Muscat, Oman offering expert SEO, PPC, social media, and content marketing services to grow your business online."
+        "title": "Digital Marketing Agency in Muscat, Oman | Gazelle SPC",
+        "description": "Top digital marketing agency in Muscat, Oman offering expert SEO, PPC, social media, and content marketing services to grow your business online.",
+        "keywords": "digital marketing agency Muscat, "
       },
-      "shortDescription": "Driving growth with targeted marketing strategies.",
-      "longDescription": "In today's competitive landscape, a strong digital presence is non-negotiable. We are a results-oriented digital marketing agency based in Oman, specializing in helping brands across the GCC reach the right audience, increase sales, and build lasting authority online.",
+      "shortDescription": "Creative. Data-Driven. Digital. Performance marketing that delivers.",
+      "longDescription": "Leveraging data-driven insights and creative excellence, we build digital marketing campaigns that work. We focus on measurable results, lead generation, and maximizing your ROI.",
       "coreServices": {
         "s1": {
           "title": "Search Engine Optimization (SEO)",
@@ -2226,15 +2362,16 @@
         }
       }
     },
-    "social-media-optimization-oman": {
+    "social-media-management-muscat": {
       "badge": "Our Services",
-      "title": "Social Media",
+      "title": "Social Media in Muscat, Oman",
       "seo": {
-        "title": "Social Media Marketing Agency in Oman | Gazelle",
-        "description": "Expert social media management and marketing services in Muscat, Oman. We help you engage your audience on Instagram, Facebook, and LinkedIn to build your brand."
+        "title": "Social Media Management in Muscat, Oman | Gazelle SPC",
+        "description": "Expert social media management and marketing services in Muscat, Oman. We help you engage your audience on Instagram, Facebook, and LinkedIn to build your brand.",
+        "keywords": "social media management Muscat, "
       },
-      "shortDescription": "Engaging your audience on social platforms.",
-      "longDescription": "Social Media Optimization is more than just being present online—it’s about strategically engaging the right audience to build a loyal community. From professional profile setup to data-driven content strategy, we help you unlock the full potential of every platform.",
+      "shortDescription": "Engage, Influence, and Grow. Dynamic social media strategies.",
+      "longDescription": "We transform your social media presence into a powerful community. Through targeted campaigns and engaging content, we build brand loyalty and amplify your voice across all platforms.",
       "coreServices": {
         "s1": {
           "title": "Profile Setup & Optimization",
@@ -2326,15 +2463,16 @@
         }
       }
     },
-    "ecommerce-development-oman": {
+    "ecommerce-development-muscat": {
       "badge": "Our Services",
-      "title": "E-Commerce",
+      "title": "E-Commerce in Muscat, Oman",
       "seo": {
-        "title": "E-commerce Website Development in Oman | Shopify & WooCommerce",
-        "description": "Affordable e-commerce development in Muscat, Oman. We build secure and scalable online stores on Shopify and WooCommerce with local payment gateway integration."
+        "title": "E-Commerce Development in Muscat, Oman | Gazelle SPC",
+        "description": "Affordable e-commerce development in Muscat, Oman. We build secure and scalable online stores on Shopify and WooCommerce with local payment gateway integration.",
+        "keywords": "ecommerce development Muscat, "
       },
-      "shortDescription": "Creating powerful online shopping experiences.",
-      "longDescription": "Whether you’re a startup or an established brand, an online store helps you reach more customers and grow sales. Our e-commerce solutions are designed to be fast, secure, user-friendly, and conversion-focused.",
+      "shortDescription": "Seamless Shopping Experiences. Scalable e-commerce solutions.",
+      "longDescription": "We develop robust e-commerce platforms designed for conversion. Our solutions provide seamless shopping experiences, secure transactions, and scalable architecture to grow your online sales.",
       "coreServices": {
         "s1": {
           "title": "Custom Development",
@@ -2416,15 +2554,16 @@
         }
       }
     },
-    "wordpress-development-oman": {
+    "wordpress-development-muscat": {
       "badge": "Our Services",
-      "title": "WordPress Dev",
+      "title": "WordPress Dev in Muscat, Oman",
       "seo": {
-        "title": "WordPress Development Company in Muscat, Oman | Gazelle",
-        "description": "Professional WordPress development services in Muscat. We build custom themes, plugins, and high-performance websites for businesses in Oman."
+        "title": "WordPress Development in Muscat, Oman | Gazelle SPC",
+        "description": "Professional WordPress development services in Muscat. We build custom themes, plugins, and high-performance websites for businesses in Oman.",
+        "keywords": "WordPress development Muscat, "
       },
-      "shortDescription": "Custom WordPress themes and plugins.",
-      "longDescription": "WordPress powers over 40% of the web for a reason. It’s flexible, powerful, easy to manage, and ideal for businesses of all sizes. We create custom WordPress websites that are secure, fast, and fully optimized to help you achieve your goals.",
+      "shortDescription": "Custom WordPress Solutions. Flexible, secure, and scalable.",
+      "longDescription": "We harness the power of WordPress to create custom, scalable, and secure websites. Our development focuses on speed, user experience, and easy content management.",
       "coreServices": {
         "s1": {
           "title": "Custom Theme Development",
@@ -2506,109 +2645,16 @@
         }
       }
     },
-    "wordpress-optimization-muscat": {
+    "website-speed-optimization-muscat": {
       "badge": "Our Services",
-      "title": "WordPress Opt.",
+      "title": "PageSpeed Opt. in Muscat, Oman",
       "seo": {
-        "title": "WordPress Optimization Service in Oman | Speed & Performance",
-        "description": "Speed up your website with our WordPress optimization services in Oman. We fix slow sites, improve performance, and boost your Google PageSpeed score."
+        "title": "Website Speed Optimization in Muscat, Oman | Gazelle SPC",
+        "description": "Achieve top Google PageSpeed ​​scores with our optimization services in Oman. We boost your Core Web Vitals for better SEO rankings and user experience.",
+        "keywords": "website speed optimization Muscat, "
       },
-      "shortDescription": "Enhancing the performance of your WP site.",
-      "longDescription": "A slow website can drive visitors away and hurt your search rankings. Our WordPress optimization service is designed to make your website load faster, run more smoothly, and provide a superior user experience, which in turn boosts your SEO and conversion rates.",
-      "coreServices": {
-        "s1": {
-          "title": "Performance & Speed",
-          "description": "Page caching, image compression, and code minification to ensure your site loads at lightning speed."
-        },
-        "s2": {
-          "title": "Database Optimization",
-          "description": "Cleaning, indexing, and reducing overhead in your database for faster query times and a more responsive backend."
-        },
-        "s3": {
-          "title": "Plugin & Theme Review",
-          "description": "Identifying and removing unnecessary or slow plugins, and optimizing the code of your active theme."
-        },
-        "s4": {
-          "title": "Security & Malware Cleanup",
-          "description": "Fixing vulnerabilities, removing malware, and implementing security best practices to protect your site."
-        },
-        "s5": {
-          "title": "SEO Optimization",
-          "description": "Improving site structure, meta tags, and speed-related SEO factors to help you rank higher in search results."
-        },
-        "s6": {
-          "title": "CDN Integration",
-          "description": "Setting up a Content Delivery Network (CDN) to distribute your assets globally for faster delivery to all users."
-        }
-      },
-      "keyBenefits": {
-        "title": "Key Benefits of WordPress Optimization",
-        "subtitle": "Investing in performance optimization yields significant returns for your business.",
-        "b1": "Faster Page Loading",
-        "b2": "Better Google Ranking",
-        "b3": "Improved User Experience",
-        "b4": "Higher Conversion Rates",
-        "b5": "Secure & Malware-Free",
-        "b6": "Lower Bounce Rate"
-      },
-      "process": {
-        "title": "Our Optimization Process",
-        "subtitle": "We follow a proven, data-driven process to diagnose and fix performance issues, ensuring measurable improvements.",
-        "step1": {
-          "title": "Comprehensive Website Audit",
-          "description": "We begin with a deep analysis of your website's current speed, performance bottlenecks, and security vulnerabilities."
-        },
-        "step2": {
-          "title": "Strategic Optimization Plan",
-          "description": "Based on the audit, we create a detailed action plan prioritizing the most impactful tasks to achieve the best results quickly."
-        },
-        "step3": {
-          "title": "Technical Optimization",
-          "description": "Our team gets to work implementing technical fixes, from code minification to server-side enhancements."
-        },
-        "step4": {
-          "title": "Security & Backup Setup",
-          "description": "We harden your website's security, scan for malware, and configure a reliable automated backup system for peace of mind."
-        },
-        "step5": {
-          "title": "Testing & Reporting",
-          "description": "We provide comprehensive before-and-after performance reports from tools like GTmetrix and Google PageSpeed Insights to show the improvements."
-        },
-        "step6": {
-          "title": "Ongoing Monitoring (Optional)",
-          "description": "As an optional service, we offer ongoing monitoring and maintenance to ensure your site remains fast and optimized over time."
-        }
-      },
-      "faq": {
-        "title": "Frequently Asked Questions",
-        "subtitle": "Find answers to common questions about our WordPress optimization services.",
-        "q1": {
-          "question": "How much faster will my website become?",
-          "answer": "While results vary depending on the site's initial state, our clients typically see a 50-80% reduction in load time. We provide a 'before and after' report to show you the exact improvement."
-        },
-        "q2": {
-          "question": "Will optimization affect my website’s design or functionality?",
-          "answer": "No, our work is purely technical and works behind the scenes. Your website's visual design, content, and functionality will remain exactly the same, just much faster."
-        },
-        "q3": {
-          "question": "Can you optimize WooCommerce stores?",
-          "answer": "Yes, we specialize in WooCommerce optimization. We focus on speeding up product pages, category archives, and the checkout process to reduce cart abandonment and increase sales."
-        },
-        "q4": {
-          "question": "Do you offer ongoing monitoring and maintenance?",
-          "answer": "Yes, we offer optional monthly maintenance and monitoring packages to ensure your website remains fast. This includes regular checks, updates, and performance tweaks as needed."
-        }
-      }
-    },
-    "website-speed-optimization-oman": {
-      "badge": "Our Services",
-      "title": "PageSpeed Opt.",
-      "seo": {
-        "title": "PageSpeed Optimization Service in Oman | Core Web Vitals",
-        "description": "Achieve top Google PageSpeed ​​scores with our optimization services in Oman. We boost your Core Web Vitals for better SEO rankings and user experience."
-      },
-      "shortDescription": "Maximizing your site's loading speed.",
-      "longDescription": "A slow website hurts your SEO, conversions, and user experience. We help you achieve sub-second load times and top Core Web Vitals scores, ensuring your visitors get the best possible experience.",
+      "shortDescription": "Rankings, Leads, Revenue. Speed optimization for digital growth.",
+      "longDescription": "Slow websites lose customers. We implement cutting-edge performance optimizations to ensure your digital platform operates at lightning speed, drastically reducing bounce rates and boosting conversions.",
       "coreServices": {
         "s1": {
           "title": "Speed Audit & Benchmarking",
@@ -2708,15 +2754,16 @@
         }
       }
     },
-    "ai-solutions-oman": {
+    "ai-solutions-muscat": {
       "badge": "Our Services",
-      "title": "AI Solutions",
+      "title": "AI Solutions in Muscat, Oman",
       "seo": {
-        "title": "AI Development & Integration Services in Oman | Gazelle",
-        "description": "Custom AI solutions for businesses in Muscat. We offer AI strategy, machine learning, and generative AI development to automate and innovate your operations."
+        "title": "AI Solutions in Muscat, Oman | Gazelle SPC",
+        "description": "Custom AI solutions for businesses in Muscat. We offer AI strategy, machine learning, and generative AI development to automate and innovate your operations.",
+        "keywords": "AI solutions Muscat, "
       },
-      "shortDescription": "Integrating AI to automate and innovate.",
-      "longDescription": "Artificial Intelligence is no longer futuristic—it’s the engine of modern business. From chatbots to predictive analytics, AI helps companies cut costs, improve decision-making, and deliver personalized customer experiences. We design AI solutions tailored to your industry and goals.",
+      "shortDescription": "Intelligent Automation. AI solutions that drive innovation.",
+      "longDescription": "Embrace the future with our AI-driven solutions. We implement intelligent automation and machine learning algorithms to streamline your operations, enhance decision-making, and unlock new growth opportunities.",
       "coreServices": {
         "s1": {
           "title": "AI Strategy & Consulting",
@@ -2810,15 +2857,16 @@
         }
       }
     },
-    "cybersecurity": {
+    "cybersecurity-muscat": {
       "badge": "Our Services",
-      "title": "Cybersecurity",
+      "title": "Cybersecurity in Muscat, Oman",
       "seo": {
-        "title": "Cybersecurity Services in Muscat, Oman | Threat Protection",
-        "description": "Protect your business with top cybersecurity services in Muscat, Oman. We offer security audits, network protection, and incident response to safeguard your data."
+        "title": "Cybersecurity Services in Muscat, Oman | Gazelle SPC",
+        "description": "Protect your business with top cybersecurity services in Muscat, Oman. We offer security audits, network protection, and incident response to safeguard your data.",
+        "keywords": "cybersecurity Muscat, "
       },
-      "shortDescription": "Protecting your digital assets from threats.",
-      "longDescription": "Cyber threats are evolving rapidly—ransomware, phishing, and data breaches can cripple businesses. Our cybersecurity solutions are designed to protect your systems, data, and reputation.",
+      "shortDescription": "100% Data Confidentiality. Robust cybersecurity for your business.",
+      "longDescription": "We protect your digital assets with enterprise-grade cybersecurity solutions. Our proactive defense strategies ensure 100% data confidentiality, shielding your business from evolving digital threats.",
       "coreServices": {
         "s1": {
           "title": "Security Audits & Risk Assessments",
@@ -2900,15 +2948,16 @@
         }
       }
     },
-    "mobile-app-development-oman": {
+    "mobile-app-development-muscat": {
       "badge": "Our Services",
-      "title": "Mobile App Dev",
+      "title": "Mobile App Dev in Muscat, Oman",
       "seo": {
-        "title": "Mobile App Development Company in Oman | iOS & Android",
-        "description": "Leading mobile app development company in Muscat, Oman. We build native and cross-platform apps for iOS and Android to elevate your business."
+        "title": "Mobile App Development in Muscat, Oman | Gazelle SPC",
+        "description": "Leading mobile app development company in Muscat, Oman. We build native and cross-platform apps for iOS and Android to elevate your business.",
+        "keywords": "mobile app development Muscat, "
       },
-      "shortDescription": "Building native and cross-platform mobile apps.",
-      "longDescription": "Mobile apps are the fastest way to connect with your customers and employees. Whether you need a customer-facing app, an enterprise solution, or a cross-platform product, we deliver secure, scalable, and user-friendly mobile applications tailored to your goals.",
+      "shortDescription": "Smart, Scalable, Seamless Apps. Engaging mobile experiences.",
+      "longDescription": "We engineer intuitive mobile applications that deliver flawless user experiences. Our smart, scalable apps are designed to engage your audience and provide seamless functionality on both iOS and Android.",
       "coreServices": {
         "s1": {
           "title": "iOS App Development",
@@ -2994,15 +3043,16 @@
         }
       }
     },
-    "erp-solutions-oman": {
+    "erp-solutions-muscat": {
       "badge": "Our Services",
-      "title": "ERP Solutions",
+      "title": "ERP Solutions in Muscat, Oman",
       "seo": {
-        "title": "ERPNext Solutions Provider in Oman | Custom ERP | Gazelle",
-        "description": "As a leading ERP solutions provider in Oman, we specialize in ERPNext implementation, customization, and support to streamline your business operations."
+        "title": "ERP Solutions in Muscat, Oman | Gazelle SPC",
+        "description": "As a leading ERP solutions provider in Oman, we specialize in ERPNext implementation, customization, and support to streamline your business operations.",
+        "keywords": "ERP solutions Muscat, "
       },
-      "shortDescription": "Streamlining your business with custom ERP.",
-      "longDescription": "Managing multiple business functions with disconnected tools creates inefficiencies, errors, and lost opportunities. Our ERP Solutions, powered by the flexible and open-source ERPNext platform, bring everything under one roof—finance, HR, sales, inventory, and more.",
+      "shortDescription": "Streamlined Operations. Scalable ERP systems for enterprise growth.",
+      "longDescription": "We implement robust ERP solutions that unify your business processes. Our scalable systems provide real-time insights, optimize resource management, and drive operational efficiency across your entire enterprise.",
       "platformDescription": "ERPNext is trusted by thousands of businesses worldwide because it’s powerful, affordable, and designed to grow with you, whether you’re a startup, SME, or a large enterprise.",
       "coreServices": {
         "title": "Our Core ERPNext Services",

@@ -26,8 +26,8 @@ export async function generateMetadata({ params, searchParams }: BlogPageProps):
   setRequestLocale(locale);
   const t = await getTranslations({ locale: locale, namespace: 'BlogPage' });
 
-  let title = t('meta.title');
-  let description = t('meta.description');
+  let title = t('seo.title');
+  let description = t('seo.description');
 
   if (category) {
     let categorySlug: string;

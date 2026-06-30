@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'AboutPage' });
 
-    const title = t('title');
-    const description = t('subtitle');
+    const title = t('seo.title');
+    const description = t('seo.description');
 
     return {
         title,

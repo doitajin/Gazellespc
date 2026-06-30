@@ -9,8 +9,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'PrivacyPolicyPage' });
   return {
-    title: t('title'),
-    description: "Read the Privacy Policy for Gazelle Business Solutions.",
+    title: t('seo.title'),
+    description: t('seo.description'),
     robots: {
       index: false,
       follow: false,

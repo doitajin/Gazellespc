@@ -12,6 +12,36 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
+  
+  async redirects() {
+    return [
+      { source: '/:locale/services/branding-designs-oman', destination: '/:locale/services/branding-agency-muscat', permanent: true },
+      { source: '/:locale/services/website-design-muscat', destination: '/:locale/services/web-design-company-muscat', permanent: true },
+      { source: '/:locale/services/digital-marketing-oman', destination: '/:locale/services/digital-marketing-agency-muscat', permanent: true },
+      { source: '/:locale/services/social-media-optimization-oman', destination: '/:locale/services/social-media-management-muscat', permanent: true },
+      { source: '/:locale/services/ecommerce-development-oman', destination: '/:locale/services/ecommerce-development-muscat', permanent: true },
+      { source: '/:locale/services/wordpress-development-oman', destination: '/:locale/services/wordpress-development-muscat', permanent: true },
+      { source: '/:locale/services/website-speed-optimization-oman', destination: '/:locale/services/website-speed-optimization-muscat', permanent: true },
+      { source: '/:locale/services/ai-solutions-oman', destination: '/:locale/services/ai-solutions-muscat', permanent: true },
+      { source: '/:locale/services/cybersecurity', destination: '/:locale/services/cybersecurity-muscat', permanent: true },
+      { source: '/:locale/services/mobile-app-development-oman', destination: '/:locale/services/mobile-app-development-muscat', permanent: true },
+      { source: '/:locale/services/erp-solutions-oman', destination: '/:locale/services/erp-solutions-muscat', permanent: true },
+      { source: '/:locale/industries/oil-and-gas', destination: '/:locale/industries/oil-and-gas-digital-solutions-muscat', permanent: true },
+      { source: '/:locale/industries/manufacturing', destination: '/:locale/industries/manufacturing-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/transportation-and-logistics', destination: '/:locale/industries/logistics-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/agriculture-and-fisheries', destination: '/:locale/industries/agriculture-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/tourism', destination: '/:locale/industries/tourism-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/energy-and-mining', destination: '/:locale/industries/energy-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/construction', destination: '/:locale/industries/construction-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/financial-services', destination: '/:locale/industries/financial-services-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/telecommunications', destination: '/:locale/industries/telecommunications-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/real-estate', destination: '/:locale/industries/real-estate-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/information-technology', destination: '/:locale/industries/it-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/healthcare-sector', destination: '/:locale/industries/healthcare-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/cleaning', destination: '/:locale/industries/cleaning-services-digital-marketing-muscat', permanent: true },
+      { source: '/:locale/industries/education-sector', destination: '/:locale/industries/education-digital-marketing-muscat', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

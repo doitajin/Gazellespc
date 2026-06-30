@@ -65,15 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  // Define a mapping for slugs that have different translation keys
-  const translationKeyMap: { [key: string]: string } = {
-    'financial-services': 'banking-and-finance',
-    'healthcare-sector': 'healthcare-and-pharmaceuticals',
-    'energy-and-mining': 'energy-and-mining',
-  };
-  const translationSlug = translationKeyMap[industry.slug] || industry.slug;
-
-  const t = await getTranslations({ locale: locale, namespace: `Industries.${translationSlug}` });
+  const t = await getTranslations({ locale: locale, namespace: `Industries.${industry.slug}` });
   const canonicalSlug = industry.slug;
 
   return {
@@ -131,17 +123,9 @@ export default async function IndustryPage({ params }: Props) {
     notFound();
   }
 
-  // Define a mapping for slugs that have different translation keys
-  const translationKeyMap: { [key: string]: string } = {
-    'financial-services': 'banking-and-finance',
-    'healthcare-sector': 'healthcare-and-pharmaceuticals',
-    'energy-and-mining': 'energy-and-mining',
-  };
-  const translationSlug = translationKeyMap[industry.slug] || industry.slug;
-
   const t = await getTranslations(`Industries`);
-  const title = decodeHtmlEntities(t(`${translationSlug}.title`));
-  const shortDescription = decodeHtmlEntities(t(`${translationSlug}.shortDescription`));
+  const title = decodeHtmlEntities(t(`${industry.slug}.title`));
+  const shortDescription = decodeHtmlEntities(t(`${industry.slug}.shortDescription`));
 
   const industrySchema = {
     '@context': 'https://schema.org',
@@ -206,7 +190,7 @@ export default async function IndustryPage({ params }: Props) {
       default:
         return (
           <div className="prose prose-lg dark:prose-invert max-w-none text-foreground/90">
-            <p>{t.rich(`${translationSlug}.longDescription` as any)}</p>
+            <p>{t.rich(`${industry.slug}.longDescription` as any)}</p>
           </div>
         );
     }
