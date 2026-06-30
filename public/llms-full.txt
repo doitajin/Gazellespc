@@ -64,13 +64,3 @@ This is a comprehensive, full-stack corporate website for "Gazelle Business Solu
 - **Modern UI/UX**: Built with **ShadCN UI** components, **Tailwind CSS**, and engaging animations via **Framer Motion**.
 - **SEO Best Practices**: Includes dynamic sitemap generation, structured data (JSON-LD), and robust metadata handling for all pages and languages.
 
-## Tech Stack
-
-- **Framework**: Next.js 15 (App Router)
-- **Styling**: Tailwind CSS & ShadCN UI
-- **Internationalization**: `next-intl`
-- **Form Management**: React Hook Form & Zod
-- **Animations**: Framer Motion
-- **Email**: Resend
-- **Headless CMS**: WordPress (for Blog and Portfolio)
-- **Generative AI**: Google Genkit
