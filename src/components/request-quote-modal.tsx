@@ -18,7 +18,7 @@ export default function RequestQuoteModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl p-0 flex flex-col h-screen sm:h-auto sm:max-h-[90vh]">
+      <DialogContent aria-describedby={undefined} className="max-w-4xl p-0 flex flex-col h-screen sm:h-auto sm:max-h-[90vh]">
         <DialogHeader className="p-6 pb-0 sr-only">
             <DialogTitle>Request a Quote</DialogTitle>
             <DialogDescription>A multi-step form to get a price estimate for our services.</DialogDescription>
