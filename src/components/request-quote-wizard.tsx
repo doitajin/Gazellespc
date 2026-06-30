@@ -41,21 +41,22 @@ const quoteFormSchema = z.object({
   timeline: z.string().min(1, "Please select a timeline."),
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
-  phone: z.string().optional(),
+  phone: z.string().min(8, { message: "Phone number is required (at least 8 digits)." }),
   message: z.string().min(10, { message: "Message must be at least 10 characters." }),
   honeypot: z.string().optional(),
 });
 
 const budgetOptions = [
-  "Under OMR 2,000",
-  "OMR 2,000 - 4,000",
-  "OMR 4,000 - 10,000",
-  "OMR 10,000 - 20,000",
-  "OMR 20,000+",
+  "Under OMR 500",
+  "OMR 500 - 1,000",
+  "OMR 1,000 - 1,500",
+  "OMR 1,500 - 2,000",
+  "OMR 2,000+",
 ];
 
 const timelineOptions: { [key: string]: string } = {
   "oneToTwoWeeks": "1-2 Weeks",
+  "twoToFourWeeks": "2-4 Weeks",
   "oneToTwoMonths": "1-2 Months",
   "threeToSixMonths": "3-6 Months",
   "sixPlusMonths": "6+ Months",
@@ -148,7 +149,7 @@ export default function RequestQuoteWizard() {
     if (currentStep === 0) isValid = await trigger("service");
     else if (currentStep === 1) isValid = await trigger("industry");
     else if (currentStep === 2) isValid = await trigger("budget") && await trigger("timeline");
-    else if (currentStep === 3) isValid = await trigger("name") && await trigger("email");
+    else if (currentStep === 3) isValid = await trigger("name") && await trigger("email") && await trigger("phone");
 
     if (isValid) setCurrentStep(prev => prev + 1);
   };
@@ -360,7 +361,7 @@ export default function RequestQuoteWizard() {
                           </FormItem>
                         )}
                       />
-                      <Alert>
+                      <Alert className="bg-muted text-foreground border-border">
                         <Info className="h-4 w-4" />
                         <AlertDescription>
                           {t('step5.alert')}

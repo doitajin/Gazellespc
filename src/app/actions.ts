@@ -17,7 +17,7 @@ const quoteFormSchema = z.object({
   timeline: z.string().min(1, "Please select a timeline."),
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
-  phone: z.string().optional(),
+  phone: z.string().min(8, { message: "Phone number is required (at least 8 digits)." }),
   message: z.string().min(10, { message: "Message must be at least 10 characters." }),
   honeypot: z.string().optional(),
 });
@@ -85,14 +85,14 @@ export async function submitQuoteForm(values: z.infer<typeof quoteFormSchema>) {
     });
 
     if (error) {
-      console.error("Resend API error:", error);
-      throw new Error("Failed to send email.");
+      console.error("Resend API error detail:", JSON.stringify(error));
+      throw new Error(error.message || "Failed to send email via Resend.");
     }
 
     return { success: true, message: "Quote request sent successfully!" };
 
   } catch (e: any) {
     console.error("Error submitting form:", e);
-    return { success: false, error: "Something went wrong. Please try again." };
+    return { success: false, error: e.message || "Something went wrong. Please try again." };
   }
 }

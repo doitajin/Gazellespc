@@ -197,6 +197,7 @@ export default async function RootLayout({
           "min-h-screen bg-background font-body antialiased",
           pt_sans.variable, poppins.variable
         )}
+        suppressHydrationWarning
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider

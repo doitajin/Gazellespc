@@ -16,12 +16,12 @@ export default function HeroSection() {
 
     // Color configurations for the Gazelle brand (vibrant blue effect)
     // Light mode: Bright sky blue, electric blue, and deep royal blue
-    const lightColors = ["#05043a", "#04445e", "#1d2d3d"];
+    const lightColors = ["#086cdfff", "#22b4eeff", "#e6f2fdff"];
     // Dark mode: Deep electric blue, bright cyan accent, and indigo glow
     const darkColors = ["#0066FF", "#00D4FF", "#67cff8"];
 
     return (
-        <div className="relative h-screen w-full overflow-hidden">
+        <div className="relative h-screen w-full overflow-hidden" suppressHydrationWarning>
             {/* LiquidEther Background */}
             <div className="absolute inset-0 z-0">
                 <LiquidEther
@@ -62,7 +62,7 @@ export default function HeroSection() {
                     delay={100}
                     animateBy="words"
                     direction="top"
-                    className="font-headline text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl !text-primary drop-shadow-lg"
+                    className="font-headline text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-primary drop-shadow-lg"
                 />
                 <p className="mx-auto max-w-[700px] text-foreground/80 md:text-xl mt-4 backdrop-blur-sm">
                     {t('subtitle')}
