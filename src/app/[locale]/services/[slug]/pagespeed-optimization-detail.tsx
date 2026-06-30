@@ -10,7 +10,7 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 type Props = {}
 
 export default function PagespeedOptimizationDetail({ }: Props) {
-    const t = useTranslations("Services.website-speed-optimization-oman");
+    const t = useTranslations("Services.website-speed-optimization-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

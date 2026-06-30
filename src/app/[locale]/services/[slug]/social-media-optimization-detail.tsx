@@ -10,7 +10,7 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 type Props = {}
 
 export default function SocialMediaOptimizationDetail({ }: Props) {
-    const t = useTranslations("Services.social-media-optimization-oman");
+    const t = useTranslations("Services.social-media-management-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

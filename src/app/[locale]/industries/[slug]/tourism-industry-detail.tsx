@@ -8,7 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function TourismIndustryDetail() {
-    const t = useTranslations("Industries.tourism");
+    const t = useTranslations("Industries.tourism-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-tourism-booking');
 
     const keyBenefits = [

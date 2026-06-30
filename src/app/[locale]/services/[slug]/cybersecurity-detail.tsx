@@ -10,7 +10,7 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 type Props = {}
 
 export default function CybersecurityDetail({ }: Props) {
-    const t = useTranslations("Services.cybersecurity");
+    const t = useTranslations("Services.cybersecurity-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

@@ -12,7 +12,7 @@ type Props = {}
 
 
 export default function WordpressDevelopmentDetail({ }: Props) {
-    const t = useTranslations("Services.wordpress-development-oman");
+    const t = useTranslations("Services.wordpress-development-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

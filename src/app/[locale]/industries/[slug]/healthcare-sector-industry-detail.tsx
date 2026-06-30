@@ -8,7 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function HealthcareSectorIndustryDetail() {
-    const t = useTranslations("Industries.healthcare-and-pharmaceuticals");
+    const t = useTranslations("Industries.healthcare-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-healthcare-portal');
 
     const keyBenefits = [

@@ -11,7 +11,7 @@ type Props = {}
 
 
 export default function MobileAppDevelopmentDetail({ }: Props) {
-    const t = useTranslations("Services.mobile-app-development-oman");
+    const t = useTranslations("Services.mobile-app-development-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

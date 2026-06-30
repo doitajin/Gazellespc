@@ -46,7 +46,7 @@ const ServiceCard = ({ title, description, items, imageId }: { title: string, de
 };
 
 export default function BrandingServicesDetail({ }: Props) {
-    const t = useTranslations("Services.branding-designs-oman");
+    const t = useTranslations("Services.branding-agency-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

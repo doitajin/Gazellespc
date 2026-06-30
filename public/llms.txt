@@ -1,0 +1,35 @@
+# Gazelle Business Solutions
+
+> Gazelle Business Solutions is a comprehensive digital agency offering specialized services in branding, web and app development, digital marketing, AI, and IT solutions, catering to a diverse range of industries primarily in the Omani market and beyond.
+
+Important notes:
+- Our corporate website is fully internationalized (i18n), supporting both English and Arabic.
+- We leverage modern tech, including a Next.js frontend, a WordPress headless CMS for content, and AI-powered SEO optimization.
+- We provide a multi-step quote request wizard for seamless lead generation.
+
+## Our Services
+
+We offer a wide array of specialized digital and IT services:
+- **Branding & Design**: Branding Agency services, Website Design
+- **Development**: Ecommerce Development, WordPress Development, Mobile App Development
+- **Marketing & Optimization**: Digital Marketing Agency services, Social Media Management, WordPress Optimization, Website Speed Optimization
+- **Technology Solutions**: AI Solutions, Cybersecurity, ERP Solutions
+
+## Industries We Serve
+
+We tailor our digital solutions to various sectors, including:
+- Oil and Gas
+- Manufacturing
+- Logistics & Transportation
+- Agriculture
+- Tourism
+- Energy & Mining
+- Construction
+- Financial Services
+- Retail and F&B
+- Real Estate
+- Information Technology (IT)
+- Healthcare
+- Cleaning Services
+- Education
+

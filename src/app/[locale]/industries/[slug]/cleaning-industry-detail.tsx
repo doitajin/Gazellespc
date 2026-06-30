@@ -8,7 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function CleaningIndustryDetail() {
-    const t = useTranslations("Industries.cleaning");
+    const t = useTranslations("Industries.cleaning-services-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-cleaning-booking');
 
     const keyBenefits = [

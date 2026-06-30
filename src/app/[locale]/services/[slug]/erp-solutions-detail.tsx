@@ -11,7 +11,7 @@ type Props = {}
 
 
 export default function ErpSolutionsDetail({ }: Props) {
-    const t = useTranslations("Services.erp-solutions-oman");
+    const t = useTranslations("Services.erp-solutions-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

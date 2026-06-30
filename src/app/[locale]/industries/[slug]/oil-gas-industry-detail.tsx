@@ -9,7 +9,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function OilGasIndustryDetail() {
-    const t = useTranslations("Industries.oil-and-gas");
+    const t = useTranslations("Industries.oil-and-gas-digital-solutions-muscat");
     const financeImage = PlaceHolderImages.find(p => p.id === 'industry-oil-gas-finance');
     const projectImage = PlaceHolderImages.find(p => p.id === 'industry-oil-gas-project');
 

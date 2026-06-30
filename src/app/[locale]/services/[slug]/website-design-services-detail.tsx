@@ -45,7 +45,7 @@ const ServiceCard = ({ title, items, imageId }: { title: string, items: string[]
 };
 
 export default function WebsiteDesignServicesDetail({ }: Props) {
-    const t = useTranslations("Services.website-design-muscat");
+    const t = useTranslations("Services.web-design-company-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

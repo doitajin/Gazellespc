@@ -64,7 +64,7 @@ const ServiceTextCard = ({ title, items }: { title: string, items: string[] }) =
 );
 
 export default function DigitalMarketingServicesDetail({ }: Props) {
-    const t = useTranslations("Services.digital-marketing-oman");
+    const t = useTranslations("Services.digital-marketing-agency-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

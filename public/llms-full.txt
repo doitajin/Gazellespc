@@ -1,0 +1,76 @@
+# Gazelle Business Solutions - Full LLM Context
+
+This file contains the consolidated context for the Gazelle Business Solutions corporate website project, generated for LLMs. It covers both our business operations (services and industries) and the technical architecture of our digital presence.
+
+---
+
+# Business Context
+
+Gazelle Business Solutions is a comprehensive digital agency offering specialized services in branding, web and app development, digital marketing, AI, and IT solutions, catering to a diverse range of industries primarily in the Omani market and beyond.
+
+## Services Portfolio
+
+We provide end-to-end digital and IT solutions to help businesses scale and succeed:
+
+1. **Branding Agency Services**: Comprehensive brand identity design, strategy, and guidelines.
+2. **Web Design**: Modern, responsive, and user-centric website design and development.
+3. **Digital Marketing**: Data-driven marketing campaigns to increase reach and conversions.
+4. **Social Media Management**: Strategic planning and management of social media platforms.
+5. **Ecommerce Development**: Building robust, scalable online stores for retail businesses.
+6. **WordPress Development**: Custom theme and plugin development on the WordPress ecosystem.
+7. **WordPress Optimization**: Ensuring optimal performance, security, and scalability for WordPress sites.
+8. **Website Speed Optimization**: Improving load times and Core Web Vitals for better UX and SEO.
+9. **AI Solutions**: Implementation of artificial intelligence technologies to automate and enhance business operations.
+10. **Cybersecurity**: Comprehensive security audits, protection, and monitoring to safeguard digital assets.
+11. **Mobile App Development**: Creating native and cross-platform mobile applications for iOS and Android.
+12. **ERP Solutions**: Integration and deployment of Enterprise Resource Planning systems to streamline business processes.
+
+## Industries Focus
+
+We bring specialized digital expertise to a wide array of sectors, ensuring tailored solutions for specific market needs:
+
+- **Oil and Gas**: Digital transformation and specialized IT solutions for energy sector operations.
+- **Manufacturing**: Streamlining supply chains and marketing industrial capabilities.
+- **Logistics & Transportation**: Enhancing operational efficiency and digital visibility for logistics firms.
+- **Agriculture**: Implementing smart digital marketing for agri-businesses.
+- **Tourism**: Showcasing destinations and streamlining bookings for the travel sector.
+- **Energy & Mining**: Robust digital infrastructure for resource extraction companies.
+- **Construction**: Creating strong digital footprints for contractors and developers.
+- **Financial Services**: Secure and compliant digital solutions for banking and finance.
+- **Retail and F&B**: Ecommerce and marketing strategies to drive consumer sales.
+- **Real Estate**: Property showcasing and lead generation platforms for realtors.
+- **Information Technology (IT)**: Specialized B2B marketing for tech companies.
+- **Healthcare**: Patient-centric digital experiences and secure data solutions.
+- **Cleaning Services**: Lead generation and operational tools for facility management.
+- **Education**: Digital platforms and marketing for schools, universities, and ed-tech.
+
+---
+
+# Technical Architecture & README
+
+This is a comprehensive, full-stack corporate website for "Gazelle Business Solutions," built with a modern, production-ready technology stack. The project was bootstrapped with Firebase Studio.
+
+## Key Features
+
+- **Fully Internationalized (i18n)**: Supports English and Arabic out-of-the-box, with a clear structure for adding more languages.
+- **Dynamic Content Sections**:
+    - **Services**: A detailed showcase of all business services, with individual dynamic pages.
+    - **Industries**: A section dedicated to the industries the company serves, with unique pages for each.
+    - **Portfolio**: A case study section to showcase past work.
+    - **Blog**: A fully functional blog.
+- **Headless CMS Integration**: The Blog and Portfolio sections are powered by a **WordPress** backend, allowing for easy content management.
+- **AI-Powered SEO**: The blog leverages a Genkit AI flow to automatically generate SEO-optimized titles and meta descriptions for new posts.
+- **Multi-Step Quote Request Wizard**: A user-friendly, multi-step form for lead generation, integrated with **Resend** for email notifications.
+- **Modern UI/UX**: Built with **ShadCN UI** components, **Tailwind CSS**, and engaging animations via **Framer Motion**.
+- **SEO Best Practices**: Includes dynamic sitemap generation, structured data (JSON-LD), and robust metadata handling for all pages and languages.
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS & ShadCN UI
+- **Internationalization**: `next-intl`
+- **Form Management**: React Hook Form & Zod
+- **Animations**: Framer Motion
+- **Email**: Resend
+- **Headless CMS**: WordPress (for Blog and Portfolio)
+- **Generative AI**: Google Genkit

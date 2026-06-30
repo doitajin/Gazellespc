@@ -8,7 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function TransportationLogisticsIndustryDetail() {
-    const t = useTranslations("Industries.transportation-and-logistics");
+    const t = useTranslations("Industries.logistics-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-logistics-tracking');
 
     const keyBenefits = [

@@ -10,7 +10,7 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 type Props = {}
 
 export default function AiSolutionsDetail({ }: Props) {
-    const t = useTranslations("Services.ai-solutions-oman");
+    const t = useTranslations("Services.ai-solutions-muscat");
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

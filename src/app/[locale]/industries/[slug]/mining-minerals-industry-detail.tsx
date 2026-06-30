@@ -8,7 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function MiningMineralsIndustryDetail() {
-    const t = useTranslations("Industries.energy-and-mining");
+    const t = useTranslations("Industries.energy-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-mining-esg');
 
     const keyBenefits = [
