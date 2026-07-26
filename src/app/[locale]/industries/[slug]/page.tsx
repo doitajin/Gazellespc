@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalSlug = industry.slug;
 
   return {
-    title: t('seoTitle'),
-    description: t('seoDescription'),
+    title: t('seo.title') || t('seoTitle'),
+    description: t('seo.description') || t('seoDescription'),
     alternates: {
       canonical: `/${locale}/industries/${slug}`,
       languages: {
@@ -79,8 +79,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: t('seoTitle'),
-      description: t('seoDescription'),
+      title: t('seo.title') || t('seoTitle'),
+      description: t('seo.description') || t('seoDescription'),
       url: `/industries/${canonicalSlug}`,
       type: 'article',
       images: [
@@ -94,8 +94,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: t('seoTitle'),
-      description: t('seoDescription'),
+      title: t('seo.title') || t('seoTitle'),
+      description: t('seo.description') || t('seoDescription'),
       images: ['/og-image.png'],
     },
   };
@@ -134,7 +134,7 @@ export default async function IndustryPage({ params }: Props) {
     description: shortDescription,
     provider: {
       '@type': 'Organization',
-      name: 'Gazelle Business Solutions',
+      name: 'Gazelle SPC',
     },
     areaServed: [
       { "@type": "Country", "name": "OM" },
@@ -147,12 +147,6 @@ export default async function IndustryPage({ params }: Props) {
     serviceOutput: {
       "@type": "WebContent",
       "name": `Custom websites and digital marketing for the ${title} industry`
-    },
-    offers: {
-      "@type": "Offer",
-      "priceCurrency": "OMR",
-      "price": "500",
-      "url": `https://www.gazellespc.com/industries/${industry.slug}`
     }
   };
 

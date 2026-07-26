@@ -1,4 +1,4 @@
-import { Building, Target, Eye, HeartHandshake, Lightbulb, TrendingUp, Users } from "lucide-react";
+import { Building, Target, Eye, HeartHandshake, MessageCircle, Globe, Clock, Smartphone } from "lucide-react";
 import type { Metadata } from 'next';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import Image from "next/image";
@@ -63,7 +63,7 @@ const aboutPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: 'About Gazelle SPC',
-    description: "Discover the story behind Gazelle, a leading digital agency in Muscat. Meet our team of experts dedicated to delivering innovative web and marketing solutions in Oman.",
+    description: "Discover the story behind Gazelle SPC, a digital agency in Muscat. Meet our team of developers, designers, and strategists serving businesses in Oman.",
     url: 'https://www.gazellespc.com/about',
     mainEntity: {
         '@type': 'Organization',
@@ -123,27 +123,22 @@ const teamMembers: TeamMember[] = [
 
 const values = [
     {
-        icon: <HeartHandshake className="h-8 w-8 text-accent" />,
+        icon: <MessageCircle className="h-8 w-8 text-accent" />,
         title: "clientCentric",
         description: "clientCentricDesc",
     },
     {
-        icon: <Lightbulb className="h-8 w-8 text-accent" />,
-        title: "lightBulb",
-        description: "lightBulbDesc",
-    },
-    {
-        icon: <Lightbulb className="h-8 w-8 text-accent" />,
+        icon: <Globe className="h-8 w-8 text-accent" />,
         title: "innovation",
         description: "innovationDesc",
     },
     {
-        icon: <TrendingUp className="h-8 w-8 text-accent" />,
+        icon: <Clock className="h-8 w-8 text-accent" />,
         title: "resultsDriven",
         description: "resultsDrivenDesc",
     },
     {
-        icon: <Building className="h-8 w-8 text-accent" />,
+        icon: <Smartphone className="h-8 w-8 text-accent" />,
         title: "integrity",
         description: "integrityDesc",
     }
@@ -328,19 +323,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     </div>
                     <Timeline data={historyData} />
 
-                    <div className="grid md:grid-cols-2 gap-16 items-center my-24">
-                        <div className="space-y-6">
-                            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline">{t('promiseTitle')}</h2>
-                            <p className="text-muted-foreground text-lg">
-                                {t('promiseDescription')}
-                            </p>
-                        </div>
-                        <div className="space-y-6">
-                            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline text-accent">{t('promiseTitle')}</h2>
-                            <p className="text-muted-foreground text-lg">
-                                {t('promiseDescription')}
-                            </p>
-                        </div>
+                    <div className="max-w-3xl mx-auto text-center my-24">
+                        <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline">{t('promiseTitle')}</h2>
+                        <p className="text-muted-foreground text-lg mt-4">
+                            {t('promiseDescription')}
+                        </p>
                     </div>
 
                     <div className="text-center mb-16">

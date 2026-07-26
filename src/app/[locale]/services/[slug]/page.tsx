@@ -87,12 +87,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     serviceOutput: {
       "@type": "WebContent",
       "name": `${t('title')} Services`
-    },
-    offers: {
-      "@type": "Offer",
-      "priceCurrency": "OMR",
-      "price": "500",
-      "url": `https://www.gazellespc.com/services/${canonicalSlug}`
     }
   };
 
@@ -212,12 +206,6 @@ export default async function ServicePage({ params }: Props) {
     serviceOutput: {
       "@type": "WebContent",
       "name": `${t('title')} Services`
-    },
-    offers: {
-      "@type": "Offer",
-      "priceCurrency": "OMR",
-      "price": "500",
-      "url": `https://www.gazellespc.com/services/${service.slug}`
     }
   };
 

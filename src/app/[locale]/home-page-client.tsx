@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import type { WpPost, WpCaseStudy } from "@/lib/wordpress-types";
 import { Calendar, FolderCheck, Users, TrendingUp } from "lucide-react";
+import { useTranslations } from 'next-intl';
 
 // Import critical sections directly
 import HeroSection from "@/components/sections/hero-section";
@@ -27,6 +28,9 @@ type HomePageClientProps = {
 }
 
 export default function HomePageClient({ recentCaseStudies, recentPosts }: HomePageClientProps) {
+  const t = useTranslations('HomePage');
+  const tStats = useTranslations('Stats');
+  
   return (
     <>
       <HeroSection />
@@ -35,10 +39,10 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
         <div className="container px-4 md:px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
-              Our Impact in Numbers
+              {t('statsTitle')}
             </h2>
             <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl">
-              Measurable results that demonstrate our commitment to excellence
+              {t('statsSubtitle')}
             </p>
           </div>
 
@@ -46,28 +50,28 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
             metrics={[
               {
                 value: companyMetrics.companyOverview.yearsInBusiness,
-                label: "Years of Experience",
+                label: tStats('experience'),
                 suffix: "+",
                 icon: Calendar,
                 accent: "accent"
               },
               {
                 value: companyMetrics.companyOverview.projectsCompleted,
-                label: "Projects Completed",
+                label: tStats('portfolio'),
                 suffix: "+",
                 icon: FolderCheck,
                 accent: "teal"
               },
               {
                 value: companyMetrics.companyOverview.clientSatisfactionRate,
-                label: "Client Satisfaction",
+                label: tStats('satisfaction'),
                 suffix: "%",
                 icon: Users,
                 accent: "amber"
               },
               {
                 value: companyMetrics.companyOverview.averageRoi,
-                label: "Average ROI",
+                label: tStats('roi'),
                 suffix: "%",
                 icon: TrendingUp,
                 accent: "coral"

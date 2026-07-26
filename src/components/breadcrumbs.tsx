@@ -6,6 +6,7 @@ import { ChevronRight } from "lucide-react";
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 import { useNavigationContext } from "@/hooks/use-navigation-context";
+import { useTranslations } from 'next-intl';
 
 type BreadcrumbsProps = {
   pageTitle?: string;
@@ -13,6 +14,7 @@ type BreadcrumbsProps = {
 
 const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
   const { pathname } = useNavigationContext();
+  const t = useTranslations('Header');
 
   if (!pathname) return null;
 
@@ -32,7 +34,7 @@ const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
 
   // Generate the breadcrumb items for schema.org structured data
   const breadcrumbItems = [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.gazellespc.com' },
+    { '@type': 'ListItem', position: 1, name: t('home'), item: 'https://www.gazellespc.com' },
     ...pathSegments.map((segment, index) => {
       const path = `/${pathSegments.slice(0, index + 1).join('/')}`;
       const isLast = index === pathSegments.length - 1;
@@ -67,7 +69,7 @@ const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
               href="/"
               className="hover:text-foreground transition-colors"
             >
-              Home
+              {t('home')}
             </Link>
           </li>
           {pathSegments.map((segment, index) => {

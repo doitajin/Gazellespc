@@ -7,8 +7,8 @@
   },
   "HomePage": {
     "Hero": {
-      "badge": "Oman's Trusted Digital Agency",
-      "title": "Grow Your Omani Business Online",
+      "badge": "Your Business Online, Built for Oman",
+      "title": "A Website That Brings You Customers",
       "subtitle": "Get more WhatsApp orders, rank #1 on Google in Muscat, and dominate your local market with a fully bilingual website.",
       "learnMore": "Get a Free SEO Audit",
       "learnMoreLabel": "Learn more about Gazelle's digital services and company expertise",
@@ -17,13 +17,15 @@
       "create": "Create stunning",
       "drive": "Drive effective",
       "develop": "Develop robust",
-      "implement": "Implement scalable"
+      "implement": "Implement practical"
     },
     "servicesTitle": "Our Comprehensive Services",
-    "servicesSubtitle": "We provide a full suite of digital services designed to meet your unique business needs and drive success.",
+    "servicesSubtitle": "Your customers expect your business to have a professional website, show up on Google, and engage on social media. We help you deliver all of it.",
+    "statsTitle": "What Businesses Like Yours Achieve With Us",
+    "statsSubtitle": "Real results from real projects across Oman.",
     "experienceTitle": "Digital Solutions Built for the GCC Market",
     "experienceSubtitle": "We understand how Omani customers actually buy and search.",
-    "experienceParagraph1": "Forget generic agency jargon. We know that in Oman, business runs on WhatsApp, Instagram discovery, and flawless bilingual experiences. We track exactly what customers in Muscat are searching for and build platforms that convert visitors into real foot traffic and leads.",
+    "experienceParagraph1": "Forget generic agency jargon. We know that in Oman, business runs on WhatsApp, Instagram discovery, and engaging bilingual experiences. We track exactly what customers in Muscat are searching for and build platforms that convert visitors into real foot traffic and leads.",
     "experienceSubheading": "Our Local Approach",
     "experienceParagraph2": "From integrating the Thawani payment gateway for local e-commerce to ensuring your CR number and municipality requirements are clear, we handle the details that matter. Whether you need an engaging Arabic interface or targeted local SEO, our strategies are built for the Omani reality.",
     "experienceParagraph3": "We invest time in understanding your business goals and seasonal cycles—like Ramadan and National Day—to create campaigns that maximize your ROI when it counts the most.",
@@ -37,13 +39,13 @@
     "clientsSubtitle": "We've helped businesses of all sizes achieve their goals. Here's a look at some of our work and the companies we're proud to have partnered with.",
     "viewAllProjects": "View All Projects",
     "industriesTitle": "Industries We Serve",
-    "industriesSubtitle": "We provide tailored digital solutions across multiple industries, helping businesses innovate, grow, and stay ahead in a competitive market. From construction to healthcare, our expertise ensures cutting-edge technology and seamless user experiences.",
+    "industriesSubtitle": "Every industry has different customers, different challenges, and different opportunities. We take the time to understand yours before we build anything.",
     "processBadge": "Our Approach",
-    "processTitle": "How We Deliver Excellence",
-    "processSubtitle": "End-to-end solutions tailored to your unique needs, delivering consistent and scalable results.",
+    "processTitle": "How Your Project Takes Shape",
+    "processSubtitle": "A clear, structured process so you always know what is happening and when.",
     "getStartedNow": "Get Started Now",
     "blogTitle": "From Our Blog",
-    "blogSubtitle": "Stay updated with the latest insights, trends, and expert advice on digital strategy, design, and technology.",
+    "blogSubtitle": "Practical digital marketing advice for Omani business owners - from WhatsApp strategy to Google ranking tips.",
     "viewAllPosts": "View All Posts",
     "readMore": "Read More",
     "readMoreLabel": "Read more about {title}",
@@ -51,7 +53,7 @@
       "title": "What Our Clients Say",
       "subtitle": "We're proud to have partnered with amazing businesses across the region.",
       "t1": {
-        "quote": "Gazelle understood exactly what we needed. Integrating our WhatsApp Business directly into the site made booking appointments for our clinic seamless. Our local foot traffic has doubled!",
+        "quote": "Gazelle understood exactly what we needed. Integrating our WhatsApp Business directly into the site made booking appointments for our clinic much easier. Our local foot traffic has doubled!",
         "name": "Dr. Fatma Al-Harthi",
         "company": "Founder, Nabta Health Center"
       },
@@ -80,8 +82,10 @@
   "Stats": {
     "experience": "Years of Experience",
     "countries": "Countries Served",
-    "portfolio": "Works Completed",
-    "optimized": "Websites Optimized"
+    "portfolio": "Projects Completed",
+    "optimized": "Websites Optimized",
+    "satisfaction": "Client Satisfaction",
+    "roi": "Average ROI"
   },
   "ProcessSteps": {
     "step1Title": "Discovery & Strategy",
@@ -91,14 +95,14 @@
     "step1Detail2Title": "Market Research",
     "step1Detail2Description": "Analyzing competitors and identifying opportunities.",
     "step2Title": "Design & Development",
-    "step2Description": "Our team designs a user-centric interface and develops a robust, scalable solution based on the approved strategy.",
+    "step2Description": "Our team designs a user-centric interface and develops a robust solution based on the approved strategy.",
     "step2Detail1Title": "UI/UX Design",
     "step2Detail1Description": "Creating intuitive and beautiful user interfaces.",
     "step2Detail2Title": "Agile Development",
     "step2Detail2Description": "Building your project with iterative feedback.",
     "step3Title": "Launch & Optimization",
     "step3Description": "We deploy the project, monitor its performance, and make data-driven optimizations to ensure maximum impact.",
-    "step3Detail1Title": "Seamless Deployment",
+    "step3Detail1Title": "Smooth Deployment",
     "step3Detail1Description": "A smooth launch process with minimal downtime.",
     "step3Detail2Title": "Performance Tracking",
     "step3Detail2Description": "Ongoing analysis to drive continuous improvement."
@@ -115,9 +119,9 @@
     "title": "About Gazelle SPC",
     "subtitle": "Gazelle SPC is Oman's trusted digital partner. We help local businesses transition from traditional methods to highly profitable digital platforms, focusing on what works in the GCC.",
     "missionTitle": "Our Mission",
-    "missionDescription": "To empower ambitious brands with innovative digital solutions that drive measurable growth, enhance market presence, and create lasting value.",
+    "missionDescription": "To help Omani and GCC businesses build a digital presence that earns trust, generates enquiries, and creates real business results - without the agency jargon and unnecessary complexity.",
     "visionTitle": "Our Vision",
-    "visionDescription": "To be the foremost digital partner in the GCC, recognized for creative excellence, strategic execution, and an unwavering commitment to client success.",
+    "visionDescription": "To be the digital partner that Omani businesses trust most - because we understand their customers, their market, and what actually works.",
     "journeyTitle": "Our Journey",
     "journeySubtitle": "A brief history of our growth and milestones.",
     "approachTitle": "Our Approach",
@@ -125,29 +129,29 @@
     "promiseTitle": "Our Promise",
     "promiseDescription": "We promise 100% data confidentiality, easy collaboration, and quality delivered. We are dedicated to ensuring your digital presence drives significant business growth.",
     "teamTitle": "Meet Our Team",
-    "teamSubtitle": "The passionate minds behind our success.",
+    "teamSubtitle": "The team behind your next project.",
     "qualitiesTitle": "Our Team's Qualities",
-    "qualitiesSubtitle": "Our team is a dynamic mix of creatives, web developers, and problem-solvers who share a passion for all things digital. Although we come from diverse backgrounds, we are united by our common goal: to create exceptional solutions that delight our clients.",
+    "qualitiesSubtitle": "We are a team of developers, designers, and strategists who understand the Omani market and know how to build digital solutions that actually work for local businesses.",
     "qualities": {
       "creatives": {
-        "title": "Dedicated Creatives",
-        "description": "We bring innovation and artistic flair to every project."
+        "title": "Local Market Understanding",
+        "description": "We know how Omani businesses operate - from CR requirements to Thawani payments to WhatsApp communication."
       },
       "collaboration": {
-        "title": "Collaborative Approach",
-        "description": "We work closely with clients to ensure their vision is realized."
+        "title": "Clear Communication",
+        "description": "No jargon, no surprises. We keep you informed at every stage of your project."
       },
       "learning": {
-        "title": "Continuous Learning",
-        "description": "We stay updated on industry trends to provide the best solutions."
+        "title": "Practical Approach",
+        "description": "We build solutions that work for your actual customers, not just design awards."
       },
       "clientFocus": {
-        "title": "Client-Centric Focus",
-        "description": "Your needs guide our strategies and solutions."
+        "title": "Long-term Partnership",
+        "description": "We stay in touch with clients long after launch because real results take time."
       },
       "excellence": {
-        "title": "Passion for Excellence",
-        "description": "We strive for the highest standards in our work."
+        "title": "Bilingual by Default",
+        "description": "Every project works in Arabic and English, not as an afterthought."
       }
     },
     "valuesTitle": "Our Core Values",
@@ -161,7 +165,7 @@
     },
     "seo": {
       "title": "About Gazelle SPC - Leading Digital Agency in Muscat",
-      "description": "Learn about Gazelle SPC, our team, mission, and how we deliver cutting-edge digital transformation services in Oman."
+      "description": "Learn about Gazelle SPC, our team, mission, and how we deliver digital transformation services in Oman."
     }
   },
   "Team": {
@@ -174,17 +178,17 @@
     "leadMobileEngineerRole": "Lead Mobile Engineer",
     "leadProductDesignerRole": "Lead Product Designer",
     "srWebArchitectRole": "Sr. Web Solutions Architect",
-    "ceoBio": "Ajin Ananthan leads Gazelle SPC with over 14 years of experience in the digital industry. His vision and passion for innovation drive the company's commitment to excellence and client success."
+    "ceoBio": "Ajin Ananthan leads Gazelle SPC with over 14 years of experience in the digital industry. His vision and passion drive the company's commitment to client success."
   },
   "Values": {
-    "clientCentric": "Client-Centric",
-    "clientCentricDesc": "Your success is our success. We build partnerships based on trust, transparency, and a deep commitment to your goals.",
-    "innovation": "Innovation",
-    "innovationDesc": "We constantly explore new technologies and strategies to provide cutting-edge solutions that keep you ahead of the curve.",
-    "resultsDriven": "Results-Driven",
-    "resultsDrivenDesc": "Our focus is on delivering measurable results. We set clear goals and use data to track progress and optimize for success.",
-    "integrity": "Integrity",
-    "integrityDesc": "We operate with the highest level of integrity, ensuring that our actions are always in the best interest of our clients and our community."
+    "clientCentric": "Bilingual by Default",
+    "clientCentricDesc": "Every website, app, and campaign we build works in both Arabic and English. Not as a translation layer - as a first-class experience in both languages.",
+    "innovation": "Local First",
+    "innovationDesc": "We build for Omani customers first, not adapted from global templates. From Thawani payments to WhatsApp integration, we use what your customers actually use.",
+    "resultsDriven": "Transparent Process",
+    "resultsDrivenDesc": "No hidden fees, no vague timelines, no surprises. You will always know what we are working on, why, and when it will be ready.",
+    "integrity": "Built for WhatsApp",
+    "integrityDesc": "We understand how Omani businesses actually communicate with customers. Every solution we build considers the mobile-first, chat-first reality of doing business here."
   },
   "Industries": {
     "oil-and-gas-digital-solutions-muscat": {
@@ -1543,8 +1547,8 @@
     "backToPortfolio": "Back to Portfolio"
   },
   "CtaForm": {
-    "title": "Ready to Elevate Your Business?",
-    "subtitle": "Let's discuss how Gazelle SPC can help you achieve your goals. Fill out the form below and we'll be in touch."
+    "title": "Let's Discuss Your Project",
+    "subtitle": "Share your project details below. We'll get back to you within one business day with a clear plan and a custom quotation."
   },
   "QuoteForm": {
     "step1": {
@@ -1947,11 +1951,11 @@
       "title": "Website Design in Muscat, Oman",
       "seo": {
         "title": "Web Design Company in Muscat, Oman | Gazelle SPC",
-        "description": "Looking for the best website design in Muscat? We create stunning, responsive, and SEO-friendly websites tailored to businesses in Oman. Get your free quote today.",
-        "keywords": "web design company Muscat, "
+        "description": "Professional web design and development in Muscat, Oman. We build responsive, SEO-friendly websites tailored to your business. Get your free quote today.",
+        "keywords": "web design company Muscat, website design Oman, responsive web design GCC"
       },
-      "shortDescription": "Crafting Websites that Inspire. User-centric design for digital success.",
-      "longDescription": "We engineer intuitive, high-performance websites that deliver flawless user experiences. Our digital platforms are built to engage, influence, and drive scalable growth for your business.",
+      "shortDescription": "Your website should do more than look good. It should generate enquiries, build trust, and help customers choose your business before they contact anyone else.",
+      "longDescription": "Most potential customers will visit your website before they call you. If your site loads slowly, looks outdated, or is hard to navigate on a phone, they will move on to a competitor. We build modern, fast-loading websites that work perfectly in both English and Arabic, are optimized for Google, and make it easy for customers to contact you. Whether you need a simple business website or a multi-page corporate site, we handle everything from design to launch.",
       "designServices": {
         "title": "Types of Website Design Services",
         "s1": {
@@ -2022,7 +2026,7 @@
       },
       "keyFeatures": {
         "title": "Key Features of Our Websites",
-        "subtitle": "Every website we build is equipped with the modern features necessary for success in today's digital landscape.",
+        "subtitle": "Every website we build is designed to load fast, work on any device, and help your business show up on Google.",
         "f1": "Mobile-Friendly & Responsive",
         "f2": "SEO-Optimized Structure",
         "f3": "Fast Loading Speed",
@@ -2050,8 +2054,8 @@
           "description": "We believe in clear and constant communication. You'll be involved at every stage, with regular updates and feedback sessions to ensure the final product exceeds your expectations."
         },
         "w5": {
-          "title": "Scalable Solutions",
-          "description": "Your business is going to grow, and your website should grow with it. We build on flexible, scalable platforms that make it easy to add new features and functionality in the future."
+          "title": "Built to Grow With You",
+          "description": "Your business will evolve, and your website should too. We build on flexible platforms that make it easy to add new features and pages as you grow."
         },
         "w6": {
           "title": "Proven Results",
