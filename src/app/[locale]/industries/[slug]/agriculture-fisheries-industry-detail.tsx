@@ -88,8 +88,8 @@ export default function AgricultureFisheriesIndustryDetail() {
                             colorScheme: "blue"
                         },
                         {
-                            value: industryData.productionEfficiencyIncrease,
-                            label: "Production Efficiency Increase",
+                            value: industryData.yieldIncrease,
+                            label: "Yield Increase",
                             suffix: "%",
                             trend: "up",
                             trendValue: 2,
@@ -97,10 +97,10 @@ export default function AgricultureFisheriesIndustryDetail() {
                             colorScheme: "blue"
                         },
                         {
-                            value: industryData.timeToMarketReduction,
-                            label: "Time to Market Reduction",
+                            value: industryData.profitMarginImprovement,
+                            label: "Profit Margin Improvement",
                             suffix: "%",
-                            trend: "down",
+                            trend: "up",
                             trendValue: 3,
                             icon: <span className="text-blue-600">⏱️</span>,
                             colorScheme: "blue"

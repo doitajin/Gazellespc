@@ -15,7 +15,7 @@ type Props = {}
 export default function PagespeedOptimizationDetail({ }: Props) {
     const t = useTranslations("Services.website-speed-optimization-muscat");
 
-    const pagespeedMetricsData = serviceMetrics["pagespeed-optimization-muscat"];
+    const pagespeedMetricsData = serviceMetrics["website-speed-optimization-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',

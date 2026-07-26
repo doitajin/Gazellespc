@@ -7,7 +7,7 @@ import { type LucideIcon } from "lucide-react";
 
 interface StatGridProps {
   metrics: Array<{
-    value: number;
+    value: string | number;
     label: string;
     prefix?: string;
     suffix?: string;

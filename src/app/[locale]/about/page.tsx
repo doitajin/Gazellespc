@@ -392,7 +392,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                                             {tTeam(member.bio as any)}
                                                         </p>
                                                     )}
-                                                }
+                                                </div>
                                             </div>
                                         </div>
                                     </Card>

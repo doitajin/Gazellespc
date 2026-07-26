@@ -9,7 +9,7 @@ type AccentVariant = "accent" | "teal" | "amber" | "coral";
 type LegacyColorScheme = "blue" | "purple" | "green" | "red" | "orange";
 
 interface MetricCardProps {
-  value: number;
+  value: string | number;
   label: string;
   prefix?: string;
   suffix?: string;
@@ -101,7 +101,11 @@ export const MetricCard = ({
           </p>
           <div className="flex items-baseline gap-0.5">
             <span className="text-4xl md:text-5xl font-bold font-headline tracking-tight leading-none text-foreground">
-              <Counter from={0} to={value} prefix={prefix} suffix={suffix} />
+              {typeof value === "number" ? (
+                <Counter from={0} to={value} prefix={prefix} suffix={suffix} />
+              ) : (
+                `${prefix}${value}${suffix}`
+              )}
             </span>
           </div>
         </div>

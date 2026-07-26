@@ -69,7 +69,7 @@ export const ComparisonChart = ({
             {type === "bar" ? (
               <BarChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" tick={{ count: 5 }} />
+                <XAxis dataKey="name" tickCount={5} />
                 <YAxis />
                 <Tooltip />
                 <Legend />
@@ -105,7 +105,7 @@ export const ComparisonChart = ({
             {type === "bar" ? (
               <BarChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" tick={{ count: 5 }} />
+                <XAxis dataKey="name" tickCount={5} />
                 <YAxis />
                 <Tooltip />
                 <Legend />

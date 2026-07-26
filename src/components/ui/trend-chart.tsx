@@ -63,7 +63,7 @@ export const TrendChart = ({
             {type === "line" ? (
               <LineChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" tick={{ count: 5 }} />
+                <XAxis dataKey="name" tickCount={5} />
                 <YAxis />
                 <Tooltip />
                 <Legend />
@@ -72,7 +72,7 @@ export const TrendChart = ({
             ) : (
               <AreaChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" tick={{ count: 5 }} />
+                <XAxis dataKey="name" tickCount={5} />
                 <YAxis />
                 <Tooltip />
                 <Legend />
@@ -85,7 +85,7 @@ export const TrendChart = ({
             {type === "line" ? (
               <LineChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" tick={{ count: 5 }} />
+                <XAxis dataKey="name" tickCount={5} />
                 <YAxis />
                 <Tooltip />
                 <Legend />
@@ -94,7 +94,7 @@ export const TrendChart = ({
             ) : (
               <AreaChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" tick={{ count: 5 }} />
+                <XAxis dataKey="name" tickCount={5} />
                 <YAxis />
                 <Tooltip />
                 <Legend />
