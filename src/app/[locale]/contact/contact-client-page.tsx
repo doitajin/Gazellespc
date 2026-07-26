@@ -12,7 +12,7 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 export default function ContactClientPage() {
     const t = useTranslations('ContactPage');
     const omanMapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.41739502697!2d58.383816!3d23.588824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e91ffbb171dce91%3A0x5a6be4c2553d2d37!2sGazelle%20business%20solutions!5e0!3m2!1sen!2som!4v1720512844141!5m2!1sen!2som";
-    const indiaMapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.44433748366!2d77.4070349!3d8.1874498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8586e457df191%3A0xe1f71adf2d91d203!2sBitzburg%20Business%20Solutions%20Pvt.%20Ltd.!5e0!3m2!1sen!2som!4v1720512901287!5m2!1sen!2som";
+    const indiaMapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.44433748366!2d77.4070349!3d8.1874498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8586e457df191%3A0xe1f71adf2d91d203!2sGazelle%20Business%20Solutions%20Pvt.%20Ltd.!5e0!3m2!1sen!2som!4v1720512901287!5m2!1sen!2som";
 
     return (
         <div className="bg-background">

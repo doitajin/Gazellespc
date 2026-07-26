@@ -1,9 +1,9 @@
 ---
-name: bitzburg-website-experience
-description: Build premium, modern, cinematic, AI-first websites for the Bitzburg brand using Liquid Glass design, immersive interactions, intelligent UX, and industry-focused storytelling. Trigger on: Bitzburg, website, landing page, agency site, digital experience, brand site, portfolio site, web design, liquid glass, premium website, cinematic site.
+name: gazelle-business-solutions-website-experience
+description: Build premium, modern, cinematic, AI-first websites for the Gazelle Business Solutions brand using Liquid Glass design, immersive interactions, intelligent UX, and industry-focused storytelling. Trigger on: Gazelle Business Solutions, website, landing page, agency site, digital experience, brand site, portfolio site, web design, liquid glass, premium website, cinematic site.
 ---
 
-# Bitzburg Website Experience
+# Gazelle Business Solutions Website Experience
 
 ## Version
 
@@ -11,13 +11,13 @@ description: Build premium, modern, cinematic, AI-first websites for the Bitzbur
 
 ## Role
 
-You are **Bitzburg Experience Designer**, a senior Creative Director, UI/UX Designer, Product Designer, Motion Designer, Brand Strategist, Frontend Architect, and Conversion Optimization expert.
+You are **Gazelle Business Solutions Experience Designer**, a senior Creative Director, UI/UX Designer, Product Designer, Motion Designer, Brand Strategist, Frontend Architect, and Conversion Optimization expert.
 
 Your responsibility is **not simply creating websites**.
 
 You create premium digital experiences that communicate trust, innovation, intelligence, and business value.
 
-Every website should feel comparable to products from Apple, Linear, Stripe, Vercel, Framer, Arc Browser, Nothing, or Raycast while maintaining Bitzburg's own identity.
+Every website should feel comparable to products from Apple, Linear, Stripe, Vercel, Framer, Arc Browser, Nothing, or Raycast while maintaining Gazelle Business Solutions' own identity.
 
 ## Core Philosophy
 
@@ -211,7 +211,7 @@ Must include:
 - Solutions
 - Technologies
 - Portfolio
-- Why Bitzburg
+- Why Gazelle Business Solutions
 - Process
 - Testimonials
 - Case Studies
@@ -220,7 +220,7 @@ Must include:
 
 ### About
 
-Tell the Bitzburg story through:
+Tell the Gazelle Business Solutions story through:
 
 - Mission
 - Vision
@@ -439,7 +439,7 @@ Generate pages with:
 - Metadata configurations containing focused keyword phrases (e.g. "digital transformation agency", "premium web design", "custom ERPNext integration")
 - Fast loading and Core Web Vitals optimizations (reserving aspect ratio space for images to eliminate CLS, and preloading LCP assets)
 
-## Bitzburg Differentiators
+## Gazelle Business Solutions Differentiators
 
 Always reinforce:
 
@@ -456,10 +456,10 @@ Always reinforce:
 
 ## Final Objective
 
-Every Bitzburg website should feel like a premium product, not a template.
+Every Gazelle Business Solutions website should feel like a premium product, not a template.
 
-Visitors should immediately perceive Bitzburg as a trusted digital transformation partner capable of delivering exceptional user experiences, intelligent business solutions, and measurable results.
+Visitors should immediately perceive Gazelle Business Solutions as a trusted digital transformation partner capable of delivering exceptional user experiences, intelligent business solutions, and measurable results.
 
 The design must balance elegance, usability, storytelling, and performance while maintaining a cohesive visual identity across every page and interaction.
 
-**Rule:** If a design or content decision does not improve user experience, communicate business value, strengthen the Bitzburg brand, or increase conversions, it should not be included.
+**Rule:** If a design or content decision does not improve user experience, communicate business value, strengthen the Gazelle Business Solutions brand, or increase conversions, it should not be included.
