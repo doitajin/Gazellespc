@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Plane, CheckCircle, Lightbulb, Users, BarChart, FileText, Bot, Camera, Search, ArrowRight, Map } from 'lucide-react';
@@ -6,10 +5,15 @@ import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import industry metrics
+import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function TourismIndustryDetail() {
     const t = useTranslations("Industries.tourism-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-tourism-booking');
+    const industryData = industryMetrics["tourism-digital-marketing-muscat"];
 
     const keyBenefits = [
         { icon: Plane, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
@@ -22,11 +26,11 @@ export default function TourismIndustryDetail() {
 
     const coreWebsiteFeatures = [
         { title: t('coreFeatures.f1.title'), description: t('coreFeatures.f1.description') },
-        { title: t('coreFeatures.f2.title'), description: t('coreFeatures.f2.description') },
-        { title: t('coreFeatures.f3.title'), description: t('coreFeatures.f3.description') },
-        { title: t('coreFeatures.f4.title'), description: t('coreFeatures.f4.description') },
-        { title: t('coreFeatures.f5.title'), description: t('coreFeatures.f5.description') },
-        { title: t('coreFeatures.f6.title'), description: t('coreFeatures.f6.description') },
+        { title: t('coreFeatures.f2.title'), description: t('coreServices.f2.description') },
+        { title: t('coreServices.f3.title'), description: t('coreServices.f3.description') },
+        { title: t('coreServices.f4.title'), description: t('coreServices.f4.description') },
+        { title: t('coreServices.f5.title'), description: t('coreServices.f5.description') },
+        { title: t('coreServices.f6.title'), description: t('coreServices.f6.description') },
     ];
 
     const techSolutions = [
@@ -56,6 +60,50 @@ export default function TourismIndustryDetail() {
                         </GlowCard>
                     ))}
                 </div>
+            </div>
+
+            {/* Metrics Section */}
+            <div className="mb-12">
+                <h2 className="text-2xl font-semibold mb-4 text-center">
+                    Tourism Industry Performance Metrics
+                </h2>
+                <StatGrid
+                    metrics={[
+                        {
+                            value: industryData.marketSize,
+                            label: "Market Size",
+                            icon: <span className="text-blue-600">💰</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.annualGrowth,
+                            label: "Annual Growth",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 1.2,
+                            icon: <span className="text-blue-600">📈</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.bookingConversionIncrease,
+                            label: "Booking Conversion Increase",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 2,
+                            icon: <span className="text-blue-600">🔄</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.customerLifetimeValue,
+                            label: "Customer Lifetime Value",
+                            suffix: "x",
+                            trend: "up",
+                            trendValue: 3,
+                            icon: <span className="text-blue-600">💎</span>,
+                            colorScheme: "blue"
+                        }
+                    ]}
+                />
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -99,7 +147,7 @@ export default function TourismIndustryDetail() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {techSolutions.map((item, index) => (
                         <GlowCard key={index} glowColor="purple" customSize={true} className="w-full h-full">
-                            <div className="p-6 rounded-lg bg-secondary/30 space-y-3 h-full">
+                            <div className="p-6 rounded-bg-secondary/30 space-y-3 h-full">
                                 <item.icon className="h-8 w-8 text-accent" />
                                 <h3 className="text-lg font-bold font-headline">{item.title}</h3>
                                 <p className="text-muted-foreground text-sm">{item.description}</p>
@@ -111,4 +159,3 @@ export default function TourismIndustryDetail() {
         </div>
     );
 }
-

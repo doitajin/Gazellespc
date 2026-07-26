@@ -1,12 +1,16 @@
-
 "use client";
 
 import dynamic from 'next/dynamic';
 import type { WpPost, WpCaseStudy } from "@/lib/wordpress-types";
+import { Calendar, FolderCheck, Users, TrendingUp } from "lucide-react";
 
 // Import critical sections directly
 import HeroSection from "@/components/sections/hero-section";
 import ServicesSection from "@/components/sections/services-section";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import company metrics
+import companyMetrics from "@/lib/metrics/companyMetrics.json";
 
 // Dynamically import non-critical/heavy sections
 const DigitalExperienceSection = dynamic(() => import("@/components/sections/digital-experience-section"));
@@ -26,6 +30,53 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
   return (
     <>
       <HeroSection />
+      {/* Metrics Section */}
+      <section id="company-metrics" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
+        <div className="container px-4 md:px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
+              Our Impact in Numbers
+            </h2>
+            <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl">
+              Measurable results that demonstrate our commitment to excellence
+            </p>
+          </div>
+
+          <StatGrid
+            metrics={[
+              {
+                value: companyMetrics.companyOverview.yearsInBusiness,
+                label: "Years of Experience",
+                suffix: "+",
+                icon: Calendar,
+                accent: "accent"
+              },
+              {
+                value: companyMetrics.companyOverview.projectsCompleted,
+                label: "Projects Completed",
+                suffix: "+",
+                icon: FolderCheck,
+                accent: "teal"
+              },
+              {
+                value: companyMetrics.companyOverview.clientSatisfactionRate,
+                label: "Client Satisfaction",
+                suffix: "%",
+                icon: Users,
+                accent: "amber"
+              },
+              {
+                value: companyMetrics.companyOverview.averageRoi,
+                label: "Average ROI",
+                suffix: "%",
+                icon: TrendingUp,
+                accent: "coral"
+              }
+            ]}
+          />
+        </div>
+      </section>
+
       <ServicesSection />
       <DigitalExperienceSection />
       <QualityExperienceSection />

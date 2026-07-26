@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Zap, Database, Puzzle, ShieldCheck, TrendingUp, Smartphone, Settings, BarChart, Server, Link2Off, Sparkles, Rocket, Heart, CheckCircle, ClipboardList, FileCode, Image, Network, Cloud } from 'lucide-react';
@@ -6,11 +5,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
 export default function PagespeedOptimizationDetail({ }: Props) {
     const t = useTranslations("Services.website-speed-optimization-muscat");
+
+    const pagespeedMetricsData = serviceMetrics["pagespeed-optimization-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -56,6 +61,50 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
                     {t('longDescription')}
                 </p>
+
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        Pagespeed Optimization Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: pagespeedMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🎯</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: pagespeedMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: pagespeedMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: pagespeedMetricsData.conversionRateIncrease,
+                                label: "Conversion Rate Increase",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 25,
+                                icon: <span className="text-blue-600">💰</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {coreServices.map((service, index) => (
@@ -135,7 +184,7 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                     </GlowCard>
                 </div>
             </div>
+
         </div>
     );
 }
-

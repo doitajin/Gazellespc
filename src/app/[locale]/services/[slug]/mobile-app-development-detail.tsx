@@ -1,17 +1,22 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Smartphone, Apple, GitBranch, ShieldCheck, Rocket, Share2, Users, Scaling, Code, Tablet, Bot, Cloud, Settings, Heart } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
-
 export default function MobileAppDevelopmentDetail({ }: Props) {
     const t = useTranslations("Services.mobile-app-development-muscat");
+
+    const mobileAppMetricsData = serviceMetrics["mobile-app-development-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -51,12 +56,57 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
         { question: t('faq.q3.question'), answer: t('faq.q3.answer') },
         { question: t('faq.q4.question'), answer: t('faq.q4.answer') },
     ];
+
     return (
         <div className="space-y-24">
             <div>
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
                     {t('longDescription')}
                 </p>
+
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        Mobile App Development Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: mobileAppMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🎯</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: mobileAppMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: mobileAppMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: mobileAppMetricsData.userRetentionIncrease,
+                                label: "User Retention Increase",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 15,
+                                icon: <span className="text-blue-600">👥</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {coreServices.map((service, index) => (
@@ -133,7 +183,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                     </GlowCard>
                 </div>
             </div>
+
         </div>
     );
 }
-

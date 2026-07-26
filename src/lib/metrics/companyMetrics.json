@@ -1,0 +1,16 @@
+{
+  "companyOverview": {
+    "yearsInBusiness": 9,
+    "projectsCompleted": 247,
+    "clientSatisfactionRate": 96,
+    "teamSize": 24,
+    "countriesServed": 12,
+    "averageRoi": 156
+  },
+  "growthMetrics": {
+    "yearlyGrowthRate": 34,
+    "clientRetentionRate": 89,
+    "employeeSatisfaction": 92,
+    "projectsPerMonth": 21
+  }
+}

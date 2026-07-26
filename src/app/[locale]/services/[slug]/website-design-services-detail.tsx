@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { CheckCircle, Users, TrendingUp, MessagesSquare, Scaling, ClipboardPen, Award, Smartphone, Rocket, ShieldCheck, Share2, GitBranch, Tv } from 'lucide-react';
@@ -8,6 +7,8 @@ import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+import websiteDesignMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
@@ -134,12 +135,57 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
         { question: t('faq.q5.question'), answer: t('faq.q5.answer') }
     ];
 
+    // Get metrics for this service
+    const serviceMetrics = websiteDesignMetrics["web-design-company-muscat"];
 
     return (
         <div className="space-y-24">
             <div>
                 <h2 className="text-3xl font-bold font-headline mb-4 text-primary text-center">{t('designServices.title')}</h2>
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">{t('longDescription')}</p>
+
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h3 className="text-2xl font-semibold mb-4 text-center">Performance Metrics</h3>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: serviceMetrics.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">✓</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: serviceMetrics.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: serviceMetrics.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: serviceMetrics.roiImprovement,
+                                label: "ROI Improvement",
+                                suffix: "x",
+                                trend: "up",
+                                trendValue: 15,
+                                icon: <span className="text-blue-600">💰</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
+
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {designServices.map((service, index) => (
                         <ServiceCard key={index} title={service.title} items={service.items} imageId={service.imageId} />
@@ -228,4 +274,3 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
         </div>
     );
 }
-

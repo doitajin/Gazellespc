@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -7,9 +6,14 @@ import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import industry metrics
+import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function OilGasIndustryDetail() {
     const t = useTranslations("Industries.oil-and-gas-digital-solutions-muscat");
+    const industryData = industryMetrics["oil-and-gas-digital-solutions-muscat"];
     const financeImage = PlaceHolderImages.find(p => p.id === 'industry-oil-gas-finance');
     const projectImage = PlaceHolderImages.find(p => p.id === 'industry-oil-gas-project');
 
@@ -56,6 +60,51 @@ export default function OilGasIndustryDetail() {
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('keyBenefits.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('keyBenefits.subtitle')}</p>
                 </div>
+
+                {/* Metrics Section */}
+                <section className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        Oil & Gas Industry Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: industryData.marketSize,
+                                label: "Market Size",
+                                icon: <span className="text-blue-600">💰</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.annualGrowth,
+                                label: "Annual Growth",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 1.2,
+                                icon: <span className="text-blue-600">📈</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.digitalAdoptionRate,
+                                label: "Digital Adoption Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 8,
+                                icon: <span className="text-blue-600">📱</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.costReductionPotential,
+                                label: "Cost Reduction Potential",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 5,
+                                icon: <span className="text-blue-600">💡</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </section>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {keyBenefits.map((item, index) => (
                         <GlowCard key={index} glowColor="blue" customSize={true} className="w-full h-full">
@@ -178,4 +227,3 @@ export default function OilGasIndustryDetail() {
         </div>
     );
 }
-

@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Server, CheckCircle, Zap, Shield, Scaling, BarChart, FileText, Bot, Code, Users, Cloud, GitBranch } from 'lucide-react';
@@ -6,10 +5,15 @@ import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import industry metrics
+import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function InformationTechnologyIndustryDetail() {
     const t = useTranslations("Industries.it-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-digital-services-case-study');
+    const industryData = industryMetrics["it-digital-marketing-muscat"];
 
     const keyBenefits = [
         { icon: Code, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
@@ -26,7 +30,7 @@ export default function InformationTechnologyIndustryDetail() {
         { title: t('coreFeatures.f3.title'), description: t('coreFeatures.f3.description') },
         { title: t('coreFeatures.f4.title'), description: t('coreFeatures.f4.description') },
         { title: t('coreFeatures.f5.title'), description: t('coreFeatures.f5.description') },
-        { title: t('coreFeatures.f6.title'), description: t('coreFeatures.f6.description') },
+        { title: t('coreFeatures.f6.title'), description: t('coreServices.f6.description') },
     ];
 
     const techSolutions = [
@@ -56,6 +60,50 @@ export default function InformationTechnologyIndustryDetail() {
                         </GlowCard>
                     ))}
                 </div>
+            </div>
+
+            {/* Metrics Section */}
+            <div className="mb-12">
+                <h2 className="text-2xl font-semibold mb-4 text-center">
+                    IT Industry Performance Metrics
+                </h2>
+                <StatGrid
+                    metrics={[
+                        {
+                            value: industryData.marketSize,
+                            label: "Market Size",
+                            icon: <span className="text-blue-600">💰</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.annualGrowth,
+                            label: "Annual Growth",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 1.2,
+                            icon: <span className="text-blue-600">📈</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.systemUptime,
+                            label: "System Uptime",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 0.1,
+                            icon: <span className="text-blue-600">⚡</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.incidentResolutionTime,
+                            label: "Incident Resolution Time Improvement",
+                            suffix: "% faster",
+                            trend: "up",
+                            trendValue: 3,
+                            icon: <span className="text-blue-600">🚀</span>,
+                            colorScheme: "blue"
+                        }
+                    ]}
+                />
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -111,4 +159,3 @@ export default function InformationTechnologyIndustryDetail() {
         </div>
     );
 }
-

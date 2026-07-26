@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { CheckCircle, Store, Settings, ShoppingCart, CreditCard, Truck, Smartphone, Globe, ShieldCheck, Rocket, Share2, GitBranch, Users, Award, Scaling } from 'lucide-react';
@@ -6,11 +5,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
 export default function EcommerceDevelopmentDetail({ }: Props) {
     const t = useTranslations("Services.ecommerce-development-muscat");
+
+    const ecommerceMetricsData = serviceMetrics["ecommerce-development-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -56,6 +61,50 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
                     {t('longDescription')}
                 </p>
+
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        E-commerce Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: ecommerceMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🎯</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: ecommerceMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: ecommerceMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: ecommerceMetricsData.roiImprovement,
+                                label: "ROI Improvement",
+                                suffix: "x",
+                                trend: "up",
+                                trendValue: 25,
+                                icon: <span className="text-blue-600">💰</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {coreServices.map((service, index) => (
@@ -135,4 +184,3 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
         </div>
     );
 }
-

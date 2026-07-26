@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { UserCheck, CalendarDays, Palette, MessageCircle, Hash, BarChart, TrendingUp, Handshake, BrainCircuit, Target, Award, Scaling } from 'lucide-react';
@@ -6,11 +5,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
 export default function SocialMediaOptimizationDetail({ }: Props) {
     const t = useTranslations("Services.social-media-management-muscat");
+
+    const socialMediaMetricsData = serviceMetrics["social-media-management-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -55,6 +60,50 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                     {t('longDescription')}
                 </p>
 
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        Social Media Optimization Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: socialMediaMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🎯</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: socialMediaMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: socialMediaMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: socialMediaMetricsData.engagementRateIncrease,
+                                label: "Engagement Rate Increase",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 22,
+                                icon: <span className="text-blue-600">💬</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {coreServices.map((service, index) => (
                         <GlowCard key={index} glowColor="blue" customSize={true} className="w-full h-full">
@@ -96,7 +145,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                 <div className="max-w-4xl mx-auto space-y-12">
                     {processSteps.map((step) => (
                         <div key={step.step} className="flex flex-col md:flex-row gap-8 items-center">
-                            <div className="flex-shrink-0 relative h-24 w-24 flex items-center justify-center">
+                            <div className="feedback-shrink-0 relative h-24 w-24 flex items-center justify-center">
                                 <span
                                     className="font-headline font-bold text-7xl text-transparent"
                                     style={strokeStyle}
@@ -135,4 +184,3 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
         </div>
     );
 }
-

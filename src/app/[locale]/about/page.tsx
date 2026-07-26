@@ -1,4 +1,3 @@
-
 import { Building, Target, Eye, HeartHandshake, Lightbulb, TrendingUp, Users } from "lucide-react";
 import type { Metadata } from 'next';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -10,9 +9,13 @@ import { Spotlight } from "@/components/ui/spotlight";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { Badge } from "@/components/ui/badge";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
 import { cn } from "@/lib/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+// Import company metrics
+import companyMetrics from "@/lib/metrics/companyMetrics.json";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
@@ -89,32 +92,32 @@ const teamMembers: TeamMember[] = [
     {
         name: "Ananthi D",
         role: "vpRole",
-        imageId: "team-ananthi-d",
+        imageId: "team-ananthi-d"
     },
     {
         name: "Ceryl Thompson",
         role: "marketingPartnerRole",
-        imageId: "team-ceryl-thompson",
+        imageId: "team-ceryl-thompson"
     },
     {
         name: "Aravind A",
         role: "consultantRole",
-        imageId: "team-aravind-a",
+        imageId: "team-aravind-a"
     },
     {
         name: "Sakthivel",
         role: "leadSoftwareEngineerRole",
-        imageId: "team-sakthivel",
+        imageId: "team-sakthivel"
     },
     {
         name: "Mary Ponsiya",
         role: "leadMobileEngineerRole",
-        imageId: "team-mary-ponsiya",
+        imageId: "team-mary-ponsiya"
     },
     {
         name: "Franklin",
         role: "srWebArchitectRole",
-        imageId: "team-franklin",
+        imageId: "team-franklin"
     },
 ];
 
@@ -123,6 +126,11 @@ const values = [
         icon: <HeartHandshake className="h-8 w-8 text-accent" />,
         title: "clientCentric",
         description: "clientCentricDesc",
+    },
+    {
+        icon: <Lightbulb className="h-8 w-8 text-accent" />,
+        title: "lightBulb",
+        description: "lightBulbDesc",
     },
     {
         icon: <Lightbulb className="h-8 w-8 text-accent" />,
@@ -174,7 +182,6 @@ const teamQualities = [
     },
 ];
 
-
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
@@ -207,6 +214,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         },
     ];
 
+    const companyData = companyMetrics.companyOverview;
+    const growthData = companyMetrics.growthMetrics;
+
     return (
         <div className="bg-background">
             <script
@@ -234,6 +244,44 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
                 <div className="max-w-7xl mx-auto">
+                    {/* Metrics Section */}
+                    <div className="mb-12">
+                        <h2 className="text-2xl font-semibold mb-4 text-center">
+                            {t('metrics.title')}
+                        </h2>
+                        <StatGrid
+                            metrics={[
+                                {
+                                    value: companyData.yearsInBusiness,
+                                    label: t('metrics.yearsInBusiness'),
+                                    icon: <span className="text-blue-600">📅</span>,
+                                    colorScheme: "blue"
+                                },
+                                {
+                                    value: companyData.projectsCompleted,
+                                    label: t('metrics.projectsCompleted'),
+                                    icon: <span className="text-blue-600">🚀</span>,
+                                    colorScheme: "blue"
+                                },
+                                {
+                                    value: companyData.clientSatisfactionRate,
+                                    label: t('metrics.clientSatisfactionRate'),
+                                    suffix: "%",
+                                    trend: "up",
+                                    trendValue: 2,
+                                    icon: <span className="text-green-600">😊</span>,
+                                    colorScheme: "green"
+                                },
+                                {
+                                    value: companyData.teamSize,
+                                    label: t('metrics.teamSize'),
+                                    icon: <span className="text-blue-600">👥</span>,
+                                    colorScheme: "blue"
+                                }
+                            ]}
+                        />
+                    </div>
+
                     <div className="grid md:grid-cols-2 gap-12 items-center mb-24">
                         <div className="space-y-6">
                             <div className="flex items-start gap-4">
@@ -282,9 +330,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
                     <div className="grid md:grid-cols-2 gap-16 items-center my-24">
                         <div className="space-y-6">
-                            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline text-accent">{t('approachTitle')}</h2>
+                            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline">{t('promiseTitle')}</h2>
                             <p className="text-muted-foreground text-lg">
-                                {t('approachDescription')}
+                                {t('promiseDescription')}
                             </p>
                         </div>
                         <div className="space-y-6">
@@ -331,20 +379,20 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                                             alt={member.name}
                                                             width={400}
                                                             height={400}
-                                                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-10"
                                                             data-ai-hint={image.imageHint}
                                                         />
                                                     )}
                                                 </div>
-                                            </div>
-                                            <div className={cn("p-6 w-full", { "md:w-3/4 md:text-left": member.isFounder })}>
-                                                <h3 className="text-xl font-light font-headline">{member.name}</h3>
-                                                <p className="text-muted-foreground mt-1">{tTeam(member.role as any)}</p>
-                                                {member.isFounder && member.bio && (
-                                                    <p className="text-foreground/80 mt-4 text-lg">
-                                                        {tTeam(member.bio as any)}
-                                                    </p>
-                                                )}
+                                                <div className={cn("p-6 w-full", { "md:w-3/4 md:text-left": member.isFounder })}>
+                                                    <h3 className="text-xl font-light font-headline">{member.name}</h3>
+                                                    <p className="text-muted-foreground mt-1">{tTeam(member.role as any)}</p>
+                                                    {member.isFounder && member.bio && (
+                                                        <p className="text-foreground/80 mt-4 text-lg">
+                                                            {tTeam(member.bio as any)}
+                                                        </p>
+                                                    )}
+                                                }
                                             </div>
                                         </div>
                                     </Card>

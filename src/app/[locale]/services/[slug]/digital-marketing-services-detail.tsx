@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { CheckCircle, Search, Megaphone, BarChart, Users, Mail, TrendingUp, Bot, Handshake, BrainCircuit, Target, BookOpen, Scaling, Award } from 'lucide-react';
@@ -8,6 +7,10 @@ import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
@@ -65,6 +68,8 @@ const ServiceTextCard = ({ title, items }: { title: string, items: string[] }) =
 
 export default function DigitalMarketingServicesDetail({ }: Props) {
     const t = useTranslations("Services.digital-marketing-agency-muscat");
+
+    const serviceMetricsData = serviceMetrics["digital-marketing-agency-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -129,7 +134,7 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
         { title: t('otherServices.s4.title'), items: [t('otherServices.s4.items.i1'), t('otherServices.s4.items.i2'), t('otherServices.s4.items.i3')] },
         { title: t('otherServices.s5.title'), items: [t('otherServices.s5.items.i1'), t('otherServices.s5.items.i2'), t('otherServices.s5.items.i3')] },
         { title: t('otherServices.s6.title'), items: [t('otherServices.s6.items.i1'), t('otherServices.s6.items.i2'), t('otherServices.s6.items.i3')] },
-        { title: t('otherServices.s7.title'), items: [t('otherServices.s7.items.i1'), t('otherServices.s7.items.i2'), t('otherServices.s7.items.i3')] },
+        { title: t('otherServices.s7.title'), items: [t('otherServices.s7.items.i1'), t('otherServices.s7.items.i2')] },
         { title: t('otherServices.s8.title'), items: [t('otherServices.s8.items.i1'), t('otherServices.s8.items.i2'), t('otherServices.s8.items.i3')] },
         { title: t('otherServices.s9.title'), items: [t('otherServices.s9.items.i1'), t('otherServices.s9.items.i2'), t('otherServices.s9.items.i3')] },
         { title: t('otherServices.s10.title'), items: [t('otherServices.s10.items.i1'), t('otherServices.s10.items.i2'), t('otherServices.s10.items.i3')] },
@@ -143,6 +148,50 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
                     {t('longDescription')}
                 </p>
+
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        Digital Marketing Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: serviceMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 4,
+                                icon: <span className="text-blue-600">🎯</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: serviceMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: serviceMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: serviceMetricsData.roiImprovement,
+                                label: "ROI Improvement",
+                                suffix: "x",
+                                trend: "up",
+                                trendValue: 18,
+                                icon: <span className="text-blue-600">💰</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {coreServices.map((service, index) => (
@@ -247,4 +296,3 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
         </div>
     );
 }
-

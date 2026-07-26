@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { CheckCircle, Award, Scaling, Users, Brush, GitMerge, Search, Send } from 'lucide-react';
@@ -8,6 +7,10 @@ import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
@@ -47,6 +50,8 @@ const ServiceCard = ({ title, description, items, imageId }: { title: string, de
 
 export default function BrandingServicesDetail({ }: Props) {
     const t = useTranslations("Services.branding-agency-muscat");
+
+    const brandingMetricsData = serviceMetrics["branding-agency-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -137,6 +142,49 @@ export default function BrandingServicesDetail({ }: Props) {
 
             <div>
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">{t('longDescription')}</p>
+
+                {/* Metrics Section */}
+                <section className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        Branding Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: brandingMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-green-600">🎯</span>,
+                                colorScheme: "green"
+                            },
+                            {
+                                value: brandingMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: brandingMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-purple-600">🔒</span>,
+                                colorScheme: "purple"
+                            },
+                            {
+                                value: brandingMetricsData.roiImprovement,
+                                label: "ROI Improvement",
+                                // Assuming roiImprovement is a string like "2.3x", we'll just display it as is
+                                icon: <span className="text-orange-600">💰</span>,
+                                colorScheme: "orange"
+                            }
+                        ]}
+                    />
+                </section>
+
                 <div className="grid md:grid-cols-2 gap-8">
                     <ServiceCard title={brandingServices.strategy.title} description={brandingServices.strategy.description} items={brandingServices.strategy.items} imageId={brandingServices.strategy.imageId} />
                     <ServiceCard title={brandingServices.logo.title} description={brandingServices.logo.description} items={brandingServices.logo.items} imageId={brandingServices.logo.imageId} />
@@ -180,7 +228,7 @@ export default function BrandingServicesDetail({ }: Props) {
                                 </span>
                             </div>
                             <div className="flex-grow">
-                                <h3 className="text-2xl font-bold font-headline text-accent mb-2">{step.title}</h3>
+                                <h3 className="text-2xl bold font-headline text-accent mb-2">{step.title}</h3>
                                 <p className="text-muted-foreground text-lg">{step.description}</p>
                             </div>
                         </div>
@@ -229,4 +277,3 @@ export default function BrandingServicesDetail({ }: Props) {
         </div>
     );
 }
-

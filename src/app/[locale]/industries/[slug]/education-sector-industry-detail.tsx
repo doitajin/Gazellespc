@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { GraduationCap, CheckCircle, Lightbulb, Users, BarChart, FileText, Bot, School, Search, ArrowRight, Laptop } from 'lucide-react';
@@ -6,10 +5,15 @@ import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import industry metrics
+import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function EducationSectorIndustryDetail() {
     const t = useTranslations("Industries.education-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-education-tour');
+    const industryData = industryMetrics["education-digital-marketing-muscat"];
 
     const keyBenefits = [
         { icon: School, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
@@ -56,6 +60,50 @@ export default function EducationSectorIndustryDetail() {
                         </GlowCard>
                     ))}
                 </div>
+            </div>
+
+            {/* Metrics Section */}
+            <div className="mb-12">
+                <h2 className="text-2xl font-semibold mb-4 text-center">
+                    Education Sector Performance Metrics
+                </h2>
+                <StatGrid
+                    metrics={[
+                        {
+                            value: industryData.marketSize,
+                            label: "Market Size",
+                            icon: <span className="text-blue-600">💰</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.annualGrowth,
+                            label: "Annual Growth",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 1.2,
+                            icon: <span className="text-blue-600">📈</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.studentEngagementIncrease,
+                            label: "Student Engagement Increase",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 2,
+                            icon: <span className="text-blue-600">👨‍🎓</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.courseCompletionRate,
+                            label: "Course Completion Rate Increase",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 3,
+                            icon: <span className="text-blue-600">📚</span>,
+                            colorScheme: "blue"
+                        }
+                    ]}
+                />
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -111,4 +159,3 @@ export default function EducationSectorIndustryDetail() {
         </div>
     );
 }
-

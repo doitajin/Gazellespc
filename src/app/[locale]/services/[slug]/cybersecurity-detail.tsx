@@ -1,16 +1,22 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { ShieldCheck, Network, DatabaseZap, ShieldAlert, GitBranch, CloudCog, UserCog, Bot, CheckCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
 export default function CybersecurityDetail({ }: Props) {
     const t = useTranslations("Services.cybersecurity-muscat");
+
+    const cybersecurityMetricsData = serviceMetrics["cybersecurity-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -56,6 +62,50 @@ export default function CybersecurityDetail({ }: Props) {
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
                     {t('longDescription')}
                 </p>
+
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        Cybersecurity Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: cybersecurityMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🛡️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: cybersecurityMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: cybersecurityMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔒</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: cybersecurityMetricsData.threatDetectionImprovement,
+                                label: "Threat Detection Improvement",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 25,
+                                icon: <span className="text-blue-600">🔍</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {coreServices.map((service, index) => (
@@ -132,7 +182,7 @@ export default function CybersecurityDetail({ }: Props) {
                     </GlowCard>
                 </div>
             </div>
+
         </div>
     );
 }
-

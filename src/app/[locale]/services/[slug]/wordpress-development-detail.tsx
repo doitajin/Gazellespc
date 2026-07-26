@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { CheckCircle, Palette, Paintbrush, Puzzle, Smartphone, TrendingUp, ShoppingCart, Gauge, ShieldCheck, Globe, Replace, Users, Award, Scaling } from 'lucide-react';
@@ -7,12 +6,17 @@ import { WordpressIcon } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
-
 export default function WordpressDevelopmentDetail({ }: Props) {
     const t = useTranslations("Services.wordpress-development-muscat");
+
+    const wordpressMetricsData = serviceMetrics["wordpress-development-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -51,6 +55,7 @@ export default function WordpressDevelopmentDetail({ }: Props) {
         { question: t('faq.q3.question'), answer: t('faq.q3.answer') },
         { question: t('faq.q4.question'), answer: t('faq.q4.answer') }
     ];
+
     return (
         <div className="space-y-24">
             <div>
@@ -58,11 +63,55 @@ export default function WordpressDevelopmentDetail({ }: Props) {
                     {t('longDescription')}
                 </p>
 
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        WordPress Development Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: wordpressMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🎯</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: wordpressMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: wordpressMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: wordpressMetricsData.roiImprovement,
+                                label: "ROI Improvement",
+                                suffix: "x",
+                                trend: "up",
+                                trendValue: 15,
+                                icon: <span className="text-blue-600">💰</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {coreServices.map((service, index) => (
                         <GlowCard key={index} glowColor="blue" customSize={true} className="w-full h-full">
                             <Card className="text-center p-6 bg-secondary/30 h-full border-0 shadow-none">
-                                <div className="flex justify-center mb-4">
+                                <div className="fx justify-center mb-4">
                                     <service.icon className="h-10 w-10 text-accent" />
                                 </div>
                                 <h3 className="text-xl font-bold font-headline mb-2">{service.title}</h3>
@@ -133,6 +182,7 @@ export default function WordpressDevelopmentDetail({ }: Props) {
                     </GlowCard>
                 </div>
             </div>
+
         </div>
     );
 }

@@ -1,0 +1,114 @@
+{
+  "oil-and-gas-digital-solutions-muscat": {
+    "marketSize": "$2.1T",
+    "annualGrowth": "6.2%",
+    "digitalAdoptionRate": "34%",
+    "costReductionPotential": "25%",
+    "safetyImprovement": "40%",
+    "operationalEfficiencyGain": "35%"
+  },
+  "manufacturing-digital-marketing-muscat": {
+    "marketSize": "$45.6B",
+    "annualGrowth": "4.8%",
+    "productionEfficiencyIncrease": "28%",
+    "qualityImprovement": "35%",
+    "timeToMarketReduction": "22%",
+    "inventoryCostReduction": "18%"
+  },
+  "logistics-digital-marketing-muscat": {
+    "marketSize": "$8.1T",
+    "annualGrowth": "5.5%",
+    "deliveryTimeReduction": "30%",
+    "fuelCostSavings": "20%",
+    "assetUtilizationIncrease": "35%",
+    "customerSatisfactionImprovement": "42%"
+  },
+  "agriculture-digital-marketing-muscat": {
+    "marketSize": "$12.4B",
+    "annualGrowth": "3.9%",
+    "yieldIncrease": "22%",
+    "waterUsageReduction": "30%",
+    "pesticideReduction": "25%",
+    "profitMarginImprovement": "18%"
+  },
+  "tourism-digital-marketing-muscat": {
+    "marketSize": "$1.5T",
+    "annualGrowth": "5.1%",
+    "bookingConversionIncrease": "38%",
+    "customerLifetimeValue": "2.4x",
+    "seasonalRevenueStability": "45%",
+    "onlineReviewScoreImprovement": "1.2pts"
+  },
+  "energy-digital-marketing-muscat": {
+    "marketSize": "$2.3T",
+    "annualGrowth": "4.2%",
+    "energyEfficiencyGain": "27%",
+    "maintenanceCostReduction": "35%",
+    "outageReduction": "40%",
+    "customerEngagementIncrease": "52%"
+  },
+  "construction-digital-marketing-muscat": {
+    "marketSize": "$10.5T",
+    "annualGrowth": "3.6%",
+    "projectDelayReduction": "32%",
+    "costOverrunReduction": "28%",
+    "safetyIncidentReduction": "45%",
+    "productivityIncrease": "25%"
+  },
+  "financial-services-digital-marketing-muscat": {
+    "marketSize": "$22.5T",
+    "annualGrowth": "4.8%",
+    "customerAcquisitionCost": "35% lower",
+    "transactionSpeedImprovement": "65%",
+    "fraudDetectionRate": "92%",
+    "customerSatisfactionScore": "4.6/5"
+  },
+  "retail-and-fb-digital-marketing-muscat": {
+    "marketSize": "$4.8T",
+    "annualGrowth": "5.3%",
+    "onlineSalesGrowth": "140%",
+    "inventoryTurnover": "2.3x",
+    "customerRetentionRate": "68%",
+    "averageOrderValue": "22% increase"
+  },
+  "real-estate-digital-marketing-muscat": {
+    "marketSize": "$3.7T",
+    "annualGrowth": "4.1%",
+    "leadConversionRate": "28%",
+    "timeToSaleReduction": "35%",
+    "customerEngagement": "2.1x",
+    "virtualTourEffectiveness": "40% more inquiries"
+  },
+  "it-digital-marketing-muscat": {
+    "marketSize": "$5.2T",
+    "annualGrowth": "6.5%",
+    "systemUptime": "99.9%",
+    "incidentResolutionTime": "50% faster",
+    "userAdoptionRate": "89%",
+    "trainingTimeReduction": "60%"
+  },
+  "healthcare-digital-marketing-muscat": {
+    "marketSize": "$11.9T",
+    "annualGrowth": "5.8%",
+    "patientWaitTimeReduction": "40%",
+    "appointmentNoShowRate": "25% lower",
+    "telehealthAdoption": "3.2x",
+    "patientSatisfactionScore": "4.7/5"
+  },
+  "cleaning-services-digital-marketing-muscat": {
+    "marketSize": "$74B",
+    "annualGrowth": "6.2%",
+    "customerAcquisitionCost": "40% lower",
+    "serviceQualityScore": "4.8/5",
+    "employeeRetentionRate": "76%",
+    "serviceCompletionRate": "96%"
+  },
+  "education-digital-marketing-muscat": {
+    "marketSize": "$6.3T",
+    "annualGrowth": "4.5%",
+    "studentEngagementIncrease": "65%",
+    "courseCompletionRate": "28% higher",
+    "facultyProductivity": "35% increase",
+    "administrativeEfficiency": "42%"
+  }
+}

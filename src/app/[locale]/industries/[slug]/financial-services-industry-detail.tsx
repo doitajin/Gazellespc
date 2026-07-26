@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Landmark, CheckCircle, Shield, Users, BarChart, FileText, Bot, Handshake, Search, ArrowRight, TrendingUp } from 'lucide-react';
@@ -6,10 +5,15 @@ import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import industry metrics
+import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function FinancialServicesIndustryDetail() {
     const t = useTranslations("Industries.financial-services-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-finance-security');
+    const industryData = industryMetrics["financial-services-digital-marketing-muscat"];
 
     const keyBenefits = [
         { icon: Shield, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
@@ -56,6 +60,47 @@ export default function FinancialServicesIndustryDetail() {
                         </GlowCard>
                     ))}
                 </div>
+            </div>
+
+            {/* Metrics Section */}
+            <div className="mb-12">
+                <h2 className="text-2xl font-semibold mb-4 text-center">
+                    Financial Services Performance Metrics
+                </h2>
+                <StatGrid
+                    metrics={[
+                        {
+                            value: industryData.marketSize,
+                            label: "Market Size",
+                            icon: <span className="text-blue-600">💰</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.annualGrowth,
+                            label: "Annual Growth",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 1,
+                            icon: <span className="text-blue-600">📈</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.fraudDetectionRate,
+                            label: "Fraud Detection Rate",
+                            suffix: "",
+                            trend: "up",
+                            trendValue: 2,
+                            icon: <span className="text-blue-600">🛡️</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.customerSatisfactionScore,
+                            label: "Customer Satisfaction Score",
+                            icon: <span className="text-blue-600">⭐</span>,
+                            colorScheme: "blue"
+                        }
+                    ]}
+                />
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -111,4 +156,3 @@ export default function FinancialServicesIndustryDetail() {
         </div>
     );
 }
-

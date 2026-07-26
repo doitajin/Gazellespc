@@ -1,0 +1,98 @@
+{
+  "branding-agency-muscat": {
+    "successRate": 94,
+    "avgProjectTimeline": "4-6 weeks",
+    "clientRetention": 89,
+    "roiImprovement": "2.3x",
+    "brandRecognitionIncrease": "67%",
+    "customerEngagementGrowth": "45%"
+  },
+  "web-design-company-muscat": {
+    "successRate": 91,
+    "avgProjectTimeline": "6-8 weeks",
+    "clientRetention": 85,
+    "roiImprovement": "3.1x",
+    "conversionRateIncrease": "52%",
+    "pageLoadSpeedImprovement": "68%"
+  },
+  "digital-marketing-agency-muscat": {
+    "successRate": 88,
+    "avgProjectTimeline": "Ongoing",
+    "clientRetention": 82,
+    "roiImprovement": "4.2x",
+    "leadGenerationIncrease": "140%",
+    "costPerAcquisitionReduction": "35%"
+  },
+  "social-media-management-muscat": {
+    "successRate": 92,
+    "avgProjectTimeline": "Ongoing",
+    "clientRetention": 87,
+    "engagementRateIncrease": "78%",
+    "followerGrowth": "2.4x monthly",
+    "brandSentimentImprovement": "64%"
+  },
+  "ecommerce-development-muscat": {
+    "successRate": 89,
+    "avgProjectTimeline": "8-12 weeks",
+    "clientRetention": 84,
+    "roiImprovement": "3.8x",
+    "conversionRateIncrease": "45%",
+    "avgOrderValueIncrease": "29%"
+  },
+  "wordpress-development-muscat": {
+    "successRate": 93,
+    "avgProjectTimeline": "4-6 weeks",
+    "clientRetention": 88,
+    "roiImprovement": "2.9x",
+    "siteSpeedImprovement": "55%",
+    "securityScore": "95/100"
+  },
+  "wordpress-optimization-muscat": {
+    "successRate": 90,
+    "avgProjectTimeline": "2-4 weeks",
+    "clientRetention": 86,
+    "performanceImprovement": "70%",
+    "seoRankingIncrease": "48%",
+    "bounceRateReduction": "38%"
+  },
+  "website-speed-optimization-muscat": {
+    "successRate": 95,
+    "avgProjectTimeline": "1-2 weeks",
+    "clientRetention": 90,
+    "loadTimeReduction": "65%",
+    "coreWebVitalsScore": "92/100",
+    "conversionRateIncrease": "32%"
+  },
+  "ai-solutions-muscat": {
+    "successRate": 87,
+    "avgProjectTimeline": "6-10 weeks",
+    "clientRetention": 80,
+    "processAutomation": "73%",
+    "costReduction": "41%",
+    "accuracyImprovement": "58%"
+  },
+  "cybersecurity-muscat": {
+    "successRate": 96,
+    "avgProjectTimeline": "3-5 weeks",
+    "clientRetention": 91,
+    "threatDetectionImprovement": "89%",
+    "incidentResponseTime": "62% faster",
+    "complianceScore": "94/100"
+  },
+  "mobile-app-development-muscat": {
+    "successRate": 88,
+    "avgProjectTimeline": "10-14 weeks",
+    "clientRetention": 83,
+    "userRetentionIncrease": "54%",
+    "appStoreRatingAvg": "4.7",
+    "crashRateReduction": "76%"
+  },
+  "erp-solutions-muscat": {
+    "successRate": 85,
+    "avgProjectTimeline": "12-16 weeks",
+    "clientRetention": 79,
+    "processEfficiencyGain": "61%",
+    "dataAccuracyImprovement": "48%",
+    "userAdoptionRate": "87%"
+  }
+}

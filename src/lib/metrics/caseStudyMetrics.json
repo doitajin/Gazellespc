@@ -1,0 +1,34 @@
+{
+  "caseStudies": {
+    "digital-transformation-retail": {
+      "onlineSalesIncrease": "140%",
+      "conversionRateImprovement": "65%",
+      "customerRetentionIncrease": "40%",
+      "roiTimeline": "4 months"
+    },
+    "brand-refresh-hospitality": {
+      "brandRecallIncrease": "78%",
+      "directBookingsIncrease": "92%",
+      "socialMediaEngagement": "140%",
+      "guestSatisfactionScore": "4.8/5"
+    },
+    "cybersecurity-implementation-finance": {
+      "threatDetectionImprovement": "89%",
+      "incidentResponseTime": "62% faster",
+      "complianceScore": "94/100",
+      "downtimeReduction": "76%"
+    },
+    "mobile-app-development-healthcare": {
+      "userAdoptionRate": "91%",
+      "appointmentBookingIncrease": "120%",
+      "patientSatisfaction": "4.7/5",
+      "appStoreRating": "4.9/5"
+    },
+    "erp-implementation-manufacturing": {
+      "processEfficiencyGain": "61%",
+      "inventoryAccuracy": "98%",
+      "productionDowntime": "45% reduction",
+      "userAdoptionRate": "87%"
+    }
+  }
+}

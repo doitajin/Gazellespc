@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Sparkles, CheckCircle, Lightbulb, Users, BarChart, FileText, Bot, Calendar, Search, Map } from 'lucide-react';
@@ -6,10 +5,15 @@ import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import industry metrics
+import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function CleaningIndustryDetail() {
     const t = useTranslations("Industries.cleaning-services-digital-marketing-muscat");
     const image = PlaceHolderImages.find(p => p.id === 'industry-cleaning-booking');
+    const industryData = industryMetrics["cleaning-services-digital-marketing-muscat"];
 
     const keyBenefits = [
         { icon: Sparkles, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
@@ -26,7 +30,7 @@ export default function CleaningIndustryDetail() {
         { title: t('coreFeatures.f3.title'), description: t('coreFeatures.f3.description') },
         { title: t('coreFeatures.f4.title'), description: t('coreFeatures.f4.description') },
         { title: t('coreFeatures.f5.title'), description: t('coreFeatures.f5.description') },
-        { title: t('coreFeatures.f6.title'), description: t('coreFeatures.f6.description') },
+        { title: t('coreFeatures.f6.title'), description: t('coreServices.f6.description') },
     ];
 
     const techSolutions = [
@@ -56,6 +60,44 @@ export default function CleaningIndustryDetail() {
                         </GlowCard>
                     ))}
                 </div>
+            </div>
+
+            {/* Metrics Section */}
+            <div className="mb-12">
+                <h2 className="text-2xl font-semibold mb-4 text-center">
+                    Cleaning Services Performance Metrics
+                </h2>
+                <StatGrid
+                    metrics={[
+                        {
+                            value: industryData.marketSize,
+                            label: "Market Size",
+                            icon: <span className="text-blue-600">💰</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.annualGrowth,
+                            label: "Annual Growth",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 1.2,
+                            icon: <span className="text-blue-600">📈</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.customerAcquisitionCost,
+                            label: "Customer Acquisition Cost",
+                            icon: <span className="text-blue-600">💸</span>,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.serviceQualityScore,
+                            label: "Service Quality Score",
+                            icon: <span className="text-blue-600">⭐</span>,
+                            colorScheme: "blue"
+                        }
+                    ]}
+                />
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -111,4 +153,3 @@ export default function CleaningIndustryDetail() {
         </div>
     );
 }
-

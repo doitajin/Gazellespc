@@ -1,4 +1,3 @@
-
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Search, Rocket, Settings, Share2, Replace, Users, Wrench, Cloud, Workflow, Landmark, CircleDollarSign, Warehouse, Truck, Factory, Briefcase, BarChart, ShoppingCart, Heart, GraduationCap, CheckCircle, Smartphone, BarChart3, Globe, GitBranch, ShieldCheck, Scaling } from 'lucide-react';
@@ -6,12 +5,18 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import StatGrid from "@/components/ui/stat-grid";
+
+// Import service metrics
+import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 
 type Props = {}
 
 
 export default function ErpSolutionsDetail({ }: Props) {
     const t = useTranslations("Services.erp-solutions-muscat");
+
+    const erpMetricsData = serviceMetrics["erp-solutions-muscat"];
 
     const strokeStyle: CSSProperties = {
         WebkitTextStroke: '2px hsl(var(--accent))',
@@ -66,6 +71,7 @@ export default function ErpSolutionsDetail({ }: Props) {
         { question: t('faq.q4.question'), answer: t('faq.q4.answer') },
         { question: t('faq.q5.question'), answer: t('faq.q5.answer') },
     ];
+
     return (
         <div className="space-y-24">
             <div>
@@ -75,6 +81,50 @@ export default function ErpSolutionsDetail({ }: Props) {
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
                     {t('platformDescription')}
                 </p>
+
+                {/* Metrics Section */}
+                <div className="mb-12">
+                    <h2 className="text-2xl font-semibold mb-4 text-center">
+                        ERP Solutions Performance Metrics
+                    </h2>
+                    <StatGrid
+                        metrics={[
+                            {
+                                value: erpMetricsData.successRate,
+                                label: "Success Rate",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: <span className="text-blue-600">🎯</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: erpMetricsData.avgProjectTimeline,
+                                label: "Avg. Project Timeline",
+                                icon: <span className="text-blue-600">⏱️</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: erpMetricsData.clientRetention,
+                                label: "Client Retention",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: <span className="text-blue-600">🔁</span>,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: erpMetricsData.processEfficiencyGain,
+                                label: "Process Efficiency Gain",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 18,
+                                icon: <span className="text-blue-600">⚙️</span>,
+                                colorScheme: "blue"
+                            }
+                        ]}
+                    />
+                </div>
 
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('coreServices.title')}</h2>
@@ -177,7 +227,7 @@ export default function ErpSolutionsDetail({ }: Props) {
                     </GlowCard>
                 </div>
             </div>
+
         </div>
     );
 }
-
