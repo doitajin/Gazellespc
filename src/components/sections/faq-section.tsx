@@ -5,20 +5,15 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 import { GlowCard } from "@/components/ui/spotlight-card";
 import { useTranslations } from 'next-intl';
 import { faqs } from "@/lib/faq";
-import { useState, useEffect } from "react";
+import { Reveal } from "@/components/reveal";
 
 export default function FaqSection() {
     const t = useTranslations('Faq');
-    const [isClient, setIsClient] = useState(false);
-
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
 
     return (
         <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20 dark:bg-black">
             <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <Reveal variant="blur-rise" className="flex flex-col items-center justify-center space-y-4 text-center">
                     <div className="space-y-2">
                         <h2 className="text-3xl font-light tracking-tighter sm:text-5xl font-headline">
                             {t('title')}
@@ -27,8 +22,8 @@ export default function FaqSection() {
                             {t('subtitle')}
                         </p>
                     </div>
-                </div>
-                <div className="mx-auto max-w-3xl w-full mt-12">
+                </Reveal>
+                <Reveal variant="rise" delay={0.15} className="mx-auto max-w-3xl w-full mt-12">
                     <GlowCard glowColor="blue" customSize={true} className="w-full">
                         <div className="rounded-2xl bg-card/50 backdrop-blur-sm">
                             <Accordion type="single" collapsible className="w-full p-6" suppressHydrationWarning>
@@ -45,7 +40,7 @@ export default function FaqSection() {
                             </Accordion>
                         </div>
                     </GlowCard>
-                </div>
+                </Reveal>
             </div>
         </section>
     );

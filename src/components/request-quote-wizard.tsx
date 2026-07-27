@@ -31,6 +31,7 @@ import { ScrollArea } from "./ui/scroll-area";
 import { CardTitle } from "./ui/card";
 import { useQuoteModal } from "@/hooks/use-quote-modal";
 import { useTranslations } from "next-intl";
+import { THESIS_DURATION, THESIS_EASE, stepEnterVariants } from "@/lib/motion";
 
 const quoteFormSchema = z.object({
   service: z.array(z.string()).refine(value => value.some(item => item), {
@@ -66,10 +67,18 @@ const timelineOptions: { [key: string]: string } = {
 
 const totalSteps = 5;
 
-const stepVariants = {
-  hidden: { opacity: 0, x: 50 },
-  visible: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -50 },
+/**
+ * Step transition variants — derive from the thesis easing and add a small
+ * blur settle on enter so the wizard feels continuous with the hero BlurText.
+ * Exit is faster than entrance.
+ */
+const stepTransitionEnter = {
+  duration: THESIS_DURATION.state,
+  ease: THESIS_EASE,
+};
+const stepTransitionExit = {
+  duration: THESIS_DURATION.feedback,
+  ease: THESIS_EASE,
 };
 
 const ServiceSelection = () => {
@@ -95,9 +104,11 @@ const ServiceSelection = () => {
             {services.map((item) => {
               const isSelected = field.value?.includes(tServices(`${item.slug}.title`));
               return (
-                <div
+                <motion.div
                   key={item.slug}
                   onClick={() => handleClick(item.slug)}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ duration: THESIS_DURATION.feedback, ease: THESIS_EASE }}
                   className={cn(
                     "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] flex flex-col items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300",
                     isSelected
@@ -107,7 +118,7 @@ const ServiceSelection = () => {
                 >
                   <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
                   <span className={cn("text-center text-sm font-medium transition-colors", isSelected ? "text-accent" : "")}>{tServices(`${item.slug}.title`)}</span>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -206,11 +217,11 @@ export default function RequestQuoteWizard() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentStep}
-                variants={stepVariants}
+                variants={stepEnterVariants}
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                transition={{ duration: 0.3 }}
+                transition={stepTransitionEnter}
                 className="flex items-center"
               >
                 {currentStep === 0 && <CardTitle className="font-headline text-2xl">{t('step1.title')}</CardTitle>}
@@ -232,11 +243,11 @@ export default function RequestQuoteWizard() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStep}
-                  variants={stepVariants}
+                  variants={stepEnterVariants}
                   initial="hidden"
                   animate="visible"
                   exit="exit"
-                  transition={{ duration: 0.3 }}
+                  transition={stepTransitionEnter}
                 >
                   {currentStep === 0 && <ServiceSelection />}
                   {currentStep === 1 && (
@@ -256,15 +267,17 @@ export default function RequestQuoteWizard() {
                                     <FormControl>
                                       <RadioGroupItem value={industryTitle} id={item.slug} className="sr-only" />
                                     </FormControl>
-                                    <Label htmlFor={item.slug} className={cn(
-                                      "flex flex-col items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300",
-                                      isSelected
-                                        ? "border-accent bg-accent/10 shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
-                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
-                                    )}>
-                                      <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
-                                      <span className={cn("text-center font-medium transition-colors", isSelected ? "text-accent" : "")}>{industryTitle}</span>
-                                    </Label>
+                                    <motion.div whileTap={{ scale: 0.97 }} transition={{ duration: THESIS_DURATION.feedback, ease: THESIS_EASE }}>
+                                      <Label htmlFor={item.slug} className={cn(
+                                        "flex flex-col items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300",
+                                        isSelected
+                                          ? "border-accent bg-accent/10 shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                          : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
+                                      )}>
+                                        <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
+                                        <span className={cn("text-center font-medium transition-colors", isSelected ? "text-accent" : "")}>{industryTitle}</span>
+                                      </Label>
+                                    </motion.div>
                                   </FormItem>
                                 );
                               })}
@@ -287,12 +300,14 @@ export default function RequestQuoteWizard() {
                                 return (
                                   <FormItem key={option} className="w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)]">
                                     <FormControl><RadioGroupItem value={option} id={`budget-${option}`} className="sr-only" /></FormControl>
-                                    <Label htmlFor={`budget-${option}`} className={cn(
-                                      "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
-                                      isSelected
-                                        ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
-                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
-                                    )}>{option}</Label>
+                                    <motion.div whileTap={{ scale: 0.97 }} transition={{ duration: THESIS_DURATION.feedback, ease: THESIS_EASE }}>
+                                      <Label htmlFor={`budget-${option}`} className={cn(
+                                        "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
+                                        isSelected
+                                          ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                          : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
+                                      )}>{option}</Label>
+                                    </motion.div>
                                   </FormItem>
                                 );
                               })}
@@ -311,14 +326,16 @@ export default function RequestQuoteWizard() {
                                 return (
                                   <FormItem key={key} className="w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)]">
                                     <FormControl><RadioGroupItem value={value} id={`timeline-${key}`} className="sr-only" /></FormControl>
-                                    <Label htmlFor={`timeline-${key}`} className={cn(
-                                      "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
-                                      isSelected
-                                        ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
-                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
-                                    )}>
-                                      {t(`step3.timelineOptions.${key}`)}
-                                    </Label>
+                                    <motion.div whileTap={{ scale: 0.97 }} transition={{ duration: THESIS_DURATION.feedback, ease: THESIS_EASE }}>
+                                      <Label htmlFor={`timeline-${key}`} className={cn(
+                                        "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
+                                        isSelected
+                                          ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                          : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
+                                      )}>
+                                        {t(`step3.timelineOptions.${key}`)}
+                                      </Label>
+                                    </motion.div>
                                   </FormItem>
                                 );
                               })}

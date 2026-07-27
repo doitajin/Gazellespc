@@ -60,9 +60,15 @@ export default function SectionNav() {
 
   return (
     <nav
+      // Curtain reveal — clip-path top-down — driven by data-visible so SSR
+      // markup matches first client render exactly. Uses the thesis easing.
+      data-visible={visible}
       className={cn(
-        "fixed left-0 right-0 z-40 transition-all duration-300 border-b bg-background/80 backdrop-blur-md",
-        visible ? "top-20 opacity-100" : "-top-12 opacity-0 pointer-events-none"
+        "fixed left-0 right-0 top-20 z-40 border-b bg-background/80 backdrop-blur-md will-change-[clip-path]",
+        "transition-[clip-path] duration-[320ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+        visible
+          ? "[clip-path:inset(0_0_0%_0)]"
+          : "[clip-path:inset(0_0_100%_0)] pointer-events-none"
       )}
     >
       <div className="container mx-auto px-4 overflow-x-auto scrollbar-none">

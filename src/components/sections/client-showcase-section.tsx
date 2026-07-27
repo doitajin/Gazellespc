@@ -14,6 +14,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import type { WpCaseStudy } from "@/lib/wordpress-types";
 import { getCaseStudyImage } from "@/lib/wordpress";
 import { sanitizeTitle } from "@/lib/sanitize-html";
+import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 
 export default function ClientShowcaseSection({ caseStudies }: { caseStudies: WpCaseStudy[] }) {
     const t = useTranslations('HomePage');
@@ -38,7 +39,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
     return (
         <section id="clients" className="w-full py-12 md:py-24 lg:py-32">
             <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <Reveal variant="blur-rise" className="flex flex-col items-center justify-center space-y-4 text-center">
                     <div className="space-y-2">
                         <h2 className="text-3xl font-light tracking-tighter sm:text-5xl font-headline">
                             {t('clientsTitle')}
@@ -47,10 +48,10 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                             {t('clientsSubtitle')}
                         </p>
                     </div>
-                </div>
+                </Reveal>
 
                 {caseStudies.length > 0 && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-12">
+                    <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-12">
                         {caseStudies.map((study) => {
                             const image = getCaseStudyImage(study);
                             const excerpt = study.excerpt?.rendered.replace(/<[^>]+>/g, '') || '';
@@ -92,7 +93,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                 </div>
                             );
                         })}
-                    </div>
+                    </RevealStaggerGroup>
                 )}
                 <div className="flex justify-center">
                     <Button asChild variant="shine">

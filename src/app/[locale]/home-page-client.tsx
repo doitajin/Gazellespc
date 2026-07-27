@@ -69,18 +69,16 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
       {/* Metrics Section */}
       <section id="company-metrics" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
         <div className="container px-4 md:px-6">
-          <Reveal>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
-                {t('statsTitle')}
-              </h2>
-              <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl">
-                {t('statsSubtitle')}
-              </p>
-            </div>
+          <Reveal variant="blur-rise" className="text-center mb-12">
+            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
+              {t('statsTitle')}
+            </h2>
+            <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl">
+              {t('statsSubtitle')}
+            </p>
           </Reveal>
 
-          <Reveal delay={0.15}>
+          <Reveal variant="rise" delay={0.15}>
           <StatGrid
             metrics={[
               {

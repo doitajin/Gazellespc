@@ -309,6 +309,24 @@
   }
 }
 
+@layer base {
+  /* Respect users who prefer reduced motion. CSS animations and transitions
+     snap to their final state. framer-motion components handle this internally
+     via useReducedMotion(); this rule covers the rest (shine, marquee, glow). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.001ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
 @layer utilities {
   @keyframes shine {
     100% {

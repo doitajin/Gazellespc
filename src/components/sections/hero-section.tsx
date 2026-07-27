@@ -9,6 +9,8 @@ import { useTranslations } from 'next-intl';
 import LiquidEther from "@/components/ui/liquid-ether";
 import { useTheme } from "next-themes";
 import BlurText from "@/components/ui/BlurText";
+import { motion } from "framer-motion";
+import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";
 
 export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
@@ -48,25 +50,64 @@ export default function HeroSection() {
             <div className="absolute inset-0 z-10 bg-gradient-to-b from-background/20 via-transparent to-background/60" />
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-accent/[0.04] via-transparent to-accent/[0.08] dark:from-accent/[0.08] dark:to-accent/[0.04]" />
 
-            {/* Content */}
-            <div className="container px-4 md:px-6 relative h-full flex flex-col items-center justify-center text-center z-20 pt-20">
-                <Badge
-                    variant="outline"
-                    className="py-1 px-3 text-accent bg-accent/10 border-accent/30 mb-6 backdrop-blur-sm"
+            {/* Content — cascade: badge → BlurText → subtitle → CTAs share the
+                thesis easing so the hero motion language is the same one that
+                governs every section heading below. */}
+            <motion.div
+                variants={staggerContainer(0.18, 0.2)}
+                initial="hidden"
+                animate="visible"
+                transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
+                className="container px-4 md:px-6 relative h-full flex flex-col items-center justify-center text-center z-20 pt-20"
+            >
+                <motion.div
+                    variants={{
+                        hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
+                        visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+                    }}
+                    transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
+                    className="mb-6"
                 >
-                    {t('badge')}
-                </Badge>
-                <BlurText
-                    text={t('title')}
-                    delay={100}
-                    animateBy="words"
-                    direction="top"
-                    className="font-headline text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-primary drop-shadow-lg"
-                />
-                <p className="mx-auto max-w-[700px] text-foreground/80 md:text-xl mt-4 backdrop-blur-sm">
+                    <Badge
+                        variant="outline"
+                        className="py-1 px-3 text-accent bg-accent/10 border-accent/30 backdrop-blur-sm"
+                    >
+                        {t('badge')}
+                    </Badge>
+                </motion.div>
+                <motion.div
+                    variants={{
+                        hidden: { opacity: 0 },
+                        visible: { opacity: 1 },
+                    }}
+                    transition={{ duration: THESIS_DURATION.feedback, ease: THESIS_EASE }}
+                >
+                    <BlurText
+                        text={t('title')}
+                        delay={80}
+                        animateBy="words"
+                        direction="top"
+                        className="font-headline text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-primary drop-shadow-lg"
+                    />
+                </motion.div>
+                <motion.p
+                    variants={{
+                        hidden: { opacity: 0, y: 16 },
+                        visible: { opacity: 1, y: 0 },
+                    }}
+                    transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
+                    className="mx-auto max-w-[700px] text-foreground/80 md:text-xl mt-4 backdrop-blur-sm"
+                >
                     {t('subtitle')}
-                </p>
-                <div className="mt-8 space-x-4">
+                </motion.p>
+                <motion.div
+                    variants={{
+                        hidden: { opacity: 0, y: 12 },
+                        visible: { opacity: 1, y: 0 },
+                    }}
+                    transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
+                    className="mt-8 space-x-4"
+                >
                     <Button asChild size="lg" variant="shine">
                         <Link href="/about" aria-label={t('learnMoreLabel')}>
                             {t('learnMore')} <ArrowRight className="ms-2 h-5 w-5 rtl:rotate-180" />
@@ -75,8 +116,8 @@ export default function HeroSection() {
                     <Button asChild variant="outline" size="lg" className="backdrop-blur-sm">
                         <Link href="/contact">{t('contactUs')}</Link>
                     </Button>
-                </div>
-            </div>
+                </motion.div>
+            </motion.div>
         </div>
     );
 }

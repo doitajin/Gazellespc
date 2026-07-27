@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl';
 import type { WpPost } from "@/lib/wordpress-types";
 import { getPostImage } from "@/lib/wordpress";
 import { sanitizeTitle } from "@/lib/sanitize-html";
+import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 
 export default function BlogSection({ posts }: { posts: WpPost[] }) {
     const t = useTranslations('HomePage');
@@ -19,7 +20,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
     return (
         <section id="blog" className="w-full py-12 md:py-24 lg:py-32 bg-background">
             <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+                <Reveal variant="blur-rise" className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
                     <div className="space-y-2">
                         <h2 className="text-3xl font-light tracking-tighter sm:text-5xl font-headline">
                             {t('blogTitle')}
@@ -28,8 +29,8 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                             {t('blogSubtitle')}
                         </p>
                     </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </Reveal>
+                <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {posts.map((post) => {
                         const image = getPostImage(post);
                         const author = post._embedded?.author?.[0];
@@ -77,7 +78,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                             </div>
                         );
                     })}
-                </div>
+                </RevealStaggerGroup>
                 <div className="flex justify-center mt-12">
                     <Button asChild variant="shine">
                         <Link href="/blog">

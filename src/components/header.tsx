@@ -78,12 +78,20 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 will-change-[transform,opacity]",
-      isScrolled
-        ? "bg-background/95 backdrop-blur-lg shadow-md"
-        : "bg-transparent"
-    )}>
+    <header
+      className={cn(
+        // Thesis easing — `cubic-bezier(0.16, 1, 0.3, 1)` over 300ms so the
+        // header transitions in concert with the rest of the motion language.
+        // We use CSS transitions (not motion.header) so the SSR markup matches
+        // the first client render exactly — no hydration mismatch from
+        // framer-motion's initial-style injection.
+        "fixed top-0 left-0 right-0 z-50 w-full will-change-[background-color,backdrop-filter,box-shadow]",
+        "transition-[background-color,backdrop-filter,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        isScrolled
+          ? "bg-background/95 backdrop-blur-lg shadow-md"
+          : "bg-transparent"
+      )}
+    >
       <div className="container flex h-20 items-center justify-between">
         <div className="flex w-full items-center justify-between lg:hidden" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
           <div className="flex-1">

@@ -5,6 +5,7 @@ import { services } from "@/lib/services";
 import FocusCardsDemo from "@/components/focus-cards-demo";
 import { useLocale, useTranslations } from 'next-intl';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Reveal } from "@/components/reveal";
 
 export default function ServicesSection() {
     const t = useTranslations('HomePage');
@@ -29,7 +30,7 @@ export default function ServicesSection() {
     return (
         <section id="services" className="w-full py-12 md:py-24 lg:py-32">
             <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <Reveal variant="blur-rise" className="flex flex-col items-center justify-center space-y-4 text-center">
                     <div className="space-y-2">
                         <h2 className="text-3xl font-light tracking-tighter sm:text-5xl font-headline">
                             {t('servicesTitle')}
@@ -38,7 +39,7 @@ export default function ServicesSection() {
                             {t('servicesSubtitle')}
                         </p>
                     </div>
-                </div>
+                </Reveal>
                 <div className="py-10">
                     <FocusCardsDemo cards={cards} />
                 </div>

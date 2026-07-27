@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import RippleImage from "@/components/ripple-image";
 import { Search, Layers, Rocket } from "lucide-react";
+import { Reveal } from "@/components/reveal";
 
 const processSteps = [
     { step: "01", icon: Search, title: "step1Title", description: "step1Description", details: [{ title: "step1Detail1Title", description: "step1Detail1Description" }, { title: "step1Detail2Title", description: "step1Detail2Description" }], imageId: "home-process-1" },
@@ -25,7 +26,7 @@ export default function WorkingProcessSection() {
     return (
         <section id="process" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
             <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center mb-16">
+                <Reveal variant="blur-rise" className="flex flex-col items-center justify-center space-y-4 text-center mb-16">
                     <Badge variant="outline" className="py-1 px-3 text-accent bg-accent/10 border-accent/30">
                         {t('processBadge')}
                     </Badge>
@@ -35,7 +36,7 @@ export default function WorkingProcessSection() {
                     <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                         {t('processSubtitle')}
                     </p>
-                </div>
+                </Reveal>
                 <div className="relative">
                     {/* Timeline */}
                     <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2 hidden md:block" aria-hidden="true"></div>
@@ -43,10 +44,16 @@ export default function WorkingProcessSection() {
                     <div className="space-y-16">
                         {processSteps.map((item, index) => {
                             const image = PlaceHolderImages.find(p => p.id === item.imageId);
+                            const isEven = index % 2 === 0;
                             return (
-                                <div key={item.step} className="relative group">
+                                <Reveal
+                                    key={item.step}
+                                    variant={isEven ? "drift-end" : "drift-start"}
+                                    duration={0.7}
+                                >
+                                <div className="relative group">
                                     <div className="md:grid md:grid-cols-2 md:gap-12 md:items-center">
-                                        <div className={`flex items-center justify-center ${index % 2 === 0 ? 'md:order-2' : 'md:order-1'}`}>
+                                        <div className={`flex items-center justify-center ${isEven ? 'md:order-2' : 'md:order-1'}`}>
                                             <div className="w-full aspect-[3/2] rounded-lg shadow-lg overflow-hidden">
                                                 {image && (
                                                     <RippleImage
@@ -57,7 +64,7 @@ export default function WorkingProcessSection() {
                                                 )}
                                             </div>
                                         </div>
-                                        <div className={`space-y-4 mt-8 md:mt-0 ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'}`}>
+                                        <div className={`space-y-4 mt-8 md:mt-0 ${isEven ? 'md:order-1' : 'md:order-2'}`}>
                                             <div>
                                                 <GlowCard glowColor="red" customSize={true} className="w-full">
                                                     <div className="rounded-2xl bg-card">
@@ -91,6 +98,7 @@ export default function WorkingProcessSection() {
                                         <div className="w-3 h-3 bg-accent rounded-full"></div>
                                     </div>
                                 </div>
+                                </Reveal>
                             );
                         })}
                     </div>

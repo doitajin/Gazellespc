@@ -5,6 +5,7 @@ import { Link } from "@/navigation";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import { useLocale, useTranslations } from 'next-intl';
 import { industries } from "@/lib/industries";
+import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 
 const industryTranslationMap: Record<string, string> = {
     "financial-services": "banking-and-finance",
@@ -20,7 +21,7 @@ export default function IndustriesSection() {
     return (
         <section id="industries" className="w-full py-12 md:py-24 lg:py-32 bg-background">
             <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <Reveal variant="blur-rise" className="flex flex-col items-center justify-center space-y-4 text-center">
                     <div className="space-y-3">
                         <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline">
                             {t('industriesTitle')}
@@ -29,8 +30,8 @@ export default function IndustriesSection() {
                             {t('industriesSubtitle')}
                         </p>
                     </div>
-                </div>
-                <div className="mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 py-12">
+                </Reveal>
+                <RevealStaggerGroup className="mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 py-12">
                     {industries.map((industry) => {
                         const translationKey = industryTranslationMap[industry.slug] || industry.slug;
                         return (
@@ -44,7 +45,7 @@ export default function IndustriesSection() {
                             </Link>
                         );
                     })}
-                </div>
+                </RevealStaggerGroup>
             </div>
         </section>
     );

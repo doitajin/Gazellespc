@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, ReactNode, useState } from 'react';
+import { motion } from 'framer-motion';
+import { THESIS_DURATION, THESIS_EASE } from '@/lib/motion';
 
 interface GlowCardProps {
   children: ReactNode;
@@ -190,11 +192,13 @@ const GlowCard: React.FC<GlowCardProps> = ({
 
 
   return (
-    <div
+    <motion.div
       ref={cardRef}
 
       data-glow={glowEnabled ? true : undefined}
       style={glowEnabled ? getInlineStyles() : {}}
+      whileHover={glowEnabled ? { scale: 1.012, transition: { duration: THESIS_DURATION.hover, ease: THESIS_EASE } } : undefined}
+      whileTap={glowEnabled ? { scale: 0.985, transition: { duration: THESIS_DURATION.feedback, ease: THESIS_EASE } } : undefined}
       className={`
 ${getSizeClasses()}
 ${!customSize ? 'aspect-[3/4]' : ''}
@@ -213,7 +217,7 @@ ${className}
 
       <div ref={innerRef} data-glow={glowEnabled ? true : undefined}></div>
       {children}
-    </div>
+    </motion.div>
   );
 };
 
