@@ -9,9 +9,9 @@ const sections = [
   { id: "company-metrics", key: "metrics" },
   { id: "services", key: "services" },
   { id: "digital-experience", key: "digitalExperience" },
-  { id: "client-showcase", key: "showcase" },
+  { id: "clients", key: "showcase" },
   { id: "industries", key: "industries" },
-  { id: "working-process", key: "process" },
+  { id: "process", key: "process" },
   { id: "blog", key: "blog" },
   { id: "faq", key: "faq" },
 ];

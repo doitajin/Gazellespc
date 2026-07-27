@@ -31,7 +31,7 @@ export default function CtaFormSection() {
                         className="flex flex-col items-center justify-center space-y-4 text-center mb-12"
                     >
                         <div className="space-y-4">
-                            <h2 className="text-3xl font-light tracking-tighter sm:text-5xl lg:text-6xl font-headline bg-gradient-to-br from-foreground via-foreground/90 to-accent bg-clip-text text-transparent">
+                            <h2 className="text-3xl font-light tracking-tighter sm:text-5xl lg:text-6xl font-headline text-foreground">
                                 {t('title')}
                             </h2>
                             <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl/relaxed lg:text-lg/relaxed xl:text-xl/relaxed">
