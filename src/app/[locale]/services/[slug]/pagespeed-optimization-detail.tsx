@@ -71,7 +71,7 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                         metrics={[
                             {
                                 value: pagespeedMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
@@ -80,13 +80,13 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                             },
                             {
                                 value: pagespeedMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: pagespeedMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -95,7 +95,7 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                             },
                             {
                                 value: pagespeedMetricsData.conversionRateIncrease,
-                                label: "Conversion Rate Increase",
+                                label: t('metrics.label4'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 25,

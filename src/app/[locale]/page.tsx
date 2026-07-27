@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: 'Gazelle SPC - Digital Agency Oman',
+          alt: t('seo.title'),
         },
       ],
       locale: locale === 'ar' ? 'ar_OM' : 'en_US',

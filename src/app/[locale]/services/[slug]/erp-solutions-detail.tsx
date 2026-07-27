@@ -91,7 +91,7 @@ export default function ErpSolutionsDetail({ }: Props) {
                         metrics={[
                             {
                                 value: erpMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
@@ -100,13 +100,13 @@ export default function ErpSolutionsDetail({ }: Props) {
                             },
                             {
                                 value: erpMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: erpMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -115,7 +115,7 @@ export default function ErpSolutionsDetail({ }: Props) {
                             },
                             {
                                 value: erpMetricsData.processEfficiencyGain,
-                                label: "Process Efficiency Gain",
+                                label: t('metrics.label4'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 18,

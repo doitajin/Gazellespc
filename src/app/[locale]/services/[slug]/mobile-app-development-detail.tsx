@@ -73,7 +73,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                         metrics={[
                             {
                                 value: mobileAppMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
@@ -82,13 +82,13 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                             },
                             {
                                 value: mobileAppMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: mobileAppMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -97,7 +97,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                             },
                             {
                                 value: mobileAppMetricsData.userRetentionIncrease,
-                                label: "User Retention Increase",
+                                label: t('metrics.label4'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 15,

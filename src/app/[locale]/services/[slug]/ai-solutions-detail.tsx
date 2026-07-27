@@ -76,7 +76,7 @@ export default function AiSolutionsDetail({ }: Props) {
                         metrics={[
                             {
                                 value: aiSolutionsMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
@@ -85,13 +85,13 @@ export default function AiSolutionsDetail({ }: Props) {
                             },
                             {
                                 value: aiSolutionsMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: aiSolutionsMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -100,7 +100,7 @@ export default function AiSolutionsDetail({ }: Props) {
                             },
                             {
                                 value: aiSolutionsMetricsData.processAutomation,
-                                label: "Process Automation",
+                                label: t('metrics.label4'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 15,

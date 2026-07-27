@@ -71,7 +71,7 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
                         metrics={[
                             {
                                 value: ecommerceMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
@@ -80,13 +80,13 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
                             },
                             {
                                 value: ecommerceMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: ecommerceMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -95,7 +95,7 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
                             },
                             {
                                 value: ecommerceMetricsData.roiImprovement,
-                                label: "ROI Improvement",
+                                label: t('metrics.label4'),
                                 suffix: "x",
                                 trend: "up",
                                 trendValue: 25,

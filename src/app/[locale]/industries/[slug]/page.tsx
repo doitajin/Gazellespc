@@ -146,7 +146,7 @@ export default async function IndustryPage({ params }: Props) {
     ],
     serviceOutput: {
       "@type": "WebContent",
-      "name": `Custom websites and digital marketing for the ${title} industry`
+      "name": t(`${industry.slug}.serviceOutputName`) || `Digital solutions for the ${title} industry`
     }
   };
 
@@ -200,7 +200,7 @@ export default async function IndustryPage({ params }: Props) {
           <div className="max-w-7xl mx-auto w-full">
             <div className="text-center">
               <Badge variant="outline" className="py-1 px-3 mb-4 text-accent bg-accent/10 border-accent/30">
-                Industries We Serve
+                {t('badge')}
               </Badge>
               <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline mb-4">
                 {title}

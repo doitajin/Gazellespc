@@ -69,7 +69,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                         metrics={[
                             {
                                 value: socialMediaMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
@@ -78,13 +78,13 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                             },
                             {
                                 value: socialMediaMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: socialMediaMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -93,7 +93,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                             },
                             {
                                 value: socialMediaMetricsData.engagementRateIncrease,
-                                label: "Engagement Rate Increase",
+                                label: t('metrics.label4'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 22,

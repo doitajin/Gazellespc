@@ -152,7 +152,7 @@ export default function BrandingServicesDetail({ }: Props) {
                         metrics={[
                             {
                                 value: brandingMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -161,13 +161,13 @@ export default function BrandingServicesDetail({ }: Props) {
                             },
                             {
                                 value: brandingMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: brandingMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
@@ -176,7 +176,7 @@ export default function BrandingServicesDetail({ }: Props) {
                             },
                             {
                                 value: brandingMetricsData.roiImprovement,
-                                label: "ROI Improvement",
+                                label: t('metrics.label4'),
                                 // Assuming roiImprovement is a string like "2.3x", we'll just display it as is
                                 icon: LuDollarSign,
                                 colorScheme: "orange"

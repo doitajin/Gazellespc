@@ -158,7 +158,7 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
                         metrics={[
                             {
                                 value: serviceMetricsData.successRate,
-                                label: "Success Rate",
+                                label: t('metrics.label1'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 4,
@@ -167,13 +167,13 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
                             },
                             {
                                 value: serviceMetricsData.avgProjectTimeline,
-                                label: "Avg. Project Timeline",
+                                label: t('metrics.label2'),
                                 icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
                                 value: serviceMetricsData.clientRetention,
-                                label: "Client Retention",
+                                label: t('metrics.label3'),
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
@@ -182,7 +182,7 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
                             },
                             {
                                 value: serviceMetricsData.roiImprovement,
-                                label: "ROI Improvement",
+                                label: t('metrics.label4'),
                                 suffix: "x",
                                 trend: "up",
                                 trendValue: 18,
