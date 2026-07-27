@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { CheckCircle, Award, Scaling, Users, Brush, GitMerge, Search, Send } from 'lucide-react';
+import { LuTarget, LuClock, LuLock, LuDollarSign, LuCircleCheck, LuAward, LuScaling, LuUsers, LuBrush, LuGitMerge, LuSearch, LuSend } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
@@ -15,17 +15,17 @@ import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 type Props = {}
 
 const ServiceCard = ({ title, description, items, imageId }: { title: string, description: string, items: string[], imageId: string }) => {
-    const image = PlaceHolderImages.find(p => p.id === imageId);
+    const Image = PlaceHolderImages.find(p => p.id === imageId);
 
     return (
         <GlowCard glowColor="blue" customSize={true} className="w-full h-full">
             <Card className="h-full flex flex-col group border-0 bg-transparent shadow-none">
-                {image && (
+                {Image && (
                     <div className="overflow-hidden aspect-video rounded-t-xl">
                         <RippleImage
-                            imageUrl={image.imageUrl}
+                            imageUrl={Image.imageUrl}
                             alt={title}
-                            data-ai-hint={image.imageHint}
+                            data-ai-hint={Image.imageHint}
                         />
                     </div>
                 )}
@@ -37,7 +37,7 @@ const ServiceCard = ({ title, description, items, imageId }: { title: string, de
                     <ul className="space-y-3 mt-auto">
                         {items.map((item, index) => (
                             <li key={index} className="flex items-start">
-                                <CheckCircle className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                                <LuCircleCheck className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
                                 <span className="text-foreground/90">{item}</span>
                             </li>
                         ))}
@@ -104,10 +104,10 @@ export default function BrandingServicesDetail({ }: Props) {
     };
 
     const whyOurBrandingWorks = [
-        { icon: <Brush className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
-        { icon: <GitMerge className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
-        { icon: <Award className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
-        { icon: <Scaling className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') }
+        { icon: <LuBrush className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
+        { icon: <LuGitMerge className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
+        { icon: <LuAward className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
+        { icon: <LuScaling className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') }
     ];
 
     const processSteps = [
@@ -156,13 +156,13 @@ export default function BrandingServicesDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-green-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "green"
                             },
                             {
                                 value: brandingMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -171,14 +171,14 @@ export default function BrandingServicesDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-purple-600">🔒</span>,
+                                icon: LuLock,
                                 colorScheme: "purple"
                             },
                             {
                                 value: brandingMetricsData.roiImprovement,
                                 label: "ROI Improvement",
                                 // Assuming roiImprovement is a string like "2.3x", we'll just display it as is
-                                icon: <span className="text-orange-600">💰</span>,
+                                icon: LuDollarSign,
                                 colorScheme: "orange"
                             }
                         ]}
@@ -277,3 +277,9 @@ export default function BrandingServicesDetail({ }: Props) {
         </div>
     );
 }
+
+
+
+
+
+

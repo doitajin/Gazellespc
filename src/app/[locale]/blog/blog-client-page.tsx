@@ -4,7 +4,7 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/navigation";
 import Image from "next/image";
-import { ArrowRight, Calendar, User, X } from "lucide-react";
+import { LuArrowRight, LuCalendar, LuUser, LuX } from 'react-icons/lu';
 import type { WpPost, WpCategory } from "@/lib/wordpress-types";
 import { getPostImage } from "@/lib/wordpress";
 import Breadcrumbs from "@/components/breadcrumbs";
@@ -33,7 +33,7 @@ function Sidebar({ categories, activeCategory }: { categories: WpCategory[], act
                                     <span className="font-bold text-accent">{activeCategoryName}</span>
                                     <Button variant="ghost" size="icon" className="h-6 w-6" asChild>
                                         <Link href="/blog" aria-label={t('sidebar.clearFilter')}>
-                                            <X className="h-4 w-4" />
+                                            <LuX className="h-4 w-4" />
                                         </Link>
                                     </Button>
                                 </div>
@@ -101,7 +101,7 @@ export default function BlogClientPage({ posts, categories, activeCategory }: { 
                                                         width={600}
                                                         height={340}
                                                         className="w-full aspect-video object-cover"
-                                                        data-ai-hint="blog post image"
+                                                        data-ai-hint="blog post"
                                                     />
                                                 </Link>
                                                 <CardHeader>
@@ -117,14 +117,14 @@ export default function BlogClientPage({ posts, categories, activeCategory }: { 
                                                 {author && (
                                                     <CardFooter className="flex justify-between items-center text-sm text-muted-foreground border-t pt-4">
                                                         <div className="flex items-center gap-2 text-xs">
-                                                            <User className="h-4 w-4" />
+                                                            <LuUser className="h-4 w-4" />
                                                             <span>{author.name}</span>
                                                             <span className="text-muted-foreground/50">•</span>
-                                                            <Calendar className="h-4 w-4" />
+                                                            <LuCalendar className="h-4 w-4" />
                                                             <span>{new Date(post.date).toLocaleDateString("en-US", { year: 'numeric', month: 'short', day: 'numeric' })}</span>
                                                         </div>
                                                         <Link href={`/blog/${post.slug}`} className="flex items-center text-accent font-semibold">
-                                                            {t('readMore')} <ArrowRight className="h-4 w-4 ms-1 rtl:rotate-180" />
+                                                            {t('readMore')} <LuArrowRight className="h-4 w-4 ms-1 rtl:rotate-180" />
                                                         </Link>
                                                     </CardFooter>
                                                 )}

@@ -1,7 +1,7 @@
 
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Truck, CheckCircle, Lightbulb, Users, BarChart, FileText, Bot, Globe, Search, ArrowRight, Route } from 'lucide-react';
+import { LuTruck, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuGlobe, LuSearch, LuArrowRight, LuRoute } from 'react-icons/lu';
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -9,15 +9,15 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function TransportationLogisticsIndustryDetail() {
     const t = useTranslations("Industries.logistics-digital-marketing-muscat");
-    const image = PlaceHolderImages.find(p => p.id === 'industry-logistics-tracking');
+    const Image = PlaceHolderImages.find(p => p.id === 'industry-logistics-tracking');
 
     const keyBenefits = [
-        { icon: Globe, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
-        { icon: BarChart, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
-        { icon: Users, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
-        { icon: CheckCircle, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
-        { icon: Lightbulb, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
-        { icon: FileText, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
+        { icon: LuGlobe, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
+        { icon: LuChartBar, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
+        { icon: LuUsers, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
+        { icon: LuCircleCheck, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
+        { icon: LuLightbulb, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
+        { icon: LuFileText, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
     ];
 
     const coreWebsiteFeatures = [
@@ -30,10 +30,10 @@ export default function TransportationLogisticsIndustryDetail() {
     ];
 
     const techSolutions = [
-        { icon: Bot, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
-        { icon: Route, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
-        { icon: Search, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
-        { icon: FileText, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
+        { icon: LuBot, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
+        { icon: LuRoute, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
+        { icon: LuSearch, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
+        { icon: LuFileText, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
     ];
 
 
@@ -64,9 +64,9 @@ export default function TransportationLogisticsIndustryDetail() {
                     <h2 className="text-3xl font-bold font-headline text-primary">{t('realTimeVisibility.title')}</h2>
                     <p className="text-muted-foreground text-lg">{t('realTimeVisibility.description')}</p>
                 </div>
-                {image && (
+                {Image && (
                     <div className="w-full aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={image.imageUrl} alt={t('realTimeVisibility.title')} data-ai-hint={image.imageHint} />
+                        <RippleImage imageUrl={Image.imageUrl} alt={t('realTimeVisibility.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>
@@ -112,4 +112,7 @@ export default function TransportationLogisticsIndustryDetail() {
         </div>
     );
 }
+
+
+
 

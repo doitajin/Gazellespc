@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Zap, Database, Puzzle, ShieldCheck, TrendingUp, Smartphone, Settings, BarChart, Server, Link2Off, Sparkles, Rocket, Heart, CheckCircle, ClipboardList, FileCode, Image, Network, Cloud } from 'lucide-react';
+import { LuTarget, LuClock, LuRefreshCw, LuDollarSign, LuZap, LuDatabase, LuPuzzle, LuShieldCheck, LuTrendingUp, LuSmartphone, LuSettings, LuChartBar, LuServer, LuLink2Off, LuSparkles, LuRocket, LuHeart, LuCircleCheck, LuClipboardList, LuFileCode, LuImage, LuNetwork, LuCloud } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -23,20 +23,20 @@ export default function PagespeedOptimizationDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: ClipboardList, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: FileCode, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: Image, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: Server, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Network, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: Smartphone, description: t('coreServices.s6.description') },
-        { title: t('coreServices.s7.title'), icon: Puzzle, description: t('coreServices.s7.description') },
-        { title: t('coreServices.s8.title'), icon: Heart, description: t('coreServices.s8.description') },
+        { title: t('coreServices.s1.title'), icon: LuClipboardList, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuFileCode, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuImage, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuServer, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuNetwork, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuSmartphone, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s7.title'), icon: LuPuzzle, description: t('coreServices.s7.description') },
+        { title: t('coreServices.s8.title'), icon: LuHeart, description: t('coreServices.s8.description') },
     ];
 
     const businessBenefits = [
-        { value: "36%", label: t('benefits.b1.label'), icon: TrendingUp },
-        { value: "34%", label: t('benefits.b2.label'), icon: Zap },
-        { value: "5%+", label: t('benefits.b3.label'), icon: CheckCircle },
+        { value: "36%", label: t('benefits.b1.label'), icon: LuTrendingUp },
+        { value: "34%", label: t('benefits.b2.label'), icon: LuZap },
+        { value: "5%+", label: t('benefits.b3.label'), icon: LuCircleCheck },
     ];
 
     const processSteps = [
@@ -75,13 +75,13 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: pagespeedMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -90,7 +90,7 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -99,7 +99,7 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 25,
-                                icon: <span className="text-blue-600">💰</span>,
+                                icon: LuDollarSign,
                                 colorScheme: "blue"
                             }
                         ]}

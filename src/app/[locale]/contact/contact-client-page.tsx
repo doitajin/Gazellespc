@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Mail, Phone, MapPin, Handshake } from "lucide-react";
+import { LuMail, LuPhone, LuMapPin, LuHandshake } from 'react-icons/lu';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { Spotlight } from "@/components/ui/spotlight";
@@ -45,14 +45,14 @@ export default function ContactClientPage() {
                                 </CardHeader>
                                 <CardContent className="space-y-6 flex-grow">
                                     <div className="flex items-start gap-4">
-                                        <MapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuMapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('address')}</h3>
                                             <p className="text-muted-foreground">{t('omanAddress')}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <Phone className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuPhone className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('phone')}</h3>
                                             <a href="tel:+96879223620" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_phone', category: 'contact', label: '+96879223620' })}>+968 79223620</a><br />
@@ -60,11 +60,11 @@ export default function ContactClientPage() {
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <Mail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuMail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('email')}</h3>
                                             <a href="mailto:ajin@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_email', category: 'contact', label: 'ajin@gazellespc.com' })}>ajin@gazellespc.com</a><br />
-                                            <a href="mailto:info@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_email', category: 'contact', label: 'info@gazellespc.com' })}>info@gazellespc.com</a>
+                                            <a href="mailto:Info@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_email', category: 'contact', label: 'Info@gazellespc.com' })}>Info@gazellespc.com</a>
                                         </div>
                                     </div>
                                 </CardContent>
@@ -89,24 +89,24 @@ export default function ContactClientPage() {
                                 </CardHeader>
                                 <CardContent className="space-y-6 flex-grow">
                                     <div className="flex items-start gap-4">
-                                        <MapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuMapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('address')}</h3>
                                             <p className="text-muted-foreground">{t('indiaAddress')}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <Phone className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuPhone className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('phone')}</h3>
                                             <a href="tel:+918122017770" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_phone', category: 'contact', label: '+918122017770' })}>+91 8122017770</a>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <Mail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuMail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('email')}</h3>
-                                            <a href="mailto:info@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_email', category: 'contact', label: 'info@gazellespc.com' })}>info@gazellespc.com</a>
+                                            <a href="mailto:Info@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_email', category: 'contact', label: 'Info@gazellespc.com' })}>Info@gazellespc.com</a>
                                         </div>
                                     </div>
                                 </CardContent>
@@ -133,18 +133,18 @@ export default function ContactClientPage() {
                                 </CardHeader>
                                 <CardContent className="space-y-6 flex-grow">
                                     <div className="flex items-start gap-4">
-                                        <Handshake className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuHandshake className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('strategicAlliance')}</h3>
                                             <p className="text-muted-foreground">{t('strategicAllianceDesc')}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <Mail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <LuMail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                                         <div>
                                             <h3 className="font-semibold">{t('uaeInquiries')}</h3>
                                             <p className="text-muted-foreground">{t('uaeInquiriesDesc')}</p>
-                                            <a href="mailto:info@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors mt-2 block" onClick={() => event({ action: 'click_email', category: 'contact', label: 'UAE Inquiries' })}>info@gazellespc.com</a>
+                                            <a href="mailto:Info@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors mt-2 block" onClick={() => event({ action: 'click_email', category: 'contact', label: 'UAE Inquiries' })}>Info@gazellespc.com</a>
                                         </div>
                                     </div>
                                 </CardContent>
@@ -156,4 +156,5 @@ export default function ContactClientPage() {
         </div>
     );
 }
+
 

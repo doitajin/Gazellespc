@@ -3,7 +3,7 @@ import { getPostBySlug, getPosts, getCategories, getPostImage } from "@/lib/word
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Link } from "@/navigation";
-import { Calendar, User, ArrowLeft, Clock, ArrowRight } from "lucide-react";
+import { LuCalendar, LuUser, LuArrowLeft, LuClock, LuArrowRight } from 'react-icons/lu';
 import { Button } from "@/components/ui/button";
 import type { Metadata } from 'next';
 import Breadcrumbs from "@/components/breadcrumbs";
@@ -146,7 +146,7 @@ async function Sidebar({ activeCategorySlug }: { activeCategorySlug?: string }) 
                                             <div className="flex-1 min-w-0">
                                                 <h4 className="font-semibold group-hover:text-accent transition-colors line-clamp-2" dangerouslySetInnerHTML={{ __html: sanitizeTitle(post.title.rendered) }} />
                                                 <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-                                                    <Clock className="w-3 h-3" />
+                                                    <LuClock className="w-3 h-3" />
                                                     {new Date(post.date).toLocaleDateString("en-US", { year: 'numeric', month: 'short', day: 'numeric' })}
                                                 </p>
                                             </div>
@@ -233,11 +233,11 @@ async function RelatedPosts({ currentPostSlug, categorySlug }: { currentPostSlug
                                 {author && (
                                     <CardFooter className="flex justify-between items-center text-sm text-muted-foreground border-t pt-4 mt-auto">
                                         <div className="flex items-center gap-2 text-xs">
-                                            <User className="h-4 w-4" />
+                                            <LuUser className="h-4 w-4" />
                                             <span>{author.name}</span>
                                         </div>
                                         <Link href={`/blog/${post.slug}`} className="flex items-center text-accent font-semibold" aria-label={t('readMoreLabel', { title: sanitizeTitle(post.title.rendered) })}>
-                                            {t('readMore')} <ArrowRight className="h-4 w-4 ms-1 rtl:rotate-180" />
+                                            {t('readMore')} <LuArrowRight className="h-4 w-4 ms-1 rtl:rotate-180" />
                                         </Link>
                                     </CardFooter>
                                 )}
@@ -317,12 +317,12 @@ export default async function BlogPostPage({ params }: Props) {
                         <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
                             {author && (
                                 <div className="flex items-center gap-2">
-                                    <User className="h-4 w-4" />
+                                    <LuUser className="h-4 w-4" />
                                     <span>{author.name}</span>
                                 </div>
                             )}
                             <div className="flex items-center gap-2">
-                                <Calendar className="h-4 w-4" />
+                                <LuCalendar className="h-4 w-4" />
                                 <span>{new Date(post.date).toLocaleDateString("en-US", { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                             </div>
                         </div>
@@ -358,7 +358,7 @@ export default async function BlogPostPage({ params }: Props) {
                                         <div className="flex justify-start">
                                             <Button variant="ghost" asChild className="w-max">
                                                 <Link href="/blog">
-                                                    <ArrowLeft className="h-4 w-4 me-2 rtl:rotate-180" />
+                                                    <LuArrowLeft className="h-4 w-4 me-2 rtl:rotate-180" />
                                                     {t('backToBlog')}
                                                 </Link>
                                             </Button>
@@ -381,6 +381,7 @@ export default async function BlogPostPage({ params }: Props) {
         </article>
     );
 }
+
 
 
 

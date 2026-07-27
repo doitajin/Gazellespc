@@ -1,8 +1,8 @@
-
+﻿
 'use client' 
 
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, RefreshCw, AlertTriangle } from 'lucide-react'
+import { LuArrowLeft, LuRefreshCw, LuTriangleAlert } from 'react-icons/lu'
 import { useEffect } from 'react'
 import { motion } from "framer-motion";
 import { Link } from "@/navigation";
@@ -49,7 +49,7 @@ export default function Error({
             className="max-w-md w-full"
         >
             <motion.div variants={itemVariants} className="mb-4">
-                <AlertTriangle className="h-16 w-16 text-destructive mx-auto" />
+                <LuTriangleAlert className="h-16 w-16 text-destructive mx-auto" />
             </motion.div>
             
             <motion.h1 
@@ -68,11 +68,11 @@ export default function Error({
             
             <motion.div variants={itemVariants} className="mt-8 flex gap-4 justify-center">
                 <Button onClick={() => reset()}>
-                    <RefreshCw className="mr-2 h-4 w-4" /> {t('tryAgain')}
+                    <LuRefreshCw className="mr-2 h-4 w-4" /> {t('tryAgain')}
                 </Button>
                  <Button asChild variant="outline">
                     <Link href="/">
-                        <ArrowLeft className="mr-2 h-4 w-4" /> {t('goHome')}
+                        <LuArrowLeft className="mr-2 h-4 w-4" /> {t('goHome')}
                     </Link>
                 </Button>
             </motion.div>

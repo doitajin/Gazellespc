@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Plane, CheckCircle, Lightbulb, Users, BarChart, FileText, Bot, Camera, Search, ArrowRight, Map } from 'lucide-react';
+import { LuDollarSign, LuTrendingUp, LuRefreshCw, LuDiamond, LuPlane, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuCamera, LuSearch, LuArrowRight, LuMap } from 'react-icons/lu';
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -12,16 +12,16 @@ import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function TourismIndustryDetail() {
     const t = useTranslations("Industries.tourism-digital-marketing-muscat");
-    const image = PlaceHolderImages.find(p => p.id === 'industry-tourism-booking');
+    const Image = PlaceHolderImages.find(p => p.id === 'industry-tourism-booking');
     const industryData = industryMetrics["tourism-digital-marketing-muscat"];
 
     const keyBenefits = [
-        { icon: Plane, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
-        { icon: Camera, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
-        { icon: CheckCircle, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
-        { icon: Users, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
-        { icon: Lightbulb, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
-        { icon: BarChart, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
+        { icon: LuPlane, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
+        { icon: LuCamera, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
+        { icon: LuCircleCheck, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
+        { icon: LuUsers, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
+        { icon: LuLightbulb, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
+        { icon: LuChartBar, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
     ];
 
     const coreWebsiteFeatures = [
@@ -34,10 +34,10 @@ export default function TourismIndustryDetail() {
     ];
 
     const techSolutions = [
-        { icon: Bot, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
-        { icon: Camera, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
-        { icon: Search, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
-        { icon: CheckCircle, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
+        { icon: LuBot, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
+        { icon: LuCamera, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
+        { icon: LuSearch, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
+        { icon: LuCircleCheck, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
     ];
 
     return (
@@ -72,16 +72,16 @@ export default function TourismIndustryDetail() {
                         {
                             value: industryData.marketSize,
                             label: "Market Size",
-                            icon: <span className="text-blue-600">💰</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.annualGrowth,
-                            label: "Annual Growth",
-                            suffix: "%",
-                            trend: "up",
-                            trendValue: 1.2,
-                            icon: <span className="text-blue-600">📈</span>,
+                                icon: LuDollarSign,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.annualGrowth,
+                                label: "Annual Growth",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 1.2,
+                                icon: LuTrendingUp,
                             colorScheme: "blue"
                         },
                         {
@@ -90,16 +90,16 @@ export default function TourismIndustryDetail() {
                             suffix: "%",
                             trend: "up",
                             trendValue: 2,
-                            icon: <span className="text-blue-600">🔄</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.customerLifetimeValue,
-                            label: "Customer Lifetime Value",
-                            suffix: "x",
-                            trend: "up",
-                            trendValue: 3,
-                            icon: <span className="text-blue-600">💎</span>,
+                                icon: LuRefreshCw,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.customerLifetimeValue,
+                                label: "Customer Lifetime Value",
+                                suffix: "x",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: LuDiamond,
                             colorScheme: "blue"
                         }
                     ]}
@@ -111,9 +111,9 @@ export default function TourismIndustryDetail() {
                     <h2 className="text-3xl font-bold font-headline text-primary">{t('inspireEngageConvert.title')}</h2>
                     <p className="text-muted-foreground text-lg">{t('inspireEngageConvert.description')}</p>
                 </div>
-                {image && (
+                {Image && (
                     <div className="w-full md:order-1 aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={image.imageUrl} alt={t('inspireEngageConvert.title')} data-ai-hint={image.imageHint} />
+                        <RippleImage imageUrl={Image.imageUrl} alt={t('inspireEngageConvert.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>
@@ -159,3 +159,6 @@ export default function TourismIndustryDetail() {
         </div>
     );
 }
+
+
+

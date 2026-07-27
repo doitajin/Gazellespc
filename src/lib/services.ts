@@ -1,14 +1,12 @@
-
-import type { LucideIcon } from "lucide-react";
-import { Palette, LayoutTemplate, Megaphone, ThumbsUp, ShoppingCart, Gauge, Zap, BrainCircuit, ShieldCheck, Smartphone, Database, Cpu } from "lucide-react";
+import { LuPalette, LuLayoutTemplate, LuMegaphone, LuThumbsUp, LuShoppingCart, LuGauge, LuZap, LuBrainCircuit, LuShieldCheck, LuSmartphone, LuDatabase, LuCpu } from "react-icons/lu";
 import { WordpressIcon } from "@/components/icons";
 
 export interface Service {
   slug: string;
   arabicSlug: string;
   componentKey: string;
-  imageId: string; // Add imageId to the service interface
-  icon: LucideIcon | React.FC<React.SVGProps<SVGSVGElement>>;
+  imageId: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   imageUrl: string;
 }
 
@@ -18,7 +16,7 @@ export const services: Service[] = [
     arabicSlug: "وكالة-العلامات-التجارية-مسقط",
     componentKey: "branding",
     imageId: "service-branding",
-    icon: Palette,
+    icon: LuPalette,
     imageUrl: "/images/services/branding-designs.jpg",
   },
   {
@@ -26,7 +24,7 @@ export const services: Service[] = [
     arabicSlug: "شركة-تصميم-مواقع-مسقط",
     componentKey: "websiteDesign",
     imageId: "service-web-design",
-    icon: LayoutTemplate,
+    icon: LuLayoutTemplate,
     imageUrl: "/images/services/website-design.jpg",
   },
   {
@@ -34,7 +32,7 @@ export const services: Service[] = [
     arabicSlug: "وكالة-تسويق-رقمي-مسقط",
     componentKey: "digitalMarketing",
     imageId: "service-marketing",
-    icon: Megaphone,
+    icon: LuMegaphone,
     imageUrl: "/images/services/digital-marketing.jpg",
   },
   {
@@ -42,7 +40,7 @@ export const services: Service[] = [
     arabicSlug: "إدارة-منصات-التواصل-مسقط",
     componentKey: "socialMedia",
     imageId: "service-social",
-    icon: ThumbsUp,
+    icon: LuThumbsUp,
     imageUrl: "/images/services/social-media-optimization.jpg",
   },
   {
@@ -50,7 +48,7 @@ export const services: Service[] = [
     arabicSlug: "تطوير-متجر-إلكتروني-مسقط",
     componentKey: "ecommerce",
     imageId: "service-ecommerce",
-    icon: ShoppingCart,
+    icon: LuShoppingCart,
     imageUrl: "/images/services/ecommerce.jpg",
   },
   {
@@ -66,7 +64,7 @@ export const services: Service[] = [
     arabicSlug: "تحسين-ووردبريس-مسقط",
     componentKey: "wordpressOpt",
     imageId: "service-wp-opt",
-    icon: Gauge,
+    icon: LuGauge,
     imageUrl: "/images/services/wp-optimization.jpg",
   },
   {
@@ -74,7 +72,7 @@ export const services: Service[] = [
     arabicSlug: "تحسين-سرعة-الموقع-مسقط",
     componentKey: "pagespeed",
     imageId: "service-pagespeed",
-    icon: Zap,
+    icon: LuZap,
     imageUrl: "/images/services/pagespeed.jpg",
   },
   {
@@ -82,7 +80,7 @@ export const services: Service[] = [
     arabicSlug: "حلول-ذكاء-اصطناعي-مسقط",
     componentKey: "ai",
     imageId: "service-ai",
-    icon: BrainCircuit,
+    icon: LuBrainCircuit,
     imageUrl: "/images/services/ai-solutions.jpg",
   },
   {
@@ -90,7 +88,7 @@ export const services: Service[] = [
     arabicSlug: "أمن-سيبراني-مسقط",
     componentKey: "cybersecurity",
     imageId: "service-cyber",
-    icon: ShieldCheck,
+    icon: LuShieldCheck,
     imageUrl: "/images/services/cybersecurity.jpg",
   },
   {
@@ -98,7 +96,7 @@ export const services: Service[] = [
     arabicSlug: "تطوير-تطبيقات-جوال-مسقط",
     componentKey: "mobileApp",
     imageId: "service-mobile",
-    icon: Smartphone,
+    icon: LuSmartphone,
     imageUrl: "/images/services/mobile-dev.jpg",
   },
   {
@@ -106,7 +104,7 @@ export const services: Service[] = [
     arabicSlug: "حلول-erp-مسقط",
     componentKey: "erp",
     imageId: "service-erp",
-    icon: Database,
+    icon: LuDatabase,
     imageUrl: "/images/services/erp.jpg",
   }
 ];

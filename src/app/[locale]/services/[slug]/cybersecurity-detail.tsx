@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { ShieldCheck, Network, DatabaseZap, ShieldAlert, GitBranch, CloudCog, UserCog, Bot, CheckCircle } from 'lucide-react';
+import { LuShield, LuClock, LuLock, LuSearch, LuShieldCheck, LuNetwork, LuDatabaseZap, LuShieldAlert, LuGitBranch, LuCloudCog, LuUserCog, LuBot, LuCircleCheck } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -24,21 +24,21 @@ export default function CybersecurityDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Bot, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Network, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: UserCog, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: CloudCog, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: DatabaseZap, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: ShieldAlert, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s1.title'), icon: LuBot, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuNetwork, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuUserCog, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuCloudCog, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuDatabaseZap, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuShieldAlert, description: t('coreServices.s6.description') },
     ];
 
     const keyBenefits = [
-        { icon: <CheckCircle className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
-        { icon: <CheckCircle className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
-        { icon: <CheckCircle className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
-        { icon: <CheckCircle className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
-        { icon: <CheckCircle className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
-        { icon: <CheckCircle className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
+        { icon: <LuCircleCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
+        { icon: <LuCircleCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
+        { icon: <LuCircleCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
+        { icon: <LuCircleCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
+        { icon: <LuCircleCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
+        { icon: <LuCircleCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
     ];
 
     const processSteps = [
@@ -76,13 +76,13 @@ export default function CybersecurityDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🛡️</span>,
+                                icon: LuShield,
                                 colorScheme: "blue"
                             },
                             {
                                 value: cybersecurityMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -91,7 +91,7 @@ export default function CybersecurityDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔒</span>,
+                                icon: LuLock,
                                 colorScheme: "blue"
                             },
                             {
@@ -100,7 +100,7 @@ export default function CybersecurityDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 25,
-                                icon: <span className="text-blue-600">🔍</span>,
+                                icon: LuSearch,
                                 colorScheme: "blue"
                             }
                         ]}

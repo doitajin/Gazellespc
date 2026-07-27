@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Search, Rocket, Settings, Share2, Replace, Users, Wrench, Cloud, Workflow, Landmark, CircleDollarSign, Warehouse, Truck, Factory, Briefcase, BarChart, ShoppingCart, Heart, GraduationCap, CheckCircle, Smartphone, BarChart3, Globe, GitBranch, ShieldCheck, Scaling } from 'lucide-react';
+import { LuTarget, LuClock, LuRefreshCw, LuSearch, LuRocket, LuSettings, LuShare2, LuReplace, LuUsers, LuWrench, LuCloud, LuWorkflow, LuLandmark, LuCircleDollarSign, LuWarehouse, LuTruck, LuFactory, LuBriefcase, LuChartBar, LuShoppingCart, LuHeart, LuGraduationCap, LuCircleCheck, LuSmartphone, LuChartBarBig, LuGlobe, LuGitBranch, LuShieldCheck, LuScaling } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -24,35 +24,35 @@ export default function ErpSolutionsDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Search, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Rocket, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: Settings, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: Share2, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Replace, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: Users, description: t('coreServices.s6.description') },
-        { title: t('coreServices.s7.title'), icon: Wrench, description: t('coreServices.s7.description') },
-        { title: t('coreServices.s8.title'), icon: Cloud, description: t('coreServices.s8.description') },
+        { title: t('coreServices.s1.title'), icon: LuSearch, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuRocket, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuSettings, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuShare2, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuReplace, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuUsers, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s7.title'), icon: LuWrench, description: t('coreServices.s7.description') },
+        { title: t('coreServices.s8.title'), icon: LuCloud, description: t('coreServices.s8.description') },
     ];
 
     const functionalModules = [
-        { title: t('modules.m1.title'), icon: Landmark, description: t('modules.m1.description') },
-        { title: t('modules.m2.title'), icon: CircleDollarSign, description: t('modules.m2.description') },
-        { title: t('modules.m3.title'), icon: Warehouse, description: t('modules.m3.description') },
-        { title: t('modules.m4.title'), icon: Truck, description: t('modules.m4.description') },
-        { title: t('modules.m5.title'), icon: Factory, description: t('modules.m5.description') },
-        { title: t('modules.m6.title'), icon: Briefcase, description: t('modules.m6.description') },
-        { title: t('modules.m7.title'), icon: BarChart, description: t('modules.m7.description') },
-        { title: t('modules.m8.title'), icon: ShoppingCart, description: t('modules.m8.description') },
-        { title: t('modules.m9.title'), icon: Heart, description: t('modules.m9.description') },
+        { title: t('modules.m1.title'), icon: LuLandmark, description: t('modules.m1.description') },
+        { title: t('modules.m2.title'), icon: LuCircleDollarSign, description: t('modules.m2.description') },
+        { title: t('modules.m3.title'), icon: LuWarehouse, description: t('modules.m3.description') },
+        { title: t('modules.m4.title'), icon: LuTruck, description: t('modules.m4.description') },
+        { title: t('modules.m5.title'), icon: LuFactory, description: t('modules.m5.description') },
+        { title: t('modules.m6.title'), icon: LuBriefcase, description: t('modules.m6.description') },
+        { title: t('modules.m7.title'), icon: LuChartBar, description: t('modules.m7.description') },
+        { title: t('modules.m8.title'), icon: LuShoppingCart, description: t('modules.m8.description') },
+        { title: t('modules.m9.title'), icon: LuHeart, description: t('modules.m9.description') },
     ];
 
     const keyBenefits = [
-        { icon: <GitBranch className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
-        { icon: <Scaling className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
-        { icon: <Cloud className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
-        { icon: <CircleDollarSign className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
-        { icon: <Smartphone className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
-        { icon: <BarChart3 className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
+        { icon: <LuGitBranch className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
+        { icon: <LuScaling className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
+        { icon: <LuCloud className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
+        { icon: <LuCircleDollarSign className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
+        { icon: <LuSmartphone className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
+        { icon: <LuChartBarBig className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
     ];
 
     const processSteps = [
@@ -95,13 +95,13 @@ export default function ErpSolutionsDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: erpMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -110,7 +110,7 @@ export default function ErpSolutionsDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -119,7 +119,7 @@ export default function ErpSolutionsDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 18,
-                                icon: <span className="text-blue-600">⚙️</span>,
+                                icon: LuSettings,
                                 colorScheme: "blue"
                             }
                         ]}

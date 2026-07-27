@@ -1,4 +1,4 @@
-import { Building, Target, Eye, HeartHandshake, MessageCircle, Globe, Clock, Smartphone } from "lucide-react";
+import { LuBuilding, LuTarget, LuEye, LuHeartHandshake, LuMessageCircle, LuGlobe, LuClock, LuSmartphone, LuCalendar, LuRocket, LuSmile, LuUsers } from 'react-icons/lu';
 import type { Metadata } from 'next';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import Image from "next/image";
@@ -123,22 +123,22 @@ const teamMembers: TeamMember[] = [
 
 const values = [
     {
-        icon: <MessageCircle className="h-8 w-8 text-accent" />,
+        icon: <LuMessageCircle className="h-8 w-8 text-accent" />,
         title: "clientCentric",
         description: "clientCentricDesc",
     },
     {
-        icon: <Globe className="h-8 w-8 text-accent" />,
+        icon: <LuGlobe className="h-8 w-8 text-accent" />,
         title: "innovation",
         description: "innovationDesc",
     },
     {
-        icon: <Clock className="h-8 w-8 text-accent" />,
+        icon: <LuClock className="h-8 w-8 text-accent" />,
         title: "resultsDriven",
         description: "resultsDrivenDesc",
     },
     {
-        icon: <Smartphone className="h-8 w-8 text-accent" />,
+        icon: <LuSmartphone className="h-8 w-8 text-accent" />,
         title: "integrity",
         description: "integrityDesc",
     }
@@ -249,13 +249,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                 {
                                     value: companyData.yearsInBusiness,
                                     label: t('metrics.yearsInBusiness'),
-                                    icon: <span className="text-blue-600">📅</span>,
+                                    icon: <LuCalendar className="h-8 w-8" />,
                                     colorScheme: "blue"
                                 },
                                 {
                                     value: companyData.projectsCompleted,
                                     label: t('metrics.projectsCompleted'),
-                                    icon: <span className="text-blue-600">🚀</span>,
+                                    icon: <LuRocket className="h-8 w-8" />,
                                     colorScheme: "blue"
                                 },
                                 {
@@ -264,13 +264,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                     suffix: "%",
                                     trend: "up",
                                     trendValue: 2,
-                                    icon: <span className="text-green-600">😊</span>,
+                                    icon: <LuSmile className="h-8 w-8" />,
                                     colorScheme: "green"
                                 },
                                 {
                                     value: companyData.teamSize,
                                     label: t('metrics.teamSize'),
-                                    icon: <span className="text-blue-600">👥</span>,
+                                    icon: <LuUsers className="h-8 w-8" />,
                                     colorScheme: "blue"
                                 }
                             ]}
@@ -282,7 +282,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                             <div className="flex items-start gap-4">
                                 <GlowCard glowColor="purple" customSize={true} className="w-fit">
                                     <div className="p-3 bg-accent/10 text-accent rounded-lg">
-                                        <Target className="h-8 w-8" />
+                                        <LuTarget className="h-8 w-8" />
                                     </div>
                                 </GlowCard>
                                 <div>
@@ -295,7 +295,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                             <div className="flex items-start gap-4">
                                 <GlowCard glowColor="purple" customSize={true} className="w-fit">
                                     <div className="p-3 bg-accent/10 text-accent rounded-lg">
-                                        <Eye className="h-8 w-8" />
+                                        <LuEye className="h-8 w-8" />
                                     </div>
                                 </GlowCard>
                                 <div>

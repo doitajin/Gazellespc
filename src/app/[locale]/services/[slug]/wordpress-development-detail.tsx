@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { CheckCircle, Palette, Paintbrush, Puzzle, Smartphone, TrendingUp, ShoppingCart, Gauge, ShieldCheck, Globe, Replace, Users, Award, Scaling } from 'lucide-react';
+import { LuTarget, LuClock, LuRefreshCw, LuDollarSign, LuCircleCheck, LuPalette, LuPaintbrush, LuPuzzle, LuSmartphone, LuTrendingUp, LuShoppingCart, LuGauge, LuShieldCheck, LuGlobe, LuReplace, LuUsers, LuAward, LuScaling } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { WordpressIcon } from "@/components/icons";
 import { useTranslations } from "next-intl";
@@ -24,21 +24,21 @@ export default function WordpressDevelopmentDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Palette, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Paintbrush, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: Puzzle, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: ShoppingCart, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Gauge, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: ShieldCheck, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s1.title'), icon: LuPalette, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuPaintbrush, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuPuzzle, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuShoppingCart, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuGauge, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuShieldCheck, description: t('coreServices.s6.description') },
     ];
 
     const keyFeatures = [
-        { icon: <Smartphone className="h-8 w-8 text-accent" />, title: t('keyFeatures.f1') },
-        { icon: <TrendingUp className="h-8 w-8 text-accent" />, title: t('keyFeatures.f2') },
-        { icon: <Users className="h-8 w-8 text-accent" />, title: t('keyFeatures.f3') },
-        { icon: <ShieldCheck className="h-8 w-8 text-accent" />, title: t('keyFeatures.f4') },
-        { icon: <Scaling className="h-8 w-8 text-accent" />, title: t('keyFeatures.f5') },
-        { icon: <Puzzle className="h-8 w-8 text-accent" />, title: t('keyFeatures.f6') },
+        { icon: <LuSmartphone className="h-8 w-8 text-accent" />, title: t('keyFeatures.f1') },
+        { icon: <LuTrendingUp className="h-8 w-8 text-accent" />, title: t('keyFeatures.f2') },
+        { icon: <LuUsers className="h-8 w-8 text-accent" />, title: t('keyFeatures.f3') },
+        { icon: <LuShieldCheck className="h-8 w-8 text-accent" />, title: t('keyFeatures.f4') },
+        { icon: <LuScaling className="h-8 w-8 text-accent" />, title: t('keyFeatures.f5') },
+        { icon: <LuPuzzle className="h-8 w-8 text-accent" />, title: t('keyFeatures.f6') },
     ];
 
     const processSteps = [
@@ -76,13 +76,13 @@ export default function WordpressDevelopmentDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: wordpressMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -91,7 +91,7 @@ export default function WordpressDevelopmentDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -100,7 +100,7 @@ export default function WordpressDevelopmentDetail({ }: Props) {
                                 suffix: "x",
                                 trend: "up",
                                 trendValue: 15,
-                                icon: <span className="text-blue-600">💰</span>,
+                                icon: LuDollarSign,
                                 colorScheme: "blue"
                             }
                         ]}

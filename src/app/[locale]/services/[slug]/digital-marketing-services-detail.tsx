@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { CheckCircle, Search, Megaphone, BarChart, Users, Mail, TrendingUp, Bot, Handshake, BrainCircuit, Target, BookOpen, Scaling, Award } from 'lucide-react';
+import { LuClock, LuRefreshCw, LuDollarSign, LuCircleCheck, LuSearch, LuMegaphone, LuChartBar, LuUsers, LuMail, LuTrendingUp, LuBot, LuHandshake, LuBrainCircuit, LuTarget, LuBookOpen, LuScaling, LuAward } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
@@ -15,16 +15,16 @@ import serviceMetrics from "@/lib/metrics/serviceMetrics.json";
 type Props = {}
 
 const ServiceImageCard = ({ title, items, imageId }: { title: string, items: string[], imageId: string }) => {
-    const image = PlaceHolderImages.find(p => p.id === imageId);
+    const Image = PlaceHolderImages.find(p => p.id === imageId);
     return (
         <GlowCard glowColor="blue" customSize={true} className="w-full h-full">
             <Card className="h-full flex flex-col group border-0 bg-transparent shadow-none">
-                {image && (
+                {Image && (
                     <div className="overflow-hidden aspect-video rounded-t-xl">
                         <RippleImage
-                            imageUrl={image.imageUrl}
+                            imageUrl={Image.imageUrl}
                             alt={title}
-                            data-ai-hint={image.imageHint}
+                            data-ai-hint={Image.imageHint}
                         />
                     </div>
                 )}
@@ -35,7 +35,7 @@ const ServiceImageCard = ({ title, items, imageId }: { title: string, items: str
                     <ul className="space-y-3">
                         {items.map((item, index) => (
                             <li key={index} className="flex items-start">
-                                <CheckCircle className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                                <LuCircleCheck className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
                                 <span className="text-foreground/90">{item}</span>
                             </li>
                         ))}
@@ -56,7 +56,7 @@ const ServiceTextCard = ({ title, items }: { title: string, items: string[] }) =
                 <ul className="space-y-3">
                     {items.map((item, index) => (
                         <li key={index} className="flex items-start">
-                            <CheckCircle className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                            <LuCircleCheck className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
                             <span className="text-foreground/90 text-sm">{item}</span>
                         </li>
                     ))}
@@ -77,21 +77,21 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Search, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Megaphone, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: Users, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: BookOpen, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Mail, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: BarChart, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s1.title'), icon: LuSearch, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuMegaphone, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuUsers, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuBookOpen, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuMail, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuChartBar, description: t('coreServices.s6.description') },
     ];
 
     const whyChooseUs = [
-        { icon: <TrendingUp className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
-        { icon: <Award className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
-        { icon: <Target className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
-        { icon: <Handshake className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') },
-        { icon: <BrainCircuit className="h-10 w-10 text-accent" />, title: t('whyUs.w5.title'), description: t('whyUs.w5.description') },
-        { icon: <Scaling className="h-10 w-10 text-accent" />, title: t('whyUs.w6.title'), description: t('whyUs.w6.description') }
+        { icon: <LuTrendingUp className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
+        { icon: <LuAward className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
+        { icon: <LuTarget className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
+        { icon: <LuHandshake className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') },
+        { icon: <LuBrainCircuit className="h-10 w-10 text-accent" />, title: t('whyUs.w5.title'), description: t('whyUs.w5.description') },
+        { icon: <LuScaling className="h-10 w-10 text-accent" />, title: t('whyUs.w6.title'), description: t('whyUs.w6.description') }
     ];
 
     const processSteps = [
@@ -162,13 +162,13 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 4,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: serviceMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -177,7 +177,7 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -186,7 +186,7 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
                                 suffix: "x",
                                 trend: "up",
                                 trendValue: 18,
-                                icon: <span className="text-blue-600">💰</span>,
+                                icon: LuDollarSign,
                                 colorScheme: "blue"
                             }
                         ]}
@@ -296,3 +296,8 @@ export default function DigitalMarketingServicesDetail({ }: Props) {
         </div>
     );
 }
+
+
+
+
+

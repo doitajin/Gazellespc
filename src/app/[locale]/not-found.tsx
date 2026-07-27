@@ -1,9 +1,9 @@
-
+﻿
 'use client';
 
 import { Button } from "@/components/ui/button";
 import { Link } from "@/navigation";
-import { ArrowLeft, AlertTriangle } from "lucide-react";
+import { LuArrowLeft, LuTriangleAlert } from 'react-icons/lu';
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
@@ -43,7 +43,7 @@ export default function NotFound() {
         className="max-w-md w-full"
       >
         <motion.div variants={itemVariants} className="mb-4">
-          <AlertTriangle className="h-16 w-16 text-accent mx-auto" />
+          <LuTriangleAlert className="h-16 w-16 text-accent mx-auto" />
         </motion.div>
         
         <div className="flex justify-center items-center text-8xl md:text-9xl font-bold font-headline text-primary mb-4 overflow-hidden">
@@ -75,7 +75,7 @@ export default function NotFound() {
         <motion.div variants={itemVariants} className="mt-8">
           <Button asChild>
             <Link href="/">
-              <ArrowLeft className="me-2 h-4 w-4" /> {t('goHome')}
+              <LuArrowLeft className="me-2 h-4 w-4" /> {t('goHome')}
             </Link>
           </Button>
         </motion.div>

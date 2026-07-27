@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { CheckCircle, Store, Settings, ShoppingCart, CreditCard, Truck, Smartphone, Globe, ShieldCheck, Rocket, Share2, GitBranch, Users, Award, Scaling } from 'lucide-react';
+import { LuTarget, LuClock, LuRefreshCw, LuDollarSign, LuCircleCheck, LuStore, LuSettings, LuShoppingCart, LuCreditCard, LuTruck, LuSmartphone, LuGlobe, LuShieldCheck, LuRocket, LuShare2, LuGitBranch, LuUsers, LuAward, LuScaling } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -23,21 +23,21 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Settings, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Store, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: ShoppingCart, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: CreditCard, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Truck, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: Globe, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s1.title'), icon: LuSettings, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuStore, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuShoppingCart, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuCreditCard, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuTruck, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuGlobe, description: t('coreServices.s6.description') },
     ];
 
     const keyFeatures = [
-        { icon: <Smartphone className="h-8 w-8 text-accent" />, title: t('keyFeatures.f1') },
-        { icon: <ShieldCheck className="h-8 w-8 text-accent" />, title: t('keyFeatures.f2') },
-        { icon: <Rocket className="h-8 w-8 text-accent" />, title: t('keyFeatures.f3') },
-        { icon: <Users className="h-8 w-8 text-accent" />, title: t('keyFeatures.f4') },
-        { icon: <Share2 className="h-8 w-8 text-accent" />, title: t('keyFeatures.f5') },
-        { icon: <GitBranch className="h-8 w-8 text-accent" />, title: t('keyFeatures.f6') },
+        { icon: <LuSmartphone className="h-8 w-8 text-accent" />, title: t('keyFeatures.f1') },
+        { icon: <LuShieldCheck className="h-8 w-8 text-accent" />, title: t('keyFeatures.f2') },
+        { icon: <LuRocket className="h-8 w-8 text-accent" />, title: t('keyFeatures.f3') },
+        { icon: <LuUsers className="h-8 w-8 text-accent" />, title: t('keyFeatures.f4') },
+        { icon: <LuShare2 className="h-8 w-8 text-accent" />, title: t('keyFeatures.f5') },
+        { icon: <LuGitBranch className="h-8 w-8 text-accent" />, title: t('keyFeatures.f6') },
     ];
 
     const processSteps = [
@@ -75,13 +75,13 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: ecommerceMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -90,7 +90,7 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -99,7 +99,7 @@ export default function EcommerceDevelopmentDetail({ }: Props) {
                                 suffix: "x",
                                 trend: "up",
                                 trendValue: 25,
-                                icon: <span className="text-blue-600">💰</span>,
+                                icon: LuDollarSign,
                                 colorScheme: "blue"
                             }
                         ]}

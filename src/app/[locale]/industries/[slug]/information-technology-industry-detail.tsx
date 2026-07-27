@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Server, CheckCircle, Zap, Shield, Scaling, BarChart, FileText, Bot, Code, Users, Cloud, GitBranch } from 'lucide-react';
+import { LuDollarSign, LuTrendingUp, LuRocket, LuServer, LuCircleCheck, LuZap, LuShield, LuScaling, LuChartBar, LuFileText, LuBot, LuCode, LuUsers, LuCloud, LuGitBranch } from 'react-icons/lu';
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -12,16 +12,16 @@ import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function InformationTechnologyIndustryDetail() {
     const t = useTranslations("Industries.it-digital-marketing-muscat");
-    const image = PlaceHolderImages.find(p => p.id === 'industry-digital-services-case-study');
+    const Image = PlaceHolderImages.find(p => p.id === 'industry-digital-services-case-study');
     const industryData = industryMetrics["it-digital-marketing-muscat"];
 
     const keyBenefits = [
-        { icon: Code, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
-        { icon: Zap, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
-        { icon: Shield, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
-        { icon: Scaling, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
-        { icon: Users, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
-        { icon: Bot, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
+        { icon: LuCode, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
+        { icon: LuZap, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
+        { icon: LuShield, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
+        { icon: LuScaling, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
+        { icon: LuUsers, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
+        { icon: LuBot, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
     ];
 
     const coreWebsiteFeatures = [
@@ -34,10 +34,10 @@ export default function InformationTechnologyIndustryDetail() {
     ];
 
     const techSolutions = [
-        { icon: Cloud, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
-        { icon: GitBranch, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
-        { icon: Bot, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
-        { icon: Shield, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
+        { icon: LuCloud, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
+        { icon: LuGitBranch, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
+        { icon: LuBot, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
+        { icon: LuShield, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
     ];
 
     return (
@@ -72,16 +72,16 @@ export default function InformationTechnologyIndustryDetail() {
                         {
                             value: industryData.marketSize,
                             label: "Market Size",
-                            icon: <span className="text-blue-600">💰</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.annualGrowth,
-                            label: "Annual Growth",
-                            suffix: "%",
-                            trend: "up",
-                            trendValue: 1.2,
-                            icon: <span className="text-blue-600">📈</span>,
+                                icon: LuDollarSign,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.annualGrowth,
+                                label: "Annual Growth",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 1.2,
+                                icon: LuTrendingUp,
                             colorScheme: "blue"
                         },
                         {
@@ -90,16 +90,16 @@ export default function InformationTechnologyIndustryDetail() {
                             suffix: "%",
                             trend: "up",
                             trendValue: 0.1,
-                            icon: <span className="text-blue-600">⚡</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.incidentResolutionTime,
-                            label: "Incident Resolution Time Improvement",
-                            suffix: "% faster",
-                            trend: "up",
-                            trendValue: 3,
-                            icon: <span className="text-blue-600">🚀</span>,
+                                icon: LuZap,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.incidentResolutionTime,
+                                label: "Incident Resolution Time Improvement",
+                                suffix: "% faster",
+                                trend: "up",
+                                trendValue: 3,
+                                icon: LuRocket,
                             colorScheme: "blue"
                         }
                     ]}
@@ -111,9 +111,9 @@ export default function InformationTechnologyIndustryDetail() {
                     <h2 className="text-3xl font-bold font-headline text-primary">{t('caseStudy.title')}</h2>
                     <p className="text-muted-foreground text-lg">{t('caseStudy.description')}</p>
                 </div>
-                {image && (
+                {Image && (
                     <div className="w-full md:order-1 aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={image.imageUrl} alt={t('caseStudy.title')} data-ai-hint={image.imageHint} />
+                        <RippleImage imageUrl={Image.imageUrl} alt={t('caseStudy.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>
@@ -159,3 +159,6 @@ export default function InformationTechnologyIndustryDetail() {
         </div>
     );
 }
+
+
+

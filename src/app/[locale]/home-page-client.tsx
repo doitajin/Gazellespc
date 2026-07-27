@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import dynamic from 'next/dynamic';
 import type { WpPost, WpCaseStudy } from "@/lib/wordpress-types";
-import { Calendar, FolderCheck, Users, TrendingUp } from "lucide-react";
+import { LuCalendar, LuFolderCheck, LuUsers, LuTrendingUp } from 'react-icons/lu';
 import { useTranslations } from 'next-intl';
 
 // Import critical sections directly
@@ -52,28 +52,28 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
                 value: companyMetrics.companyOverview.yearsInBusiness,
                 label: tStats('experience'),
                 suffix: "+",
-                icon: Calendar,
+                icon: LuCalendar,
                 accent: "accent"
               },
               {
                 value: companyMetrics.companyOverview.projectsCompleted,
                 label: tStats('portfolio'),
                 suffix: "+",
-                icon: FolderCheck,
+                icon: LuFolderCheck,
                 accent: "teal"
               },
               {
                 value: companyMetrics.companyOverview.clientSatisfactionRate,
                 label: tStats('satisfaction'),
                 suffix: "%",
-                icon: Users,
+                icon: LuUsers,
                 accent: "amber"
               },
               {
                 value: companyMetrics.companyOverview.averageRoi,
                 label: tStats('roi'),
                 suffix: "%",
-                icon: TrendingUp,
+                icon: LuTrendingUp,
                 accent: "coral"
               }
             ]}

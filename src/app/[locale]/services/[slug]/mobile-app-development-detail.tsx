@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Smartphone, Apple, GitBranch, ShieldCheck, Rocket, Share2, Users, Scaling, Code, Tablet, Bot, Cloud, Settings, Heart } from 'lucide-react';
+import { LuTarget, LuClock, LuRefreshCw, LuSmartphone, LuApple, LuGitBranch, LuShieldCheck, LuRocket, LuShare2, LuUsers, LuScaling, LuCode, LuTablet, LuBot, LuCloud, LuSettings, LuHeart } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -24,21 +24,21 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Apple, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Smartphone, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: GitBranch, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: Tablet, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Bot, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: Settings, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s1.title'), icon: LuApple, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuSmartphone, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuGitBranch, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuTablet, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuBot, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuSettings, description: t('coreServices.s6.description') },
     ];
 
     const keyBenefits = [
-        { icon: <Scaling className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
-        { icon: <ShieldCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
-        { icon: <Rocket className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
-        { icon: <Share2 className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
-        { icon: <Users className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
-        { icon: <Heart className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
+        { icon: <LuScaling className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
+        { icon: <LuShieldCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
+        { icon: <LuRocket className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
+        { icon: <LuShare2 className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
+        { icon: <LuUsers className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
+        { icon: <LuHeart className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
     ];
 
     const processSteps = [
@@ -77,13 +77,13 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: mobileAppMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -92,7 +92,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -101,7 +101,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 15,
-                                icon: <span className="text-blue-600">👥</span>,
+                                icon: LuUsers,
                                 colorScheme: "blue"
                             }
                         ]}

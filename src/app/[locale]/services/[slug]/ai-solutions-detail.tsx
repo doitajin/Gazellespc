@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Bot, Cpu, Search, MessageSquare, Eye, LineChart, Link, Workflow, ShieldCheck, Database, CheckCircle, BarChart, TrendingUp, UserCheck, Shield, GitBranch } from 'lucide-react';
+import { LuTarget, LuClock, LuRefreshCw, LuSettings, LuBot, LuCpu, LuSearch, LuMessageSquare, LuEye, LuChartLine, LuLink, LuWorkflow, LuShieldCheck, LuDatabase, LuCircleCheck, LuChartBar, LuTrendingUp, LuUserCheck, LuShield, LuGitBranch } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -24,23 +24,23 @@ export default function AiSolutionsDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Search, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Cpu, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: Bot, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: MessageSquare, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Eye, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: LineChart, description: t('coreServices.s6.description') },
-        { title: t('coreServices.s7.title'), icon: Link, description: t('coreServices.s7.description') },
-        { title: t('coreServices.s8.title'), icon: Workflow, description: t('coreServices.s8.description') },
+        { title: t('coreServices.s1.title'), icon: LuSearch, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuCpu, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuBot, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuMessageSquare, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuEye, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuChartLine, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s7.title'), icon: LuLink, description: t('coreServices.s7.description') },
+        { title: t('coreServices.s8.title'), icon: LuWorkflow, description: t('coreServices.s8.description') },
     ];
 
     const keyBenefits = [
-        { icon: <LineChart className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
-        { icon: <TrendingUp className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
-        { icon: <UserCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
-        { icon: <GitBranch className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
-        { icon: <Shield className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
-        { icon: <BarChart className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
+        { icon: <LuChartLine className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
+        { icon: <LuTrendingUp className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
+        { icon: <LuUserCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
+        { icon: <LuGitBranch className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
+        { icon: <LuShield className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
+        { icon: <LuChartBar className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
     ];
 
     const processSteps = [
@@ -80,13 +80,13 @@ export default function AiSolutionsDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: aiSolutionsMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -95,7 +95,7 @@ export default function AiSolutionsDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -104,7 +104,7 @@ export default function AiSolutionsDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 15,
-                                icon: <span className="text-blue-600">⚙️</span>,
+                                icon: LuSettings,
                                 colorScheme: "blue"
                             }
                         ]}

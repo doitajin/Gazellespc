@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Sparkles, CheckCircle, Lightbulb, Users, BarChart, FileText, Bot, Calendar, Search, Map } from 'lucide-react';
+import { LuDollarSign, LuTrendingUp, LuTrendingDown, LuStar, LuSparkles, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuCalendar, LuSearch, LuMap } from 'react-icons/lu';
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -12,16 +12,16 @@ import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function CleaningIndustryDetail() {
     const t = useTranslations("Industries.cleaning-services-digital-marketing-muscat");
-    const image = PlaceHolderImages.find(p => p.id === 'industry-cleaning-booking');
+    const Image = PlaceHolderImages.find(p => p.id === 'industry-cleaning-booking');
     const industryData = industryMetrics["cleaning-services-digital-marketing-muscat"];
 
     const keyBenefits = [
-        { icon: Sparkles, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
-        { icon: CheckCircle, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
-        { icon: Calendar, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
-        { icon: Users, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
-        { icon: Lightbulb, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
-        { icon: BarChart, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
+        { icon: LuSparkles, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
+        { icon: LuCircleCheck, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
+        { icon: LuCalendar, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
+        { icon: LuUsers, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
+        { icon: LuLightbulb, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
+        { icon: LuChartBar, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
     ];
 
     const coreWebsiteFeatures = [
@@ -30,14 +30,14 @@ export default function CleaningIndustryDetail() {
         { title: t('coreFeatures.f3.title'), description: t('coreFeatures.f3.description') },
         { title: t('coreFeatures.f4.title'), description: t('coreFeatures.f4.description') },
         { title: t('coreFeatures.f5.title'), description: t('coreFeatures.f5.description') },
-        { title: t('coreFeatures.f6.title'), description: t('coreServices.f6.description') },
+        { title: t('coreFeatures.f6.title'), description: t('coreFeatures.f6.description') },
     ];
 
     const techSolutions = [
-        { icon: Bot, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
-        { icon: Calendar, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
-        { icon: Search, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
-        { icon: Users, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
+        { icon: LuBot, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
+        { icon: LuCalendar, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
+        { icon: LuSearch, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
+        { icon: LuUsers, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
     ];
 
     return (
@@ -72,28 +72,28 @@ export default function CleaningIndustryDetail() {
                         {
                             value: industryData.marketSize,
                             label: "Market Size",
-                            icon: <span className="text-blue-600">💰</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.annualGrowth,
-                            label: "Annual Growth",
-                            suffix: "%",
-                            trend: "up",
-                            trendValue: 1.2,
-                            icon: <span className="text-blue-600">📈</span>,
+                                icon: LuDollarSign,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.annualGrowth,
+                                label: "Annual Growth",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 1.2,
+                                icon: LuTrendingUp,
                             colorScheme: "blue"
                         },
                         {
                             value: industryData.customerAcquisitionCost,
                             label: "Customer Acquisition Cost",
-                            icon: <span className="text-blue-600">💸</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.serviceQualityScore,
-                            label: "Service Quality Score",
-                            icon: <span className="text-blue-600">⭐</span>,
+                                icon: LuTrendingDown,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.serviceQualityScore,
+                                label: "Service Quality Score",
+                                icon: LuStar,
                             colorScheme: "blue"
                         }
                     ]}
@@ -105,9 +105,9 @@ export default function CleaningIndustryDetail() {
                     <h2 className="text-3xl font-bold font-headline text-primary">{t('booking.title')}</h2>
                     <p className="text-muted-foreground text-lg">{t('booking.description')}</p>
                 </div>
-                {image && (
+                {Image && (
                     <div className="w-full aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={image.imageUrl} alt={t('booking.title')} data-ai-hint={image.imageHint} />
+                        <RippleImage imageUrl={Image.imageUrl} alt={t('booking.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>
@@ -153,3 +153,6 @@ export default function CleaningIndustryDetail() {
         </div>
     );
 }
+
+
+

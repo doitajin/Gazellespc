@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { CheckCircle, Users, TrendingUp, MessagesSquare, Scaling, ClipboardPen, Award, Smartphone, Rocket, ShieldCheck, Share2, GitBranch, Tv } from 'lucide-react';
+import { LuCheck, LuClock, LuRefreshCw, LuDollarSign, LuCircleCheck, LuUsers, LuTrendingUp, LuMessagesSquare, LuScaling, LuClipboardPen, LuAward, LuSmartphone, LuRocket, LuShieldCheck, LuShare2, LuGitBranch, LuTv } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
@@ -13,17 +13,17 @@ import websiteDesignMetrics from "@/lib/metrics/serviceMetrics.json";
 type Props = {}
 
 const ServiceCard = ({ title, items, imageId }: { title: string, items: string[], imageId: string }) => {
-    const image = PlaceHolderImages.find(p => p.id === imageId);
+    const Image = PlaceHolderImages.find(p => p.id === imageId);
 
     return (
         <GlowCard glowColor="blue" customSize={true} className="w-full h-full">
             <Card className="h-full flex flex-col group border-0 bg-transparent shadow-none">
-                {image && (
+                {Image && (
                     <div className="overflow-hidden aspect-video">
                         <RippleImage
-                            imageUrl={image.imageUrl}
+                            imageUrl={Image.imageUrl}
                             alt={title}
-                            data-ai-hint={image.imageHint}
+                            data-ai-hint={Image.imageHint}
                         />
                     </div>
                 )}
@@ -34,7 +34,7 @@ const ServiceCard = ({ title, items, imageId }: { title: string, items: string[]
                     <ul className="space-y-3">
                         {items.map((item, index) => (
                             <li key={index} className="flex items-start">
-                                <CheckCircle className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                                <LuCircleCheck className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
                                 <span className="text-foreground/90">{item}</span>
                             </li>
                         ))}
@@ -102,21 +102,21 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
     ];
 
     const keyFeatures = [
-        { icon: <Smartphone className="h-8 w-8 text-accent" />, title: t('keyFeatures.f1') },
-        { icon: <TrendingUp className="h-8 w-8 text-accent" />, title: t('keyFeatures.f2') },
-        { icon: <Rocket className="h-8 w-8 text-accent" />, title: t('keyFeatures.f3') },
-        { icon: <ShieldCheck className="h-8 w-8 text-accent" />, title: t('keyFeatures.f4') },
-        { icon: <Share2 className="h-8 w-8 text-accent" />, title: t('keyFeatures.f5') },
-        { icon: <GitBranch className="h-8 w-8 text-accent" />, title: t('keyFeatures.f6') },
+        { icon: <LuSmartphone className="h-8 w-8 text-accent" />, title: t('keyFeatures.f1') },
+        { icon: <LuTrendingUp className="h-8 w-8 text-accent" />, title: t('keyFeatures.f2') },
+        { icon: <LuRocket className="h-8 w-8 text-accent" />, title: t('keyFeatures.f3') },
+        { icon: <LuShieldCheck className="h-8 w-8 text-accent" />, title: t('keyFeatures.f4') },
+        { icon: <LuShare2 className="h-8 w-8 text-accent" />, title: t('keyFeatures.f5') },
+        { icon: <LuGitBranch className="h-8 w-8 text-accent" />, title: t('keyFeatures.f6') },
     ];
 
     const whyChooseUs = [
-        { icon: <ClipboardPen className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
-        { icon: <Users className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
-        { icon: <TrendingUp className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
-        { icon: <MessagesSquare className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') },
-        { icon: <Scaling className="h-10 w-10 text-accent" />, title: t('whyUs.w5.title'), description: t('whyUs.w5.description') },
-        { icon: <Award className="h-10 w-10 text-accent" />, title: t('whyUs.w6.title'), description: t('whyUs.w6.description') }
+        { icon: <LuClipboardPen className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
+        { icon: <LuUsers className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
+        { icon: <LuTrendingUp className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
+        { icon: <LuMessagesSquare className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') },
+        { icon: <LuScaling className="h-10 w-10 text-accent" />, title: t('whyUs.w5.title'), description: t('whyUs.w5.description') },
+        { icon: <LuAward className="h-10 w-10 text-accent" />, title: t('whyUs.w6.title'), description: t('whyUs.w6.description') }
     ];
 
     const processSteps = [
@@ -155,13 +155,13 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">✓</span>,
+                                icon: LuCheck,
                                 colorScheme: "blue"
                             },
                             {
                                 value: serviceMetrics.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -170,7 +170,7 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -179,7 +179,7 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                                 suffix: "x",
                                 trend: "up",
                                 trendValue: 15,
-                                icon: <span className="text-blue-600">💰</span>,
+                                icon: LuDollarSign,
                                 colorScheme: "blue"
                             }
                         ]}
@@ -274,3 +274,9 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
         </div>
     );
 }
+
+
+
+
+
+

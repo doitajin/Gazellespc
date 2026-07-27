@@ -1,7 +1,7 @@
 
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Zap, Database, Puzzle, ShieldCheck, TrendingUp, Smartphone, Settings, BarChart, Server, Link2Off, Sparkles, Rocket, Heart, CheckCircle } from 'lucide-react';
+import { LuZap, LuDatabase, LuPuzzle, LuShieldCheck, LuTrendingUp, LuSmartphone, LuSettings, LuChartBar, LuServer, LuLink2Off, LuSparkles, LuRocket, LuHeart, LuCircleCheck } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -19,21 +19,21 @@ export default function WordpressOptimizationDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: Zap, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: Database, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: Puzzle, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: ShieldCheck, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: TrendingUp, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: Server, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s1.title'), icon: LuZap, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuDatabase, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuPuzzle, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuShieldCheck, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuTrendingUp, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuServer, description: t('coreServices.s6.description') },
     ];
 
     const keyBenefits = [
-        { icon: <Rocket className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
-        { icon: <TrendingUp className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
-        { icon: <Heart className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
-        { icon: <BarChart className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
-        { icon: <ShieldCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
-        { icon: <Sparkles className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
+        { icon: <LuRocket className="h-8 w-8 text-accent" />, title: t('keyBenefits.b1') },
+        { icon: <LuTrendingUp className="h-8 w-8 text-accent" />, title: t('keyBenefits.b2') },
+        { icon: <LuHeart className="h-8 w-8 text-accent" />, title: t('keyBenefits.b3') },
+        { icon: <LuChartBar className="h-8 w-8 text-accent" />, title: t('keyBenefits.b4') },
+        { icon: <LuShieldCheck className="h-8 w-8 text-accent" />, title: t('keyBenefits.b5') },
+        { icon: <LuSparkles className="h-8 w-8 text-accent" />, title: t('keyBenefits.b6') },
     ];
 
     const processSteps = [

@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { CheckCircle, Info, LineChart, Users, FileText, Briefcase, Handshake, Brain, Lock, Vibrate, Globe, Search, Code, Eye } from 'lucide-react';
+import { LuDollarSign, LuTrendingUp, LuSmartphone, LuLightbulb, LuCircleCheck, LuInfo, LuChartLine, LuUsers, LuFileText, LuBriefcase, LuHandshake, LuBrain, LuLock, LuVibrate, LuGlobe, LuSearch, LuCode, LuEye } from 'react-icons/lu';
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -18,12 +18,12 @@ export default function OilGasIndustryDetail() {
     const projectImage = PlaceHolderImages.find(p => p.id === 'industry-oil-gas-project');
 
     const keyBenefits = [
-        { icon: Info, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
-        { icon: Eye, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
-        { icon: LineChart, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
-        { icon: Users, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
-        { icon: FileText, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
-        { icon: Briefcase, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
+        { icon: LuInfo, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
+        { icon: LuEye, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
+        { icon: LuChartLine, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
+        { icon: LuUsers, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
+        { icon: LuFileText, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
+        { icon: LuBriefcase, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
     ];
 
     const expertiseTopics = [
@@ -34,22 +34,22 @@ export default function OilGasIndustryDetail() {
     ];
 
     const collaborationTopics = [
-        { icon: Briefcase, title: t('collaboration.c1.title'), description: t('collaboration.c1.description') },
-        { icon: Handshake, title: t('collaboration.c2.title'), description: t('collaboration.c2.description') },
-        { icon: Users, title: t('collaboration.c3.title'), description: t('collaboration.c3.description') },
+        { icon: LuBriefcase, title: t('collaboration.c1.title'), description: t('collaboration.c1.description') },
+        { icon: LuHandshake, title: t('collaboration.c2.title'), description: t('collaboration.c2.description') },
+        { icon: LuUsers, title: t('collaboration.c3.title'), description: t('collaboration.c3.description') },
     ];
 
     const knowledgeTopics = [
-        { icon: Brain, title: t('knowledge.k1.title'), description: t('knowledge.k1.description') },
-        { icon: FileText, title: t('knowledge.k2.title'), description: t('knowledge.k2.description') },
-        { icon: Globe, title: t('knowledge.k3.title'), description: t('knowledge.k3.description') },
+        { icon: LuBrain, title: t('knowledge.k1.title'), description: t('knowledge.k1.description') },
+        { icon: LuFileText, title: t('knowledge.k2.title'), description: t('knowledge.k2.description') },
+        { icon: LuGlobe, title: t('knowledge.k3.title'), description: t('knowledge.k3.description') },
     ];
 
     const userExperienceTopics = [
-        { icon: Search, title: t('ux.u1.title'), description: t('ux.u1.description') },
-        { icon: Globe, title: t('ux.u2.title'), description: t('ux.u2.description') },
-        { icon: Lock, title: t('ux.u3.title'), description: t('ux.u3.description') },
-        { icon: Vibrate, title: t('ux.u4.title'), description: t('ux.u4.description') },
+        { icon: LuSearch, title: t('ux.u1.title'), description: t('ux.u1.description') },
+        { icon: LuGlobe, title: t('ux.u2.title'), description: t('ux.u2.description') },
+        { icon: LuLock, title: t('ux.u3.title'), description: t('ux.u3.description') },
+        { icon: LuVibrate, title: t('ux.u4.title'), description: t('ux.u4.description') },
     ];
 
 
@@ -71,7 +71,7 @@ export default function OilGasIndustryDetail() {
                             {
                                 value: industryData.marketSize,
                                 label: "Market Size",
-                                icon: <span className="text-blue-600">💰</span>,
+                                icon: LuDollarSign,
                                 colorScheme: "blue"
                             },
                             {
@@ -80,7 +80,7 @@ export default function OilGasIndustryDetail() {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 1.2,
-                                icon: <span className="text-blue-600">📈</span>,
+                                icon: LuTrendingUp,
                                 colorScheme: "blue"
                             },
                             {
@@ -89,7 +89,7 @@ export default function OilGasIndustryDetail() {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 8,
-                                icon: <span className="text-blue-600">📱</span>,
+                                icon: LuSmartphone,
                                 colorScheme: "blue"
                             },
                             {
@@ -98,7 +98,7 @@ export default function OilGasIndustryDetail() {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 5,
-                                icon: <span className="text-blue-600">💡</span>,
+                                icon: LuLightbulb,
                                 colorScheme: "blue"
                             }
                         ]}

@@ -163,6 +163,13 @@
       "2022": "Recognizing our expanding international client base, we evolved into <strong>Gazelle SPC LLC</strong>. This step solidified our corporate structure and scaled our capabilities, allowing us to manage enterprise-level projects with a global perspective.",
       "2024": "To better serve our clients in the GCC, we officially launched <strong>Gazelle SPC</strong> in Oman. This strategic expansion established a dedicated regional headquarters, combining local market understanding with the robust technical expertise of our India-based development center."
     },
+    "metrics": {
+      "title": "Our Impact by the Numbers",
+      "yearsInBusiness": "Years in Business",
+      "projectsCompleted": "Projects Completed",
+      "clientSatisfactionRate": "Client Satisfaction Rate",
+      "teamSize": "Team Size"
+    },
     "seo": {
       "title": "About Gazelle SPC - Leading Digital Agency in Muscat",
       "description": "Learn about Gazelle SPC, our team, mission, and how we deliver digital transformation services in Oman."
@@ -303,7 +310,11 @@
           "description": "Incorporate interactive maps, data visualization, and immersive VR/AR experiences to stay ahead."
         }
       },
-      "seoKeywords": "oil gas digital solutions Muscat"
+      "seoKeywords": "oil gas digital solutions Muscat",
+      "seo": {
+        "title": "Digital Solutions for Oil & Gas in Muscat, Oman",
+        "description": "Specialized digital transformation and software solutions for the oil and gas industry in Oman and the GCC. Enhance efficiency and safety with our expert services."
+      }
     },
     "manufacturing-digital-marketing-muscat": {
       "title": "Manufacturing in Muscat, Oman",
@@ -393,7 +404,11 @@
           "description": "Provide downloadable CAD models of your products to make it easy for engineers to spec them in."
         }
       },
-      "seoKeywords": "manufacturing digital marketing Muscat"
+      "seoKeywords": "manufacturing digital marketing Muscat",
+      "seo": {
+        "title": "Digital Marketing for Manufacturing in Muscat",
+        "description": "Drive efficiency in your manufacturing business in Oman with our Industry 4.0 solutions, including ERP, process automation, and predictive maintenance software."
+      }
     },
     "logistics-digital-marketing-muscat": {
       "title": "Logistics & Transport in Muscat, Oman",
@@ -483,7 +498,11 @@
           "description": "Highlight your ability to connect with client systems for seamless data exchange and booking."
         }
       },
-      "seoKeywords": "logistics digital marketing Muscat"
+      "seoKeywords": "logistics digital marketing Muscat",
+      "seo": {
+        "title": "Digital Marketing for Logistics in Muscat, Oman",
+        "description": "Custom software for the logistics and transportation industry in Muscat, Oman. We build solutions for fleet management, supply chain optimization, and real-time tracking."
+      }
     },
     "agriculture-digital-marketing-muscat": {
       "title": "Agriculture & Fisheries in Muscat, Oman",
@@ -573,7 +592,11 @@
           "description": "Leverage historical data to build models that forecast crop yields or fish stock availability."
         }
       },
-      "seoKeywords": "agriculture digital marketing Muscat"
+      "seoKeywords": "agriculture digital marketing Muscat",
+      "seo": {
+        "title": "Agriculture Digital Marketing in Muscat, Oman",
+        "description": "Enhance your agricultural and fishing operations in Oman with our AgriTech solutions. We offer IoT, data analytics, and supply chain management tools."
+      }
     },
     "tourism-digital-marketing-muscat": {
       "title": "Tourism in Muscat, Oman",
@@ -663,7 +686,33 @@
           "description": "Allow users to bundle flights, hotels, and activities to create their own custom travel package."
         }
       },
-      "seoKeywords": "tourism digital marketing Muscat"
+      "seoKeywords": "tourism digital marketing Muscat",
+      "seo": {
+        "title": "Tourism Digital Marketing in Muscat, Oman",
+        "description": "Specialized digital marketing and web design for the Omani tourism sector. Attract more tourists with targeted SEO, social media, and booking platform solutions."
+      },
+      "coreServices": {
+        "f2": {
+          "title": "Integrated Booking Engine",
+          "description": "A secure, user-friendly system for booking flights, hotels, tours, and packages directly on your site."
+        },
+        "f3": {
+          "title": "Destination & Experience Guides",
+          "description": "Rich content guides on attractions, activities, and local culture to inspire travelers."
+        },
+        "f4": {
+          "title": "Interactive Maps",
+          "description": "Maps showing locations of hotels, attractions, and points of interest to help with trip planning."
+        },
+        "f5": {
+          "title": "Customer Reviews & Ratings",
+          "description": "Display reviews from past travelers to build trust and social proof."
+        },
+        "f6": {
+          "title": "Multilingual & Currency Support",
+          "description": "Cater to a global audience by offering your site in multiple languages and currencies."
+        }
+      }
     },
     "energy-digital-marketing-muscat": {
       "title": "Mining & Minerals",
@@ -753,7 +802,11 @@
           "description": "A secure and searchable library for technical reports, feasibility studies, and regulatory filings."
         }
       },
-      "seoKeywords": "energy digital marketing Muscat"
+      "seoKeywords": "energy digital marketing Muscat",
+      "seo": {
+        "title": "Mining & Minerals Digital Marketing in Muscat | Gazelle SPC",
+        "description": "Expert digital solutions for the energy and mining industry in Oman. We provide asset management software, safety monitoring systems, and data analytics to boost productivity."
+      }
     },
     "construction-digital-marketing-muscat": {
       "title": "Construction in Muscat, Oman",
@@ -843,7 +896,11 @@
           "description": "Implement a secure online system for managing tenders and receiving bids from subcontractors."
         }
       },
-      "seoKeywords": "construction digital marketing Muscat"
+      "seoKeywords": "construction digital marketing Muscat",
+      "seo": {
+        "title": "Construction Digital Marketing in Muscat, Oman",
+        "description": "Professional web design and digital solutions for the construction industry in Muscat. Showcase your projects and attract new clients with a powerful online presence."
+      }
     },
     "financial-services-digital-marketing-muscat": {
       "title": "Banking & Finance in Muscat, Oman",
@@ -933,7 +990,11 @@
           "description": "Integrate with backend systems to provide clients with automated, real-time reports in their portal."
         }
       },
-      "seoKeywords": "financial digital marketing Muscat"
+      "seoKeywords": "financial digital marketing Muscat",
+      "seo": {
+        "title": "Financial Services Digital Marketing in Muscat",
+        "description": "Secure web and mobile app development for the financial services industry in Muscat. We build compliant and innovative solutions for banks, insurance, and fintech startups."
+      }
     },
     "real-estate-digital-marketing-muscat": {
       "title": "Real Estate in Muscat, Oman",
@@ -1023,7 +1084,33 @@
           "description": "Allow users to save searches and receive email notifications when new matching properties are listed."
         }
       },
-      "seoKeywords": "real estate digital marketing Muscat"
+      "seoKeywords": "real estate digital marketing Muscat",
+      "seo": {
+        "title": "Real Estate Digital Marketing in Muscat, Oman",
+        "description": "Elevate your real estate business in Oman with our digital solutions, including property portals, CRM systems, and virtual tour integrations."
+      },
+      "coreServices": {
+        "f2": {
+          "title": "IDX/MLS Integration",
+          "description": "Seamlessly integrate with your Multiple Listing Service to display up-to-date property listings automatically."
+        },
+        "f3": {
+          "title": "High-Quality Listing Pages",
+          "description": "Dedicated pages for each property with a photo gallery, virtual tour, map, and detailed specifications."
+        },
+        "f4": {
+          "title": "Agent Profiles",
+          "description": "Professional pages for each agent showcasing their expertise, current listings, and client testimonials."
+        },
+        "f5": {
+          "title": "Mortgage Calculator",
+          "description": "An interactive tool to help potential buyers estimate their monthly payments and affordability."
+        },
+        "f6": {
+          "title": "Lead Capture Forms",
+          "description": "Strategically placed forms for scheduling viewings, requesting information, and subscribing to alerts."
+        }
+      }
     },
     "it-digital-marketing-muscat": {
       "title": "IT & Telecommunications",
@@ -1113,7 +1200,17 @@
           "description": "Detail your offerings in security audits, penetration testing, and managed security services."
         }
       },
-      "seoKeywords": "IT digital marketing Muscat"
+      "seoKeywords": "IT digital marketing Muscat",
+      "seo": {
+        "title": "IT & Telecommunications Digital Marketing in Muscat | Gazelle SPC",
+        "description": "Partner with Gazelle for expert web development, mobile apps, and scalable software solutions for IT service companies in Oman."
+      },
+      "coreServices": {
+        "f6": {
+          "title": "Client Testimonials & Logos",
+          "description": "Social proof from satisfied clients to build trust with potential customers."
+        }
+      }
     },
     "healthcare-digital-marketing-muscat": {
       "title": "Healthcare & Pharma in Muscat, Oman",
@@ -1203,7 +1300,11 @@
           "description": "Ensure your website and data are hosted in a secure, PDPL-compliant environment that meets Ministry of Health standards."
         }
       },
-      "seoKeywords": "healthcare digital marketing Muscat"
+      "seoKeywords": "healthcare digital marketing Muscat",
+      "seo": {
+        "title": "Healthcare Digital Marketing in Muscat, Oman",
+        "description": "Improve patient care with our health-tech solutions for hospitals and clinics in Oman. We develop EHR systems, telemedicine platforms, and patient portals."
+      }
     },
     "cleaning-services-digital-marketing-muscat": {
       "title": "Cleaning Services in Muscat, Oman",
@@ -1293,7 +1394,11 @@
           "description": "A secure area where recurring clients can manage their schedule, update payment info, and view service history."
         }
       },
-      "seoKeywords": "cleaning digital marketing Muscat"
+      "seoKeywords": "cleaning digital marketing Muscat",
+      "seo": {
+        "title": "Cleaning Services Digital Marketing in Muscat",
+        "description": "Get a professional website for your cleaning business in Oman. We offer online booking systems, scheduling tools, and digital marketing to help you grow."
+      }
     },
     "education-digital-marketing-muscat": {
       "title": "Education Sector in Muscat, Oman",
@@ -1383,7 +1488,11 @@
           "description": "Integrate a secure and user-friendly online application and payment portal."
         }
       },
-      "seoKeywords": "education digital marketing Muscat"
+      "seoKeywords": "education digital marketing Muscat",
+      "seo": {
+        "title": "Education Digital Marketing in Muscat, Oman",
+        "description": "Custom web development and e-learning portals for schools, universities, and educational institutions in Oman. Engage students and automate processes with our solutions."
+      }
     },
     "retail-and-fb-digital-marketing-muscat": {
       "seoTitle": "Retail & F&B Digital Marketing in Muscat | Gazelle SPC",
@@ -1453,7 +1562,11 @@
           "description": "Automated tools to collect and highlight positive customer reviews on Google."
         }
       },
-      "seoKeywords": "retail digital marketing Muscat, restaurant web design Oman"
+      "seoKeywords": "retail digital marketing Muscat, restaurant web design Oman",
+      "seo": {
+        "title": "Retail & F&B Digital Marketing in Muscat | Gazelle SPC",
+        "description": "Digital marketing and web design for retail stores, boutiques, restaurants, and cafés in Muscat, Oman."
+      }
     }
   },
   "Step": {

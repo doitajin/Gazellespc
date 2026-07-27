@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { HeartPulse, CheckCircle, Lightbulb, Users, BarChart, FileText, Bot, Hospital, Search, ArrowRight, Laptop } from 'lucide-react';
+import { LuDollarSign, LuTrendingUp, LuStar, LuSmartphone, LuHeartPulse, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuHospital, LuSearch, LuArrowRight, LuLaptop } from 'react-icons/lu';
 import RippleImage from "@/components/ripple-image";
 import { useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -12,16 +12,16 @@ import industryMetrics from "@/lib/metrics/industryMetrics.json";
 
 export default function HealthcareSectorIndustryDetail() {
     const t = useTranslations("Industries.healthcare-digital-marketing-muscat");
-    const image = PlaceHolderImages.find(p => p.id === 'industry-healthcare-portal');
+    const Image = PlaceHolderImages.find(p => p.id === 'industry-healthcare-portal');
     const industryData = industryMetrics["healthcare-digital-marketing-muscat"];
 
     const keyBenefits = [
-        { icon: Hospital, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
-        { icon: Users, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
-        { icon: CheckCircle, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
-        { icon: Lightbulb, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
-        { icon: Search, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
-        { icon: BarChart, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
+        { icon: LuHospital, title: t('keyBenefits.b1.title'), description: t('keyBenefits.b1.description') },
+        { icon: LuUsers, title: t('keyBenefits.b2.title'), description: t('keyBenefits.b2.description') },
+        { icon: LuCircleCheck, title: t('keyBenefits.b3.title'), description: t('keyBenefits.b3.description') },
+        { icon: LuLightbulb, title: t('keyBenefits.b4.title'), description: t('keyBenefits.b4.description') },
+        { icon: LuSearch, title: t('keyBenefits.b5.title'), description: t('keyBenefits.b5.description') },
+        { icon: LuChartBar, title: t('keyBenefits.b6.title'), description: t('keyBenefits.b6.description') },
     ];
 
     const coreWebsiteFeatures = [
@@ -34,10 +34,10 @@ export default function HealthcareSectorIndustryDetail() {
     ];
 
     const techSolutions = [
-        { icon: Laptop, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
-        { icon: Bot, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
-        { icon: FileText, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
-        { icon: CheckCircle, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
+        { icon: LuLaptop, title: t('techSolutions.s1.title'), description: t('techSolutions.s1.description') },
+        { icon: LuBot, title: t('techSolutions.s2.title'), description: t('techSolutions.s2.description') },
+        { icon: LuFileText, title: t('techSolutions.s3.title'), description: t('techSolutions.s3.description') },
+        { icon: LuCircleCheck, title: t('techSolutions.s4.title'), description: t('techSolutions.s4.description') },
     ];
 
     return (
@@ -72,31 +72,31 @@ export default function HealthcareSectorIndustryDetail() {
                         {
                             value: industryData.marketSize,
                             label: "Market Size",
-                            icon: <span className="text-blue-600">💰</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.annualGrowth,
-                            label: "Annual Growth",
-                            suffix: "%",
-                            trend: "up",
-                            trendValue: 1.2,
-                            icon: <span className="text-blue-600">📈</span>,
+                                icon: LuDollarSign,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.annualGrowth,
+                                label: "Annual Growth",
+                                suffix: "%",
+                                trend: "up",
+                                trendValue: 1.2,
+                                icon: LuTrendingUp,
                             colorScheme: "blue"
                         },
                         {
                             value: industryData.patientSatisfactionScore,
                             label: "Patient Satisfaction Score",
-                            icon: <span className="text-blue-600">⭐</span>,
-                            colorScheme: "blue"
-                        },
-                        {
-                            value: industryData.telehealthAdoption,
-                            label: "Telehealth Adoption Increase",
-                            suffix: "x",
-                            trend: "up",
-                            trendValue: 2,
-                            icon: <span className="text-blue-600">📱</span>,
+                                icon: LuStar,
+                                colorScheme: "blue"
+                            },
+                            {
+                                value: industryData.telehealthAdoption,
+                                label: "Telehealth Adoption Increase",
+                                suffix: "x",
+                                trend: "up",
+                                trendValue: 2,
+                                icon: LuSmartphone,
                             colorScheme: "blue"
                         }
                     ]}
@@ -108,9 +108,9 @@ export default function HealthcareSectorIndustryDetail() {
                     <h2 className="text-3xl font-bold font-headline text-primary">{t('empoweringPatients.title')}</h2>
                     <p className="text-muted-foreground text-lg">{t('empoweringPatients.description')}</p>
                 </div>
-                {image && (
+                {Image && (
                     <div className="w-full aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={image.imageUrl} alt={t('empoweringPatients.title')} data-ai-hint={image.imageHint} />
+                        <RippleImage imageUrl={Image.imageUrl} alt={t('empoweringPatients.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>
@@ -156,3 +156,6 @@ export default function HealthcareSectorIndustryDetail() {
         </div>
     );
 }
+
+
+

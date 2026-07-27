@@ -3,7 +3,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { MetricCard } from "./metric-card";
-import { type LucideIcon } from "lucide-react";
 
 interface StatGridProps {
   metrics: Array<{
@@ -11,7 +10,7 @@ interface StatGridProps {
     label: string;
     prefix?: string;
     suffix?: string;
-    icon?: LucideIcon | React.ReactNode;
+    icon?: React.ComponentType<{ className?: string; strokeWidth?: number }> | React.ReactNode;
     accent?: "accent" | "teal" | "amber" | "coral";
     colorScheme?: "blue" | "purple" | "green" | "red" | "orange";
     trend?: "up" | "down" | "neutral";

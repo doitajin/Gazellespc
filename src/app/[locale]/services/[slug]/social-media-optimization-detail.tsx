@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { UserCheck, CalendarDays, Palette, MessageCircle, Hash, BarChart, TrendingUp, Handshake, BrainCircuit, Target, Award, Scaling } from 'lucide-react';
+import { LuClock, LuRefreshCw, LuUserCheck, LuCalendarDays, LuPalette, LuMessageCircle, LuHash, LuChartBar, LuTrendingUp, LuHandshake, LuBrainCircuit, LuTarget, LuAward, LuScaling } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -23,19 +23,19 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
     } as React.CSSProperties;
 
     const coreServices = [
-        { title: t('coreServices.s1.title'), icon: UserCheck, description: t('coreServices.s1.description') },
-        { title: t('coreServices.s2.title'), icon: CalendarDays, description: t('coreServices.s2.description') },
-        { title: t('coreServices.s3.title'), icon: Palette, description: t('coreServices.s3.description') },
-        { title: t('coreServices.s4.title'), icon: MessageCircle, description: t('coreServices.s4.description') },
-        { title: t('coreServices.s5.title'), icon: Hash, description: t('coreServices.s5.description') },
-        { title: t('coreServices.s6.title'), icon: BarChart, description: t('coreServices.s6.description') },
+        { title: t('coreServices.s1.title'), icon: LuUserCheck, description: t('coreServices.s1.description') },
+        { title: t('coreServices.s2.title'), icon: LuCalendarDays, description: t('coreServices.s2.description') },
+        { title: t('coreServices.s3.title'), icon: LuPalette, description: t('coreServices.s3.description') },
+        { title: t('coreServices.s4.title'), icon: LuMessageCircle, description: t('coreServices.s4.description') },
+        { title: t('coreServices.s5.title'), icon: LuHash, description: t('coreServices.s5.description') },
+        { title: t('coreServices.s6.title'), icon: LuChartBar, description: t('coreServices.s6.description') },
     ];
 
     const whyChooseUs = [
-        { icon: <TrendingUp className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
-        { icon: <Target className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
-        { icon: <BrainCircuit className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
-        { icon: <Handshake className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') },
+        { icon: <LuTrendingUp className="h-10 w-10 text-accent" />, title: t('whyUs.w1.title'), description: t('whyUs.w1.description') },
+        { icon: <LuTarget className="h-10 w-10 text-accent" />, title: t('whyUs.w2.title'), description: t('whyUs.w2.description') },
+        { icon: <LuBrainCircuit className="h-10 w-10 text-accent" />, title: t('whyUs.w3.title'), description: t('whyUs.w3.description') },
+        { icon: <LuHandshake className="h-10 w-10 text-accent" />, title: t('whyUs.w4.title'), description: t('whyUs.w4.description') },
     ];
 
     const processSteps = [
@@ -73,13 +73,13 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 2,
-                                icon: <span className="text-blue-600">🎯</span>,
+                                icon: LuTarget,
                                 colorScheme: "blue"
                             },
                             {
                                 value: socialMediaMetricsData.avgProjectTimeline,
                                 label: "Avg. Project Timeline",
-                                icon: <span className="text-blue-600">⏱️</span>,
+                                icon: LuClock,
                                 colorScheme: "blue"
                             },
                             {
@@ -88,7 +88,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 3,
-                                icon: <span className="text-blue-600">🔁</span>,
+                                icon: LuRefreshCw,
                                 colorScheme: "blue"
                             },
                             {
@@ -97,7 +97,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                                 suffix: "%",
                                 trend: "up",
                                 trendValue: 22,
-                                icon: <span className="text-blue-600">💬</span>,
+                                icon: LuMessageCircle,
                                 colorScheme: "blue"
                             }
                         ]}
@@ -184,3 +184,4 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
         </div>
     );
 }
+

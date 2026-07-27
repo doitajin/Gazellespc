@@ -3,7 +3,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import Counter from "@/components/counter";
-import { type LucideIcon } from "lucide-react";
 
 type AccentVariant = "accent" | "teal" | "amber" | "coral";
 type LegacyColorScheme = "blue" | "purple" | "green" | "red" | "orange";
@@ -13,7 +12,7 @@ interface MetricCardProps {
   label: string;
   prefix?: string;
   suffix?: string;
-  icon?: LucideIcon | React.ReactNode;
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }> | React.ReactNode;
   accent?: AccentVariant;
   colorScheme?: LegacyColorScheme;
   className?: string;
@@ -71,18 +70,19 @@ export const MetricCard = ({
   return (
     <div
       className={cn(
-        "group relative rounded-2xl p-[1px] border border-border/10",
+        "group relative rounded-2xl p-[1px]",
+        "border border-border/10 hover:border-accent/40",
         "bg-[hsl(0_0%_95%/_0.4)] dark:bg-[hsl(0_0%_20%/_0.3)]",
         "shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)] dark:shadow-[0_1rem_2rem_-1rem_black]",
-        "transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]",
-        "hover:shadow-[0_2rem_4rem_-1rem_rgba(0,0,0,0.15)] dark:hover:shadow-[0_2rem_4rem_-1rem_black]",
+        "hover:shadow-[0_0_20px_2px_rgba(0,165,255,0.12)] dark:hover:shadow-[0_0_20px_2px_rgba(0,165,255,0.08)]",
+        "transition-all duration-500 ease-out",
         className
       )}
     >
       <div
         className={cn(
           "rounded-[calc(1rem-1px)] bg-card/30 backdrop-blur-xl p-6 md:p-8",
-          "h-full flex flex-col"
+          "h-full flex flex-col relative z-10"
         )}
       >
         {icon && (
@@ -90,7 +90,7 @@ export const MetricCard = ({
             {isReactElement ? (
               <div className={cn(style.iconText)}>{icon}</div>
             ) : (
-              React.createElement(icon as LucideIcon, { className: cn("w-5 h-5", style.iconText), strokeWidth: 1.5 })
+              React.createElement(icon as React.ComponentType<{ className?: string; strokeWidth?: number }>, { className: cn("w-5 h-5", style.iconText), strokeWidth: 1.5 })
             )}
           </div>
         )}
