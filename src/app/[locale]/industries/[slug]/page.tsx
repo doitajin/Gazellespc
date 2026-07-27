@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalSlug = industry.slug;
 
   return {
-    title: t('seo.title') || t('seoTitle'),
-    description: t('seo.description') || t('seoDescription'),
+    title: t('seo.title'),
+    description: t('seo.description'),
     alternates: {
       canonical: `/${locale}/industries/${slug}`,
       languages: {
@@ -79,13 +79,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: t('seo.title') || t('seoTitle'),
-      description: t('seo.description') || t('seoDescription'),
+      title: t('seo.title'),
+      description: t('seo.description'),
       url: `/industries/${canonicalSlug}`,
       type: 'article',
       images: [
         {
-          url: '/og-image.png',
+          url: `/og-images/industries/${canonicalSlug}.png`,
           width: 1200,
           height: 630,
           alt: t('title'),
@@ -94,9 +94,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: t('seo.title') || t('seoTitle'),
-      description: t('seo.description') || t('seoDescription'),
-      images: ['/og-image.png'],
+      title: t('seo.title'),
+      description: t('seo.description'),
+      images: [`/og-images/industries/${canonicalSlug}.png`],
     },
   };
 }
