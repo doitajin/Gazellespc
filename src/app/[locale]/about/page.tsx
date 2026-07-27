@@ -2,6 +2,7 @@ import { LuBuilding, LuTarget, LuEye, LuHeartHandshake, LuMessageCircle, LuGlobe
 import type { Metadata } from 'next';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import Image from "next/image";
+import ImageHover from "@/components/image-hover";
 import Breadcrumbs from "@/components/breadcrumbs";
 import RippleImage from "@/components/ripple-image";
 import { Timeline } from "@/components/ui/timeline";
@@ -358,15 +359,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                                     <Badge variant="secondary" className="absolute top-2 right-2 z-10 bg-accent text-accent-foreground">
                                                         {tTeam('founder')}
                                                     </Badge>
-                                                    <div className="aspect-square w-full overflow-hidden">
+                                                    <div className="w-full overflow-hidden rounded-lg">
                                                         {image && (
-                                                            <Image
+                                                            <ImageHover
                                                                 src={image.imageUrl}
                                                                 alt={member.name}
-                                                                width={400}
-                                                                height={400}
-                                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-hover:shadow-lg"
-                                                                data-ai-hint={image.imageHint}
                                                             />
                                                         )}
                                                     </div>
@@ -383,16 +380,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                             </div>
                                         ) : (
                                             <div className="flex flex-col items-center">
-                                                <div className="relative">
-                                                    <div className="aspect-square w-full overflow-hidden">
+                                                <div className="relative w-full">
+                                                    <div className="w-full overflow-hidden rounded-lg">
                                                         {image && (
-                                                            <Image
+                                                            <ImageHover
                                                                 src={image.imageUrl}
                                                                 alt={member.name}
-                                                                width={400}
-                                                                height={400}
-                                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-hover:shadow-lg"
-                                                                data-ai-hint={image.imageHint}
                                                             />
                                                         )}
                                                     </div>
