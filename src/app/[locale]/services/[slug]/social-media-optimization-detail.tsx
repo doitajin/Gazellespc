@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { LuClock, LuRefreshCw, LuUserCheck, LuCalendarDays, LuPalette, LuMessageCircle, LuHash, LuChartBar, LuTrendingUp, LuHandshake, LuBrainCircuit, LuTarget, LuAward, LuScaling } from 'react-icons/lu';
+import { LuCircleCheck,  LuClock, LuRefreshCw, LuUserCheck, LuCalendarDays, LuPalette, LuMessageCircle, LuHash, LuChartBar, LuTrendingUp, LuHandshake, LuBrainCircuit, LuTarget, LuAward, LuScaling } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -59,6 +59,12 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
                     {t('longDescription')}
                 </p>
+
+                {/* Customer Problem Section */}
+                <div className="mb-16 max-w-4xl mx-auto text-center">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('customerProblem.title')}</h2>
+                    <p className="text-lg text-muted-foreground">{t('customerProblem.description')}</p>
+                </div>
 
                 {/* Metrics Section */}
                 <div className="mb-12">
@@ -119,7 +125,15 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                 </div>
             </div>
 
+            
+
+            {/* Story Section */}
             <div>
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('story.title')}</h2>
+                    <p className="text-lg text-muted-foreground max-w-4xl mx-auto">{t('story.paragraph')}</p>
+                </div>
+            </div><div>
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('whyUs.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('whyUs.subtitle')}</p>
@@ -137,7 +151,25 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                 </div>
             </div>
 
+            
+
+            {/* Industries Section */}
             <div>
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('industries.title')}</h2>
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('industries.subtitle')}</p>
+                </div>
+                <div className="max-w-4xl mx-auto">
+                    <ul className="space-y-4">
+                        {t.raw('industries.items').map((item: string, index: number) => (
+                            <li key={index} className="flex items-start bg-secondary/30 rounded-lg p-4">
+                                <LuCircleCheck className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                                <span className="text-foreground/90 text-lg">{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div><div>
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('process.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('process.subtitle')}</p>

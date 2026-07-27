@@ -144,6 +144,12 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                 <h2 className="text-3xl font-bold font-headline mb-4 text-primary text-center">{t('designServices.title')}</h2>
                 <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">{t('longDescription')}</p>
 
+                {/* Customer Problem Section */}
+                <div className="mb-16 max-w-4xl mx-auto text-center">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('customerProblem.title')}</h2>
+                    <p className="text-lg text-muted-foreground">{t('customerProblem.description')}</p>
+                </div>
+
                 {/* Metrics Section */}
                 <div className="mb-12">
                     <h3 className="text-2xl font-semibold mb-4 text-center">Performance Metrics</h3>
@@ -193,7 +199,15 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                 </div>
             </div>
 
+            
+
+            {/* Story Section */}
             <div>
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('story.title')}</h2>
+                    <p className="text-lg text-muted-foreground max-w-4xl mx-auto">{t('story.paragraph')}</p>
+                </div>
+            </div><div>
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('keyFeatures.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('keyFeatures.subtitle')}</p>
@@ -228,7 +242,25 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                 </div>
             </div>
 
+            
+
+            {/* Industries Section */}
             <div>
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('industries.title')}</h2>
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('industries.subtitle')}</p>
+                </div>
+                <div className="max-w-4xl mx-auto">
+                    <ul className="space-y-4">
+                        {t.raw('industries.items').map((item: string, index: number) => (
+                            <li key={index} className="flex items-start bg-secondary/30 rounded-lg p-4">
+                                <LuCircleCheck className="h-5 w-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                                <span className="text-foreground/90 text-lg">{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div><div>
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('process.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('process.subtitle')}</p>
