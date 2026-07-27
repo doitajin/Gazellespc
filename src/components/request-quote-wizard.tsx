@@ -101,8 +101,8 @@ const ServiceSelection = () => {
                   className={cn(
                     "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] flex flex-col items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300",
                     isSelected
-                      ? "border-accent bg-accent/10 shadow-[0_0_15px_rgba(0,180,255,0.3)] dark:shadow-[0_0_20px_rgba(0,180,255,0.4)]"
-                      : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_rgba(0,180,255,0.15)]"
+                      ? "border-accent bg-accent/10 shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                      : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                   )}
                 >
                   <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
@@ -259,8 +259,8 @@ export default function RequestQuoteWizard() {
                                     <Label htmlFor={item.slug} className={cn(
                                       "flex flex-col items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300",
                                       isSelected
-                                        ? "border-accent bg-accent/10 shadow-[0_0_15px_rgba(0,180,255,0.3)] dark:shadow-[0_0_20px_rgba(0,180,255,0.4)]"
-                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_rgba(0,180,255,0.15)]"
+                                        ? "border-accent bg-accent/10 shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                                     )}>
                                       <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
                                       <span className={cn("text-center font-medium transition-colors", isSelected ? "text-accent" : "")}>{industryTitle}</span>
@@ -290,8 +290,8 @@ export default function RequestQuoteWizard() {
                                     <Label htmlFor={`budget-${option}`} className={cn(
                                       "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
                                       isSelected
-                                        ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_rgba(0,180,255,0.3)] dark:shadow-[0_0_20px_rgba(0,180,255,0.4)]"
-                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_rgba(0,180,255,0.15)]"
+                                        ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                                     )}>{option}</Label>
                                   </FormItem>
                                 );
@@ -314,8 +314,8 @@ export default function RequestQuoteWizard() {
                                     <Label htmlFor={`timeline-${key}`} className={cn(
                                       "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
                                       isSelected
-                                        ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_rgba(0,180,255,0.3)] dark:shadow-[0_0_20px_rgba(0,180,255,0.4)]"
-                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_rgba(0,180,255,0.15)]"
+                                        ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                        : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                                     )}>
                                       {t(`step3.timelineOptions.${key}`)}
                                     </Label>

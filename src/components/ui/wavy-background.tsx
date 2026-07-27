@@ -25,12 +25,12 @@ interface WavyBackgroundProps extends React.HTMLAttributes<HTMLDivElement> {
 
 // --- Constants (Defaults for internal use if props are missing) ---
 const DEFAULT_COLORS = [
-  "#38bdf8", // light blue
-  "#0016bbff", // deep blue
-  "#52d3bdff", // teal
-  "#59f4ffff", // dark teal
-  "#46adbdff", // mid-blue
-  "#84f159ff",
+  "#4FC3F7",
+  "#0D6EB8",
+  "#26A69A",
+  "#4DD0E1",
+  "#5C9CE6",
+  "#66BB6A",
 ];
 
 

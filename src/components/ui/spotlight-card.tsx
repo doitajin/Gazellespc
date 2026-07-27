@@ -205,8 +205,8 @@ shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)]
 dark:shadow-[0_1rem_2rem_-1rem_black]
 gap-2
 backdrop-blur-[5px]
-border-[3px] border-[hsl(0_0%_85%_/_0.3)] dark:border-[hsl(0_0%_30%_/_0.4)]
-bg-[hsl(0_0%_95%_/_0.4)] dark:bg-[hsl(0_0%_20%_/_0.3)]
+border-[3px] border-border/30 dark:border-border/40
+bg-card/40 dark:bg-card/20
 ${className}
 `.trim().replace(/\s+/g, ' ')}
     >

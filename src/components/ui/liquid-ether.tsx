@@ -52,7 +52,7 @@ interface LiquidEtherWebGL {
     dispose: () => void;
 }
 
-const defaultColors = ['#5227FF', '#FF9FFC', '#B19EEF'];
+const defaultColors = ['#0A85D0', '#4FC3F7', '#7EC8E3'];
 
 export default function LiquidEther({
     mouseForce = 20,

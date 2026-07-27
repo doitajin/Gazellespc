@@ -25,28 +25,28 @@ const accentStyles: Record<AccentVariant, { iconBg: string; iconText: string; di
     divider: "via-accent/30",
   },
   teal: {
-    iconBg: "bg-[hsl(173,58%,39%)]/10",
-    iconText: "text-[hsl(173,58%,39%)]",
-    divider: "via-[hsl(173,58%,39%)]/30",
+    iconBg: "bg-chart-2/10",
+    iconText: "text-chart-2",
+    divider: "via-chart-2/30",
   },
   amber: {
-    iconBg: "bg-[hsl(43,74%,66%)]/10",
-    iconText: "text-[hsl(43,74%,66%)]",
-    divider: "via-[hsl(43,74%,66%)]/30",
+    iconBg: "bg-chart-4/10",
+    iconText: "text-chart-4",
+    divider: "via-chart-4/30",
   },
   coral: {
-    iconBg: "bg-[hsl(12,76%,61%)]/10",
-    iconText: "text-[hsl(12,76%,61%)]",
-    divider: "via-[hsl(12,76%,61%)]/30",
+    iconBg: "bg-chart-1/10",
+    iconText: "text-chart-1",
+    divider: "via-chart-1/30",
   },
 };
 
 const legacyColorMap: Record<LegacyColorScheme, { iconBg: string; iconText: string; divider: string }> = {
-  blue: { iconBg: "bg-blue-50", iconText: "text-blue-600", divider: "via-blue-600/30" },
-  purple: { iconBg: "bg-purple-50", iconText: "text-purple-600", divider: "via-purple-600/30" },
-  green: { iconBg: "bg-green-50", iconText: "text-green-600", divider: "via-green-600/30" },
-  red: { iconBg: "bg-red-50", iconText: "text-red-600", divider: "via-red-600/30" },
-  orange: { iconBg: "bg-orange-50", iconText: "text-orange-600", divider: "via-orange-600/30" },
+  blue: { iconBg: "bg-accent/10", iconText: "text-accent", divider: "via-accent/30" },
+  purple: { iconBg: "bg-chart-5/10", iconText: "text-chart-5", divider: "via-chart-5/30" },
+  green: { iconBg: "bg-chart-2/10", iconText: "text-chart-2", divider: "via-chart-2/30" },
+  red: { iconBg: "bg-chart-1/10", iconText: "text-chart-1", divider: "via-chart-1/30" },
+  orange: { iconBg: "bg-chart-4/10", iconText: "text-chart-4", divider: "via-chart-4/30" },
 };
 
 export const MetricCard = ({
@@ -72,9 +72,9 @@ export const MetricCard = ({
       className={cn(
         "group relative rounded-2xl p-[1px]",
         "border border-border/10 hover:border-accent/40",
-        "bg-[hsl(0_0%_95%/_0.4)] dark:bg-[hsl(0_0%_20%/_0.3)]",
+        "bg-card/40 dark:bg-card/20",
         "shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)] dark:shadow-[0_1rem_2rem_-1rem_black]",
-        "hover:shadow-[0_0_20px_2px_rgba(0,165,255,0.12)] dark:hover:shadow-[0_0_20px_2px_rgba(0,165,255,0.08)]",
+        "hover:shadow-[0_0_20px_2px_hsl(var(--accent)_/_0.12)] dark:hover:shadow-[0_0_20px_2px_hsl(var(--accent)_/_0.08)]",
         "transition-all duration-500 ease-out",
         className
       )}

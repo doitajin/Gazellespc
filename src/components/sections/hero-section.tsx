@@ -14,14 +14,13 @@ export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
     const { resolvedTheme } = useTheme();
 
-    // Color configurations for the Gazelle brand (vibrant blue effect)
-    // Light mode: Bright sky blue, electric blue, and deep royal blue
-    const lightColors = ["#086cdfff", "#22b4eeff", "#e6f2fdff"];
-    // Dark mode: Deep electric blue, bright cyan accent, and indigo glow
-    const darkColors = ["#0066FF", "#00D4FF", "#67cff8"];
+    // Light mode: Deeper brand blue variants (avoiding AI-default #0066FF)
+    const lightColors = ["#0A85D0", "#4FC3F7", "#E1F0FE"];
+    // Dark mode: Muted cyan-blue with depth
+    const darkColors = ["#0D6EB8", "#29B6F6", "#7EC8E3"];
 
     return (
-        <div id="hero" className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-blue-50 via-background to-background dark:from-blue-950/20 dark:via-background dark:to-background" suppressHydrationWarning>
+        <div id="hero" className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background" suppressHydrationWarning>
             {/* LiquidEther Background */}
             <div className="absolute inset-0 z-0">
                 <LiquidEther
@@ -47,7 +46,7 @@ export default function HeroSection() {
 
             {/* Gradient Overlay for better text readability with blue tint */}
             <div className="absolute inset-0 z-10 bg-gradient-to-b from-background/20 via-transparent to-background/60" />
-            <div className="absolute inset-0 z-10 bg-gradient-to-t from-blue-500/5 via-transparent to-blue-600/10 dark:from-blue-500/10 dark:to-blue-400/5" />
+            <div className="absolute inset-0 z-10 bg-gradient-to-t from-accent/[0.04] via-transparent to-accent/[0.08] dark:from-accent/[0.08] dark:to-accent/[0.04]" />
 
             {/* Content */}
             <div className="container px-4 md:px-6 relative h-full flex flex-col items-center justify-center text-center z-20 pt-20">
