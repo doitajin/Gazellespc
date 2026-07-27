@@ -352,36 +352,57 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                     })}
                                 >
                                     <Card className={cn("group overflow-hidden rounded-lg text-center h-full w-full border-0 bg-transparent shadow-none")}>
-                                        <div className={cn("flex flex-col items-center", { "md:flex-row md:gap-8 p-4": member.isFounder })}>
-                                            <div className={cn("relative", { "md:w-1/4": member.isFounder })}>
-                                                {member.isFounder && (
+                                        {member.isFounder ? (
+                                            <div className="flex flex-col items-center md:flex-row md:gap-8 p-4">
+                                                <div className="relative md:w-1/4 flex-shrink-0">
                                                     <Badge variant="secondary" className="absolute top-2 right-2 z-10 bg-accent text-accent-foreground">
                                                         {tTeam('founder')}
                                                     </Badge>
-                                                )}
-                                                <div className="aspect-square w-full overflow-hidden">
-                                                    {image && (
-                                                        <Image
-                                                            src={image.imageUrl}
-                                                            alt={member.name}
-                                                            width={400}
-                                                            height={400}
-                                                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-10"
-                                                            data-ai-hint={image.imageHint}
-                                                        />
-                                                    )}
+                                                    <div className="aspect-square w-full overflow-hidden">
+                                                        {image && (
+                                                            <Image
+                                                                src={image.imageUrl}
+                                                                alt={member.name}
+                                                                width={400}
+                                                                height={400}
+                                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-hover:shadow-lg"
+                                                                data-ai-hint={image.imageHint}
+                                                            />
+                                                        )}
+                                                    </div>
                                                 </div>
-                                                <div className={cn("p-6 w-full", { "md:w-3/4 md:text-left": member.isFounder })}>
+                                                <div className="p-6 md:w-3/4 md:text-left">
                                                     <h3 className="text-xl font-light font-headline">{member.name}</h3>
                                                     <p className="text-muted-foreground mt-1">{tTeam(member.role as any)}</p>
-                                                    {member.isFounder && member.bio && (
+                                                    {member.bio && (
                                                         <p className="text-foreground/80 mt-4 text-lg">
                                                             {tTeam(member.bio as any)}
                                                         </p>
                                                     )}
                                                 </div>
                                             </div>
-                                        </div>
+                                        ) : (
+                                            <div className="flex flex-col items-center">
+                                                <div className="relative">
+                                                    <div className="aspect-square w-full overflow-hidden">
+                                                        {image && (
+                                                            <Image
+                                                                src={image.imageUrl}
+                                                                alt={member.name}
+                                                                width={400}
+                                                                height={400}
+                                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-hover:shadow-lg"
+                                                                data-ai-hint={image.imageHint}
+                                                            />
+                                                        )}
+                                                    </div>
+                                                    <div className="p-4 w-full">
+                                                        <h3 className="text-xl font-light font-headline">{member.name}</h3>
+                                                        <p className="text-muted-foreground mt-1">{tTeam(member.role as any)}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
                                     </Card>
                                 </GlowCard>
                             )
