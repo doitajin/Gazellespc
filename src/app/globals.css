@@ -332,36 +332,36 @@
     0%,
     100% {
       box-shadow:
-        0 0 15px 2px hsl(203 100% 50% / 0.3),
-        0 0 30px 4px hsl(203 100% 50% / 0.2),
-        0 0 45px 6px hsl(203 100% 50% / 0.1);
+        0 0 15px 2px hsl(var(--accent) / 0.3),
+        0 0 30px 4px hsl(var(--accent) / 0.2),
+        0 0 45px 6px hsl(var(--accent) / 0.1);
     }
 
     50% {
       box-shadow:
-        0 0 20px 3px hsl(203 100% 50% / 0.4),
-        0 0 40px 6px hsl(203 100% 50% / 0.3),
-        0 0 60px 10px hsl(203 100% 50% / 0.15);
+        0 0 20px 3px hsl(var(--accent) / 0.4),
+        0 0 40px 6px hsl(var(--accent) / 0.3),
+        0 0 60px 10px hsl(var(--accent) / 0.15);
     }
   }
 
   @keyframes mobile-glow-border {
     0% {
-      border-color: hsl(203 100% 50% / 0.3);
+      border-color: hsl(var(--accent) / 0.3);
     }
 
     50% {
-      border-color: hsl(203 100% 50% / 0.6);
+      border-color: hsl(var(--accent) / 0.6);
     }
 
     100% {
-      border-color: hsl(203 100% 50% / 0.3);
+      border-color: hsl(var(--accent) / 0.3);
     }
   }
 
   .mobile-glow-animation [data-glow] {
     animation: mobile-glow-pulse 3s ease-in-out infinite;
-    border: 1px solid hsl(203 100% 50% / 0.3);
+    border: 1px solid hsl(var(--accent) / 0.3);
     animation: mobile-glow-border 3s ease-in-out infinite, mobile-glow-pulse 3s ease-in-out infinite;
   }
 
