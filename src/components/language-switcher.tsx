@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/navigation';
 import { useTransition } from 'react';
 import { Button } from './ui/button';
-import { Globe } from 'lucide-react';
+import { LuGlobe } from 'react-icons/lu';
 import { useNavigationContext } from '@/hooks/use-navigation-context';
 
 export default function LanguageSwitcher() {
@@ -45,7 +45,7 @@ export default function LanguageSwitcher() {
       className="text-sm px-2 font-bold w-[48px]"
       aria-label={t('switchLanguage')}
     >
-      {isPending ? <Globe className="h-4 w-4 animate-spin" /> : buttonText}
+      {isPending ? <LuGlobe className="h-4 w-4 animate-spin" /> : buttonText}
     </Button>
   );
 }

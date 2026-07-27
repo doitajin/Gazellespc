@@ -1,7 +1,7 @@
 
 'use client';
 
-import { FileText, Home, Briefcase, Mail } from 'lucide-react';
+import { LuFileText, LuHouse, LuBriefcase, LuMail } from 'react-icons/lu';
 import { Button } from './ui/button';
 import { Link } from "@/navigation";
 import { event } from '@/lib/analytics-events';
@@ -23,9 +23,9 @@ export default function BottomActionBar() {
     const message = encodeURIComponent("Hello! I'm interested in your services and would like to know more.");
 
     const navLinks = [
-        { href: "/", label: t('home'), icon: Home },
-        { href: "/portfolio", label: t('portfolio'), icon: Briefcase },
-        { href: "/contact", label: t('contact'), icon: Mail },
+        { href: "/", label: t('home'), icon: LuHouse },
+        { href: "/portfolio", label: t('portfolio'), icon: LuBriefcase },
+        { href: "/contact", label: t('contact'), icon: LuMail },
     ];
 
     useEffect(() => {
@@ -91,7 +91,7 @@ export default function BottomActionBar() {
                             event({ action: 'click_quote', category: 'bottom-bar', label: 'Request a Quote' });
                         }}
                     >
-                        <FileText className="h-5 w-5" />
+                        <LuFileText className="h-5 w-5" />
                         <span>{t('getQuote')}</span>
                     </Button>
                 </div>

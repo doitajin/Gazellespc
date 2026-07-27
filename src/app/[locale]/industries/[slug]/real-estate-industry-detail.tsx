@@ -26,11 +26,11 @@ export default function RealEstateIndustryDetail() {
 
     const coreWebsiteFeatures = [
         { title: t('coreFeatures.f1.title'), description: t('coreFeatures.f1.description') },
-        { title: t('coreFeatures.f2.title'), description: t('coreServices.f2.description') },
-        { title: t('coreFeatures.f3.title'), description: t('coreServices.f3.description') },
-        { title: t('coreFeatures.f4.title'), description: t('coreServices.f4.description') },
-        { title: t('coreFeatures.f5.title'), description: t('coreServices.f5.description') },
-        { title: t('coreFeatures.f6.title'), description: t('coreServices.f6.description') },
+        { title: t('coreFeatures.f2.title'), description: t('coreFeatures.f2.description') },
+        { title: t('coreFeatures.f3.title'), description: t('coreFeatures.f3.description') },
+        { title: t('coreFeatures.f4.title'), description: t('coreFeatures.f4.description') },
+        { title: t('coreFeatures.f5.title'), description: t('coreFeatures.f5.description') },
+        { title: t('coreFeatures.f6.title'), description: t('coreFeatures.f6.description') },
     ];
 
     const techSolutions = [

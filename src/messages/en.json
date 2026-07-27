@@ -202,9 +202,11 @@
       "title": "Oil and Gas in Muscat, Oman",
       "shortDescription": "Driving digital transformation and operational efficiency in the energy sector.",
       "longDescription": "We deliver cutting-edge digital solutions for the Oil and Gas industry. From process automation to advanced data analytics, we enhance operational visibility and drive sustainable efficiency.",
-      "seoTitle": "Digital Solutions for Oil & Gas in Muscat, Oman",
-      "seoDescription": "Specialized digital transformation and software solutions for the oil and gas industry in Oman and the GCC. Enhance efficiency and safety with our expert services.",
-      "keyBenefits": {
+        "seo": {
+    "title": "Digital Solutions for Oil & Gas in Muscat, Oman",
+    "description": "Specialized digital transformation and software solutions for the oil and gas industry in Oman and the GCC. Enhance efficiency and safety with our expert services."
+  },
+  "keyBenefits": {
         "title": "Key Benefits of a Website for Oil and Gas Companies",
         "subtitle": "A professional online presence is crucial for information sharing, brand credibility, and stakeholder engagement in the energy sector.",
         "b1": {
@@ -320,9 +322,11 @@
       "title": "Manufacturing in Muscat, Oman",
       "shortDescription": "Empowering smart factories with Industry 4.0 digital solutions.",
       "longDescription": "We help manufacturers in industrial estates like Rusayl and Sohar embrace Industry 4.0. Our solutions streamline supply chains, integrate predictive maintenance, and automate quality control to significantly reduce downtime.",
-      "seoTitle": "Digital Marketing for Manufacturing in Muscat",
-      "seoDescription": "Drive efficiency in your manufacturing business in Oman with our Industry 4.0 solutions, including ERP, process automation, and predictive maintenance software.",
-      "hero": {
+        "seo": {
+    "title": "Digital Marketing for Manufacturing in Muscat",
+    "description": "Drive efficiency in your manufacturing business in Oman with our Industry 4.0 solutions, including ERP, process automation, and predictive maintenance software."
+  },
+  "hero": {
         "title": "The Digital Factory Floor: Connecting with Global Partners",
         "subtitle": "For manufacturers, a website is a critical B2B tool for showcasing technical capabilities, generating leads, and supporting complex supply chains."
       },
@@ -414,9 +418,11 @@
       "title": "Logistics & Transport in Muscat, Oman",
       "shortDescription": "Optimizing global supply chains with real-time digital visibility.",
       "longDescription": "We build custom technology solutions for the transportation and logistics sector. Our platforms optimize fleet management and enable real-time tracking, connecting you seamlessly across GCC supply chains and ports like Salalah and Sohar.",
-      "seoTitle": "Digital Marketing for Logistics in Muscat, Oman",
-      "seoDescription": "Custom software for the logistics and transportation industry in Muscat, Oman. We build solutions for fleet management, supply chain optimization, and real-time tracking.",
-      "hero": {
+        "seo": {
+    "title": "Digital Marketing for Logistics in Muscat, Oman",
+    "description": "Custom software for the logistics and transportation industry in Muscat, Oman. We build solutions for fleet management, supply chain optimization, and real-time tracking."
+  },
+  "hero": {
         "title": "The Digital Hub of Your Supply Chain",
         "subtitle": "In logistics, efficiency and visibility are everything. A modern website acts as a central command center for your clients, providing tracking, quoting, and critical information 24/7."
       },
@@ -508,9 +514,11 @@
       "title": "Agriculture & Fisheries in Muscat, Oman",
       "shortDescription": "Cultivating sustainable growth with intelligent AgriTech solutions.",
       "longDescription": "We provide digital tools for the agriculture and fisheries sectors that optimize resource management, track yields accurately, and ensure supply chain transparency from farm to table.",
-      "seoTitle": "Agriculture Digital Marketing in Muscat, Oman",
-      "seoDescription": "Enhance your agricultural and fishing operations in Oman with our AgriTech solutions. We offer IoT, data analytics, and supply chain management tools.",
-      "hero": {
+        "seo": {
+    "title": "Agriculture Digital Marketing in Muscat, Oman",
+    "description": "Enhance your agricultural and fishing operations in Oman with our AgriTech solutions. We offer IoT, data analytics, and supply chain management tools."
+  },
+  "hero": {
         "title": "Cultivating a Digital Harvest",
         "subtitle": "For the agriculture and fisheries industries, a digital presence helps bridge the gap between producer and consumer, promoting sustainability and improving market access."
       },
@@ -602,9 +610,11 @@
       "title": "Tourism in Muscat, Oman",
       "shortDescription": "Enhancing global travel experiences through immersive digital platforms.",
       "longDescription": "We develop comprehensive digital platforms for the Omani tourism industry. From robust booking engines to immersive guides for the Khareef season or Jabal Akhdar, we enhance guest experiences and streamline operations.",
-      "seoTitle": "Tourism Digital Marketing in Muscat, Oman",
-      "seoDescription": "Specialized digital marketing and web design for the Omani tourism sector. Attract more tourists with targeted SEO, social media, and booking platform solutions.",
-      "hero": {
+        "seo": {
+    "title": "Tourism Digital Marketing in Muscat, Oman",
+    "description": "Specialized digital marketing and web design for the Omani tourism sector. Attract more tourists with targeted SEO, social media, and booking platform solutions."
+  },
+  "hero": {
         "title": "Your Digital Window to the World",
         "subtitle": "For the tourism industry, a website is a visual storytelling platform that inspires wanderlust and simplifies travel planning and booking."
       },
@@ -718,9 +728,11 @@
       "title": "Mining & Minerals",
       "shortDescription": "Digital solutions for Oman's mining, minerals, and resource extraction sectors.",
       "longDescription": "We provide specialized digital marketing and web development services for Oman's mining and minerals sector. From showcasing extraction capabilities to engaging with government and private stakeholders, we build your digital presence.",
-      "seoTitle": "Mining & Minerals Digital Marketing in Muscat | Gazelle SPC",
-      "seoDescription": "Expert digital solutions for the energy and mining industry in Oman. We provide asset management software, safety monitoring systems, and data analytics to boost productivity.",
-      "hero": {
+        "seo": {
+    "title": "Mining & Minerals Digital Marketing in Muscat | Gazelle SPC",
+    "description": "Expert digital solutions for the energy and mining industry in Oman. We provide asset management software, safety monitoring systems, and data analytics to boost productivity."
+  },
+  "hero": {
         "title": "A Digital Gateway to Global Resources",
         "subtitle": "For the mining and minerals industry, a website is a vital platform for investor relations, stakeholder communication, and demonstrating a commitment to sustainability."
       },
@@ -812,9 +824,11 @@
       "title": "Construction in Muscat, Oman",
       "shortDescription": "Building the future with connected construction technology.",
       "longDescription": "We empower construction firms with digital tools that enhance project management, streamline communication, and ensure precise resource allocation for large-scale developments.",
-      "seoTitle": "Construction Digital Marketing in Muscat, Oman",
-      "seoDescription": "Professional web design and digital solutions for the construction industry in Muscat. Showcase your projects and attract new clients with a powerful online presence.",
-      "hero": {
+        "seo": {
+    "title": "Construction Digital Marketing in Muscat, Oman",
+    "description": "Professional web design and digital solutions for the construction industry in Muscat. Showcase your projects and attract new clients with a powerful online presence."
+  },
+  "hero": {
         "title": "Digital Foundations for the Construction Industry",
         "subtitle": "A powerful website serves as the digital blueprint for your construction company, showcasing your capabilities and building trust with clients and partners."
       },
@@ -906,9 +920,11 @@
       "title": "Banking & Finance in Muscat, Oman",
       "shortDescription": "Secure, scalable FinTech solutions for modern banking.",
       "longDescription": "We deliver highly secure and scalable digital solutions for the financial sector. From banking portals to payment integrations, we ensure seamless and compliant financial experiences.",
-      "seoTitle": "Financial Services Digital Marketing in Muscat",
-      "seoDescription": "Secure web and mobile app development for the financial services industry in Muscat. We build compliant and innovative solutions for banks, insurance, and fintech startups.",
-      "hero": {
+        "seo": {
+    "title": "Financial Services Digital Marketing in Muscat",
+    "description": "Secure web and mobile app development for the financial services industry in Muscat. We build compliant and innovative solutions for banks, insurance, and fintech startups."
+  },
+  "hero": {
         "title": "The Digital Cornerstone of Modern Finance",
         "subtitle": "In the financial services industry, a website is more than a marketing tool—it's a critical platform for trust, security, and client engagement."
       },
@@ -1000,9 +1016,11 @@
       "title": "Real Estate in Muscat, Oman",
       "shortDescription": "Elevating property showcases with immersive digital experiences.",
       "longDescription": "We transform real estate marketing with high-performance property portals and virtual tours. Whether you're selling ITC properties like Al Mouj or local rentals, our solutions accelerate sales and streamline property management.",
-      "seoTitle": "Real Estate Digital Marketing in Muscat, Oman",
-      "seoDescription": "Elevate your real estate business in Oman with our digital solutions, including property portals, CRM systems, and virtual tour integrations.",
-      "hero": {
+        "seo": {
+    "title": "Real Estate Digital Marketing in Muscat, Oman",
+    "description": "Elevate your real estate business in Oman with our digital solutions, including property portals, CRM systems, and virtual tour integrations."
+  },
+  "hero": {
         "title": "Your Digital Real Estate Brokerage",
         "subtitle": "For real estate agencies and developers, a website is the most powerful tool for showcasing properties, generating leads, and closing deals."
       },
@@ -1116,9 +1134,11 @@
       "title": "IT & Telecommunications",
       "shortDescription": "Marketing strategies for tech companies, IT service providers, and telecom infrastructure subcontractors in Oman.",
       "longDescription": "We help IT and telecommunications businesses in Oman communicate their complex solutions clearly. Whether you are an IT service provider, a software company, or a telecom infrastructure subcontractor, we build digital strategies that generate B2B leads and build industry authority.",
-      "seoTitle": "IT & Telecommunications Digital Marketing in Muscat | Gazelle SPC",
-      "seoDescription": "Partner with Gazelle for expert web development, mobile apps, and scalable software solutions for IT service companies in Oman.",
-      "hero": {
+        "seo": {
+    "title": "IT & Telecommunications Digital Marketing in Muscat | Gazelle SPC",
+    "description": "Partner with Gazelle for expert web development, mobile apps, and scalable software solutions for IT service companies in Oman."
+  },
+  "hero": {
         "title": "Your Digital Presence: The Ultimate Sales Tool",
         "subtitle": "For digital service providers, a website isn't just a brochure—it's a live demonstration of your capabilities, expertise, and professionalism."
       },
@@ -1216,9 +1236,11 @@
       "title": "Healthcare & Pharma in Muscat, Oman",
       "shortDescription": "Advancing patient care through secure digital health solutions.",
       "longDescription": "We develop secure, compliant digital platforms for the healthcare sector. Our solutions improve patient engagement, streamline appointment scheduling, and enhance telemedicine capabilities.",
-      "seoTitle": "Healthcare Digital Marketing in Muscat, Oman",
-      "seoDescription": "Improve patient care with our health-tech solutions for hospitals and clinics in Oman. We develop EHR systems, telemedicine platforms, and patient portals.",
-      "hero": {
+        "seo": {
+    "title": "Healthcare Digital Marketing in Muscat, Oman",
+    "description": "Improve patient care with our health-tech solutions for hospitals and clinics in Oman. We develop EHR systems, telemedicine platforms, and patient portals."
+  },
+  "hero": {
         "title": "The Digital Front Door to Patient Care",
         "subtitle": "For healthcare providers, a website is a critical tool for patient communication, engagement, and building trust in a sensitive field."
       },
@@ -1310,9 +1332,11 @@
       "title": "Cleaning Services in Muscat, Oman",
       "shortDescription": "Streamlining bookings and operations for cleaning businesses.",
       "longDescription": "We create intuitive digital platforms for cleaning services, enabling easy online bookings, automated scheduling, and enhanced visibility to attract more residential and commercial clients.",
-      "seoTitle": "Cleaning Services Digital Marketing in Muscat",
-      "seoDescription": "Get a professional website for your cleaning business in Oman. We offer online booking systems, scheduling tools, and digital marketing to help you grow.",
-      "hero": {
+        "seo": {
+    "title": "Cleaning Services Digital Marketing in Muscat",
+    "description": "Get a professional website for your cleaning business in Oman. We offer online booking systems, scheduling tools, and digital marketing to help you grow."
+  },
+  "hero": {
         "title": "A Sparkling Digital First Impression",
         "subtitle": "For cleaning service companies, a professional website is your most effective tool for booking clients, managing schedules, and building a trustworthy brand."
       },
@@ -1404,9 +1428,11 @@
       "title": "Education Sector in Muscat, Oman",
       "shortDescription": "Empowering digital learning environments for the future.",
       "longDescription": "We build comprehensive digital solutions for the education sector, from robust e-learning portals to student management systems that facilitate engaging and accessible education.",
-      "seoTitle": "Education Digital Marketing in Muscat, Oman",
-      "seoDescription": "Custom web development and e-learning portals for schools, universities, and educational institutions in Oman. Engage students and automate processes with our solutions.",
-      "hero": {
+        "seo": {
+    "title": "Education Digital Marketing in Muscat, Oman",
+    "description": "Custom web development and e-learning portals for schools, universities, and educational institutions in Oman. Engage students and automate processes with our solutions."
+  },
+  "hero": {
         "title": "The Digital Campus: Engaging Modern Learners",
         "subtitle": "For educational institutions, a website is the front door to your campus, serving students, faculty, and alumni alike."
       },
@@ -1495,9 +1521,11 @@
       }
     },
     "retail-and-fb-digital-marketing-muscat": {
-      "seoTitle": "Retail & F&B Digital Marketing in Muscat | Gazelle SPC",
-      "seoDescription": "Digital marketing and web design for retail stores, boutiques, restaurants, and cafés in Muscat, Oman.",
-      "title": "Retail & Food/Beverage",
+        "seo": {
+    "title": "Retail & F&B Digital Marketing in Muscat | Gazelle SPC",
+    "description": "Digital marketing and web design for retail stores, boutiques, restaurants, and cafés in Muscat, Oman."
+  },
+  "title": "Retail & Food/Beverage",
       "shortDescription": "Drive foot traffic and online orders for your Omani retail store or restaurant.",
       "longDescription": "We transform how retail boutiques, restaurants, and cafés in Oman connect with their customers. From Instagram-driven sales to local SEO that drives foot traffic, and seamless e-commerce with Thawani integration, we build digital engines that grow your daily revenue.",
       "hero": {

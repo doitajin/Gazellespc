@@ -2,7 +2,7 @@
 "use client";
 
 import { usePathname as useNextIntlPathname, Link } from "@/navigation";
-import { ChevronRight } from "lucide-react";
+import { LuChevronRight } from 'react-icons/lu';
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 import { useNavigationContext } from "@/hooks/use-navigation-context";
@@ -80,7 +80,7 @@ const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
             return (
               <Fragment key={path}>
                 <li>
-                  <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+                  <LuChevronRight className="h-4 w-4 rtl:rotate-180" />
                 </li>
                 <li>
                   <Link
