@@ -9,11 +9,12 @@ import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import RippleImage from "@/components/ripple-image";
+import { Search, Layers, Rocket } from "lucide-react";
 
 const processSteps = [
-    { step: "01", title: "step1Title", description: "step1Description", details: [{ title: "step1Detail1Title", description: "step1Detail1Description" }, { title: "step1Detail2Title", description: "step1Detail2Description" }], imageId: "home-process-1" },
-    { step: "02", title: "step2Title", description: "step2Description", details: [{ title: "step2Detail1Title", description: "step2Detail1Description" }, { title: "step2Detail2Title", description: "step2Detail2Description" }], imageId: "home-process-2" },
-    { step: "03", title: "step3Title", description: "step3Description", details: [{ title: "step3Detail1Title", description: "step3Detail1Description" }, { title: "step3Detail2Title", description: "step3Detail2Description" }], imageId: "home-process-3" },
+    { step: "01", icon: Search, title: "step1Title", description: "step1Description", details: [{ title: "step1Detail1Title", description: "step1Detail1Description" }, { title: "step1Detail2Title", description: "step1Detail2Description" }], imageId: "home-process-1" },
+    { step: "02", icon: Layers, title: "step2Title", description: "step2Description", details: [{ title: "step2Detail1Title", description: "step2Detail1Description" }, { title: "step2Detail2Title", description: "step2Detail2Description" }], imageId: "home-process-2" },
+    { step: "03", icon: Rocket, title: "step3Title", description: "step3Description", details: [{ title: "step3Detail1Title", description: "step3Detail1Description" }, { title: "step3Detail2Title", description: "step3Detail2Description" }], imageId: "home-process-3" },
 ];
 
 export default function WorkingProcessSection() {
@@ -61,7 +62,12 @@ export default function WorkingProcessSection() {
                                                 <GlowCard glowColor="red" customSize={true} className="w-full">
                                                     <div className="rounded-2xl bg-card">
                                                         <CardContent className="p-6 space-y-4">
-                                                            <Badge variant="secondary">{tStep('step')} {item.step}</Badge>
+                                                            <div className="flex items-center gap-3">
+                                                                <div className="p-2.5 rounded-full bg-accent/10">
+                                                                    <item.icon className="h-5 w-5 text-accent" strokeWidth={2} />
+                                                                </div>
+                                                                <Badge variant="secondary">{tStep('step')} {item.step}</Badge>
+                                                            </div>
                                                             <h3 className="text-2xl font-light font-headline">{tProcess(item.title as any)}</h3>
                                                             <p className="text-muted-foreground">{tProcess(item.description as any)}</p>
                                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 pt-2">

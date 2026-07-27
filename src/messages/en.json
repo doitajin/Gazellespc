@@ -29,12 +29,6 @@
                      "experienceSubheading":  "Our Local Approach",
                      "experienceParagraph2":  "From integrating the Thawani payment gateway for local e-commerce to ensuring your CR number and municipality requirements are clear, we handle the details that matter. Whether you need an engaging Arabic interface or targeted local SEO, our strategies are built for the Omani reality.",
                      "experienceParagraph3":  "We invest time in understanding your business goals and seasonal cycles—like Ramadan and National Day—to create campaigns that maximize your ROI when it counts the most.",
-                     "qualityTitle":  "Quality \u0026 Experience in Every Detail",
-                     "nizwaTitle":  "Website design Company in Muscat, Oman",
-                     "expertiseSubtitle":  "Extensive Industry Expertise",
-                     "expertiseDescription":  "We specialize in web design, speed optimization, search engine optimization, e-commerce solutions, web development, and overall web optimization. We focus on driving measurable results, ensuring your digital presence is not only visually appealing but also high-performing and easily discoverable. From initial concept to deployment and ongoing support, we provide comprehensive service to help your business thrive online. Our methodologies are data-driven and tailored to meet the unique challenges and goals of your specific industry and market.",
-                     "automationTitle":  "Intelligent Automation",
-                     "automationDescription":  "Enhance your website with smart automation features that simplify processes and improve user experiences.",
                      "clientsTitle":  "Our Work \u0026 Trusted Clients",
                      "clientsSubtitle":  "We\u0027ve helped businesses of all sizes achieve their goals. Here\u0027s a look at some of our work and the companies we\u0027re proud to have partnered with.",
                      "viewAllProjects":  "View All Projects",
@@ -43,7 +37,10 @@
                      "processBadge":  "Our Approach",
                      "processTitle":  "How Your Project Takes Shape",
                      "processSubtitle":  "A clear, structured process so you always know what is happening and when.",
-                     "getStartedNow":  "Get Started Now",
+                      "ctaTitle": "Ready to Transform Your Digital Presence?",
+                      "ctaSubtitle": "Let's talk about your project. Free consultation, no obligation.",
+                      "ctaButton": "Get Started Now",
+                      "getStartedNow":  "Get Started Now",
                      "blogTitle":  "From Our Blog",
                      "blogSubtitle":  "Practical digital marketing advice for Omani business owners - from WhatsApp strategy to Google ranking tips.",
                      "viewAllPosts":  "View All Posts",
@@ -80,10 +77,8 @@
                                       }
                  },
     "Stats":  {
-                  "experience":  "Years of Experience",
-                  "countries":  "Countries Served",
-                  "portfolio":  "Projects Completed",
-                  "optimized":  "Websites Optimized",
+                    "experience":  "Years of Experience",
+                    "portfolio":  "Projects Completed",
                   "satisfaction":  "Client Satisfaction",
                   "roi":  "Average ROI"
               },
@@ -2410,7 +2405,7 @@
                                     "errorDescription":  "There was a problem with your request."
                                 }
                   },
-    "Header":  {
+    "SectionNav": { "hero": "Overview", "metrics": "Stats", "services": "Services", "digitalExperience": "Approach", "showcase": "Portfolio", "industries": "Industries", "process": "Process", "blog": "Blog", "faq": "FAQ" }, "Header":  {
                    "home":  "Home",
                    "about":  "About Gazelle SPC",
                    "services":  "Services",
@@ -4290,3 +4285,4 @@
                                               }
                  }
 }
+

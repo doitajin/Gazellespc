@@ -21,7 +21,7 @@ export default function HeroSection() {
     const darkColors = ["#0066FF", "#00D4FF", "#67cff8"];
 
     return (
-        <div className="relative h-screen w-full overflow-hidden" suppressHydrationWarning>
+        <div id="hero" className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-blue-50 via-background to-background dark:from-blue-950/20 dark:via-background dark:to-background" suppressHydrationWarning>
             {/* LiquidEther Background */}
             <div className="absolute inset-0 z-0">
                 <LiquidEther

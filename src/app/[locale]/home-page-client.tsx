@@ -1,9 +1,15 @@
 ﻿"use client";
 
 import dynamic from 'next/dynamic';
+import { Suspense } from "react";
 import type { WpPost, WpCaseStudy } from "@/lib/wordpress-types";
 import { LuCalendar, LuFolderCheck, LuUsers, LuTrendingUp } from 'react-icons/lu';
 import { useTranslations } from 'next-intl';
+import { SectionErrorBoundary } from "@/components/section-error-boundary";
+import { Skeleton } from "@/components/ui/skeleton";
+import SectionNav from "@/components/section-nav";
+import InlineCtaBanner from "@/components/sections/inline-cta-banner";
+import { Reveal } from "@/components/reveal";
 
 // Import critical sections directly
 import HeroSection from "@/components/sections/hero-section";
@@ -15,7 +21,6 @@ import companyMetrics from "@/lib/metrics/companyMetrics.json";
 
 // Dynamically import non-critical/heavy sections
 const DigitalExperienceSection = dynamic(() => import("@/components/sections/digital-experience-section"));
-const QualityExperienceSection = dynamic(() => import("@/components/sections/quality-experience-section"));
 const ClientShowcaseSection = dynamic(() => import("@/components/sections/client-showcase-section"));
 const IndustriesSection = dynamic(() => import("@/components/sections/industries-section"));
 const WorkingProcessSection = dynamic(() => import("@/components/sections/working-process-section"));
@@ -27,25 +32,55 @@ type HomePageClientProps = {
   recentPosts: WpPost[];
 }
 
+function SectionFallback() {
+  return (
+    <div className="w-full py-12 md:py-24 lg:py-32">
+      <div className="container px-4 md:px-6 space-y-6">
+        <Skeleton className="h-10 w-3/4 mx-auto" />
+        <Skeleton className="h-6 w-1/2 mx-auto" />
+        <div className="grid gap-6 md:grid-cols-3">
+          <Skeleton className="h-48 rounded-xl" />
+          <Skeleton className="h-48 rounded-xl" />
+          <Skeleton className="h-48 rounded-xl" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SectionWrapper({ children }: { children: React.ReactNode }) {
+  return (
+    <SectionErrorBoundary>
+      <Suspense fallback={<SectionFallback />}>
+        {children}
+      </Suspense>
+    </SectionErrorBoundary>
+  );
+}
+
 export default function HomePageClient({ recentCaseStudies, recentPosts }: HomePageClientProps) {
   const t = useTranslations('HomePage');
   const tStats = useTranslations('Stats');
   
   return (
     <>
+      <SectionNav />
       <HeroSection />
       {/* Metrics Section */}
       <section id="company-metrics" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
         <div className="container px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
-              {t('statsTitle')}
-            </h2>
-            <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl">
-              {t('statsSubtitle')}
-            </p>
-          </div>
+          <Reveal>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
+                {t('statsTitle')}
+              </h2>
+              <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl">
+                {t('statsSubtitle')}
+              </p>
+            </div>
+          </Reveal>
 
+          <Reveal delay={0.15}>
           <StatGrid
             metrics={[
               {
@@ -78,17 +113,18 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
               }
             ]}
           />
+          </Reveal>
         </div>
       </section>
 
-      <ServicesSection />
-      <DigitalExperienceSection />
-      <QualityExperienceSection />
-      <ClientShowcaseSection caseStudies={recentCaseStudies} />
-      <IndustriesSection />
-      <WorkingProcessSection />
-      <BlogSection posts={recentPosts} />
-      <FaqSection />
+      <SectionWrapper><ServicesSection /></SectionWrapper>
+      <SectionWrapper><DigitalExperienceSection /></SectionWrapper>
+      <SectionWrapper><ClientShowcaseSection caseStudies={recentCaseStudies} /></SectionWrapper>
+      <InlineCtaBanner />
+      <SectionWrapper><IndustriesSection /></SectionWrapper>
+      <SectionWrapper><WorkingProcessSection /></SectionWrapper>
+      <SectionWrapper><BlogSection posts={recentPosts} /></SectionWrapper>
+      <SectionWrapper><FaqSection /></SectionWrapper>
     </>
   );
 }
