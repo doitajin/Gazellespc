@@ -174,22 +174,22 @@ export default function Header() {
           </div>
           <div className="flex flex-1 items-center justify-end gap-1">
             <LanguageSwitcher />
-            <Button variant="ghost" size="icon" asChild>
-              <a
-                href="https://wa.me/96896259625"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t('chatOnWhatsApp')}
-                onClick={() => event({ action: 'click_whatsapp', category: 'header', label: 'WhatsApp Icon' })}
-              >
-                <WhatsappIcon className="h-5 w-5" />
-              </a>
-            </Button>
-            <ThemeToggle />
-          </div>
-        </div>
+             <Button variant="ghost" size="icon" asChild>
+               <a
+                 href={`https://api.whatsapp.com/send?phone=96879223620&text=${encodeURIComponent(t('whatsappHeaderMessage'))}`}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label={t('chatOnWhatsApp')}
+                 onClick={() => event({ action: 'click_whatsapp', category: 'header', label: 'WhatsApp Icon' })}
+               >
+                 <WhatsappIcon className="h-5 w-5" />
+               </a>
+             </Button>
+             <ThemeToggle />
+           </div>
+         </div>
 
-        <div className="hidden lg:flex items-center justify-between w-full h-full">
+         <div className="hidden lg:flex items-center justify-between w-full h-full">
           <div className="flex-1 flex justify-start">
             <Logo />
           </div>
@@ -252,7 +252,7 @@ export default function Header() {
             <LanguageSwitcher />
             <Button variant="ghost" size="icon" asChild>
               <a
-                href="https://wa.me/96896259625"
+                href={`https://api.whatsapp.com/send?phone=96879223620&text=${encodeURIComponent(t('whatsappHeaderMessage'))}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('chatOnWhatsApp')}

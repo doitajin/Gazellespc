@@ -2417,8 +2417,9 @@
                    "mobileMenu":  "Mobile Menu",
                    "logoLabel":  "Gazelle SPC Home",
                    "switchLanguage":  "Switch to Arabic",
-                   "chatOnWhatsApp":  "Chat on WhatsApp"
-               },
+                    "chatOnWhatsApp":  "Chat on WhatsApp",
+                    "whatsappHeaderMessage":  "Hi Gazelle! I have a question about your services."
+                },
     "Footer":  {
                    "tagline":  "Gazelle SPC is your dedicated partner for navigating the digital landscape and achieving sustainable growth.",
                    "address":  "South Alghubra, Bousher, Muscat Governorate, Oman",

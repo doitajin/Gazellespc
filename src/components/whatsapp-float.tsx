@@ -9,10 +9,10 @@ import { useLocale } from "next-intl";
 
 export default function WhatsappFloat() {
   const locale = useLocale();
-  const message = encodeURIComponent("Hello! I'm interested in your services and would like to know more.");
+  const message = encodeURIComponent("Hi Gazelle! I'm exploring your services and would like to discuss my project.");
   return (
     <motion.a
-        href={`https://wa.me/+96879223620?text=${message}`}
+        href={`https://api.whatsapp.com/send?phone=96879223620&text=${encodeURIComponent(message)}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

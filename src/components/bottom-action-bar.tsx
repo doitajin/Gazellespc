@@ -20,7 +20,7 @@ export default function BottomActionBar() {
     const [isClient, setIsClient] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const locale = useLocale();
-    const message = encodeURIComponent("Hello! I'm interested in your services and would like to know more.");
+    const message = encodeURIComponent("Hi Gazelle! I'd like to get a quote for my project.");
 
     const navLinks = [
         { href: "/", label: t('home'), icon: LuHouse },
@@ -73,7 +73,7 @@ export default function BottomActionBar() {
                         asChild
                     >
                         <a
-                            href={`https://wa.me/+96879223620?text=${message}`}
+                            href={`https://api.whatsapp.com/send?phone=96879223620&text=${encodeURIComponent(message)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Chat on WhatsApp"
