@@ -17,6 +17,7 @@ import AgricultureFisheriesIndustryDetail from "./agriculture-fisheries-industry
 import RealEstateIndustryDetail from "./real-estate-industry-detail";
 import CleaningIndustryDetail from "./cleaning-industry-detail";
 import InformationTechnologyIndustryDetail from "./information-technology-industry-detail";
+import RetailFbIndustryDetail from "./retail-fb-industry-detail";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { locales } from "@/navigation";
@@ -178,6 +179,8 @@ export default async function IndustryPage({ params }: Props) {
         return <CleaningIndustryDetail />;
       case 'it':
         return <InformationTechnologyIndustryDetail />;
+      case 'retailAndFb':
+        return <RetailFbIndustryDetail />;
       default:
         return (
           <div className="prose prose-lg dark:prose-invert max-w-none text-foreground/90">

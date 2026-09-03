@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import Counter from "@/components/counter";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 type AccentVariant = "accent" | "teal" | "amber" | "coral";
 type LegacyColorScheme = "blue" | "purple" | "green" | "red" | "orange";
@@ -49,6 +50,13 @@ const legacyColorMap: Record<LegacyColorScheme, { iconBg: string; iconText: stri
   orange: { iconBg: "bg-chart-4/10", iconText: "text-chart-4", divider: "via-chart-4/30" },
 };
 
+const accentToGlow: Record<AccentVariant, "blue" | "purple" | "green" | "red" | "orange"> = {
+  accent: "blue",
+  teal: "green",
+  amber: "orange",
+  coral: "red",
+};
+
 export const MetricCard = ({
   value,
   label,
@@ -65,20 +73,14 @@ export const MetricCard = ({
       ? legacyColorMap[colorScheme]
       : accentStyles.accent;
 
+  const glowColor = accent
+    ? accentToGlow[accent]
+    : (colorScheme as "blue" | "purple" | "green" | "red" | "orange") ?? "blue";
+
   const isReactElement = React.isValidElement(icon);
 
   return (
-    <div
-      className={cn(
-        "group relative rounded-2xl p-[1px]",
-        "border border-border/10 hover:border-accent/40",
-        "bg-card/40 dark:bg-card/20",
-        "shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)] dark:shadow-[0_1rem_2rem_-1rem_black]",
-        "hover:shadow-[0_0_20px_2px_hsl(var(--accent)_/_0.12)] dark:hover:shadow-[0_0_20px_2px_hsl(var(--accent)_/_0.08)]",
-        "transition-all duration-500 ease-out",
-        className
-      )}
-    >
+    <GlowCard glowColor={glowColor} customSize className={cn("h-full", className)}>
       <div
         className={cn(
           "rounded-[calc(1rem-1px)] bg-card/30 backdrop-blur-xl p-6 md:p-8",
@@ -96,7 +98,7 @@ export const MetricCard = ({
         )}
 
         <div className="flex-1">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground/70 mb-2">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] mb-2">
             {label}
           </p>
           <div className="flex items-baseline gap-0.5">
@@ -112,6 +114,6 @@ export const MetricCard = ({
 
         <div className={cn("mt-6 h-[1px] w-full rounded-full bg-gradient-to-r from-transparent to-transparent", style.divider)} />
       </div>
-    </div>
+    </GlowCard>
   );
 };

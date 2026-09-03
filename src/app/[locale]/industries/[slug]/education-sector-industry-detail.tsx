@@ -44,13 +44,13 @@ export default function EducationSectorIndustryDetail() {
 
     return (
         <div className="space-y-24">
-            
 
-                {/* Customer Problem Section */}
-                <div className="mb-16 max-w-4xl mx-auto text-center">
-                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('customerProblem.title')}</h2>
-                    <p className="text-lg text-muted-foreground">{t('customerProblem.description')}</p>
-                </div><div>
+
+            {/* Customer Problem Section */}
+            <div className="mb-16 max-w-4xl mx-auto text-center">
+                <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('customerProblem.title')}</h2>
+                <p className="text-lg text-muted-foreground">{t('customerProblem.description')}</p>
+            </div><div>
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('hero.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('hero.subtitle')}</p>
@@ -80,16 +80,16 @@ export default function EducationSectorIndustryDetail() {
                         {
                             value: industryData.marketSize,
                             label: "Market Size",
-                                icon: LuDollarSign,
-                                colorScheme: "blue"
-                            },
-                            {
-                                value: industryData.annualGrowth,
-                                label: "Annual Growth",
-                                suffix: "%",
-                                trend: "up",
-                                trendValue: 1.2,
-                                icon: LuTrendingUp,
+                            icon: LuDollarSign,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.annualGrowth,
+                            label: "Annual Growth",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 1.2,
+                            icon: LuTrendingUp,
                             colorScheme: "blue"
                         },
                         {
@@ -98,16 +98,16 @@ export default function EducationSectorIndustryDetail() {
                             suffix: "%",
                             trend: "up",
                             trendValue: 2,
-                                icon: LuGraduationCap,
-                                colorScheme: "blue"
-                            },
-                            {
-                                value: industryData.courseCompletionRate,
-                                label: "Course Completion Rate Increase",
-                                suffix: "%",
-                                trend: "up",
-                                trendValue: 3,
-                                icon: LuBookOpen,
+                            icon: LuGraduationCap,
+                            colorScheme: "blue"
+                        },
+                        {
+                            value: industryData.courseCompletionRate,
+                            label: "Course Completion Rate Increase",
+                            suffix: "%",
+                            trend: "up",
+                            trendValue: 3,
+                            icon: LuBookOpen,
                             colorScheme: "blue"
                         }
                     ]}
@@ -173,8 +173,8 @@ export default function EducationSectorIndustryDetail() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                     {t.raw('whyGazelle.items').map((item: any, index: number) => {
-                        const IconComponent = ({icon}: {icon: string}) => {
-                            switch(icon) {
+                        const IconComponent = ({ icon }: { icon: string }) => {
+                            switch (icon) {
                                 case 'LuShield': return <LuShield className="h-10 w-10 text-accent" />;
                                 case 'LuGlobe': return <LuGlobe className="h-10 w-10 text-accent" />;
                                 case 'LuChartLine': return <LuChartLine className="h-10 w-10 text-accent" />;
@@ -245,16 +245,6 @@ export default function EducationSectorIndustryDetail() {
                 </div>
             </div>
 
-            {/* CTA Section */}
-            <div>
-                <div className="max-w-3xl mx-auto text-center bg-secondary/30 rounded-2xl p-12">
-                    <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('cta.title')}</h2>
-                    <p className="text-lg text-muted-foreground mb-8">{t('cta.description')}</p>
-                    <Link href="/contact" className="inline-flex items-center justify-center h-12 px-8 text-base font-medium text-white bg-accent rounded-full hover:bg-accent/90 transition-colors">
-                        {t('cta.button')}
-                    </Link>
-                </div>
-            </div>
         </div>
     );
 }
