@@ -103,7 +103,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     </Button>
                 </div>
 
-                <div className="relative mt-16 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+                <div className="relative mt-16 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)] ">
                     <motion.div
                         className="flex"
                         variants={marqueeVariants}
