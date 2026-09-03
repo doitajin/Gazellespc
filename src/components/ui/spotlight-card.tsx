@@ -59,13 +59,18 @@ const GlowCard: React.FC<GlowCardProps> = ({
       document.head.appendChild(style);
 
       const syncPointer = (e: PointerEvent) => {
-        const { clientX: x, clientY: y } = e;
+        const { clientX: cx, clientY: cy } = e;
 
         if (cardRef.current) {
+          const rect = cardRef.current.getBoundingClientRect();
+          // Use card-relative coordinates so the glow works correctly
+          // even when CSS transforms (scale) are applied by framer-motion
+          const x = cx - rect.left;
+          const y = cy - rect.top;
           cardRef.current.style.setProperty('--x', x.toFixed(2));
-          cardRef.current.style.setProperty('--xp', (x / window.innerWidth).toFixed(2));
+          cardRef.current.style.setProperty('--xp', (cx / window.innerWidth).toFixed(2));
           cardRef.current.style.setProperty('--y', y.toFixed(2));
-          cardRef.current.style.setProperty('--yp', (y / window.innerHeight).toFixed(2));
+          cardRef.current.style.setProperty('--yp', (cy / window.innerHeight).toFixed(2));
         }
       };
 
@@ -111,7 +116,9 @@ const GlowCard: React.FC<GlowCardProps> = ({
       backgroundColor: 'var(--backdrop, transparent)',
       backgroundSize: 'calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)))',
       backgroundPosition: '50% 50%',
-      backgroundAttachment: 'fixed' as const,
+      // NOTE: 'fixed' breaks inside CSS transforms (e.g. framer-motion scale).
+      // Using 'local' keeps the gradient positioned relative to the element.
+      backgroundAttachment: 'local' as const,
       border: 'var(--border-size) solid var(--backup-border)',
       touchAction: 'auto', // Ensure scrolling is always enabled
     };
@@ -136,7 +143,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
       inset: calc(var(--border-size) * -1);
       border: var(--border-size) solid transparent;
       border-radius: calc(var(--radius) * 1px);
-      background-attachment: fixed;
+      background-attachment: local;
       background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
       background-repeat: no-repeat;
       background-position: 50% 50%;
@@ -209,8 +216,8 @@ shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)]
 dark:shadow-[0_1rem_2rem_-1rem_black]
 gap-2
 backdrop-blur-[5px]
-border-[3px] border-border/30 dark:border-border/40
-bg-card/40 dark:bg-card/20
+border-[3px] border-[hsl(0_0%_85%_/_0.3)] dark:border-[hsl(0_0%_30%_/_0.4)]
+bg-[hsl(0_0%_95%_/_0.4)] dark:bg-[hsl(0_0%_20%_/_0.3)]
 ${className}
 `.trim().replace(/\s+/g, ' ')}
     >
