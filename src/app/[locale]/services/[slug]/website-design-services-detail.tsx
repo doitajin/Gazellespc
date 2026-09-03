@@ -141,8 +141,6 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
     return (
         <div className="space-y-24">
             <div>
-                <h2 className="text-3xl font-bold font-headline mb-4 text-primary text-center">{t('designServices.title')}</h2>
-                <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">{t('longDescription')}</p>
 
                 {/* Customer Problem Section */}
                 <div className="mb-16 max-w-4xl mx-auto text-center">
@@ -199,7 +197,7 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Story Section */}
             <div>
@@ -242,7 +240,7 @@ export default function WebsiteDesignServicesDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Industries Section */}
             <div>

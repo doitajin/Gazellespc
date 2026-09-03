@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { LuCircleCheck,  LuClock, LuRefreshCw, LuUserCheck, LuCalendarDays, LuPalette, LuMessageCircle, LuHash, LuChartBar, LuTrendingUp, LuHandshake, LuBrainCircuit, LuTarget, LuAward, LuScaling } from 'react-icons/lu';
+import { LuCircleCheck, LuClock, LuRefreshCw, LuUserCheck, LuCalendarDays, LuPalette, LuMessageCircle, LuHash, LuChartBar, LuTrendingUp, LuHandshake, LuBrainCircuit, LuTarget, LuAward, LuScaling } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -56,9 +56,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
     return (
         <div className="space-y-24">
             <div>
-                <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
-                    {t('longDescription')}
-                </p>
+
 
                 {/* Customer Problem Section */}
                 <div className="mb-16 max-w-4xl mx-auto text-center">
@@ -125,7 +123,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Story Section */}
             <div>
@@ -151,7 +149,7 @@ export default function SocialMediaOptimizationDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Industries Section */}
             <div>

@@ -1,6 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { LuCircleCheck,  LuTarget, LuClock, LuRefreshCw, LuSmartphone, LuApple, LuGitBranch, LuShieldCheck, LuRocket, LuShare2, LuUsers, LuScaling, LuCode, LuTablet, LuBot, LuCloud, LuSettings, LuHeart } from 'react-icons/lu';
+import { LuCircleCheck, LuTarget, LuClock, LuRefreshCw, LuSmartphone, LuApple, LuGitBranch, LuShieldCheck, LuRocket, LuShare2, LuUsers, LuScaling, LuCode, LuTablet, LuBot, LuCloud, LuSettings, LuHeart } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
@@ -60,9 +60,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
     return (
         <div className="space-y-24">
             <div>
-                <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
-                    {t('longDescription')}
-                </p>
+
 
                 {/* Customer Problem Section */}
                 <div className="mb-16 max-w-4xl mx-auto text-center">
@@ -129,7 +127,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Story Section */}
             <div>
@@ -154,7 +152,7 @@ export default function MobileAppDevelopmentDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Industries Section */}
             <div>

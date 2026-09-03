@@ -59,9 +59,6 @@ export default function WordpressDevelopmentDetail({ }: Props) {
     return (
         <div className="space-y-24">
             <div>
-                <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
-                    {t('longDescription')}
-                </p>
 
                 {/* Customer Problem Section */}
                 <div className="mb-16 max-w-4xl mx-auto text-center">
@@ -128,7 +125,7 @@ export default function WordpressDevelopmentDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Story Section */}
             <div>
@@ -153,7 +150,7 @@ export default function WordpressDevelopmentDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Industries Section */}
             <div>

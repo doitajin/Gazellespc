@@ -63,9 +63,6 @@ export default function AiSolutionsDetail({ }: Props) {
     return (
         <div className="space-y-24">
             <div>
-                <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">
-                    {t('longDescription')}
-                </p>
 
                 {/* Customer Problem Section */}
                 <div className="mb-16 max-w-4xl mx-auto text-center">
@@ -133,7 +130,7 @@ export default function AiSolutionsDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Story Section */}
             <div>
@@ -142,7 +139,7 @@ export default function AiSolutionsDetail({ }: Props) {
                     <p className="text-lg text-muted-foreground max-w-4xl mx-auto">{t('story.paragraph')}</p>
                 </div>
             </div>
-<div>
+            <div>
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('keyBenefits.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('keyBenefits.subtitle')}</p>
@@ -159,7 +156,7 @@ export default function AiSolutionsDetail({ }: Props) {
                 </div>
             </div>
 
-            
+
 
             {/* Industries Section */}
             <div>
@@ -178,7 +175,7 @@ export default function AiSolutionsDetail({ }: Props) {
                     </ul>
                 </div>
             </div>
-<div>
+            <div>
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('process.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('process.subtitle')}</p>

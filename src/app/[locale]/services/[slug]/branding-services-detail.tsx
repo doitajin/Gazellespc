@@ -141,8 +141,6 @@ export default function BrandingServicesDetail({ }: Props) {
         <div className="space-y-24">
 
             <div>
-                <p className="text-lg text-muted-foreground mb-12 text-center max-w-4xl mx-auto">{t('longDescription')}</p>
-
                 {/* Metrics Section */}
                 <section className="mb-12">
                     <h2 className="text-2xl font-semibold mb-4 text-center">
