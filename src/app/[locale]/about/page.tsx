@@ -241,7 +241,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
                 <div className="max-w-7xl mx-auto">
                     {/* Metrics Section */}
-                    <div className="mb-12">
+                    <div>
                         <h2 className="text-2xl font-semibold mb-4 text-center">
                             {t('metrics.title')}
                         </h2>

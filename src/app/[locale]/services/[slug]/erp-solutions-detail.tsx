@@ -156,11 +156,9 @@ export default function ErpSolutionsDetail({ }: Props) {
                         <GlowCard key={index} glowColor="purple" customSize={true} className="w-full h-full">
                             <Card className="h-full border-0 bg-transparent shadow-none">
                                 <CardHeader className="flex-row items-center gap-4">
-                                    <GlowCard glowColor="purple" className="flex-shrink-0">
-                                        <div className="p-3 bg-accent/10 rounded-lg text-accent">
-                                            <service.icon className="h-6 w-6" />
-                                        </div>
-                                    </GlowCard>
+                                    <div className="p-3 bg-accent/10 rounded-lg text-accent flex-shrink-0">
+                                        <service.icon className="h-6 w-6" />
+                                    </div>
                                     <CardTitle className="font-headline text-lg">{service.title}</CardTitle>
                                 </CardHeader>
                             </Card>

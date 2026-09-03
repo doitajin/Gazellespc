@@ -240,7 +240,7 @@ export default async function ServicePage({ params }: Props) {
       <div className="w-full">
         <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
           <div className="max-w-7xl mx-auto">
-            <div className="mb-16">
+            <div>
               {renderServiceContent()}
             </div>
           </div>
