@@ -71,7 +71,7 @@ export default function Header() {
       setIsScrolled(window.scrollY > 10);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Check initial scroll position
 
     return () => window.removeEventListener('scroll', handleScroll);

@@ -1,16 +1,23 @@
 
 "use client";
 
+import dynamic from 'next/dynamic';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
-import LiquidEther from "@/components/ui/liquid-ether";
 import { useTheme } from "next-themes";
 import BlurText from "@/components/ui/BlurText";
 import { motion } from "framer-motion";
 import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";
+
+const LiquidEther = dynamic(() => import("@/components/ui/liquid-ether"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background" />
+  ),
+});
 
 export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
@@ -29,11 +36,11 @@ export default function HeroSection() {
                     colors={resolvedTheme === 'dark' ? darkColors : lightColors}
                     mouseForce={20}
                     cursorSize={100}
-                    resolution={0.3}
+                    resolution={0.2}
                     isViscous={true}
                     viscous={30}
-                    iterationsViscous={16}
-                    iterationsPoisson={8}
+                    iterationsViscous={4}
+                    iterationsPoisson={4}
                     dt={0.016}
                     BFECC={true}
                     autoDemo={false}

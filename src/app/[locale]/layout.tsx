@@ -1,4 +1,5 @@
 
+import dynamic from 'next/dynamic';
 import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import { cn } from '@/lib/utils';
@@ -10,13 +11,13 @@ import CtaFormSection from '@/components/cta-form-section';
 import { PT_Sans, Poppins } from 'next/font/google';
 import CookieConsent from '@/components/cookie-consent';
 import { QuoteModalProvider } from '@/hooks/use-quote-modal';
-import RequestQuoteModal from '@/components/request-quote-modal';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import BottomActionBar from '@/components/bottom-action-bar';
 import { NavigationProvider } from '@/hooks/use-navigation-context';
 import WhatsappFloat from '@/components/whatsapp-float';
 import { locales } from '@/navigation';
+import RequestQuoteModalLazy from '@/components/request-quote-modal-lazy';
 
 
 const pt_sans = PT_Sans({
@@ -184,7 +185,7 @@ export default async function RootLayout({
       <head>
         <link
           rel="preload"
-          href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Poppins:wght@100;200;400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Poppins:wght@400;600&display=swap"
           as="style"
         />
         <script
@@ -216,7 +217,7 @@ export default async function RootLayout({
                 </div>
                 <Toaster />
                 <CookieConsent />
-                <RequestQuoteModal />
+                <RequestQuoteModalLazy />
                 <WhatsappFloat />
                 <BottomActionBar />
               </NavigationProvider>
