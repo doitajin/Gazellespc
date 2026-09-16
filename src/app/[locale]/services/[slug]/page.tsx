@@ -14,6 +14,7 @@ import AiSolutionsDetail from "./ai-solutions-detail";
 import CybersecurityDetail from "./cybersecurity-detail";
 import MobileAppDevelopmentDetail from "./mobile-app-development-detail";
 import ErpSolutionsDetail from "./erp-solutions-detail";
+import GenericServiceDetail from "./generic-service-detail";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { Spotlight } from "@/components/ui/spotlight";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -174,9 +175,14 @@ export default async function ServicePage({ params }: Props) {
         return <CybersecurityDetail />;
       case 'mobileApp':
         return <MobileAppDevelopmentDetail />;
-      case 'erp':
-        return <ErpSolutionsDetail />;
-      default:
+       case 'erp':
+         return <ErpSolutionsDetail />;
+       case 'seo':
+       case 'erpNext':
+       case 'digitalMarketingOman':
+       case 'webDesignOman':
+         return <GenericServiceDetail slug={service.slug} />;
+       default:
         return (
           <div className="prose prose-lg dark:prose-invert max-w-none text-foreground/90">
             <p>{t('longDescription')}</p>

@@ -1,4 +1,4 @@
-import { LuPalette, LuLayoutTemplate, LuMegaphone, LuThumbsUp, LuShoppingCart, LuGauge, LuZap, LuBrainCircuit, LuShieldCheck, LuSmartphone, LuDatabase, LuCpu } from "react-icons/lu";
+import { LuPalette, LuLayoutTemplate, LuMegaphone, LuThumbsUp, LuShoppingCart, LuGauge, LuZap, LuBrainCircuit, LuShieldCheck, LuSmartphone, LuDatabase, LuCpu, LuSearch, LuChartLine } from "react-icons/lu";
 import { WordpressIcon } from "@/components/icons";
 
 export interface Service {
@@ -99,13 +99,45 @@ export const services: Service[] = [
     icon: LuSmartphone,
     imageUrl: "/images/services/mobile-dev.jpg",
   },
-  {
+   {
     slug: "erp-solutions-muscat",
     arabicSlug: "حلول-erp-مسقط",
     componentKey: "erp",
     imageId: "service-erp",
     icon: LuDatabase,
     imageUrl: "/images/services/erp.jpg",
+  },
+   {
+    slug: "seo-company-oman",
+    arabicSlug: "شركة-seo-في-عمان",
+    componentKey: "seo",
+    imageId: "service-marketing-seo",
+    icon: LuSearch,
+    imageUrl: "/images/services/wp-optimization.jpg",
+  },
+  {
+    slug: "erpnext-oman",
+    arabicSlug: "erpnext-في-عمان",
+    componentKey: "erpNext",
+    imageId: "service-erp",
+    icon: LuChartLine,
+    imageUrl: "/images/services/erp.jpg",
+  },
+  {
+    slug: "digital-marketing-oman",
+    arabicSlug: "التسويق-الرقمي-في-عمان",
+    componentKey: "digitalMarketingOman",
+    imageId: "service-marketing",
+    icon: LuMegaphone,
+    imageUrl: "/images/services/digital-marketing.jpg",
+  },
+  {
+    slug: "web-design-company-oman",
+    arabicSlug: "شركة-تصميم-مواقع-عمان",
+    componentKey: "webDesignOman",
+    imageId: "service-web-design-custom",
+    icon: LuLayoutTemplate,
+    imageUrl: "/images/services/website-design.jpg",
   }
 ];
 

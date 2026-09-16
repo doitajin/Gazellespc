@@ -94,5 +94,37 @@
     "processEfficiencyGain": "61%",
     "dataAccuracyImprovement": "48%",
     "userAdoptionRate": "87%"
+  },
+  "seo-company-oman": {
+    "successRate": 92,
+    "avgProjectTimeline": "3-6 months",
+    "clientRetention": 91,
+    "roiImprovement": "3.5x",
+    "keywordRankingIncrease": "150%",
+    "organicTrafficGrowth": "85%"
+  },
+  "erpnext-oman": {
+    "successRate": 88,
+    "avgProjectTimeline": "8-14 weeks",
+    "clientRetention": 84,
+    "roiImprovement": "2.8x",
+    "processEfficiencyGain": "55%",
+    "dataAccuracyImprovement": "72%"
+  },
+  "digital-marketing-oman": {
+    "successRate": 89,
+    "avgProjectTimeline": "Ongoing",
+    "clientRetention": 86,
+    "roiImprovement": "4.1x",
+    "leadGenerationIncrease": "120%",
+    "costPerAcquisitionReduction": "30%"
+  },
+  "web-design-company-oman": {
+    "successRate": 93,
+    "avgProjectTimeline": "4-8 weeks",
+    "clientRetention": 87,
+    "roiImprovement": "3.2x",
+    "conversionRateIncrease": "48%",
+    "pageLoadSpeedImprovement": "70%"
   }
 }
