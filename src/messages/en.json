@@ -1,23 +1,23 @@
 {
     "Index": {
         "seo": {
-            "title": "Gazelle SPC - Digital Marketing & Web Design in Muscat, Oman",
-            "description": "Leading digital agency in Muscat, Oman offering web design, SEO, digital marketing, and mobile app development services to grow your business online."
+            "title": "Gazelle SPC — Digital Solutions Company in Oman",
+            "description": "Gazelle SPC builds websites, runs SEO, delivers ERPNext, AI, eCommerce and cybersecurity for businesses across Oman. Muscat-based, Oman-wide."
         }
     },
     "HomePage": {
         "Hero": {
-            "badge": "Your Business Online, Built for Oman",
-            "title": "A Website That Brings You Customers",
-            "subtitle": "Get more WhatsApp orders, rank #1 on Google in Muscat, and dominate your local market with a fully bilingual website.",
+            "badge": "Built for Omani Businesses",
+            "title": "Digital Solutions for Businesses Across Oman",
+            "subtitle": "Get more WhatsApp orders, show up on Google in Muscat, and turn visitors into customers with a bilingual website that actually converts.",
             "learnMore": "Get a Free SEO Audit",
-            "learnMoreLabel": "Learn more about Gazelle's digital services and company expertise",
             "contactUs": "Discuss Your Project",
-            "build": "Build powerful",
-            "create": "Create stunning",
-            "drive": "Drive effective",
-            "develop": "Develop robust",
-            "implement": "Implement practical"
+            "build": "websites that",
+            "create": "businesses that",
+            "drive": "leads that",
+            "develop": "systems that",
+            "implement": "solutions that",
+            "learnMoreLabel": "Learn more about Gazelle digital services and company expertise"
         },
         "servicesTitle": "Our Comprehensive Services",
         "servicesSubtitle": "Your customers expect your business to have a professional website, show up on Google, and engage on social media. We help you deliver all of it.",
