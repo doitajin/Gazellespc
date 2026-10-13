@@ -91,7 +91,7 @@ for (const [slug, names] of Object.entries(serviceNames)) {
       title: `${names.en} Impact by the Numbers`,
       label1: 'Projects Delivered',
       label2: 'Happy Clients',
-      label3: 'Years Experience',
+      label3: 'Client Retention',
       label4: 'Team Members'
     };
   }
@@ -100,7 +100,7 @@ for (const [slug, names] of Object.entries(serviceNames)) {
       title: `أثر ${names.ar} بالأرقام`,
       label1: 'المشاريع المنفذة',
       label2: 'العملاء الراضون',
-      label3: 'سنوات الخبرة',
+      label3: 'الاحتفاظ بالعملاء',
       label4: 'أعضاء الفريق'
     };
   }
