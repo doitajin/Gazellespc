@@ -12,7 +12,17 @@ export default function ServicesSection() {
     const tServices = useTranslations('Services');
     const locale = useLocale();
 
+    const allowedSlugs = [
+        'web-design-company-muscat',
+        'digital-marketing-agency-muscat',
+        'social-media-management-muscat',
+        'ecommerce-development-muscat',
+        'ai-solutions-muscat',
+        'seo-company-oman'
+    ];
+
     const cards = services
+        .filter(service => allowedSlugs.includes(service.slug))
         .map(service => {
             const image = PlaceHolderImages.find(p => p.id === service.imageId);
             if (!image || !image.imageUrl) {

@@ -3,20 +3,18 @@
 import dynamic from 'next/dynamic';
 import { Suspense } from "react";
 import type { WpPost, WpCaseStudy } from "@/lib/wordpress-types";
-import { LuCalendar, LuFolderCheck, LuUsers, LuTrendingUp } from 'react-icons/lu';
 import { useTranslations } from 'next-intl';
 import { SectionErrorBoundary } from "@/components/section-error-boundary";
-import { Skeleton } from "@/components/ui/skeleton";
-import SectionNav from "@/components/section-nav";
-import InlineCtaBanner from "@/components/sections/inline-cta-banner";
 import { Reveal } from "@/components/reveal";
+import { Skeleton } from "@/components/ui/skeleton";
+import StatGrid from "@/components/ui/stat-grid";
+import { LuCalendar, LuFolderCheck, LuUsers, LuTrendingUp } from 'react-icons/lu';
+import SectionNav from "@/components/section-nav";
 
-// Import critical sections directly
 import HeroSection from "@/components/sections/hero-section";
 import ServicesSection from "@/components/sections/services-section";
-import StatGrid from "@/components/ui/stat-grid";
+import InlineCtaBanner from "@/components/sections/inline-cta-banner";
 
-// Import company metrics
 import companyMetrics from "@/lib/metrics/companyMetrics.json";
 
 // Dynamically import non-critical/heavy sections
@@ -31,7 +29,6 @@ type HomePageClientProps = {
   recentCaseStudies: WpCaseStudy[];
   recentPosts: WpPost[];
 }
-
 function SectionFallback() {
   return (
     <div className="w-full py-12 md:py-24 lg:py-32">
