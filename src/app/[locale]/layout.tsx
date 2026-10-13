@@ -158,10 +158,11 @@ const organizationSchema = {
     availableLanguage: ["English", "Arabic"]
   },
   sameAs: [
-    'https://www.facebook.com/gazellebusinesssolutions',
-    'https://www.instagram.com/gazellebusinesssolutions',
+    'https://www.facebook.com/gazelletech.o',
     'https://www.linkedin.com/company/gazelle-business-solutions',
-    'https://x.com/gazelleoman'
+    'https://www.youtube.com/channel/UCWuWQKVwCF1qmm4UdiDwquA',
+    'https://x.com/gazelletecho',
+    'https://www.instagram.com/gazelletech.om/'
   ],
 };
 
