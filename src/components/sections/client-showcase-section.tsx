@@ -19,19 +19,13 @@ import {
     Quote,
     Award,
     TrendingUp,
-    Users
+    CheckCircle2,
+    Building2,
+    Check
 } from "lucide-react";
 
 // Fallback featured case studies when remote WordPress API has no data or is offline
-const fallbackCaseStudies: {
-    slug: string;
-    title: string;
-    category: string;
-    excerpt: string;
-    image: string;
-    impact: string;
-    tags: string[];
-}[] = [
+const fallbackCaseStudies = [
     {
         slug: "quantro-erp",
         title: "Quantro ERP & Digital Portal",
@@ -63,10 +57,9 @@ const fallbackCaseStudies: {
 
 export default function ClientShowcaseSection({ caseStudies }: { caseStudies: WpCaseStudy[] }) {
     const t = useTranslations('HomePage');
+    const tTestimonials = useTranslations('HomePage.Testimonials');
     const locale = useLocale();
     const isRtl = locale === 'ar';
-
-    const [activeFilter, setActiveFilter] = useState<"all" | "enterprise" | "commerce">("all");
 
     // Client logos for marquee
     const duplicatedClients = useMemo(() => {
@@ -88,7 +81,29 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
         },
     };
 
-    // Determine displayed studies (live WordPress case studies or high-impact featured fallbacks)
+    // Featured founder reviews data
+    const testimonials = [
+        {
+            key: "t1",
+            resultBadge: isRtl ? "تضاعف حجوزات العيادة عبر واتساب" : "2x Clinic Bookings via WhatsApp",
+            sector: isRtl ? "قطاع الصحة والعيادات" : "Healthcare & Clinics",
+            initials: isRtl ? "ف.ح" : "FA"
+        },
+        {
+            key: "t2",
+            resultBadge: isRtl ? "تجارة إلكترونية ثنائية بدفع ثواني" : "Bilingual E-Commerce & Thawani",
+            sector: isRtl ? "التجارة والتجزئة" : "Retail & E-Commerce",
+            initials: isRtl ? "م.ب" : "MB"
+        },
+        {
+            key: "t3",
+            resultBadge: isRtl ? "المركز الأول على جوجل مسقط" : "#1 Rank on Google Muscat",
+            sector: isRtl ? "المقاولات والإنشاءات" : "Construction & Contracting",
+            initials: isRtl ? "خ.ع" : "KA"
+        }
+    ];
+
+    // Determine displayed studies
     const hasLiveStudies = caseStudies && caseStudies.length > 0;
 
     return (
@@ -270,12 +285,12 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                 </div>
 
                 {/* Trust & Proof Bar */}
-                <Reveal variant="rise" delay={0.2} className="mb-14">
-                    <div className="rounded-[2.25rem] p-1.5 bg-gradient-to-r from-border/70 via-border/30 to-border/70">
+                <Reveal variant="rise" delay={0.2} className="mb-16 sm:mb-20">
+                    <div className="rounded-[2.25rem] p-1.5 bg-gradient-to-r from-border/70 via-border/30 to-border/70 shadow-xs">
                         <div className="rounded-[calc(2.25rem-6px)] bg-card/95 backdrop-blur-md p-6 sm:p-8 border border-border/40 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                             <div className="flex flex-col items-center">
                                 <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
-                                    <Award className="w-5 h-5" />
+                                    <Award className="w-5 h-5" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
                                     {t('clientMetric1')}
@@ -285,7 +300,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
 
                             <div className="flex flex-col items-center">
                                 <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
-                                    <TrendingUp className="w-5 h-5" />
+                                    <TrendingUp className="w-5 h-5" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
                                     {t('clientMetric2')}
@@ -295,7 +310,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
 
                             <div className="flex flex-col items-center">
                                 <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
-                                    <ShieldCheck className="w-5 h-5 text-emerald-500" />
+                                    <ShieldCheck className="w-5 h-5 text-emerald-500" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
                                     {t('clientMetric3')}
@@ -305,7 +320,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
 
                             <div className="flex flex-col items-center">
                                 <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
-                                    <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
+                                    <Star className="w-5 h-5 text-amber-500 fill-amber-500" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
                                     {t('clientMetric4')}
@@ -316,7 +331,87 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     </div>
                 </Reveal>
 
-                {/* Trusted Clients Section Header & Infinite Marquee Deck */}
+                {/* Verified Omani Founders Testimonial Showcase */}
+                <div className="mb-20">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/60 pb-6 mb-8">
+                        <div>
+                            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
+                                <Quote className="w-3.5 h-3.5" />
+                                <span>Verified Client Feedback</span>
+                            </div>
+                            <h3 className="text-2xl sm:text-3xl font-light font-headline tracking-tight text-foreground">
+                                {tTestimonials('title')}
+                            </h3>
+                            <p className="text-sm sm:text-base text-muted-foreground mt-1 max-w-xl">
+                                {tTestimonials('subtitle')}
+                            </p>
+                        </div>
+                        <span className="text-xs font-mono text-muted-foreground/80 tracking-wider uppercase">
+                            Direct Regional Impact
+                        </span>
+                    </div>
+
+                    <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                        {testimonials.map((item) => (
+                            <div key={item.key} className="h-full">
+                                <div className="h-full rounded-[2rem] p-1 bg-gradient-to-b from-border/70 via-border/30 to-border/50 hover:from-accent/40 hover:to-border/60 transition-all duration-300 shadow-xs hover:shadow-xl hover:shadow-accent/5 flex flex-col">
+                                    <div className="rounded-[calc(2rem-4px)] bg-card p-6 sm:p-7 flex flex-col justify-between h-full border border-border/40 relative overflow-hidden">
+                                        <div>
+                                            {/* Top: 5 Stars + Sector Badge */}
+                                            <div className="flex items-center justify-between gap-2 mb-4">
+                                                <div className="flex items-center gap-1">
+                                                    {[...Array(5)].map((_, i) => (
+                                                        <Star key={i} className="w-4 h-4 text-amber-500 fill-amber-500" strokeWidth={1} />
+                                                    ))}
+                                                </div>
+                                                <span className="text-[11px] font-medium text-muted-foreground px-2.5 py-0.5 rounded-full bg-secondary/60 border border-border/40">
+                                                    {item.sector}
+                                                </span>
+                                            </div>
+
+                                            {/* Quote Text */}
+                                            <p className="text-sm sm:text-base text-foreground/90 font-light leading-relaxed italic mb-6">
+                                                "{tTestimonials(`${item.key}.quote`)}"
+                                            </p>
+                                        </div>
+
+                                        <div>
+                                            {/* Impact Highlight Badge */}
+                                            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium mb-4">
+                                                <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                                                <span>{item.resultBadge}</span>
+                                            </div>
+
+                                            {/* Founder Identity Strip */}
+                                            <div className="pt-4 border-t border-border/40 flex items-center justify-between">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="w-10 h-10 rounded-full bg-accent/15 border border-accent/25 flex items-center justify-center font-bold text-xs text-accent font-headline">
+                                                        {item.initials}
+                                                    </div>
+                                                    <div>
+                                                        <h4 className="font-semibold text-sm text-foreground font-headline">
+                                                            {tTestimonials(`${item.key}.name`)}
+                                                        </h4>
+                                                        <p className="text-xs text-muted-foreground">
+                                                            {tTestimonials(`${item.key}.company`)}
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                                    <span>Verified</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </RevealStaggerGroup>
+                </div>
+
+                {/* Trusted Clients Header & Infinite Logo Marquee Deck */}
                 <div className="space-y-6">
                     <div className="text-center max-w-2xl mx-auto">
                         <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground">

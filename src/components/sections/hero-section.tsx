@@ -4,7 +4,7 @@
 import dynamic from 'next/dynamic';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck, CreditCard, MessageCircle } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
 import { useTheme } from "next-themes";
@@ -113,16 +113,39 @@ export default function HeroSection() {
                         visible: { opacity: 1, y: 0 },
                     }}
                     transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
-                    className="mt-8 space-x-4"
+                    className="mt-8 flex flex-wrap items-center justify-center gap-4"
                 >
-                    <Button asChild size="lg" variant="shine">
+                    <Button asChild size="lg" variant="shine" className="rounded-full px-7">
                         <Link href="/about" aria-label={t('learnMoreLabel')}>
-                            {t('learnMore')} <ArrowRight className="ms-2 h-5 w-5 rtl:rotate-180" />
+                            {t('learnMore')} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
                         </Link>
                     </Button>
-                    <Button asChild variant="outline" size="lg" className="backdrop-blur-sm">
+                    <Button asChild variant="outline" size="lg" className="rounded-full px-7 backdrop-blur-md bg-background/50 hover:bg-background/80 border-border/80">
                         <Link href="/contact">{t('contactUs')}</Link>
                     </Button>
+                </motion.div>
+
+                {/* Executive Assurance Strip */}
+                <motion.div
+                    variants={{
+                        hidden: { opacity: 0, y: 8 },
+                        visible: { opacity: 1, y: 0 },
+                    }}
+                    transition={{ duration: THESIS_DURATION.enter, delay: 0.3, ease: THESIS_EASE }}
+                    className="mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-muted-foreground/90 font-medium"
+                >
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/60 backdrop-blur-md border border-border/50 shadow-xs">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={2} />
+                        <span>{t('trustMilestones')}</span>
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/60 backdrop-blur-md border border-border/50 shadow-xs">
+                        <CreditCard className="w-3.5 h-3.5 text-accent shrink-0" strokeWidth={2} />
+                        <span>{t('trustPayments')}</span>
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/60 backdrop-blur-md border border-border/50 shadow-xs">
+                        <MessageCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={2} />
+                        <span>{t('trustWhatsApp')}</span>
+                    </div>
                 </motion.div>
             </motion.div>
         </div>
