@@ -80,13 +80,7 @@ export const MetricCard = ({
   const isReactElement = React.isValidElement(icon);
 
   return (
-    <GlowCard glowColor={glowColor} customSize className={cn("h-full", className)}>
-      <div
-        className={cn(
-          "rounded-[calc(1rem-1px)] bg-card/30 backdrop-blur-xl p-6 md:p-8",
-          "h-full flex flex-col relative z-10"
-        )}
-      >
+    <GlowCard glowColor={glowColor} customSize className={cn("h-full p-6 md:p-8 flex flex-col justify-between relative z-10", className)}>
         {icon && (
           <div className={cn("w-12 h-12 rounded-full flex items-center justify-center mb-5", style.iconBg)}>
             {isReactElement ? (
@@ -113,7 +107,6 @@ export const MetricCard = ({
         </div>
 
         <div className={cn("mt-6 h-[1px] w-full rounded-full bg-gradient-to-r from-transparent to-transparent", style.divider)} />
-      </div>
     </GlowCard>
   );
 };

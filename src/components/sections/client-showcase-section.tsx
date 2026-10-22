@@ -187,11 +187,11 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                             </div>
 
                                             {/* Card Footer */}
-                                            <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+                                            <div className="pt-4 mt-4 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
                                                 <span className="flex items-center gap-1.5 font-semibold text-accent">
                                                     {t('caseStudyView')}
                                                 </span>
-                                                <div className="w-8 h-8 rounded-full bg-secondary/80 border border-border/60 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-all duration-300">
+                                                <div className="w-8 h-8 rounded-full bg-secondary/80 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
                                                     <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
                                                 </div>
                                             </div>
@@ -253,11 +253,11 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                         </div>
 
                                         {/* Card Footer */}
-                                        <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+                                        <div className="pt-4 mt-4 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
                                             <span className="flex items-center gap-1.5 font-semibold text-accent">
                                                 {t('caseStudyView')}
                                             </span>
-                                            <div className="w-8 h-8 rounded-full bg-secondary/80 border border-border/60 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-all duration-300">
+                                            <div className="w-8 h-8 rounded-full bg-secondary/80 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
                                                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
                                             </div>
                                         </div>
@@ -283,10 +283,9 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
 
                 {/* Trust & Proof Bar */}
                 <Reveal variant="rise" delay={0.2} className="mb-16 sm:mb-20">
-                    <div className="rounded-[2.25rem] p-1.5 bg-gradient-to-r from-border/70 via-border/30 to-border/70 shadow-xs">
-                        <div className="rounded-[calc(2.25rem-6px)] bg-card/95 backdrop-blur-md p-6 sm:p-8 border border-border/40 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <GlowCard glowColor="blue" customSize className="rounded-[2.25rem] p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                             <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
+                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
                                     <Award className="w-5 h-5" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
@@ -296,7 +295,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                             </div>
 
                             <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
+                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
                                     <TrendingUp className="w-5 h-5" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
@@ -306,7 +305,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                             </div>
 
                             <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
+                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
                                     <ShieldCheck className="w-5 h-5 text-emerald-500" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
@@ -316,7 +315,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                             </div>
 
                             <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-2">
+                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
                                     <Star className="w-5 h-5 text-amber-500 fill-amber-500" strokeWidth={1.75} />
                                 </div>
                                 <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
@@ -324,13 +323,12 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                 </span>
                                 <span className="text-xs text-muted-foreground mt-0.5">Consistent Delivery</span>
                             </div>
-                        </div>
-                    </div>
+                    </GlowCard>
                 </Reveal>
 
                 {/* Verified Omani Founders Testimonial Showcase */}
                 <div className="mb-20">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/60 pb-6 mb-8">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 mb-8">
                         <div>
                             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
                                 <Quote className="w-3.5 h-3.5" />
@@ -418,22 +416,21 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     </div>
 
                     {/* Infinite Logo Marquee Deck */}
-                    <div className="rounded-3xl p-1 bg-gradient-to-r from-border/50 via-border/20 to-border/50">
-                        <div className="rounded-[calc(1.5rem-2px)] bg-card/60 backdrop-blur-md py-6 sm:py-8 border border-border/40 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
-                            <motion.div
-                                className="flex items-center gap-6 sm:gap-10 whitespace-nowrap"
-                                variants={marqueeVariants}
-                                animate="animate"
-                            >
-                                {duplicatedClients.map((client, index) => {
-                                    const image = PlaceHolderImages.find(p => p.id === client.imageId);
-                                    if (!image) return null;
+                    <div className="rounded-3xl bg-card/40 backdrop-blur-md py-6 sm:py-8 border border-border/20 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
+                        <motion.div
+                            className="flex items-center gap-6 sm:gap-10 whitespace-nowrap"
+                            variants={marqueeVariants}
+                            animate="animate"
+                        >
+                            {duplicatedClients.map((client, index) => {
+                                const image = PlaceHolderImages.find(p => p.id === client.imageId);
+                                if (!image) return null;
 
-                                    return (
-                                        <div
-                                            key={`${client.name}-${index}`}
-                                            className="flex-shrink-0 px-6 py-3.5 rounded-2xl bg-secondary/30 border border-border/40 hover:bg-card hover:border-accent/40 hover:scale-105 transition-all duration-300 shadow-xs flex items-center justify-center min-w-[130px] sm:min-w-[160px] h-16 sm:h-20"
-                                        >
+                                return (
+                                    <div
+                                        key={`${client.name}-${index}`}
+                                        className="flex-shrink-0 px-6 py-3.5 rounded-2xl bg-secondary/30 hover:bg-card hover:scale-105 transition-all duration-300 shadow-xs flex items-center justify-center min-w-[130px] sm:min-w-[160px] h-16 sm:h-20"
+                                    >
                                             <Image
                                                 src={image.imageUrl}
                                                 alt={`${client.name} Logo`}
@@ -446,7 +443,6 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                 })}
                             </motion.div>
                         </div>
-                    </div>
                 </div>
             </div>
         </section>

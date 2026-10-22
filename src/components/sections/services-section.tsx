@@ -150,7 +150,7 @@ export default function ServicesSection() {
 
                     {/* Filter Selector Pills */}
                     <Reveal variant="rise" delay={0.22} className="mt-8">
-                        <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-secondary/40 border border-border/60 backdrop-blur-sm">
+                        <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-secondary/40 border border-border/20 backdrop-blur-sm">
                             <button
                                 type="button"
                                 onClick={() => setSelectedCategory("all")}
@@ -252,7 +252,7 @@ export default function ServicesSection() {
                                                             {deliverables.map((deliv) => (
                                                                 <span
                                                                     key={deliv}
-                                                                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary/60 text-muted-foreground text-[10px] sm:text-[11px] font-medium border border-border/40"
+                                                                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary/60 text-muted-foreground text-[10px] sm:text-[11px] font-medium"
                                                                 >
                                                                     <Check className="w-2.5 h-2.5 text-emerald-500 shrink-0" />
                                                                     <span>{deliv}</span>
@@ -263,11 +263,11 @@ export default function ServicesSection() {
                                                 </div>
 
                                                 {/* Bottom Action Strip */}
-                                                <div className="pt-5 mt-5 border-t border-border/40 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+                                                <div className="pt-4 mt-4 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
                                                     <span className="font-semibold text-accent">
                                                         {t('servicesExplore')}
                                                     </span>
-                                                    <div className="w-8 h-8 rounded-full bg-secondary/80 border border-border/60 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-all duration-300">
+                                                    <div className="w-8 h-8 rounded-full bg-secondary/80 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
                                                         <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
                                                     </div>
                                                 </div>

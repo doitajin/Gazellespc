@@ -60,20 +60,20 @@ export default function FaqSection() {
                     </Reveal>
                 </div>
 
-                {/* FAQ Accordion Double-Bezel Deck */}
+                {/* FAQ Accordion Glow Card */}
                 <Reveal variant="rise" delay={0.2} className="mx-auto max-w-3xl w-full">
                     <GlowCard glowColor="blue" customSize className="rounded-[2.25rem] p-6 sm:p-10">
-                        <Accordion type="single" collapsible className="w-full space-y-4" suppressHydrationWarning>
+                        <Accordion type="single" collapsible className="w-full space-y-3" suppressHydrationWarning>
                                 {faqs.map((faq, index) => {
                                     const Icon = questionIcons[index % questionIcons.length];
                                     return (
                                         <AccordionItem
                                             key={faq.id}
                                             value={faq.id}
-                                            className="border border-border/50 rounded-2xl px-5 py-1 bg-secondary/20 data-[state=open]:bg-secondary/40 transition-colors"
+                                            className="rounded-2xl px-5 py-1 bg-secondary/25 hover:bg-secondary/35 data-[state=open]:bg-secondary/40 transition-colors border-0"
                                         >
                                             <AccordionTrigger className="text-start font-headline text-base sm:text-lg font-light tracking-tight hover:no-underline py-4 flex items-center gap-3">
-                                                <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0">
+                                                <div className="w-8 h-8 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
                                                     <Icon className="w-4 h-4" strokeWidth={1.75} />
                                                 </div>
                                                 <span className="flex-1 text-foreground">
@@ -89,7 +89,7 @@ export default function FaqSection() {
                         </Accordion>
 
                             {/* Still have questions? Help strip */}
-                            <div className="mt-8 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
+                            <div className="mt-8 pt-6 border-t border-border/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
                                 <div>
                                     <h4 className="text-sm font-semibold text-foreground">
                                         {isRtl ? "هل لديك استفسار آخر حول مشروعك؟" : "Have a specific question about your project?"}

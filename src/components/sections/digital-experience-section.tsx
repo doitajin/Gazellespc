@@ -115,8 +115,8 @@ export default function DigitalExperienceSection() {
                                 </div>
 
                                 {/* Interactive Mini Payment Sandbox */}
-                                <div className="mt-6 pt-6 border-t border-border/60">
-                                    <div className="rounded-2xl bg-secondary/30 p-4 border border-border/40">
+                                <div className="mt-6 pt-2">
+                                    <div className="rounded-2xl bg-secondary/30 p-4">
                                         <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
                                             <span className="font-medium">Oman Local Checkout Simulation</span>
                                             <span className="font-mono text-accent font-semibold">OMR 450.000</span>
@@ -134,10 +134,10 @@ export default function DigitalExperienceSection() {
                                                             setActiveMethod(method.id);
                                                             setPaidSimulated(false);
                                                         }}
-                                                        className={`px-3 py-2 rounded-xl text-xs font-medium transition-all text-start flex flex-col justify-between border ${
+                                                        className={`px-3 py-2 rounded-xl text-xs font-medium transition-all text-start flex flex-col justify-between ${
                                                             isSelected
-                                                                ? "bg-accent/15 border-accent text-foreground shadow-sm"
-                                                                : "bg-card/60 border-border/50 text-muted-foreground hover:bg-card hover:text-foreground"
+                                                                ? "bg-accent/15 text-foreground shadow-sm"
+                                                                : "bg-card/60 text-muted-foreground hover:bg-card hover:text-foreground"
                                                         }`}
                                                     >
                                                         <span className="font-semibold truncate">{method.name}</span>
@@ -201,8 +201,8 @@ export default function DigitalExperienceSection() {
                                 </div>
 
                                 {/* Simulated WhatsApp Flow */}
-                                <div className="mt-6 pt-6 border-t border-border/60 space-y-3">
-                                    <div className="rounded-2xl bg-secondary/40 p-4 border border-border/40 space-y-3">
+                                <div className="mt-6 pt-2 space-y-3">
+                                    <div className="rounded-2xl bg-secondary/40 p-4 space-y-3">
                                         {/* User Bubble */}
                                         <div className="flex justify-end">
                                             <div className="max-w-[85%] rounded-2xl rounded-tr-none px-3.5 py-2 bg-accent/15 text-foreground text-xs leading-relaxed border border-accent/20">
@@ -216,7 +216,7 @@ export default function DigitalExperienceSection() {
 
                                         {/* Response Bubble */}
                                         <div className="flex justify-start">
-                                            <div className="max-w-[85%] rounded-2xl rounded-tl-none px-3.5 py-2 bg-card text-foreground text-xs leading-relaxed border border-border/60 shadow-xs">
+                                            <div className="max-w-[85%] rounded-2xl rounded-tl-none px-3.5 py-2 bg-card text-foreground text-xs leading-relaxed shadow-xs">
                                                 <p className="font-medium text-emerald-600 dark:text-emerald-400 text-[10px] mb-0.5">Gazelle Direct Desk</p>
                                                 <p>{t('gccCards.whatsappReplyMsg')}</p>
                                                 <div className="flex items-center justify-end gap-1 mt-1 text-[9px] text-muted-foreground">
@@ -262,10 +262,10 @@ export default function DigitalExperienceSection() {
                                 </div>
 
                                 {/* Typography and RTL Switcher Showcase */}
-                                <div className="mt-6 pt-6 border-t border-border/60 space-y-3">
+                                <div className="mt-6 pt-2 space-y-3">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs text-muted-foreground font-medium">Bilingual Typography Sandbox</span>
-                                        <div className="inline-flex rounded-full p-0.5 bg-secondary border border-border/60">
+                                        <div className="inline-flex rounded-full p-0.5 bg-secondary">
                                             <button
                                                 type="button"
                                                 onClick={() => setBilingualView("ar")}
@@ -291,7 +291,7 @@ export default function DigitalExperienceSection() {
                                         </div>
                                     </div>
 
-                                    <div className="rounded-2xl bg-secondary/30 p-4 border border-border/40 min-h-[90px] flex items-center justify-center text-center">
+                                    <div className="rounded-2xl bg-secondary/30 p-4 min-h-[90px] flex items-center justify-center text-center">
                                         <AnimatePresence mode="wait">
                                             {bilingualView === "ar" ? (
                                                 <motion.div
@@ -358,9 +358,9 @@ export default function DigitalExperienceSection() {
                                 </div>
 
                                 {/* Seasonal Peak Milestones */}
-                                <div className="mt-6 pt-6 border-t border-border/60">
+                                <div className="mt-6 pt-2">
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                        <div className="rounded-2xl bg-secondary/30 p-3.5 border border-border/40 flex flex-col justify-between">
+                                        <div className="rounded-2xl bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
                                                 <span className="text-xs font-mono text-accent font-semibold block mb-1">Peak 01</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
@@ -372,7 +372,7 @@ export default function DigitalExperienceSection() {
                                             </p>
                                         </div>
 
-                                        <div className="rounded-2xl bg-secondary/30 p-3.5 border border-border/40 flex flex-col justify-between">
+                                        <div className="rounded-2xl bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
                                                 <span className="text-xs font-mono text-accent font-semibold block mb-1">Peak 02</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
@@ -384,7 +384,7 @@ export default function DigitalExperienceSection() {
                                             </p>
                                         </div>
 
-                                        <div className="rounded-2xl bg-secondary/30 p-3.5 border border-border/40 flex flex-col justify-between">
+                                        <div className="rounded-2xl bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
                                                 <span className="text-xs font-mono text-accent font-semibold block mb-1">Peak 03</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
@@ -403,7 +403,7 @@ export default function DigitalExperienceSection() {
                 </div>
 
                 {/* Section Header for the 6 Differentiators */}
-                <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/60 pb-6">
+                <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
                     <div>
                         <h3 className="text-2xl sm:text-3xl font-light font-headline tracking-tight text-foreground">
                             {t('gccCards.differentiatorsTitle')}
@@ -445,7 +445,7 @@ export default function DigitalExperienceSection() {
                                         </p>
                                     </div>
 
-                                    <div className="pt-4 mt-4 border-t border-border/30 flex items-center justify-between text-[11px] text-accent/80 group-hover:text-accent font-medium">
+                                    <div className="pt-4 mt-4 flex items-center justify-between text-[11px] text-accent/80 group-hover:text-accent font-medium">
                                         <span>Learn standard</span>
                                         <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                     </div>

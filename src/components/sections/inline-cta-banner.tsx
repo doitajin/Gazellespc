@@ -42,7 +42,7 @@ export default function InlineCtaBanner() {
                                 </p>
 
                                 {/* Micro assurances with SVG icons */}
-                                <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs text-muted-foreground font-medium pt-4 border-t border-border/40">
+                                <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs text-muted-foreground font-medium pt-2">
                                     <div className="flex items-center gap-1.5">
                                         <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" strokeWidth={2} />
                                         <span>{isRtl ? "سرية بيانات تامة" : "100% Confidential"}</span>

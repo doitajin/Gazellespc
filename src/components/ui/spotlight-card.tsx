@@ -97,21 +97,21 @@ const GlowCard: React.FC<GlowCardProps> = ({
       position: 'relative' as const,
       '--base': base,
       '--spread': spread,
-      '--radius': '14',
-      '--border': '3',
-      '--backdrop': 'hsl(0 0% 95% / 0.4)',  // Lighter backdrop for light mode
-      '--backdrop-dark': 'hsl(0 0% 20% / 0.3)',  // Darker backdrop for dark mode
-      '--backup-border': 'hsl(0 0% 85% / 0.3)',  // Lighter border for light mode
-      '--size': '200',
+      '--radius': '24',
+      '--border': '1',
+      '--backdrop': 'hsl(var(--card) / 0.6)',
+      '--backdrop-dark': 'hsl(var(--card) / 0.4)',
+      '--backup-border': 'hsl(var(--border) / 0.25)',
+      '--size': '220',
       '--outer': '1',
-      '--border-size': 'calc(var(--border, 2) * 1px)',
-      '--spotlight-size': 'calc(var(--size, 150) * 1px)',
+      '--border-size': 'calc(var(--border, 1) * 1px)',
+      '--spotlight-size': 'calc(var(--size, 180) * 1px)',
       '--hue': 'calc(var(--base) + (var(--xp, 0) * var(--spread, 0)))',
       backgroundImage: `radial-gradient(
         var(--spotlight-size) var(--spotlight-size) at
         calc(var(--x, 0) * 1px)
         calc(var(--y, 0) * 1px),
-        hsl(var(--hue, 210) calc(var(--saturation, 100) * 1%) calc(var(--lightness, 70) * 1%) / var(--bg-spot-opacity, 0.1)), transparent
+        hsl(var(--hue, 210) calc(var(--saturation, 100) * 1%) calc(var(--lightness, 70) * 1%) / var(--bg-spot-opacity, 0.08)), transparent
       )`,
       backgroundColor: 'var(--backdrop, transparent)',
       backgroundSize: 'calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)))',
@@ -142,7 +142,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
       position: absolute;
       inset: calc(var(--border-size) * -1);
       border: var(--border-size) solid transparent;
-      border-radius: calc(var(--radius) * 1px);
+      border-radius: inherit;
       background-attachment: local;
       background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
       background-repeat: no-repeat;
@@ -176,7 +176,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
       inset: 0;
       will-change: filter;
       opacity: var(--outer, 1);
-      border-radius: calc(var(--radius) * 1px);
+      border-radius: inherit;
       border-width: calc(var(--border-size) * 20);
       filter: blur(calc(var(--border-size) * 10));
       background: none;
@@ -191,8 +191,8 @@ const GlowCard: React.FC<GlowCardProps> = ({
     
     /* Dark mode adjustments */
     .dark [data-glow] {
-      --backdrop: hsl(0 0% 20% / 0.3) !important;
-      --backup-border: hsl(0 0% 30% / 0.4) !important;
+      --backdrop: hsl(var(--card) / 0.4) !important;
+      --backup-border: hsl(var(--border) / 0.25) !important;
     }
   `;
 
@@ -216,8 +216,8 @@ shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)]
 dark:shadow-[0_1rem_2rem_-1rem_black]
 gap-2
 backdrop-blur-[5px]
-border-[3px] border-[hsl(0_0%_85%_/_0.3)] dark:border-[hsl(0_0%_30%_/_0.4)]
-bg-[hsl(0_0%_95%_/_0.4)] dark:bg-[hsl(0_0%_20%_/_0.3)]
+border border-border/30 dark:border-white/[0.08]
+bg-card/60 dark:bg-card/30
 ${className}
 `.trim().replace(/\s+/g, ' ')}
     >

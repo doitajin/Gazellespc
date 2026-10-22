@@ -94,7 +94,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                                         </div>
 
                                         {/* Card Footer with Author, Date & Button-in-Button */}
-                                        <div className="pt-5 mt-5 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground">
+                                        <div className="pt-4 mt-4 flex items-center justify-between text-xs text-muted-foreground">
                                             <div className="flex items-center gap-2 text-[11px]">
                                                 {author && (
                                                     <span className="flex items-center gap-1">
@@ -117,7 +117,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
 
                                             <Link
                                                 href={`/blog/${post.slug}`}
-                                                className="w-8 h-8 rounded-full bg-secondary/80 border border-border/60 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-all duration-300 shrink-0"
+                                                className="w-8 h-8 rounded-full bg-secondary/80 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300 shrink-0"
                                                 aria-label={t('readMoreLabel', { title: sanitizeTitle(post.title.rendered) })}
                                             >
                                                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
