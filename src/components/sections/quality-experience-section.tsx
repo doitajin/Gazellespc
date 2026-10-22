@@ -50,8 +50,8 @@ export default function QualityExperienceSection() {
                         <h4 className="text-xl font-bold mt-4">{t('expertiseSubtitle')}</h4>
                         <p className="text-muted-foreground">{t('expertiseDescription')}</p>
                     </div>
-                    <GlowCard glowColor="purple" customSize={true} className="w-full">
-                        <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-background/60 backdrop-blur-sm">
+                    <GlowCard glowColor="purple" customSize={true} className="w-full rounded-xl">
+                        <div className="flex flex-col items-center text-center p-6 rounded-xl bg-background/60 backdrop-blur-sm">
                             <Bot className="h-12 w-12 text-accent mb-4" />
                             <h4 className="text-xl font-light font-headline">{t('automationTitle')}</h4>
                             <p className="text-muted-foreground">{t('automationDescription')}</p>

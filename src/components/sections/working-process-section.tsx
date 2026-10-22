@@ -110,7 +110,7 @@ export default function WorkingProcessSection() {
                                 variant={isEven ? "drift-end" : "drift-start"}
                                 duration={0.6}
                             >
-                                <GlowCard glowColor={index === 1 ? "orange" : "blue"} customSize className="rounded-[2.5rem] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                                <GlowCard glowColor={index === 1 ? "orange" : "blue"} customSize className="rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                                     {/* Content Side */}
                                     <div className={`lg:col-span-7 flex flex-col justify-between ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                                             <div>
@@ -138,7 +138,7 @@ export default function WorkingProcessSection() {
                                                 {/* Key Sub-actions */}
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                                                     {item.details.map((detail) => (
-                                                        <div key={detail.title} className="rounded-2xl bg-secondary/30 p-4">
+                                                        <div key={detail.title} className="rounded-lg bg-secondary/30 p-4">
                                                             <div className="flex items-center gap-2 mb-1">
                                                                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                                                                 <h4 className="font-semibold text-xs sm:text-sm text-foreground">
@@ -185,7 +185,7 @@ export default function WorkingProcessSection() {
 
                                         {/* Visual Stage Side */}
                                         <div className={`lg:col-span-5 flex items-center justify-center ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                                            <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-md relative group">
+                                            <div className="w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md relative group">
                                                 {image && (
                                                     <RippleImage
                                                         imageUrl={image.imageUrl}

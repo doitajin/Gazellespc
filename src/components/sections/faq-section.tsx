@@ -62,7 +62,7 @@ export default function FaqSection() {
 
                 {/* FAQ Accordion Glow Card */}
                 <Reveal variant="rise" delay={0.2} className="mx-auto max-w-3xl w-full">
-                    <GlowCard glowColor="blue" customSize className="rounded-[2.25rem] p-6 sm:p-10">
+                    <GlowCard glowColor="blue" customSize className="rounded-xl p-6 sm:p-10">
                         <Accordion type="single" collapsible className="w-full space-y-3" suppressHydrationWarning>
                                 {faqs.map((faq, index) => {
                                     const Icon = questionIcons[index % questionIcons.length];
@@ -70,7 +70,7 @@ export default function FaqSection() {
                                         <AccordionItem
                                             key={faq.id}
                                             value={faq.id}
-                                            className="rounded-2xl px-5 py-1 bg-secondary/25 hover:bg-secondary/35 data-[state=open]:bg-secondary/40 transition-colors border-0"
+                                            className="rounded-lg px-5 py-1 bg-secondary/25 hover:bg-secondary/35 data-[state=open]:bg-secondary/40 transition-colors border-0"
                                         >
                                             <AccordionTrigger className="text-start font-headline text-base sm:text-lg font-light tracking-tight hover:no-underline py-4 flex items-center gap-3">
                                                 <div className="w-8 h-8 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">

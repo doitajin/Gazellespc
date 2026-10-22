@@ -92,7 +92,7 @@ export default function DigitalExperienceSection() {
                     
                     {/* Card 1: Local Payment Gateways & Compliance (Span 7) */}
                     <Reveal variant="rise" delay={0.1} className="lg:col-span-7 flex">
-                        <GlowCard glowColor="blue" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                        <GlowCard glowColor="blue" customSize className="w-full rounded-xl p-6 sm:p-8 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
@@ -116,7 +116,7 @@ export default function DigitalExperienceSection() {
 
                                 {/* Interactive Mini Payment Sandbox */}
                                 <div className="mt-6 pt-2">
-                                    <div className="rounded-2xl bg-secondary/30 p-4">
+                                    <div className="rounded-lg bg-secondary/30 p-4">
                                         <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
                                             <span className="font-medium">Oman Local Checkout Simulation</span>
                                             <span className="font-mono text-accent font-semibold">OMR 450.000</span>
@@ -180,7 +180,7 @@ export default function DigitalExperienceSection() {
 
                     {/* Card 2: WhatsApp-First Direct Conversion (Span 5) */}
                     <Reveal variant="rise" delay={0.18} className="lg:col-span-5 flex">
-                        <GlowCard glowColor="green" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                        <GlowCard glowColor="green" customSize className="w-full rounded-xl p-6 sm:p-8 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
@@ -202,10 +202,10 @@ export default function DigitalExperienceSection() {
 
                                 {/* Simulated WhatsApp Flow */}
                                 <div className="mt-6 pt-2 space-y-3">
-                                    <div className="rounded-2xl bg-secondary/40 p-4 space-y-3">
+                                    <div className="rounded-lg bg-secondary/40 p-4 space-y-3">
                                         {/* User Bubble */}
                                         <div className="flex justify-end">
-                                            <div className="max-w-[85%] rounded-2xl rounded-tr-none px-3.5 py-2 bg-accent/15 text-foreground text-xs leading-relaxed border border-accent/20">
+                                            <div className="max-w-[85%] rounded-lg rounded-tr-none px-3.5 py-2 bg-accent/15 text-foreground text-xs leading-relaxed border border-accent/20">
                                                 <p>{t('gccCards.whatsappUserMsg')}</p>
                                                 <div className="flex items-center justify-end gap-1 mt-1 text-[9px] text-muted-foreground">
                                                     <span>11:42 AM</span>
@@ -216,7 +216,7 @@ export default function DigitalExperienceSection() {
 
                                         {/* Response Bubble */}
                                         <div className="flex justify-start">
-                                            <div className="max-w-[85%] rounded-2xl rounded-tl-none px-3.5 py-2 bg-card text-foreground text-xs leading-relaxed shadow-xs">
+                                            <div className="max-w-[85%] rounded-lg rounded-tl-none px-3.5 py-2 bg-card text-foreground text-xs leading-relaxed shadow-xs">
                                                 <p className="font-medium text-emerald-600 dark:text-emerald-400 text-[10px] mb-0.5">Gazelle Direct Desk</p>
                                                 <p>{t('gccCards.whatsappReplyMsg')}</p>
                                                 <div className="flex items-center justify-end gap-1 mt-1 text-[9px] text-muted-foreground">
@@ -239,7 +239,7 @@ export default function DigitalExperienceSection() {
 
                     {/* Card 3: Bilingual UX & Native Arabic Craft (Span 5) */}
                     <Reveal variant="rise" delay={0.24} className="lg:col-span-5 flex">
-                        <GlowCard glowColor="purple" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                        <GlowCard glowColor="purple" customSize className="w-full rounded-xl p-6 sm:p-8 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
@@ -291,7 +291,7 @@ export default function DigitalExperienceSection() {
                                         </div>
                                     </div>
 
-                                    <div className="rounded-2xl bg-secondary/30 p-4 min-h-[90px] flex items-center justify-center text-center">
+                                    <div className="rounded-lg bg-secondary/30 p-4 min-h-[90px] flex items-center justify-center text-center">
                                         <AnimatePresence mode="wait">
                                             {bilingualView === "ar" ? (
                                                 <motion.div
@@ -335,7 +335,7 @@ export default function DigitalExperienceSection() {
 
                     {/* Card 4: GCC Seasonal Campaign Engines (Span 7) */}
                     <Reveal variant="rise" delay={0.3} className="lg:col-span-7 flex">
-                        <GlowCard glowColor="orange" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                        <GlowCard glowColor="orange" customSize className="w-full rounded-xl p-6 sm:p-8 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
@@ -360,7 +360,7 @@ export default function DigitalExperienceSection() {
                                 {/* Seasonal Peak Milestones */}
                                 <div className="mt-6 pt-2">
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                        <div className="rounded-2xl bg-secondary/30 p-3.5 flex flex-col justify-between">
+                                        <div className="rounded-lg bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
                                                 <span className="text-xs font-mono text-accent font-semibold block mb-1">Peak 01</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
@@ -372,7 +372,7 @@ export default function DigitalExperienceSection() {
                                             </p>
                                         </div>
 
-                                        <div className="rounded-2xl bg-secondary/30 p-3.5 flex flex-col justify-between">
+                                        <div className="rounded-lg bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
                                                 <span className="text-xs font-mono text-accent font-semibold block mb-1">Peak 02</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
@@ -384,7 +384,7 @@ export default function DigitalExperienceSection() {
                                             </p>
                                         </div>
 
-                                        <div className="rounded-2xl bg-secondary/30 p-3.5 flex flex-col justify-between">
+                                        <div className="rounded-lg bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
                                                 <span className="text-xs font-mono text-accent font-semibold block mb-1">Peak 03</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
@@ -426,7 +426,7 @@ export default function DigitalExperienceSection() {
 
                         return (
                             <div key={item.key} className="h-full">
-                                <GlowCard glowColor="blue" customSize className="group h-full rounded-2xl p-5 flex flex-col justify-between">
+                                <GlowCard glowColor="blue" customSize className="group h-full rounded-xl p-5 flex flex-col justify-between">
                                     <div>
                                         <div className="flex items-center justify-between mb-4">
                                             <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">

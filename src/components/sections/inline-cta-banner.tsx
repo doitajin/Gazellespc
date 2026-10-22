@@ -23,7 +23,7 @@ export default function InlineCtaBanner() {
         <section className="w-full py-16 md:py-24 bg-background relative overflow-hidden">
             <div className="container px-4 md:px-6">
                 <Reveal variant="rise">
-                    <GlowCard glowColor="blue" customSize className="rounded-[2.5rem] p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+                    <GlowCard glowColor="blue" customSize className="rounded-xl p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
                         {/* Ambient internal light */}
                         <div className="absolute top-0 end-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
 

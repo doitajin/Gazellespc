@@ -148,7 +148,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
 
                             return (
                                 <div key={study.slug} className="h-full">
-                                    <GlowCard glowColor="blue" customSize className="group h-full rounded-[2.25rem] flex flex-col overflow-hidden">
+                                    <GlowCard glowColor="blue" customSize className="group h-full rounded-xl flex flex-col overflow-hidden">
                                         {/* Visual Image Stage */}
                                         <Link href={`/portfolio/${study.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-secondary/30">
                                             <Image
@@ -203,7 +203,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     ) : (
                         fallbackCaseStudies.map((study) => (
                             <div key={study.slug} className="h-full">
-                                <GlowCard glowColor="blue" customSize className="group h-full rounded-[2.25rem] flex flex-col overflow-hidden">
+                                <GlowCard glowColor="blue" customSize className="group h-full rounded-xl flex flex-col overflow-hidden">
                                     {/* Visual Image Stage */}
                                     <Link href={`/portfolio/${study.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-secondary/30">
                                         <Image
@@ -283,7 +283,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
 
                 {/* Trust & Proof Bar */}
                 <Reveal variant="rise" delay={0.2} className="mb-16 sm:mb-20">
-                    <GlowCard glowColor="blue" customSize className="rounded-[2.25rem] p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <GlowCard glowColor="blue" customSize className="rounded-xl p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                             <div className="flex flex-col items-center">
                                 <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
                                     <Award className="w-5 h-5" strokeWidth={1.75} />
@@ -349,7 +349,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                         {testimonials.map((item) => (
                             <div key={item.key} className="h-full">
-                                <GlowCard glowColor="purple" customSize className="h-full rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                                <GlowCard glowColor="purple" customSize className="h-full rounded-xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
                                     <div>
                                         {/* Top: 5 Stars + Sector Badge */}
                                         <div className="flex items-center justify-between gap-2 mb-4">
@@ -416,7 +416,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     </div>
 
                     {/* Infinite Logo Marquee Deck */}
-                    <div className="rounded-3xl bg-card/40 backdrop-blur-md py-6 sm:py-8 border border-border/20 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
+                    <div className="rounded-xl bg-card/40 backdrop-blur-md py-6 sm:py-8 border border-border/20 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
                         <motion.div
                             className="flex items-center gap-6 sm:gap-10 whitespace-nowrap"
                             variants={marqueeVariants}
@@ -429,7 +429,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                 return (
                                     <div
                                         key={`${client.name}-${index}`}
-                                        className="flex-shrink-0 px-6 py-3.5 rounded-2xl bg-secondary/30 hover:bg-card hover:scale-105 transition-all duration-300 shadow-xs flex items-center justify-center min-w-[130px] sm:min-w-[160px] h-16 sm:h-20"
+                                        className="flex-shrink-0 px-6 py-3.5 rounded-lg bg-secondary/30 hover:bg-card hover:scale-105 transition-all duration-300 shadow-xs flex items-center justify-center min-w-[130px] sm:min-w-[160px] h-16 sm:h-20"
                                     >
                                             <Image
                                                 src={image.imageUrl}

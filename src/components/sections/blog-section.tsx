@@ -55,7 +55,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
 
                         return (
                             <div key={post.slug} className="h-full">
-                                <GlowCard glowColor="blue" customSize className="group h-full rounded-[2.25rem] flex flex-col overflow-hidden">
+                                <GlowCard glowColor="blue" customSize className="group h-full rounded-xl flex flex-col overflow-hidden">
                                     {/* Image Stage */}
                                     <Link
                                         href={`/blog/${post.slug}`}

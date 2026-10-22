@@ -152,7 +152,7 @@ export default function IndustriesSection() {
 
                 {/* User-Friendly Controls: Filter Pills & Instant Search Bar */}
                 <Reveal variant="rise" delay={0.2} className="mb-10 sm:mb-12">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-2 sm:p-2.5 rounded-3xl bg-secondary/30 border border-border/20 backdrop-blur-sm">
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-2 sm:p-2.5 rounded-xl bg-secondary/30 border border-border/20 backdrop-blur-sm">
                         {/* Interactive Category Selector */}
                         <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 w-full md:w-auto">
                             {categories.map((cat) => {
@@ -162,7 +162,7 @@ export default function IndustriesSection() {
                                         key={cat.id}
                                         type="button"
                                         onClick={() => setSelectedCategory(cat.id)}
-                                        className={`relative px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                                        className={`relative px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                                             isActive
                                                 ? "bg-primary text-primary-foreground shadow-sm"
                                                 : "text-muted-foreground hover:text-foreground hover:bg-card/60"
@@ -184,7 +184,7 @@ export default function IndustriesSection() {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder={t('industriesSearchPlaceholder')}
-                                className="w-full ps-10 pe-9 py-2 rounded-2xl bg-card border border-border/30 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
+                                className="w-full ps-10 pe-9 py-2 rounded-lg bg-card border border-border/30 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
                             />
                             {searchQuery && (
                                 <button
@@ -224,14 +224,14 @@ export default function IndustriesSection() {
                                         className="h-full"
                                     >
                                         <Link href={href} className="block h-full group">
-                                            <GlowCard glowColor="blue" customSize className="h-full rounded-[2rem] p-6 flex flex-col justify-between relative overflow-hidden">
+                                            <GlowCard glowColor="blue" customSize className="h-full rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
                                                 {/* Subtle Corner Glow on Hover */}
                                                 <div className="absolute top-0 end-0 w-28 h-28 bg-accent/5 rounded-bl-full pointer-events-none group-hover:bg-accent/15 transition-colors duration-400" />
 
                                                 <div>
                                                     {/* Top Row: Icon + Sector Badge */}
                                                     <div className="flex items-center justify-between gap-3 mb-5">
-                                                        <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300 shadow-xs">
+                                                        <div className="w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300 shadow-xs">
                                                             <Icon className="h-6 w-6" strokeWidth={1.75} />
                                                         </div>
 
@@ -269,7 +269,7 @@ export default function IndustriesSection() {
                     </motion.div>
                 ) : (
                     /* Empty Search State */
-                    <div className="rounded-3xl border border-dashed border-border/80 p-12 text-center max-w-md mx-auto my-8">
+                    <div className="rounded-xl border border-dashed border-border/80 p-12 text-center max-w-md mx-auto my-8">
                         <Building2 className="w-10 h-10 text-muted-foreground/60 mx-auto mb-3" />
                         <h4 className="text-base font-semibold text-foreground mb-1">
                             {t('industriesNoResults')}
@@ -292,7 +292,7 @@ export default function IndustriesSection() {
 
                 {/* Bottom Magnet Banner for Custom / Unlisted GCC Sectors */}
                 <Reveal variant="rise" delay={0.25} className="mt-16 sm:mt-20">
-                    <GlowCard glowColor="blue" customSize className="rounded-[2.5rem] p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <GlowCard glowColor="blue" customSize className="rounded-xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
                             <div className="max-w-2xl text-center lg:text-start">
                                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
                                     <Sparkles className="w-3.5 h-3.5" />

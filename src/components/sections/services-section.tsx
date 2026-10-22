@@ -210,7 +210,7 @@ export default function ServicesSection() {
                                     className="h-full"
                                 >
                                     <Link href={card.href} className="block h-full group">
-                                        <GlowCard glowColor="blue" customSize className="h-full rounded-[2.25rem] flex flex-col overflow-hidden">
+                                        <GlowCard glowColor="blue" customSize className="h-full rounded-xl flex flex-col overflow-hidden">
                                             {/* Visual Image Stage with Overlay & Badges */}
                                             <div className="relative aspect-[16/10] overflow-hidden bg-secondary/30">
                                                 <Image

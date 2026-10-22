@@ -97,7 +97,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
       position: 'relative' as const,
       '--base': base,
       '--spread': spread,
-      '--radius': '24',
+      '--radius': '12',
       '--border': '1',
       '--backdrop': 'hsl(var(--card) / 0.6)',
       '--backdrop-dark': 'hsl(var(--card) / 0.4)',
@@ -209,7 +209,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
       className={`
 ${getSizeClasses()}
 ${!customSize ? 'aspect-[3/4]' : ''}
-rounded-2xl
+rounded-xl
 relative
 flex flex-col
 shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)]
