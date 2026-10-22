@@ -23,6 +23,7 @@ import {
     Building2,
     Check
 } from "lucide-react";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 // Fallback featured case studies when remote WordPress API has no data or is offline
 const fallbackCaseStudies = [
@@ -147,70 +148,12 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
 
                             return (
                                 <div key={study.slug} className="h-full">
-                                    <div className="group h-full rounded-[2.25rem] p-1.5 bg-gradient-to-b from-border/80 via-border/30 to-border/60 hover:from-accent/50 hover:to-border/80 transition-all duration-500 shadow-xs hover:shadow-2xl hover:shadow-accent/5 flex flex-col">
-                                        <div className="rounded-[calc(2.25rem-6px)] bg-card overflow-hidden flex flex-col justify-between h-full border border-border/40 group-hover:border-accent/40 transition-colors">
-                                            {/* Visual Image Stage */}
-                                            <Link href={`/portfolio/${study.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-secondary/30">
-                                                <Image
-                                                    src={image.src}
-                                                    alt={image.alt}
-                                                    width={700}
-                                                    height={450}
-                                                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
-                                                />
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-                                                {/* Floating Top Badges */}
-                                                <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
-                                                    <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
-                                                        {categoryName}
-                                                    </span>
-                                                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[10px] font-semibold flex items-center gap-1 shadow-xs">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                                                        {impactLabel}
-                                                    </span>
-                                                </div>
-                                            </Link>
-
-                                            {/* Details & Copy */}
-                                            <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
-                                                <div>
-                                                    <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
-                                                        <Link
-                                                            href={`/portfolio/${study.slug}`}
-                                                            dangerouslySetInnerHTML={{ __html: sanitizeTitle(study.title.rendered) }}
-                                                        />
-                                                    </h3>
-                                                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                                                        {excerpt || "Tailored digital platform built with custom architecture, bilingual accessibility, and verified performance metrics."}
-                                                    </p>
-                                                </div>
-
-                                                {/* Card Footer with Button-in-Button Trailing Action */}
-                                                <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                                                    <span className="flex items-center gap-1.5 font-semibold text-accent">
-                                                        {t('caseStudyView')}
-                                                    </span>
-                                                    <div className="w-8 h-8 rounded-full bg-secondary/80 border border-border/60 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-all duration-300">
-                                                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })
-                    ) : (
-                        fallbackCaseStudies.map((study) => (
-                            <div key={study.slug} className="h-full">
-                                <div className="group h-full rounded-[2.25rem] p-1.5 bg-gradient-to-b from-border/80 via-border/30 to-border/60 hover:from-accent/50 hover:to-border/80 transition-all duration-500 shadow-xs hover:shadow-2xl hover:shadow-accent/5 flex flex-col">
-                                    <div className="rounded-[calc(2.25rem-6px)] bg-card overflow-hidden flex flex-col justify-between h-full border border-border/40 group-hover:border-accent/40 transition-colors">
+                                    <GlowCard glowColor="blue" customSize className="group h-full rounded-[2.25rem] flex flex-col overflow-hidden">
                                         {/* Visual Image Stage */}
                                         <Link href={`/portfolio/${study.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-secondary/30">
                                             <Image
-                                                src={study.image}
-                                                alt={study.title}
+                                                src={image.src}
+                                                alt={image.alt}
                                                 width={700}
                                                 height={450}
                                                 className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
@@ -220,11 +163,11 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                             {/* Floating Top Badges */}
                                             <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
                                                 <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
-                                                    {study.category}
+                                                    {categoryName}
                                                 </span>
                                                 <span className="px-2.5 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[10px] font-semibold flex items-center gap-1 shadow-xs">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                                                    {study.impact}
+                                                    {impactLabel}
                                                 </span>
                                             </div>
                                         </Link>
@@ -233,25 +176,14 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                         <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
                                             <div>
                                                 <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
-                                                    <Link href={`/portfolio/${study.slug}`}>
-                                                        {study.title}
-                                                    </Link>
+                                                    <Link
+                                                        href={`/portfolio/${study.slug}`}
+                                                        dangerouslySetInnerHTML={{ __html: sanitizeTitle(study.title.rendered) }}
+                                                    />
                                                 </h3>
                                                 <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                                                    {study.excerpt}
+                                                    {excerpt || "Tailored digital platform built with custom architecture, bilingual accessibility, and verified performance metrics."}
                                                 </p>
-
-                                                {/* Capability Tags */}
-                                                <div className="flex flex-wrap gap-1.5 mt-4">
-                                                    {study.tags.map((tag) => (
-                                                        <span
-                                                            key={tag}
-                                                            className="px-2.5 py-0.5 rounded-full bg-secondary/60 text-muted-foreground text-[10px] font-medium border border-border/40"
-                                                        >
-                                                            {tag}
-                                                        </span>
-                                                    ))}
-                                                </div>
                                             </div>
 
                                             {/* Card Footer */}
@@ -264,8 +196,73 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </GlowCard>
                                 </div>
+                            );
+                        })
+                    ) : (
+                        fallbackCaseStudies.map((study) => (
+                            <div key={study.slug} className="h-full">
+                                <GlowCard glowColor="blue" customSize className="group h-full rounded-[2.25rem] flex flex-col overflow-hidden">
+                                    {/* Visual Image Stage */}
+                                    <Link href={`/portfolio/${study.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-secondary/30">
+                                        <Image
+                                            src={study.image}
+                                            alt={study.title}
+                                            width={700}
+                                            height={450}
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+                                        {/* Floating Top Badges */}
+                                        <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
+                                            <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
+                                                {study.category}
+                                            </span>
+                                            <span className="px-2.5 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[10px] font-semibold flex items-center gap-1 shadow-xs">
+                                                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                                                {study.impact}
+                                            </span>
+                                        </div>
+                                    </Link>
+
+                                    {/* Details & Copy */}
+                                    <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
+                                        <div>
+                                            <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
+                                                <Link href={`/portfolio/${study.slug}`}>
+                                                    {study.title}
+                                                </Link>
+                                            </h3>
+                                            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                                                {study.excerpt}
+                                            </p>
+
+                                            {/* Capability Tags */}
+                                            <div className="flex flex-wrap gap-1.5 mt-4">
+                                                {study.tags.map((tag) => (
+                                                    <span
+                                                        key={tag}
+                                                        className="px-2.5 py-0.5 rounded-full bg-secondary/60 text-muted-foreground text-[10px] font-medium border border-border/40"
+                                                    >
+                                                        {tag}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        {/* Card Footer */}
+                                        <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+                                            <span className="flex items-center gap-1.5 font-semibold text-accent">
+                                                {t('caseStudyView')}
+                                            </span>
+                                            <div className="w-8 h-8 rounded-full bg-secondary/80 border border-border/60 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-all duration-300">
+                                                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </GlowCard>
                             </div>
                         ))
                     )}
@@ -354,58 +351,56 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                         {testimonials.map((item) => (
                             <div key={item.key} className="h-full">
-                                <div className="h-full rounded-[2rem] p-1 bg-gradient-to-b from-border/70 via-border/30 to-border/50 hover:from-accent/40 hover:to-border/60 transition-all duration-300 shadow-xs hover:shadow-xl hover:shadow-accent/5 flex flex-col">
-                                    <div className="rounded-[calc(2rem-4px)] bg-card p-6 sm:p-7 flex flex-col justify-between h-full border border-border/40 relative overflow-hidden">
-                                        <div>
-                                            {/* Top: 5 Stars + Sector Badge */}
-                                            <div className="flex items-center justify-between gap-2 mb-4">
-                                                <div className="flex items-center gap-1">
-                                                    {[...Array(5)].map((_, i) => (
-                                                        <Star key={i} className="w-4 h-4 text-amber-500 fill-amber-500" strokeWidth={1} />
-                                                    ))}
-                                                </div>
-                                                <span className="text-[11px] font-medium text-muted-foreground px-2.5 py-0.5 rounded-full bg-secondary/60 border border-border/40">
-                                                    {item.sector}
-                                                </span>
+                                <GlowCard glowColor="purple" customSize className="h-full rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                                    <div>
+                                        {/* Top: 5 Stars + Sector Badge */}
+                                        <div className="flex items-center justify-between gap-2 mb-4">
+                                            <div className="flex items-center gap-1">
+                                                {[...Array(5)].map((_, i) => (
+                                                    <Star key={i} className="w-4 h-4 text-amber-500 fill-amber-500" strokeWidth={1} />
+                                                ))}
                                             </div>
-
-                                            {/* Quote Text */}
-                                            <p className="text-sm sm:text-base text-foreground/90 font-light leading-relaxed italic mb-6">
-                                                "{tTestimonials(`${item.key}.quote`)}"
-                                            </p>
+                                            <span className="text-[11px] font-medium text-muted-foreground px-2.5 py-0.5 rounded-full bg-secondary/60 border border-border/40">
+                                                {item.sector}
+                                            </span>
                                         </div>
 
-                                        <div>
-                                            {/* Impact Highlight Badge */}
-                                            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium mb-4">
-                                                <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                                                <span>{item.resultBadge}</span>
+                                        {/* Quote Text */}
+                                        <p className="text-sm sm:text-base text-foreground/90 font-light leading-relaxed italic mb-6">
+                                            "{tTestimonials(`${item.key}.quote`)}"
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        {/* Impact Highlight Badge */}
+                                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium mb-4">
+                                            <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                                            <span>{item.resultBadge}</span>
+                                        </div>
+
+                                        {/* Founder Identity Strip */}
+                                        <div className="pt-4 border-t border-border/40 flex items-center justify-between">
+                                            <div className="flex items-center gap-3">
+                                                <div className="w-10 h-10 rounded-full bg-accent/15 border border-accent/25 flex items-center justify-center font-bold text-xs text-accent font-headline">
+                                                    {item.initials}
+                                                </div>
+                                                <div>
+                                                    <h4 className="font-semibold text-sm text-foreground font-headline">
+                                                        {tTestimonials(`${item.key}.name`)}
+                                                    </h4>
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {tTestimonials(`${item.key}.company`)}
+                                                    </p>
+                                                </div>
                                             </div>
 
-                                            {/* Founder Identity Strip */}
-                                            <div className="pt-4 border-t border-border/40 flex items-center justify-between">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="w-10 h-10 rounded-full bg-accent/15 border border-accent/25 flex items-center justify-center font-bold text-xs text-accent font-headline">
-                                                        {item.initials}
-                                                    </div>
-                                                    <div>
-                                                        <h4 className="font-semibold text-sm text-foreground font-headline">
-                                                            {tTestimonials(`${item.key}.name`)}
-                                                        </h4>
-                                                        <p className="text-xs text-muted-foreground">
-                                                            {tTestimonials(`${item.key}.company`)}
-                                                        </p>
-                                                    </div>
-                                                </div>
-
-                                                <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                                                    <CheckCircle2 className="w-3.5 h-3.5" />
-                                                    <span>Verified</span>
-                                                </div>
+                                            <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                                                <CheckCircle2 className="w-3.5 h-3.5" />
+                                                <span>Verified</span>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </GlowCard>
                             </div>
                         ))}
                     </RevealStaggerGroup>

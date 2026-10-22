@@ -17,6 +17,7 @@ import {
     FileCheck
 } from "lucide-react";
 import { Reveal, RevealStaggerGroup } from "@/components/reveal";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 const processSteps = [
     {
@@ -109,11 +110,9 @@ export default function WorkingProcessSection() {
                                 variant={isEven ? "drift-end" : "drift-start"}
                                 duration={0.6}
                             >
-                                <div className="rounded-[2.5rem] p-1.5 bg-gradient-to-b from-border/80 via-border/30 to-border/60 hover:from-accent/40 hover:to-border/80 transition-all duration-500 shadow-xs hover:shadow-2xl hover:shadow-accent/5">
-                                    <div className="rounded-[calc(2.5rem-6px)] bg-card p-6 sm:p-10 border border-border/40 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                                        
-                                        {/* Content Side */}
-                                        <div className={`lg:col-span-7 flex flex-col justify-between ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                                <GlowCard glowColor={index === 1 ? "orange" : "blue"} customSize className="rounded-[2.5rem] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                                    {/* Content Side */}
+                                    <div className={`lg:col-span-7 flex flex-col justify-between ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                                             <div>
                                                 {/* Step Header */}
                                                 <div className="flex items-center justify-between gap-4 mb-4">
@@ -197,8 +196,7 @@ export default function WorkingProcessSection() {
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
+                                </GlowCard>
                             </Reveal>
                         );
                     })}

@@ -16,6 +16,7 @@ import {
     ArrowUpRight
 } from "lucide-react";
 import { Link } from "@/navigation";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 const questionIcons = [
     Languages,
@@ -61,9 +62,8 @@ export default function FaqSection() {
 
                 {/* FAQ Accordion Double-Bezel Deck */}
                 <Reveal variant="rise" delay={0.2} className="mx-auto max-w-3xl w-full">
-                    <div className="rounded-[2.25rem] p-1.5 bg-gradient-to-b from-border/80 via-border/30 to-border/60 shadow-lg">
-                        <div className="rounded-[calc(2.25rem-6px)] bg-card/95 backdrop-blur-md p-6 sm:p-10 border border-border/40">
-                            <Accordion type="single" collapsible className="w-full space-y-4" suppressHydrationWarning>
+                    <GlowCard glowColor="blue" customSize className="rounded-[2.25rem] p-6 sm:p-10">
+                        <Accordion type="single" collapsible className="w-full space-y-4" suppressHydrationWarning>
                                 {faqs.map((faq, index) => {
                                     const Icon = questionIcons[index % questionIcons.length];
                                     return (
@@ -86,7 +86,7 @@ export default function FaqSection() {
                                         </AccordionItem>
                                     );
                                 })}
-                            </Accordion>
+                        </Accordion>
 
                             {/* Still have questions? Help strip */}
                             <div className="mt-8 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
@@ -109,8 +109,7 @@ export default function FaqSection() {
                                     <span>{isRtl ? "تواصل معنا عبر واتساب" : "WhatsApp Inquiry"}</span>
                                 </a>
                             </div>
-                        </div>
-                    </div>
+                    </GlowCard>
                 </Reveal>
             </div>
         </section>

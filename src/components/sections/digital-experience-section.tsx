@@ -22,6 +22,7 @@ import {
 import { useTranslations, useLocale } from 'next-intl';
 import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 import { motion, AnimatePresence } from "framer-motion";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 const differentiators = [
     { icon: Target, key: "d1" },
@@ -91,8 +92,8 @@ export default function DigitalExperienceSection() {
                     
                     {/* Card 1: Local Payment Gateways & Compliance (Span 7) */}
                     <Reveal variant="rise" delay={0.1} className="lg:col-span-7 flex">
-                        <div className="w-full rounded-[2rem] p-1.5 bg-gradient-to-b from-border/80 via-border/40 to-border/60 hover:from-accent/40 hover:to-border/60 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-accent/5">
-                            <div className="rounded-[calc(2rem-6px)] bg-card/95 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between h-full border border-border/50 relative overflow-hidden">
+                        <GlowCard glowColor="blue" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                            <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
                                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
@@ -174,13 +175,13 @@ export default function DigitalExperienceSection() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </GlowCard>
                     </Reveal>
 
                     {/* Card 2: WhatsApp-First Direct Conversion (Span 5) */}
                     <Reveal variant="rise" delay={0.18} className="lg:col-span-5 flex">
-                        <div className="w-full rounded-[2rem] p-1.5 bg-gradient-to-b from-border/80 via-border/40 to-border/60 hover:from-emerald-500/30 hover:to-border/60 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5">
-                            <div className="rounded-[calc(2rem-6px)] bg-card/95 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between h-full border border-border/50 relative overflow-hidden">
+                        <GlowCard glowColor="green" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                            <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
                                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
@@ -233,13 +234,13 @@ export default function DigitalExperienceSection() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </GlowCard>
                     </Reveal>
 
                     {/* Card 3: Bilingual UX & Native Arabic Craft (Span 5) */}
                     <Reveal variant="rise" delay={0.24} className="lg:col-span-5 flex">
-                        <div className="w-full rounded-[2rem] p-1.5 bg-gradient-to-b from-border/80 via-border/40 to-border/60 hover:from-accent/40 hover:to-border/60 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-accent/5">
-                            <div className="rounded-[calc(2rem-6px)] bg-card/95 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between h-full border border-border/50 relative overflow-hidden">
+                        <GlowCard glowColor="purple" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                            <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
                                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
@@ -329,13 +330,13 @@ export default function DigitalExperienceSection() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </GlowCard>
                     </Reveal>
 
                     {/* Card 4: GCC Seasonal Campaign Engines (Span 7) */}
                     <Reveal variant="rise" delay={0.3} className="lg:col-span-7 flex">
-                        <div className="w-full rounded-[2rem] p-1.5 bg-gradient-to-b from-border/80 via-border/40 to-border/60 hover:from-accent/40 hover:to-border/60 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-accent/5">
-                            <div className="rounded-[calc(2rem-6px)] bg-card/95 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between h-full border border-border/50 relative overflow-hidden">
+                        <GlowCard glowColor="orange" customSize className="w-full rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                            <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
                                     <div className="flex items-center justify-between gap-4 mb-4">
                                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
@@ -397,7 +398,7 @@ export default function DigitalExperienceSection() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </GlowCard>
                     </Reveal>
                 </div>
 
@@ -425,32 +426,30 @@ export default function DigitalExperienceSection() {
 
                         return (
                             <div key={item.key} className="h-full">
-                                <div className="group h-full rounded-2xl p-1 bg-gradient-to-b from-border/70 via-border/30 to-border/50 hover:from-accent/40 hover:to-border/60 transition-all duration-300 shadow-xs hover:shadow-md">
-                                    <div className="h-full rounded-[calc(1rem-2px)] bg-card p-5 flex flex-col justify-between border border-border/40 transition-colors group-hover:border-accent/30">
-                                        <div>
-                                            <div className="flex items-center justify-between mb-4">
-                                                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">
-                                                    <Icon className="h-5 w-5" strokeWidth={1.75} />
-                                                </div>
-                                                <span className="text-[10px] font-mono text-muted-foreground/70">
-                                                    0{index + 1}
-                                                </span>
+                                <GlowCard glowColor="blue" customSize className="group h-full rounded-2xl p-5 flex flex-col justify-between">
+                                    <div>
+                                        <div className="flex items-center justify-between mb-4">
+                                            <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">
+                                                <Icon className="h-5 w-5" strokeWidth={1.75} />
                                             </div>
-
-                                            <h4 className="font-semibold text-sm sm:text-base text-foreground font-headline tracking-tight mb-2">
-                                                {tDiff(titleKey)}
-                                            </h4>
-                                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                                {tDiff(descKey)}
-                                            </p>
+                                            <span className="text-[10px] font-mono text-muted-foreground/70">
+                                                0{index + 1}
+                                            </span>
                                         </div>
 
-                                        <div className="pt-4 mt-4 border-t border-border/30 flex items-center justify-between text-[11px] text-accent/80 group-hover:text-accent font-medium">
-                                            <span>Learn standard</span>
-                                            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                                        </div>
+                                        <h4 className="font-semibold text-sm sm:text-base text-foreground font-headline tracking-tight mb-2">
+                                            {tDiff(titleKey)}
+                                        </h4>
+                                        <p className="text-xs text-muted-foreground leading-relaxed">
+                                            {tDiff(descKey)}
+                                        </p>
                                     </div>
-                                </div>
+
+                                    <div className="pt-4 mt-4 border-t border-border/30 flex items-center justify-between text-[11px] text-accent/80 group-hover:text-accent font-medium">
+                                        <span>Learn standard</span>
+                                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                    </div>
+                                </GlowCard>
                             </div>
                         );
                     })}

@@ -12,6 +12,7 @@ import {
     ArrowUpRight,
     PhoneCall
 } from "lucide-react";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function InlineCtaBanner() {
     const t = useTranslations('HomePage');
@@ -22,10 +23,9 @@ export default function InlineCtaBanner() {
         <section className="w-full py-16 md:py-24 bg-background relative overflow-hidden">
             <div className="container px-4 md:px-6">
                 <Reveal variant="rise">
-                    <div className="rounded-[2.5rem] p-1.5 bg-gradient-to-r from-accent/30 via-border/60 to-primary/30 shadow-xl">
-                        <div className="rounded-[calc(2.5rem-6px)] bg-card/95 backdrop-blur-md p-8 sm:p-12 border border-border/40 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
-                            {/* Ambient internal light */}
-                            <div className="absolute top-0 end-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+                    <GlowCard glowColor="blue" customSize className="rounded-[2.5rem] p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+                        {/* Ambient internal light */}
+                        <div className="absolute top-0 end-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
 
                             <div className="max-w-2xl text-center lg:text-start relative">
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold uppercase tracking-wider mb-4 border border-accent/20">
@@ -81,8 +81,7 @@ export default function InlineCtaBanner() {
                                     <span>{isRtl ? "محادثة واتساب فورية" : "Instant WhatsApp"}</span>
                                 </a>
                             </div>
-                        </div>
-                    </div>
+                    </GlowCard>
                 </Reveal>
             </div>
         </section>

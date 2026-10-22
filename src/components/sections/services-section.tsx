@@ -19,6 +19,7 @@ import {
     Search,
     Check
 } from "lucide-react";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 // Service specific metadata and technical deliverables
 const SERVICE_META: Record<string, {
@@ -208,12 +209,8 @@ export default function ServicesSection() {
                                     transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
                                     className="h-full"
                                 >
-                                    <Link
-                                        href={card.href}
-                                        className="group block h-full rounded-[2.25rem] p-1.5 bg-gradient-to-b from-border/80 via-border/30 to-border/60 hover:from-accent/50 hover:to-border/80 transition-all duration-500 shadow-xs hover:shadow-2xl hover:shadow-accent/5"
-                                    >
-                                        <div className="h-full rounded-[calc(2.25rem-6px)] bg-card overflow-hidden flex flex-col justify-between border border-border/40 group-hover:border-accent/40 transition-colors">
-                                            
+                                    <Link href={card.href} className="block h-full group">
+                                        <GlowCard glowColor="blue" customSize className="h-full rounded-[2.25rem] flex flex-col overflow-hidden">
                                             {/* Visual Image Stage with Overlay & Badges */}
                                             <div className="relative aspect-[16/10] overflow-hidden bg-secondary/30">
                                                 <Image
@@ -265,7 +262,7 @@ export default function ServicesSection() {
                                                     )}
                                                 </div>
 
-                                                {/* Bottom Action Strip with Trailing Button-in-Button */}
+                                                {/* Bottom Action Strip */}
                                                 <div className="pt-5 mt-5 border-t border-border/40 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
                                                     <span className="font-semibold text-accent">
                                                         {t('servicesExplore')}
@@ -275,7 +272,7 @@ export default function ServicesSection() {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </GlowCard>
                                     </Link>
                                 </motion.div>
                             );

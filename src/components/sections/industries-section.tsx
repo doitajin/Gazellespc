@@ -7,6 +7,7 @@ import { industries } from "@/lib/industries";
 import { Reveal } from "@/components/reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, ArrowUpRight, Sparkles, Building2, PhoneCall } from "lucide-react";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 // Categorization of industries for intuitive user filtering
 const INDUSTRY_METADATA: Record<string, { category: "energy-industry" | "commerce-lifestyle" | "tech-finance" | "health-education"; tagEn: string; tagAr: string }> = {
@@ -222,11 +223,8 @@ export default function IndustriesSection() {
                                         transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
                                         className="h-full"
                                     >
-                                        <Link
-                                            href={href}
-                                            className="group block h-full rounded-[2rem] p-1 bg-gradient-to-b from-border/70 via-border/30 to-border/50 hover:from-accent/50 hover:to-border/80 transition-all duration-400 shadow-xs hover:shadow-xl hover:shadow-accent/5"
-                                        >
-                                            <div className="h-full rounded-[calc(2rem-4px)] bg-card p-6 flex flex-col justify-between border border-border/40 transition-colors group-hover:border-accent/40 relative overflow-hidden">
+                                        <Link href={href} className="block h-full group">
+                                            <GlowCard glowColor="blue" customSize className="h-full rounded-[2rem] p-6 flex flex-col justify-between relative overflow-hidden">
                                                 {/* Subtle Corner Glow on Hover */}
                                                 <div className="absolute top-0 end-0 w-28 h-28 bg-accent/5 rounded-bl-full pointer-events-none group-hover:bg-accent/15 transition-colors duration-400" />
 
@@ -255,14 +253,14 @@ export default function IndustriesSection() {
                                                     </p>
                                                 </div>
 
-                                                {/* Bottom Action Strip with Button-in-Button Trailing Arrow */}
+                                                {/* Bottom Action Strip */}
                                                 <div className="pt-5 mt-5 border-t border-border/40 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
                                                     <span>{t('industriesExplore')}</span>
                                                     <div className="w-8 h-8 rounded-full bg-secondary/80 border border-border/60 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition-all duration-300">
                                                         <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </GlowCard>
                                         </Link>
                                     </motion.div>
                                 );
