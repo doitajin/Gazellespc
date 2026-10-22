@@ -138,6 +138,14 @@ export const services: Service[] = [
     imageId: "service-web-design-custom",
     icon: LuLayoutTemplate,
     imageUrl: "/images/services/website-design.jpg",
+  },
+  {
+    slug: "medusa-js-ecommerce-oman",
+    arabicSlug: "ميدوسا-تجارة-إلكترونية-عمان",
+    componentKey: "medusaJs",
+    imageId: "service-ecommerce",
+    icon: LuShoppingCart,
+    imageUrl: "/images/services/ecommerce.jpg",
   }
 ];
 

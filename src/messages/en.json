@@ -4642,6 +4642,93 @@
                 }
             },
             "badge": "Web Design in Oman"
+        },
+        "medusa-js-ecommerce-oman": {
+            "seo": {
+                "title": "Medusa JS Ecommerce Development in Oman | Headless Commerce",
+                "description": "Medusa JS ecommerce development in Oman. Open-source, headless online stores for Omani businesses that need full customization, no monthly platform fees, and complete ownership of their code and data.",
+                "keywords": "Medusa JS development Oman, Medusa ecommerce Oman, headless commerce Oman, open source ecommerce Oman, Medusa.js developer Muscat, custom ecommerce Oman"
+            },
+            "title": "Medusa JS Ecommerce Development in Oman",
+            "shortDescription": "Open-source commerce for Omani businesses that have outgrown Shopify.",
+            "longDescription": "Most Omani online stores run on rented platforms — Shopify, Wix, WooCommerce on shared hosting. They work, until they don't. Monthly fees in US dollars. Transaction cuts on every sale. Features you can't change because the plugin doesn't exist. Medusa JS is the open-source alternative: a composable commerce engine you own outright. Your code, your hosting, your data, your roadmap.",
+            "customerProblem": {
+                "title": "Your store is renting someone else's platform",
+                "description": "You're paying a monthly subscription in USD, a cut of every sale, and add-on app fees that add up faster than the revenue. Custom workflows — B2B pricing, multi-warehouse stock, Omani payment gateways — are impossible because the platform won't let you touch the code. And if you leave, you leave without your data."
+            },
+            "solution": {
+                "title": "Commerce you own, built on Medusa JS",
+                "description": "We build online stores on Medusa JS — the open-source commerce platform used by scaling brands worldwide. Node.js core, composable architecture, and a Next.js storefront that loads in under a second. Integrated with the payment gateways Omani customers actually use: Thawani, OmanNet, Stripe, and cash on delivery."
+            },
+            "keyBenefits": {
+                "title": "What's in it for you",
+                "subtitle": "Here's what changes when you own your commerce stack.",
+                "items": [
+                    {
+                        "title": "No platform fees",
+                        "description": "Open source means no monthly license, no per-transaction cut. You pay for hosting, not rent."
+                    },
+                    {
+                        "title": "Limitless customization",
+                        "description": "Any feature, any workflow, any integration. If you can describe it, we can build it — no plugin limits."
+                    },
+                    {
+                        "title": "Fast, headless storefront",
+                        "description": "Next.js front end on Medusa's API. Sub-second page loads, better Google rankings, higher conversions."
+                    },
+                    {
+                        "title": "Omani payments & logistics",
+                        "description": "Thawani, OmanNet, Stripe, and local courier integrations that off-the-shelf platforms don't support."
+                    }
+                ]
+            },
+            "whyGazelle": {
+                "title": "Why Omani businesses choose Gazelle for Medusa JS",
+                "subtitle": "We don't run tutorials. We ship production commerce platforms.",
+                "items": [
+                    {
+                        "title": "Medusa specialists",
+                        "description": "Production Medusa builds — storefront, admin, APIs, and integrations — not demo projects."
+                    },
+                    {
+                        "title": "Composable architecture",
+                        "description": "Medusa + Next.js + your ERP or accounting system, connected the way your business actually works."
+                    },
+                    {
+                        "title": "Local payment expertise",
+                        "description": "Deep experience with Thawani, OmanNet, and Stripe onboarding for Omani-registered businesses."
+                    },
+                    {
+                        "title": "You own everything",
+                        "description": "Code, hosting accounts, and data stay in your name. No lock-in, ever."
+                    }
+                ]
+            },
+            "story": {
+                "title": "A Muscat retailer cut platform costs by 60%",
+                "paragraph": "A retail business in Muscat was paying monthly Shopify fees plus app subscriptions totalling more than their hosting, and still couldn't get the custom B2B pricing their corporate clients needed. We rebuilt their store on Medusa JS with a Next.js storefront, tiered B2B pricing, and Thawani checkout. Platform fees dropped to hosting costs only — a 60% reduction — and the B2B portal they were told was 'impossible' launched in week nine."
+            },
+            "faq": {
+                "title": "Medusa JS Ecommerce FAQ",
+                "subtitle": "Common questions about Medusa JS development in Oman.",
+                "q1": {
+                    "question": "What is Medusa JS?",
+                    "answer": "Medusa JS is an open-source commerce platform — the engine behind your store, cart, checkout, and orders — that you host and customize yourself. Think of it as the open-source alternative to Shopify, with a composable architecture that lets you swap or extend any part."
+                },
+                "q2": {
+                    "question": "Why choose Medusa over Shopify in Oman?",
+                    "answer": "Three reasons: no monthly platform fees or transaction cuts, unlimited customization for workflows Shopify can't handle (B2B pricing, local gateways, custom ERP sync), and full ownership of your code and data. You pay for hosting and development, not rent."
+                },
+                "q3": {
+                    "question": "How much does a Medusa store cost in Oman?",
+                    "answer": "A typical Medusa build for an Omani SME ranges from a focused storefront to a full B2B/B2C platform depending on integrations. It's a one-time development investment instead of perpetual monthly fees — most stores break even against Shopify within 12–18 months. We quote per project with no surprises."
+                },
+                "q4": {
+                    "question": "Can you migrate our existing store to Medusa?",
+                    "answer": "Yes. We migrate products, customers, and order history from Shopify, WooCommerce, and other platforms, with redirects mapped so your Google rankings carry over. We also keep your store running until the new one is fully tested."
+                }
+            },
+            "badge": "Medusa JS Development in Oman"
         }
     },
     "seo-company-oman": {

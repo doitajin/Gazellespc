@@ -126,5 +126,13 @@
     "roiImprovement": "3.2x",
     "conversionRateIncrease": "48%",
     "pageLoadSpeedImprovement": "70%"
+  },
+  "medusa-js-ecommerce-oman": {
+    "successRate": 94,
+    "avgProjectTimeline": "6-12 weeks",
+    "clientRetention": 92,
+    "roiImprovement": "3.5x",
+    "platformCostReduction": "60%",
+    "pageLoadSpeedImprovement": "65%"
   }
 }

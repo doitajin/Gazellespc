@@ -175,14 +175,14 @@ export default async function ServicePage({ params }: Props) {
         return <CybersecurityDetail />;
       case 'mobileApp':
         return <MobileAppDevelopmentDetail />;
-       case 'erp':
-         return <ErpSolutionsDetail />;
-       case 'seo':
-       case 'erpNext':
-       case 'digitalMarketingOman':
-       case 'webDesignOman':
-         return <GenericServiceDetail slug={service.slug} />;
-       default:
+      case 'erp':
+        return <ErpSolutionsDetail />;
+      case 'seo':
+      case 'digitalMarketingOman':
+      case 'webDesignOman':
+      case 'medusaJs':
+        return <GenericServiceDetail slug={service.slug} />;
+      default:
         return (
           <div className="prose prose-lg dark:prose-invert max-w-none text-foreground/90">
             <p>{t('longDescription')}</p>
