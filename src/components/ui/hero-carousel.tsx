@@ -61,6 +61,8 @@ export default function HeroCarousel({
   const dragRef = useRef<{ x: number; moved: boolean } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(active);
+  activeRef.current = active;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -99,6 +101,71 @@ export default function HeroCarousel({
     const id = window.setInterval(() => setActive(a => (a + 1) % count), autoPlay);
     return () => window.clearInterval(id);
   }, [autoPlay, count]);
+
+  // Wheel steering.
+  //
+  // Two guards keep this from fighting the page:
+  // 1. The carousel only takes the wheel once it is fully on screen (or, when
+  //    the section is taller than the viewport, once it fills it). Before that
+  //    the wheel scrolls the page normally, so slides never change off-screen.
+  // 2. At the first slide scrolling up and at the last slide scrolling down we
+  //    return WITHOUT preventDefault, handing control back so the section can
+  //    never trap the visitor.
+  // Deltas accumulate so a trackpad flick moves one slide rather than six, and
+  // stopPropagation keeps Lenis from also scrolling underneath us.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || count < 2) return;
+
+    let acc = 0;
+    let lastStep = 0;
+    const STEP_PX = 60;
+    const COOLDOWN_MS = 180;
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // let pinch-zoom through
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      const raw = horizontal ? e.deltaX : e.deltaY;
+      if (e.deltaMode === 3) return; // page-mode events have no useful delta
+      const delta = e.deltaMode === 1 ? raw * 16 : e.deltaMode === 2 ? raw * window.innerHeight : raw;
+      if (!delta) return;
+
+      // Guard 1: only steer once the section is as visible as it can get.
+      // `visibleH` covers both "fully revealed" (short section) and "fills the
+      // viewport" (section taller than the viewport) with one comparison.
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visibleH = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      const maxVisibleH = Math.min(rect.height, vh);
+      if (visibleH < maxVisibleH - 2) {
+        acc = 0;
+        return; // section not fully in view yet — let the page scroll
+      }
+
+      const atStart = activeRef.current === 0 && delta < 0;
+      const atEnd = activeRef.current === count - 1 && delta > 0;
+      if (atStart || atEnd) {
+        acc = 0;
+        return; // hand scrolling back to the page
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const now = performance.now();
+      if (now - lastStep < COOLDOWN_MS) return;
+      acc += delta;
+      if (Math.abs(acc) < STEP_PX) return;
+
+      const dir = acc > 0 ? 1 : -1;
+      acc = 0;
+      lastStep = now;
+      go(activeRef.current + dir);
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [count, go]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     dragRef.current = { x: e.clientX, moved: false };
