@@ -50,7 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const recentCaseStudies = (await getCaseStudies(3)) || [];
+  // The homepage case-studies filmstrip needs more than 3 slides to read as a
+  // strip; the component caps itself at 6.
+  const recentCaseStudies = (await getCaseStudies(8)) || [];
   const recentPosts = (await getPosts(3)) || [];
 
   const websiteSchema = {

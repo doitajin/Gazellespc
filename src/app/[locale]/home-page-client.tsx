@@ -14,6 +14,7 @@ import SectionNav from "@/components/section-nav";
 import HeroSection from "@/components/sections/hero-section";
 import ScrollVelocityBand from "@/components/sections/scroll-velocity-band";
 import StatementBand from "@/components/sections/statement-band";
+import CaseStudiesCarousel from "@/components/sections/case-studies-carousel";
 import ServicesSection from "@/components/sections/services-stack-section";
 import InlineCtaBanner from "@/components/sections/inline-cta-banner";
 
@@ -119,7 +120,9 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
 
       <SectionWrapper><ServicesSection /></SectionWrapper>
       <SectionWrapper><DigitalExperienceSection /></SectionWrapper>
-      <SectionWrapper><ClientShowcaseSection caseStudies={recentCaseStudies} /></SectionWrapper>
+      <CaseStudiesCarousel caseStudies={recentCaseStudies} />
+
+      <SectionWrapper><ClientShowcaseSection /></SectionWrapper>
       <InlineCtaBanner />
       <SectionWrapper><IndustriesSection /></SectionWrapper>
       <SectionWrapper><WorkingProcessSection /></SectionWrapper>

@@ -8,8 +8,6 @@ import { useLocale, useTranslations } from 'next-intl';
 import { clients } from "@/lib/clients";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import type { WpCaseStudy } from "@/lib/wordpress-types";
-import { getCaseStudyImage } from "@/lib/wordpress";
-import { sanitizeTitle } from "@/lib/sanitize-html";
 import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 import {
     Sparkles,
@@ -17,46 +15,12 @@ import {
     ShieldCheck,
     Star,
     Quote,
-    Award,
-    TrendingUp,
     CheckCircle2,
-    Building2,
     Check
 } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
-// Fallback featured case studies when remote WordPress API has no data or is offline
-const fallbackCaseStudies = [
-    {
-        slug: "quantro-erp",
-        title: "Quantro ERP & Digital Portal",
-        category: "Enterprise Software",
-        excerpt: "Enterprise resource planning and multi-branch management system designed for industrial manufacturing and regional distribution.",
-        image: "/images/services/erp.jpg",
-        impact: "+180% Process Speed",
-        tags: ["Custom ERP", "Multi-Branch", "Next.js", "Muscat"]
-    },
-    {
-        slug: "al-oruba-international",
-        title: "Al-Oruba International Logistics",
-        category: "Logistics & Transport",
-        excerpt: "Bilingual GCC freight portal with real-time cargo visibility, automated customs clearance workflows, and WhatsApp inquiry funnels.",
-        image: "/images/services/website-design.jpg",
-        impact: "3.4x Faster Inquiries",
-        tags: ["Bilingual RTL", "Fleet Tracking", "WhatsApp Desk"]
-    },
-    {
-        slug: "horizon-ats",
-        title: "Horizon Talent & Recruitment Hub",
-        category: "HR & Recruitment",
-        excerpt: "High-performance applicant tracking system and bilingual career portal built for GCC enterprise staffing and executive search.",
-        image: "/images/services/digital-marketing.jpg",
-        impact: "99.8% Uptime",
-        tags: ["Applicant Portal", "Cloud Architecture", "Search Engine"]
-    }
-];
-
-export default function ClientShowcaseSection({ caseStudies }: { caseStudies: WpCaseStudy[] }) {
+export default function ClientShowcaseSection() {
     const t = useTranslations('HomePage');
     const tTestimonials = useTranslations('HomePage.Testimonials');
     const locale = useLocale();
@@ -104,9 +68,6 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
         }
     ];
 
-    // Determine displayed studies
-    const hasLiveStudies = caseStudies && caseStudies.length > 0;
-
     return (
         <section id="clients" className="w-full py-16 md:py-28 lg:py-36 bg-background relative overflow-hidden">
             {/* Ambient Background Glows */}
@@ -135,138 +96,6 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                         </p>
                     </Reveal>
                 </div>
-
-                {/* Case Studies Showcase Grid */}
-                <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-14">
-                    {hasLiveStudies ? (
-                        caseStudies.slice(0, 3).map((study, idx) => {
-                            const image = getCaseStudyImage(study);
-                            const excerpt = study.excerpt?.rendered.replace(/<[^>]+>/g, '').trim() || '';
-                            const categories = study._embedded?.['wp:term']?.[0];
-                            const categoryName = categories && categories.length > 0 ? sanitizeTitle(categories[0].name) : "Digital Architecture";
-                            const impactLabel = idx === 0 ? "+180% Conversions" : idx === 1 ? "Muscat, Oman" : "GCC Verified";
-
-                            return (
-                                <div key={study.slug} className="h-full">
-                                    <GlowCard glowColor="blue" customSize className="group h-full rounded-xl flex flex-col overflow-hidden">
-                                        {/* Visual Image Stage */}
-                                        <Link href={`/portfolio/${study.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-secondary/30">
-                                            <Image
-                                                src={image.src}
-                                                alt={image.alt}
-                                                width={700}
-                                                height={450}
-                                                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
-                                            />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-                                            {/* Floating Top Badges */}
-                                            <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
-                                                <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
-                                                    {categoryName}
-                                                </span>
-                                                <span className="px-2.5 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[10px] font-semibold flex items-center gap-1 shadow-xs">
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                                                    {impactLabel}
-                                                </span>
-                                            </div>
-                                        </Link>
-
-                                        {/* Details & Copy */}
-                                        <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
-                                            <div>
-                                                <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
-                                                    <Link
-                                                        href={`/portfolio/${study.slug}`}
-                                                        dangerouslySetInnerHTML={{ __html: sanitizeTitle(study.title.rendered) }}
-                                                    />
-                                                </h3>
-                                                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                                                    {excerpt || "Tailored digital platform built with custom architecture, bilingual accessibility, and verified performance metrics."}
-                                                </p>
-                                            </div>
-
-                                            {/* Card Footer */}
-                                            <div className="pt-4 mt-4 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                                                <span className="flex items-center gap-1.5 font-semibold text-accent">
-                                                    {t('caseStudyView')}
-                                                </span>
-                                                <div className="w-8 h-8 rounded-full bg-secondary/80 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                                                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </GlowCard>
-                                </div>
-                            );
-                        })
-                    ) : (
-                        fallbackCaseStudies.map((study) => (
-                            <div key={study.slug} className="h-full">
-                                <GlowCard glowColor="blue" customSize className="group h-full rounded-xl flex flex-col overflow-hidden">
-                                    {/* Visual Image Stage */}
-                                    <Link href={`/portfolio/${study.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-secondary/30">
-                                        <Image
-                                            src={study.image}
-                                            alt={study.title}
-                                            width={700}
-                                            height={450}
-                                            className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-                                        {/* Floating Top Badges */}
-                                        <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
-                                            <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
-                                                {study.category}
-                                            </span>
-                                            <span className="px-2.5 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[10px] font-semibold flex items-center gap-1 shadow-xs">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                                                {study.impact}
-                                            </span>
-                                        </div>
-                                    </Link>
-
-                                    {/* Details & Copy */}
-                                    <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
-                                        <div>
-                                            <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
-                                                <Link href={`/portfolio/${study.slug}`}>
-                                                    {study.title}
-                                                </Link>
-                                            </h3>
-                                            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                                                {study.excerpt}
-                                            </p>
-
-                                            {/* Capability Tags */}
-                                            <div className="flex flex-wrap gap-1.5 mt-4">
-                                                {study.tags.map((tag) => (
-                                                    <span
-                                                        key={tag}
-                                                        className="px-2.5 py-0.5 rounded-full bg-secondary/60 text-muted-foreground text-[10px] font-medium border border-border/40"
-                                                    >
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        {/* Card Footer */}
-                                        <div className="pt-4 mt-4 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                                            <span className="flex items-center gap-1.5 font-semibold text-accent">
-                                                {t('caseStudyView')}
-                                            </span>
-                                            <div className="w-8 h-8 rounded-full bg-secondary/80 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                                                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </GlowCard>
-                            </div>
-                        ))
-                    )}
-                </RevealStaggerGroup>
 
                 {/* View All Projects Button */}
                 <div className="flex justify-center mb-16 sm:mb-20">
