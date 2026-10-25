@@ -2,7 +2,7 @@
 "use client";
 
 import dynamic from 'next/dynamic';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShieldCheck, CreditCard, MessageCircle } from "lucide-react";
@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import BlurText from "@/components/ui/BlurText";
 import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";
+import { useTheme } from '@/components/theme-provider';
 
 // WebThreads is a single-pass WebGL2 shader (animated thread/stream lines) —
 // it pauses itself when off-screen or when the tab is hidden, and respects
@@ -26,6 +27,14 @@ export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
     const heroRef = useRef<HTMLDivElement>(null);
     const prefersReducedMotion = useReducedMotion();
+    const { resolvedTheme } = useTheme();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    const isLight = mounted && resolvedTheme === "light";
 
     // Guided-scroll parallax: the hero content gently lifts and dissolves as
     // the reader scrolls into the page — motion is skipped for reduced-motion.
@@ -47,8 +56,9 @@ export default function HeroSection() {
             {/* WebThreads shader background — the site's signature visual */}
             <div className="absolute inset-0 z-0">
                 <WebThreads
-                    colors={["#3b82f6", "#6366f1"]}
-                    coreColor="#5196fe"
+                    colors={isLight ? ["#0284c7", "#6366f1"] : ["#3b82f6", "#6366f1"]}
+                    coreColor={isLight ? "#04141c" : "#05090e"}
+                    lightMode={isLight}
                     threadCount={9}
                     spread={0.5}
                     speed={0.54}
@@ -57,8 +67,8 @@ export default function HeroSection() {
                     position={0.49}
                     pinch={0.18}
                     angle={24}
-                    glow={0.016}
-                    thickness={1.3}
+                    glow={isLight ? 0.016 : 0.016}
+                    thickness={isLight ? 1.2 : 1.3}
                     depth={0.59}
                     pulses={0.57}
                     grain={0.055}
@@ -126,7 +136,7 @@ export default function HeroSection() {
                         visible: { opacity: 1, y: 0 },
                     }}
                     transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
-                    className="mx-auto max-w-[700px] text-foreground/80 md:text-xl mt-4 backdrop-blur-sm"
+                    className="mx-auto max-w-[700px] text-foreground/80 md:text-xl mt-4"
                 >
                     {t('subtitle')}
                 </motion.p>

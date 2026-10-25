@@ -25,7 +25,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
 
             <div className="container px-4 md:px-6 relative">
                 {/* Section Header */}
-                <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <div className="flex flex-col items-start max-w-3xl mb-12 sm:mb-16">
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
@@ -131,7 +131,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                 </RevealStaggerGroup>
 
                 {/* View All Posts Button */}
-                <div className="flex justify-center">
+                <div className="flex justify-start">
                     <Link
                         href="/blog"
                         className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2 group"

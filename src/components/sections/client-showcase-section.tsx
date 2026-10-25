@@ -8,17 +8,13 @@ import { useLocale, useTranslations } from 'next-intl';
 import { clients } from "@/lib/clients";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import type { WpCaseStudy } from "@/lib/wordpress-types";
-import { Reveal, RevealStaggerGroup } from "@/components/reveal";
+import { Reveal } from "@/components/reveal";
 import {
     Sparkles,
     ArrowUpRight,
-    ShieldCheck,
-    Star,
     Quote,
-    CheckCircle2,
-    Check
 } from "lucide-react";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import { AnimatedTestimonials } from "@/components/blocks/animated-testimonials";
 
 export default function ClientShowcaseSection() {
     const t = useTranslations('HomePage');
@@ -46,25 +42,42 @@ export default function ClientShowcaseSection() {
         },
     };
 
-    // Featured founder reviews data
+    // Featured client reviews — feeds the animated testimonials carousel
     const testimonials = [
         {
-            key: "t1",
-            resultBadge: isRtl ? "تضاعف حجوزات العيادة عبر واتساب" : "2x Clinic Bookings via WhatsApp",
-            sector: isRtl ? "قطاع الصحة والعيادات" : "Healthcare & Clinics",
-            initials: isRtl ? "ف.ح" : "FA"
+            id: 1,
+            name: tTestimonials('t1.name'),
+            role: isRtl ? "قطاع الصحة والعيادات" : "Healthcare & Clinics",
+            company: tTestimonials('t1.company'),
+            content: tTestimonials('t1.quote'),
+            rating: 5,
+            highlight: isRtl ? "تضاعف حجوزات العيادة عبر واتساب" : "2x Clinic Bookings via WhatsApp"
         },
         {
-            key: "t2",
-            resultBadge: isRtl ? "تجارة إلكترونية ثنائية بدفع ثواني" : "Bilingual E-Commerce & Thawani",
-            sector: isRtl ? "التجارة والتجزئة" : "Retail & E-Commerce",
-            initials: isRtl ? "م.ب" : "MB"
+            id: 2,
+            name: tTestimonials('t2.name'),
+            role: isRtl ? "التجارة والتجزئة" : "Retail & E-Commerce",
+            company: tTestimonials('t2.company'),
+            content: tTestimonials('t2.quote'),
+            rating: 5,
+            highlight: isRtl ? "تجارة إلكترونية ثنائية بدفع ثواني" : "Bilingual E-Commerce & Thawani"
         },
         {
-            key: "t3",
-            resultBadge: isRtl ? "المركز الأول على جوجل مسقط" : "#1 Rank on Google Muscat",
-            sector: isRtl ? "المقاولات والإنشاءات" : "Construction & Contracting",
-            initials: isRtl ? "خ.ع" : "KA"
+            id: 3,
+            name: tTestimonials('t3.name'),
+            role: isRtl ? "المقاولات والإنشاءات" : "Construction & Contracting",
+            company: tTestimonials('t3.company'),
+            content: tTestimonials('t3.quote'),
+            rating: 5,
+            highlight: isRtl ? "المركز الأول على جوجل مسقط" : "#1 Rank on Google Muscat"
+        },
+        {
+            id: 4,
+            name: tTestimonials('t4.name'),
+            role: isRtl ? "الهوية والعلامات التجارية" : "Branding & Identity",
+            company: tTestimonials('t4.company'),
+            content: tTestimonials('t4.quote'),
+            rating: 5
         }
     ];
 
@@ -76,7 +89,7 @@ export default function ClientShowcaseSection() {
 
             <div className="container px-4 md:px-6 relative">
                 {/* Header & Strategic Positioning */}
-                <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <div className="flex flex-col items-start max-w-3xl mb-12 sm:mb-16">
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
@@ -98,7 +111,7 @@ export default function ClientShowcaseSection() {
                 </div>
 
                 {/* View All Projects Button */}
-                <div className="flex justify-center mb-16 sm:mb-20">
+                <div className="flex justify-start mb-16 sm:mb-20">
                     <Link
                         href="/portfolio"
                         className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2 group"
@@ -127,72 +140,19 @@ export default function ClientShowcaseSection() {
                                 {tTestimonials('subtitle')}
                             </p>
                         </div>
-                        <span className="text-xs font-mono text-muted-foreground/80 tracking-wider uppercase">
-                            Direct Regional Impact
-                        </span>
+
                     </div>
 
-                    <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                        {testimonials.map((item) => (
-                            <div key={item.key} className="h-full">
-                                <GlowCard glowColor="purple" customSize className="h-full rounded-xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
-                                    <div>
-                                        {/* Top: 5 Stars + Sector Badge */}
-                                        <div className="flex items-center justify-between gap-2 mb-4">
-                                            <div className="flex items-center gap-1">
-                                                {[...Array(5)].map((_, i) => (
-                                                    <Star key={i} className="w-4 h-4 text-amber-500 fill-amber-500" strokeWidth={1} />
-                                                ))}
-                                            </div>
-                                            <span className="text-[11px] font-medium text-muted-foreground px-2.5 py-0.5 rounded-full bg-secondary/60 border border-border/40">
-                                                {item.sector}
-                                            </span>
-                                        </div>
-
-                                        {/* Quote Text */}
-                                        <p className="text-sm sm:text-base text-foreground/90 font-light leading-relaxed italic mb-6">
-                                            "{tTestimonials(`${item.key}.quote`)}"
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        {/* Impact Highlight Badge */}
-                                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium mb-4">
-                                            <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                                            <span>{item.resultBadge}</span>
-                                        </div>
-
-                                        {/* Founder Identity Strip */}
-                                        <div className="pt-4 border-t border-border/40 flex items-center justify-between">
-                                            <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-full bg-accent/15 border border-accent/25 flex items-center justify-center font-bold text-xs text-accent font-headline">
-                                                    {item.initials}
-                                                </div>
-                                                <div>
-                                                    <h4 className="font-semibold text-sm text-foreground font-headline">
-                                                        {tTestimonials(`${item.key}.name`)}
-                                                    </h4>
-                                                    <p className="text-xs text-muted-foreground">
-                                                        {tTestimonials(`${item.key}.company`)}
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                                <span>Verified</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </GlowCard>
-                            </div>
-                        ))}
-                    </RevealStaggerGroup>
+                    <AnimatedTestimonials
+                        testimonials={testimonials}
+                        autoplay
+                        className="mt-2"
+                    />
                 </div>
 
                 {/* Trusted Clients Header & Infinite Logo Marquee Deck */}
                 <div className="space-y-6">
-                    <div className="text-center max-w-2xl mx-auto">
+                    <div className="max-w-2xl">
                         <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground">
                             {t('clientsTrustedHeading')}
                         </h3>
