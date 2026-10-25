@@ -66,7 +66,7 @@ function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(65%_100%_at_50%_0%,hsl(var(--accent)/0)_0%,hsl(var(--accent)/0.1)_20%,transparent_72%)]"
       />
       <div className="container relative mx-auto max-w-6xl px-4 md:px-6">
-        <div className="mb-10 md:mb-12">
+        <div className="py-12">
           <Breadcrumbs pageTitle={tHeader("industries")} />
         </div>
 
@@ -341,11 +341,10 @@ function SectorExplorer() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => handleCategoryChange(cat.id)}
-                    className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-medium transition-all duration-200 sm:text-sm ${
-                      isActive
+                    className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-medium transition-all duration-200 sm:text-sm ${isActive
                         ? "bg-primary text-primary-foreground shadow-sm"
                         : "text-muted-foreground hover:bg-card/60 hover:text-foreground"
-                    }`}
+                      }`}
                   >
                     {t(`explorer.${cat.labelKey}`)}
                   </button>

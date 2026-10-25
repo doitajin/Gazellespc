@@ -43,7 +43,7 @@ export default function IndustryHero({ content, breadcrumb }: IndustryHeroProps)
         className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(65%_100%_at_50%_0%,hsl(var(--accent)/0)_0%,hsl(var(--accent)/0.1)_20%,transparent_72%)]"
       />
       <div className="container relative mx-auto max-w-6xl px-4 md:px-6">
-        {breadcrumb ? <div className="mb-10 md:mb-12">{breadcrumb}</div> : null}
+        {breadcrumb ? <div className="py-12">{breadcrumb}</div> : null}
 
         <Reveal variant="blur-rise" duration={0.6}>
           {content.tag ? (

@@ -87,10 +87,10 @@ const ServiceSelection = () => {
 
   const handleClick = (serviceSlug: string) => {
     const currentServices = getValues('service') || [];
-    const serviceTitle = tServices(`${serviceSlug}.title`);
-    const newServices = currentServices.includes(serviceTitle)
-      ? currentServices.filter((s: string) => s !== serviceTitle)
-      : [...currentServices, serviceTitle];
+    const serviceLabel = tServices(`${serviceSlug}.label`);
+    const newServices = currentServices.includes(serviceLabel)
+      ? currentServices.filter((s: string) => s !== serviceLabel)
+      : [...currentServices, serviceLabel];
     setValue('service', newServices, { shouldValidate: true });
   };
 
@@ -102,7 +102,8 @@ const ServiceSelection = () => {
         <FormItem>
           <div className="flex flex-wrap gap-3">
             {services.map((item) => {
-              const isSelected = field.value?.includes(tServices(`${item.slug}.title`));
+              const serviceLabel = tServices(`${item.slug}.label`);
+              const isSelected = field.value?.includes(serviceLabel);
               return (
                 <motion.div
                   key={item.slug}
@@ -117,7 +118,7 @@ const ServiceSelection = () => {
                   )}
                 >
                   <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
-                  <span className={cn("text-center text-sm font-medium transition-colors", isSelected ? "text-accent" : "")}>{tServices(`${item.slug}.title`)}</span>
+                  <span className={cn("text-center text-sm font-medium leading-tight transition-colors", isSelected ? "text-accent" : "")}>{serviceLabel}</span>
                 </motion.div>
               );
             })}

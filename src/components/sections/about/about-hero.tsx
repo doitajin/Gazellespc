@@ -36,7 +36,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
             />
 
             <div className="container relative mx-auto max-w-6xl px-4 md:px-6">
-                {breadcrumb ? <div className="mb-10 md:mb-12">{breadcrumb}</div> : null}
+                {breadcrumb ? <div className="py-12">{breadcrumb}</div> : null}
 
                 <Reveal variant="rise" duration={0.5}>
                     <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent">

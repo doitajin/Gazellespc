@@ -2955,7 +2955,8 @@
           "Membership Platforms — sites with user dashboards and gated content",
           "Directory & Listing Sites — search functionality and database query optimisation"
         ]
-      }
+      },
+      "label": "WordPress Optimisation"
     },
     "branding-agency-muscat": {
       "badge": "Our Services",
@@ -3100,7 +3101,8 @@
         "label2": "Happy Clients",
         "label3": "Client Retention",
         "label4": "Team Members"
-      }
+      },
+      "label": "Branding & Identity"
     },
     "web-design-company-muscat": {
       "badge": "Our Services",
@@ -3292,7 +3294,8 @@
         "label2": "Happy Clients",
         "label3": "Client Retention",
         "label4": "Team Members"
-      }
+      },
+      "label": "Website Design"
     },
     "digital-marketing-agency-muscat": {
       "badge": "Our Services",
@@ -3555,7 +3558,8 @@
           "Education — student enrolment campaigns for universities and training centres",
           "Professional Services — B2B lead generation for consultants and firms"
         ]
-      }
+      },
+      "label": "Digital Marketing"
     },
     "social-media-management-muscat": {
       "badge": "Our Services",
@@ -3683,7 +3687,8 @@
           "Professional Services — LinkedIn thought leadership and client testimonials",
           "Real Estate — property showcases and virtual tour previews on Instagram"
         ]
-      }
+      },
+      "label": "Social Media"
     },
     "ecommerce-development-muscat": {
       "badge": "Our Services",
@@ -3801,7 +3806,8 @@
           "Beauty & Cosmetics — ingredient transparency and subscription models",
           "Grocery & Essentials — same-day delivery integration and inventory syncing"
         ]
-      }
+      },
+      "label": "E-Commerce Store"
     },
     "wordpress-development-muscat": {
       "badge": "Our Services",
@@ -3919,7 +3925,8 @@
         "label2": "Happy Clients",
         "label3": "Client Retention",
         "label4": "Team Members"
-      }
+      },
+      "label": "WordPress Development"
     },
     "website-speed-optimization-muscat": {
       "badge": "Our Services",
@@ -4055,7 +4062,8 @@
           "Education — course pages need to load quickly for prospective students",
           "Government & Public Services — accessibility requirements include fast load times"
         ]
-      }
+      },
+      "label": "Page Speed Optimisation"
     },
     "ai-solutions-muscat": {
       "badge": "Our Services",
@@ -4185,7 +4193,8 @@
           "Customer Service — intelligent chatbots that handle 80% of routine enquiries",
           "Manufacturing — predictive maintenance and quality control automation"
         ]
-      }
+      },
+      "label": "AI Solutions"
     },
     "cybersecurity-muscat": {
       "badge": "Our Services",
@@ -4303,7 +4312,8 @@
           "Legal & Professional Services — client confidentiality and data governance",
           "Education — student data protection and secure learning platforms"
         ]
-      }
+      },
+      "label": "Cybersecurity"
     },
     "mobile-app-development-muscat": {
       "badge": "Our Services",
@@ -4425,7 +4435,8 @@
           "Education — student portals with course access and progress tracking",
           "Logistics — delivery tracking apps with real-time driver location"
         ]
-      }
+      },
+      "label": "Mobile App Development"
     },
     "erp-solutions-muscat": {
       "badge": "Our Services",
@@ -4601,7 +4612,8 @@
           "Logistics & Transportation — fleet management and route optimisation",
           "Professional Services — resource planning and project profitability tracking"
         ]
-      }
+      },
+      "label": "ERP Solutions"
     },
     "seo-company-oman": {
       "seo": {
@@ -4688,7 +4700,8 @@
           "answer": "Yes. We build Arabic SEO around how Arabic-speaking users in Oman search — not just translating English SEO."
         }
       },
-      "badge": "SEO Company in Oman"
+      "badge": "SEO Company in Oman",
+      "label": "SEO Services"
     },
     "erpnext-oman": {
       "seo": {
@@ -4775,7 +4788,8 @@
           "answer": "Absolutely. We offer maintenance, training, and support packages tailored to your business size."
         }
       },
-      "badge": "ERPNext in Oman"
+      "badge": "ERPNext in Oman",
+      "label": "ERPNext Implementation"
     },
     "digital-marketing-oman": {
       "seo": {
@@ -4862,7 +4876,8 @@
           "answer": "By enquiries, calls, and WhatsApp messages. Not vanity metrics."
         }
       },
-      "badge": "Digital Marketing in Oman"
+      "badge": "Digital Marketing in Oman",
+      "label": "Digital Marketing (Oman)"
     },
     "web-design-company-oman": {
       "seo": {
@@ -4949,7 +4964,8 @@
           "answer": "It has to. Most of your customers are on their phones. We design mobile-first."
         }
       },
-      "badge": "Web Design in Oman"
+      "badge": "Web Design in Oman",
+      "label": "Web Design & Development"
     },
     "medusa-js-ecommerce-oman": {
       "seo": {
@@ -5036,7 +5052,8 @@
           "answer": "Yes. We migrate products, customers, and order history from Shopify, WooCommerce, and other platforms, with redirects mapped so your Google rankings carry over. We also keep your store running until the new one is fully tested."
         }
       },
-      "badge": "Medusa JS Development in Oman"
+      "badge": "Medusa JS Development in Oman",
+      "label": "Medusa JS Ecommerce"
     }
   },
   "seo-company-oman": {
