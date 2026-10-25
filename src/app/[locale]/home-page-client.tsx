@@ -14,7 +14,7 @@ import SectionNav from "@/components/section-nav";
 import HeroSection from "@/components/sections/hero-section";
 import ScrollVelocityBand from "@/components/sections/scroll-velocity-band";
 import StatementBand from "@/components/sections/statement-band";
-import ServicesSection from "@/components/sections/services-section";
+import ServicesSection from "@/components/sections/services-stack-section";
 import InlineCtaBanner from "@/components/sections/inline-cta-banner";
 
 import companyMetrics from "@/lib/metrics/companyMetrics.json";
