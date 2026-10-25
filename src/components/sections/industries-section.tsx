@@ -181,6 +181,10 @@ export default function IndustriesSection() {
                             </div>
                             <input
                                 type="text"
+                                id="industry-search"
+                                name="industry-search"
+                                aria-label={t('industriesSearchPlaceholder')}
+                                autoComplete="off"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder={t('industriesSearchPlaceholder')}

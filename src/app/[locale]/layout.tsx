@@ -209,9 +209,9 @@ export default async function RootLayout({
               <NavigationProvider>
                 <SmoothScroll />
                 <ScrollProgress />
-                <div id="app-container" className="flex flex-col min-h-screen">
+                <div id="app-container" className="relative flex flex-col min-h-screen">
                   <Header />
-                  <main className="flex-1 pb-20">{children}</main>
+                  <main className="relative flex-1 pb-20">{children}</main>
                   <CtaFormSection />
                   <Footer />
                 </div>

@@ -71,6 +71,10 @@
 
   html {
     @apply scroll-smooth;
+    /* framer-motion's useScroll treats <html> as the scroll container when a
+       `target` is given (hero parallax). A static container makes offset
+       measurement unreliable, so anchor it. */
+    position: relative;
   }
 
   body {
