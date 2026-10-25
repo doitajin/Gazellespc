@@ -236,7 +236,15 @@
     "seo": {
       "title": "About Gazelle SPC - Leading Digital Agency in Muscat",
       "description": "Learn about Gazelle SPC, our team, mission, and how we deliver digital transformation services to businesses in Oman and across the GCC region."
-    }
+    },
+    "eyebrow": "About Gazelle SPC",
+    "storyLabel": "Our story",
+    "storyQuote": "We started in 2015 with a simple observation: Omani businesses were being sold websites they could not maintain, in languages their customers did not read.",
+    "heroCta": "Start a project",
+    "heroCtaSecondary": "See our work",
+    "heroImageAlt": "The Gazelle SPC team at work in Muscat",
+    "heroImageCaption": "Muscat, Oman — where we design, build and support every project.",
+    "missionVisionLabel": "Mission & vision"
   },
   "Team": {
     "founder": "Founder",

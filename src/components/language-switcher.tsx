@@ -43,7 +43,7 @@ export default function LanguageSwitcher() {
       onClick={() => onSelectChange(nextLocale)}
       disabled={isPending}
       className="text-sm px-2 font-bold w-[48px]"
-      aria-label={t('switchLanguage')}
+      aria-label={`${buttonText} — ${t('switchLanguage')}`}
     >
       {isPending ? <LuGlobe className="h-4 w-4 animate-spin" /> : buttonText}
     </Button>

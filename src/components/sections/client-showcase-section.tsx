@@ -281,50 +281,7 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                     </Link>
                 </div>
 
-                {/* Trust & Proof Bar */}
-                <Reveal variant="rise" delay={0.2} className="mb-16 sm:mb-20">
-                    <GlowCard glowColor="blue" customSize className="rounded-xl p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                            <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
-                                    <Award className="w-5 h-5" strokeWidth={1.75} />
-                                </div>
-                                <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
-                                    {t('clientMetric1')}
-                                </span>
-                                <span className="text-xs text-muted-foreground mt-0.5">Established Presence</span>
-                            </div>
 
-                            <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
-                                    <TrendingUp className="w-5 h-5" strokeWidth={1.75} />
-                                </div>
-                                <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
-                                    {t('clientMetric2')}
-                                </span>
-                                <span className="text-xs text-muted-foreground mt-0.5">Oman & Regional Scope</span>
-                            </div>
-
-                            <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
-                                    <ShieldCheck className="w-5 h-5 text-emerald-500" strokeWidth={1.75} />
-                                </div>
-                                <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
-                                    {t('clientMetric3')}
-                                </span>
-                                <span className="text-xs text-muted-foreground mt-0.5">Verified Client Trust</span>
-                            </div>
-
-                            <div className="flex flex-col items-center">
-                                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-2">
-                                    <Star className="w-5 h-5 text-amber-500 fill-amber-500" strokeWidth={1.75} />
-                                </div>
-                                <span className="text-xl sm:text-2xl font-bold font-headline text-foreground">
-                                    {t('clientMetric4')}
-                                </span>
-                                <span className="text-xs text-muted-foreground mt-0.5">Consistent Delivery</span>
-                            </div>
-                    </GlowCard>
-                </Reveal>
 
                 {/* Verified Omani Founders Testimonial Showcase */}
                 <div className="mb-20">
@@ -431,18 +388,18 @@ export default function ClientShowcaseSection({ caseStudies }: { caseStudies: Wp
                                         key={`${client.name}-${index}`}
                                         className="flex-shrink-0 px-6 py-3.5 rounded-lg bg-secondary/30 hover:bg-card hover:scale-105 transition-all duration-300 shadow-xs flex items-center justify-center min-w-[130px] sm:min-w-[160px] h-16 sm:h-20"
                                     >
-                                            <Image
-                                                src={image.imageUrl}
-                                                alt={`${client.name} Logo`}
-                                                width={140}
-                                                height={45}
-                                                className="max-h-8 sm:max-h-10 w-auto object-contain opacity-70 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300"
-                                            />
-                                        </div>
-                                    );
-                                })}
-                            </motion.div>
-                        </div>
+                                        <Image
+                                            src={image.imageUrl}
+                                            alt={`${client.name} Logo`}
+                                            width={140}
+                                            height={45}
+                                            className="max-h-8 sm:max-h-10 w-auto object-contain opacity-70 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300"
+                                        />
+                                    </div>
+                                );
+                            })}
+                        </motion.div>
+                    </div>
                 </div>
             </div>
         </section>
