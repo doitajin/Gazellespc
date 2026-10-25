@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ShieldCheck, CreditCard, MessageCircle } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme-provider";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import BlurText from "@/components/ui/BlurText";
 import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";

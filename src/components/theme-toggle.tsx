@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/components/theme-provider"
 import { AnimatePresence, motion } from "framer-motion"
 import { THESIS_DURATION, THESIS_EASE } from "@/lib/motion"
 
