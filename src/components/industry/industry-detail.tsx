@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { LuArrowRight } from 'react-icons/lu';
 import ServiceSubNav, { type SubNavItem } from '@/components/service/service-subnav';
 import ServiceSection from '@/components/service/service-section';
-import ServiceFaq from '@/components/service/service-faq';
+import FaqBlock from '@/components/sections/faq-block';
 import { Reveal } from '@/components/reveal';
 import { Button } from '@/components/ui/button';
 import { useQuoteModal } from '@/hooks/use-quote-modal';
@@ -339,14 +339,13 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
 
           {/* FAQ — the page component emits the matching FAQPage JSON-LD. */}
           {content.faq ? (
-            <ServiceSection
+            <FaqBlock
               id="faq"
               eyebrow={t('faq')}
               title={content.faq.title ?? t('faqFallbackTitle')}
-              subtitle={content.faq.subtitle}
-            >
-              <ServiceFaq items={content.faq.items} />
-            </ServiceSection>
+              subtitle={content.faq.subtitle ?? undefined}
+              items={content.faq.items}
+            />
           ) : null}
 
           {/* Related sectors — internal linking across the industry cluster. */}

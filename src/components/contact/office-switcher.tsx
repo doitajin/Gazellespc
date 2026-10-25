@@ -6,7 +6,7 @@ import { LuArrowUpRight, LuMail, LuMapPin, LuPhone } from 'react-icons/lu';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Reveal } from '@/components/reveal';
 import { event } from '@/lib/analytics-events';
-import SectionHeading from './section-heading';
+import SectionHeading from '@/components/sections/section-heading';
 
 const MUSCAT_MAP =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.41739502697!2d58.383816!3d23.588824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e91ffbb171dce91%3A0x5a6be4c2553d2d37!2sGazelle%20business%20solutions!5e0!3m2!1sen!2som!4v1720512844141!5m2!1sen!2som';

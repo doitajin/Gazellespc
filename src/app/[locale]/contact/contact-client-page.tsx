@@ -7,7 +7,7 @@ import Breadcrumbs from '@/components/breadcrumbs';
 import PageHero from '@/components/sections/page-hero';
 import { Button } from '@/components/ui/button';
 import { WhatsappIcon } from '@/components/icons';
-import SectionHeading from '@/components/contact/section-heading';
+import SectionHeading from '@/components/sections/section-heading';
 import ContactForm from '@/components/contact/contact-form';
 import ContactAside from '@/components/contact/contact-aside';
 import OfficeSwitcher from '@/components/contact/office-switcher';

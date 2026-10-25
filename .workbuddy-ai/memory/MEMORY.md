@@ -38,3 +38,8 @@
 - The short form posts to `submitContactForm` in `src/app/actions.ts`, kept separate from `submitQuoteForm`. Its parameter type must be `z.input<typeof schema>`, not `z.infer` (`.optional().default("")` makes `phone` required in the output type).
 - The office switcher mounts only the active tab's Google Maps iframe, so the page loads one embed instead of two. Keep it that way.
 - `page.tsx` emits `ContactPage` + `FAQPage` JSON-LD from the same message keys the page renders; do **not** add a `BreadcrumbList` there, `Breadcrumbs` already injects one.
+
+## FAQs
+- One design sitewide: `src/components/sections/faq-block.tsx` (`<FaqBlock>`). Used by the homepage, all service pages, all industry pages, the industries index and contact. Do not hand-roll an `<Accordion>` for FAQs anywhere — extend `FaqBlock` instead.
+- It is presentation-only (strings arrive as props) and renders its own `<section id aria-labelledby>`; the call site owns outer padding/background so each page keeps its rhythm. `footer` is an optional slot under the accordion.
+- `src/components/sections/section-heading.tsx` is the shared eyebrow→h2→lede heading. `components/service/service-section.tsx` keeps a near-duplicate because it also has an `actions` slot.

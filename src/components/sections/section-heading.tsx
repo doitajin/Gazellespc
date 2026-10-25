@@ -11,10 +11,10 @@ type SectionHeadingProps = {
 };
 
 /**
- * Same eyebrow → heading → lede rhythm the service and industry templates use,
- * so the contact page reads as part of the same document rather than a
- * standalone form page. Duplicated here rather than imported from
- * `components/service` to keep the contact route free of service-page coupling.
+ * The eyebrow → heading → lede rhythm used by every content section on the
+ * site. Shared so service, industry, contact and FAQ blocks can't drift apart.
+ * `ServiceSection` keeps its own copy because it also supports a trailing
+ * action slot; this one is the plain variant.
  */
 export default function SectionHeading({ id, eyebrow, title, subtitle, className }: SectionHeadingProps) {
   return (

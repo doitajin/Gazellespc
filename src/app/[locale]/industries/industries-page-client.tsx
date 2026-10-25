@@ -18,7 +18,7 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 import { Button } from "@/components/ui/button";
 import { WhatsappIcon } from "@/components/icons";
 import Breadcrumbs from "@/components/breadcrumbs";
-import ServiceFaq from "@/components/service/service-faq";
+import FaqBlock from "@/components/sections/faq-block";
 import { useQuoteModal } from "@/hooks/use-quote-modal";
 
 const WHATSAPP_NUMBER = "96879223620";
@@ -637,32 +637,17 @@ function IndustriesFaq({ items }: { items: IndustriesFaqItem[] }) {
   const t = useTranslations("IndustriesPage");
 
   return (
-    <section id="faq" className="w-full bg-secondary/15 py-8 scroll-mt-24 md:py-12 lg:py-16">
+    <div className="w-full py-8 md:py-12 lg:py-16">
       <div className="container px-4 md:px-6">
-        <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center sm:mb-16">
-          <Reveal variant="blur-rise">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wide text-accent-ink">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
-              {t("faq.eyebrow")}
-            </span>
-          </Reveal>
-          <Reveal variant="rise" delay={0.08}>
-            <h2 className="font-headline text-3xl font-light leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-              {t("faq.title")}
-            </h2>
-          </Reveal>
-          <Reveal variant="rise" delay={0.16}>
-            <p className="mt-4 max-w-2xl text-base font-light leading-relaxed text-muted-foreground md:text-xl">
-              {t("faq.subtitle")}
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="mx-auto max-w-3xl">
-          <ServiceFaq items={items} />
-        </div>
+        <FaqBlock
+          id="faq"
+          eyebrow={t("faq.eyebrow")}
+          title={t("faq.title")}
+          subtitle={t("faq.subtitle")}
+          items={items}
+        />
       </div>
-    </section>
+    </div>
   );
 }
 

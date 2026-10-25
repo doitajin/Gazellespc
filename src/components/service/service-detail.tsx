@@ -10,7 +10,7 @@ import ServiceSection from './service-section';
 import CapabilityGroups from './capability-groups';
 import MetricBand from './metric-band';
 import ServiceProcess from './service-process';
-import ServiceFaq from './service-faq';
+import FaqBlock from '@/components/sections/faq-block';
 import RelatedServices from './related-services';
 import type { ServiceContent, ServiceFacts } from '@/lib/service-content';
 
@@ -199,14 +199,13 @@ export default function ServiceDetail({ content, facts, breadcrumb }: ServiceDet
           ) : null}
 
           {content.faq ? (
-            <ServiceSection
+            <FaqBlock
               id="faq"
               eyebrow={t('faq')}
               title={content.faq.title}
-              subtitle={content.faq.subtitle}
-            >
-              <ServiceFaq items={content.faq.items} />
-            </ServiceSection>
+              subtitle={content.faq.subtitle ?? undefined}
+              items={content.faq.items}
+            />
           ) : null}
 
           <ServiceSection
