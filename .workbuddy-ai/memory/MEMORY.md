@@ -11,6 +11,7 @@
 - The About page intentionally has no closing CTA band: `CtaFormSection` is mounted in the root layout, so every page already ends with the "Let's Discuss Your Project" quote form.
 - Scroll perf: `backdrop-filter` is the #1 jank source here. Never put it on large cards, fixed bars, or elements already ≥90% opaque — the blur is invisible and costs a full backdrop re-sample per frame. Animate fixed bars with `transform`/`opacity` only (never `clip-path`, `background-color`, or `backdrop-filter`).
 - Any WebGL/`requestAnimationFrame` component must pause when off-screen (`IntersectionObserver`) and when `document.hidden`. `SoftAurora` does this; `ripple-image` was fixed 2026-10-25.
+- **No glow effects site-wide** (2026-10-25): the homepage `SoftAurora` WebGL aurora, the hero `drop-shadow-lg`, and every `data-glow` pointer-following spotlight border on `GlowCard` have all been removed. `GlowCard` (`src/components/ui/spotlight-card.tsx`) still accepts a `glowColor` prop for API compatibility but it has no visual effect — do not re-add glow without an explicit user request. The `mobile-glow-*` keyframes and `--glow-*` CSS vars are also gone.
 
 ## Service pages
 - All 17 service pages render through one template: `src/components/service/service-detail.tsx`, fed by the normalizer in `src/lib/service-content.ts` (server-side, in `page.tsx`). `TEMPLATE_SLUGS` in `page.tsx` controls rollout; the 14 bespoke `*-detail.tsx` files stay wired as fallback but are no longer used.

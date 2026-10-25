@@ -1,6 +1,7 @@
 
 "use client";
 
+import dynamic from 'next/dynamic';
 import { useRef } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,16 @@ import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import BlurText from "@/components/ui/BlurText";
 import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";
+
+// WebThreads is a single-pass WebGL2 shader (animated thread/stream lines) —
+// it pauses itself when off-screen or when the tab is hidden, and respects
+// prefers-reduced-motion internally.
+const WebThreads = dynamic(() => import("@/components/WebThreads"), {
+    ssr: false,
+    loading: () => (
+        <div className="w-full h-full bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background" />
+    ),
+});
 
 export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
@@ -33,6 +44,32 @@ export default function HeroSection() {
             className="relative h-screen h-[100svh] w-full overflow-hidden bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background"
             suppressHydrationWarning
         >
+            {/* WebThreads shader background — the site's signature visual */}
+            <div className="absolute inset-0 z-0">
+                <WebThreads
+                    colors={["#3b82f6", "#6366f1"]}
+                    coreColor="#5196fe"
+                    threadCount={9}
+                    spread={0.5}
+                    speed={0.54}
+                    frequency={3.1}
+                    taper={0.45}
+                    position={0.49}
+                    pinch={0.18}
+                    angle={24}
+                    glow={0.016}
+                    thickness={1.3}
+                    depth={0.59}
+                    pulses={0.57}
+                    grain={0.055}
+                    mouseStrength={0.25}
+                    mirror={false}
+                    intro
+                    mouseInteraction={!prefersReducedMotion}
+                    pulseOnClick={false}
+                />
+            </div>
+
             {/* Gradient overlays for text readability */}
             <div className="absolute inset-0 z-10 bg-gradient-to-b from-background/20 via-transparent to-background/60" />
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-accent/[0.04] via-transparent to-accent/[0.08] dark:from-accent/[0.08] dark:to-accent/[0.04]" />
