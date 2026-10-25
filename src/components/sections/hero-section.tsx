@@ -1,38 +1,20 @@
 
 "use client";
 
-import dynamic from 'next/dynamic';
 import { useRef } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShieldCheck, CreditCard, MessageCircle } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
-import { useTheme } from "@/components/theme-provider";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import BlurText from "@/components/ui/BlurText";
 import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";
 
-// SoftAurora is a single-pass WebGL2 shader (Perlin-noise aurora bands) —
-// dramatically cheaper than the old multi-pass fluid simulation it replaces,
-// and it pauses itself when off-screen or when the tab is hidden.
-const SoftAurora = dynamic(() => import("@/components/SoftAurora"), {
-    ssr: false,
-    loading: () => (
-        <div className="w-full h-full bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background" />
-    ),
-});
-
 export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
-    const { resolvedTheme } = useTheme();
     const heroRef = useRef<HTMLDivElement>(null);
     const prefersReducedMotion = useReducedMotion();
-
-    // Brand palette: deep brand blue + soft sky cyan (hsl(203 100% 50%) family)
-    const lightColors = { color1: '#0A85D0', color2: '#8FD4F2' };
-    const darkColors = { color1: '#0D6EB8', color2: '#29B6F6' };
-    const palette = resolvedTheme === 'dark' ? darkColors : lightColors;
 
     // Guided-scroll parallax: the hero content gently lifts and dissolves as
     // the reader scrolls into the page — motion is skipped for reduced-motion.
@@ -51,33 +33,6 @@ export default function HeroSection() {
             className="relative h-screen h-[100svh] w-full overflow-hidden bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background"
             suppressHydrationWarning
         >
-            {/* SoftAurora shader background — the site's signature visual */}
-            <div className="absolute inset-0 z-0">
-                <SoftAurora
-                    color1={palette.color1}
-                    color2={palette.color2}
-                    speed={0.45}
-                    scale={2.2}
-                    brightness={0.9}
-                    noiseFrequency={2.2}
-                    noiseAmplitude={0.9}
-                    bandHeight={0.42}
-                    bandSpread={1.1}
-                    octaveDecay={0.12}
-                    layerOffset={0.35}
-                    colorSpeed={0.6}
-                    spectrum={0.55}
-                    tilt={-8}
-                    enableMouseInteraction={!prefersReducedMotion}
-                    mouseInfluence={0.18}
-                    clickPulse={false}
-                    intro
-                    lightMode={resolvedTheme !== 'dark'}
-                    opacity={resolvedTheme === 'dark' ? 0.5 : 0.55}
-                    className="w-full h-full"
-                />
-            </div>
-
             {/* Gradient overlays for text readability */}
             <div className="absolute inset-0 z-10 bg-gradient-to-b from-background/20 via-transparent to-background/60" />
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-accent/[0.04] via-transparent to-accent/[0.08] dark:from-accent/[0.08] dark:to-accent/[0.04]" />
@@ -125,7 +80,7 @@ export default function HeroSection() {
                         delay={80}
                         animateBy="words"
                         direction="top"
-                        className="font-headline text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-primary drop-shadow-lg"
+                        className="font-headline text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-primary"
                     />
                 </motion.div>
                 <motion.p

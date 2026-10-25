@@ -43,7 +43,7 @@ export default function BottomActionBar() {
     }
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-2 pb-3 flex lg:hidden mobile-glow-animation">
+        <div className="fixed bottom-0 left-0 right-0 z-50 p-2 pb-3 flex lg:hidden">
             <GlowCard glowColor="blue" customSize={true} className={cn("mx-auto rounded-2xl w-full", locale === 'ar' ? 'max-w-lg' : 'max-w-md')}>
                 <div
                     className={cn(
