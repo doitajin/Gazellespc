@@ -35,7 +35,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
                 className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_100%_at_50%_0%,hsl(var(--accent)/0)_0%,hsl(var(--accent)/0.1)_18%,transparent_70%)]"
             />
 
-            <div className="container relative mx-auto max-w-6xl px-4 md:px-6">
+            <div className="container relative mx-auto px-4 md:px-6">
                 {breadcrumb ? <div className="py-12">{breadcrumb}</div> : null}
 
                 <Reveal variant="rise" duration={0.5}>

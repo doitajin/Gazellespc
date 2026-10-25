@@ -22,6 +22,96 @@ const quoteFormSchema = z.object({
   honeypot: z.string().optional(),
 });
 
+/**
+ * Escape user input before it lands in the notification e-mail body. The quote
+ * wizard below predates this and interpolates raw values; this path does not.
+ */
+const escapeHtml = (value: string) =>
+  value.replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] as string
+  );
+
+const contactFormSchema = z.object({
+  name: z.string().min(2, { message: "Please tell us your name." }),
+  email: z.string().email({ message: "Please enter a valid email address." }),
+  phone: z.string().max(32).optional().default(""),
+  company: z.string().max(120).optional().default(""),
+  topic: z.string().min(1, { message: "Please choose a topic." }),
+  message: z.string().min(10, { message: "Please add a little more detail." }),
+  honeypot: z.string().optional(),
+});
+
+/**
+ * Short-form enquiry used by the contact page. Kept separate from the quote
+ * wizard so the two flows stay independently tunable: the wizard qualifies a
+ * project (service/industry/budget/timeline), this one just opens a
+ * conversation and is therefore far cheaper to complete.
+ */
+export async function submitContactForm(values: z.input<typeof contactFormSchema>) {
+  if (values.honeypot) {
+    return { success: true, message: "Thank you for your submission." };
+  }
+
+  const validatedFields = contactFormSchema.safeParse(values);
+
+  if (!validatedFields.success) {
+    return { success: false, error: "Invalid form data." };
+  }
+
+  const { name, email, phone, company, topic, message } = validatedFields.data;
+
+  const headersList = await headers();
+  const ip = headersList.get("x-forwarded-for") || "Not available";
+  const userAgent = headersList.get("user-agent") || "Not available";
+  const referer = headersList.get("referer") || "Not available";
+  const language = headersList.get("accept-language") || "Not available";
+  const city = headersList.get("x-vercel-ip-city") || "Not available";
+  const country = headersList.get("x-vercel-ip-country") || "Not available";
+
+  const submissionTime = new Date().toLocaleString("en-US", { timeZone: "Asia/Muscat" });
+
+  try {
+    const { error } = await resend.emails.send({
+      from: "Gazelle Website <noreply@gazellespc.com>",
+      to: "ajin@gazellespc.com",
+      subject: `New Contact Message from ${escapeHtml(name)}`,
+      reply_to: email,
+      html: `
+        <h1>New Contact Page Message</h1>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
+        <p><strong>Company:</strong> ${escapeHtml(company || "Not provided")}</p>
+        <p><strong>Topic:</strong> ${escapeHtml(topic)}</p>
+        <hr>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
+        <hr>
+        <ul>
+          <li><strong>Submission Time:</strong> ${submissionTime} (Oman Time)</li>
+          <li><strong>IP Address:</strong> ${ip}</li>
+          <li><strong>Location:</strong> ${city}, ${country}</li>
+          <li><strong>Submission Page:</strong> ${referer}</li>
+          <li><strong>Browser/OS:</strong> ${userAgent}</li>
+          <li><strong>Language:</strong> ${language}</li>
+        </ul>
+        <p><em>Sent from the short contact form on /contact.</em></p>
+      `,
+    });
+
+    if (error) {
+      console.error("Resend API error detail:", JSON.stringify(error));
+      throw new Error(error.message || "Failed to send email via Resend.");
+    }
+
+    return { success: true, message: "Message sent successfully!" };
+  } catch (e: any) {
+    console.error("Error submitting contact form:", e);
+    return { success: false, error: e.message || "Something went wrong. Please try again." };
+  }
+}
+
 export async function submitQuoteForm(values: z.infer<typeof quoteFormSchema>) {
   if (values.honeypot) {
     return { success: true, message: "Thank you for your submission." };

@@ -29,7 +29,7 @@ export default function AboutValues({
     return (
         <>
             <section className="bg-background py-8 md:py-12">
-                <div className="container mx-auto max-w-6xl px-4 md:px-6">
+                <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">05</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -58,7 +58,7 @@ export default function AboutValues({
             </section>
 
             <section className="bg-background pb-8 md:pb-12">
-                <div className="container mx-auto max-w-6xl px-4 md:px-6">
+                <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">06</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">

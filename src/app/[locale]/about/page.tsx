@@ -175,7 +175,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 A glossary rhythm (rule / statement left / body right) so this
                 section reads differently from the two-column story above it. */}
             <section className="bg-background py-8 md:py-12">
-                <div className="container mx-auto max-w-6xl px-4 md:px-6">
+                <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">02</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -208,7 +208,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             {/* Chapter 03 — journey */}
             <section className="bg-secondary/20 py-8 md:py-12">
-                <div className="container mx-auto max-w-6xl px-4 md:px-6">
+                <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">03</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">

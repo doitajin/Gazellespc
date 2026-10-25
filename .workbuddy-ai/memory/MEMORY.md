@@ -27,3 +27,14 @@
 - Bundle shapes differ per industry: `hero`, `coreFeatures`, `techSolutions` are optional; the "middle" section has a unique key per slug (`solutions`, `esg`, `booking`, `openHouse`, …). The normalizer treats any unknown top-level object as either a single narrative (has `description`) or a numbered group (`e1..`, `u1..`). Oil & gas is the only page with 4 extra groups.
 - `/industries` index route now exists (`src/app/[locale]/industries/page.tsx` + `industries-page-client.tsx`) — it is the breadcrumb parent for every sector page and is linked from the header's Industries dropdown ("All Industries"). Sector categories live in `src/lib/industry-categories.ts` (shared with the homepage section).
 - Industry imagery is 616×462 (4:3) and mapped by slug in `industry-content.ts`; the template caps width at ~520px. `retail-and-fb` has no asset and renders text-only.
+
+## Tooling gotchas
+- `next lint` does not work here: Next 16 removed the command and eslint 9 wants an `eslint.config.js` while the repo only has `.eslintrc.json`. Gate changes with `npx tsc --noEmit` (it is clean) and a dev-server render instead.
+- Chrome headless (`chrome --headless=new --screenshot`) clamps `--window-size` to roughly 500px wide on Windows. Captures narrower than that are cropped from a ~500px layout — it looks like horizontal overflow but is not. Verify mobile at ≥500px.
+- The Edit/Write tools emit CRLF; this repo is LF. Re-normalise touched files (`b.replace(b"\r\n", b"\n")`) or `git diff` shows the whole file as rewritten.
+
+## Contact page
+- `/contact` is composed from `src/components/contact/` (`contact-form`, `contact-aside`, `office-switcher`, `contact-faq`, `section-heading`). The hero CTAs are WhatsApp + `tel:`, deliberately not `HeroCTAButtons` — the quote modal would compete with the form directly below it.
+- The short form posts to `submitContactForm` in `src/app/actions.ts`, kept separate from `submitQuoteForm`. Its parameter type must be `z.input<typeof schema>`, not `z.infer` (`.optional().default("")` makes `phone` required in the output type).
+- The office switcher mounts only the active tab's Google Maps iframe, so the page loads one embed instead of two. Keep it that way.
+- `page.tsx` emits `ContactPage` + `FAQPage` JSON-LD from the same message keys the page renders; do **not** add a `BreadcrumbList` there, `Breadcrumbs` already injects one.

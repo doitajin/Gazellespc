@@ -55,17 +55,17 @@ export default function ServiceDetail({ content, facts, breadcrumb }: ServiceDet
   const narrative = [
     content.problem
       ? {
-          eyebrow: t('theChallenge'),
-          title: content.problem.title,
-          body: content.problem.description,
-        }
+        eyebrow: t('theChallenge'),
+        title: content.problem.title,
+        body: content.problem.description,
+      }
       : null,
     content.approach
       ? {
-          eyebrow: t('ourApproach'),
-          title: content.approach.title,
-          body: content.approach.body,
-        }
+        eyebrow: t('ourApproach'),
+        title: content.approach.title,
+        body: content.approach.body,
+      }
       : null,
   ].filter((entry): entry is { eyebrow: string; title: string; body: string } => entry !== null);
 
@@ -74,7 +74,7 @@ export default function ServiceDetail({ content, facts, breadcrumb }: ServiceDet
       <ServiceSubNav items={navItems} />
       <ServiceHero content={content} breadcrumb={breadcrumb} />
 
-      <div className="container mx-auto max-w-6xl px-4 md:px-6">
+      <div className="container mx-auto px-4 md:px-6">
         <ServiceGlance facts={facts} />
 
         <div className="space-y-12 pb-12 pt-10 md:space-y-16 md:pb-16 md:pt-12">

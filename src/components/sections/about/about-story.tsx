@@ -32,7 +32,7 @@ export default function AboutStory() {
 
     return (
         <section className="bg-background py-8 md:py-12">
-            <div className="container mx-auto max-w-6xl px-4 md:px-6">
+            <div className="container mx-auto px-4 md:px-6">
                 <Reveal variant="rise" duration={0.5}>
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">01</span>

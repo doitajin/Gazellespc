@@ -51,7 +51,7 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
       <ServiceSubNav items={navItems} />
       <IndustryHero content={content} breadcrumb={breadcrumb} />
 
-      <div className="container mx-auto max-w-6xl px-4 md:px-6">
+      <div className="container mx-auto px-4 md:px-6">
         <IndustryGlance content={content} />
 
         <div className="space-y-12 pb-12 pt-10 md:space-y-16 md:pb-16 md:pt-12">
