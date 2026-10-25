@@ -18,6 +18,8 @@ import { NavigationProvider } from '@/hooks/use-navigation-context';
 import WhatsappFloat from '@/components/whatsapp-float';
 import { locales } from '@/navigation';
 import RequestQuoteModalLazy from '@/components/request-quote-modal-lazy';
+import SmoothScroll from '@/components/smooth-scroll';
+import ScrollProgress from '@/components/scroll-progress';
 
 
 const pt_sans = PT_Sans({
@@ -184,11 +186,6 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <link
-          rel="preload"
-          href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Poppins:wght@400;600&display=swap"
-          as="style"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -210,6 +207,8 @@ export default async function RootLayout({
           >
             <QuoteModalProvider>
               <NavigationProvider>
+                <SmoothScroll />
+                <ScrollProgress />
                 <div id="app-container" className="flex flex-col min-h-screen">
                   <Header />
                   <main className="flex-1 pb-20">{children}</main>

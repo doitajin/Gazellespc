@@ -89,7 +89,7 @@ export default function DigitalExperienceSection() {
 
                 {/* Asymmetrical Bento Grid: 4 GCC Core Capabilities */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-20">
-                    
+
                     {/* Card 1: Local Payment Gateways & Compliance (Span 7) */}
                     <Reveal variant="rise" delay={0.1} className="lg:col-span-7 flex">
                         <GlowCard glowColor="blue" customSize className="w-full rounded-xl p-6 sm:p-8 flex flex-col justify-between">
@@ -134,11 +134,10 @@ export default function DigitalExperienceSection() {
                                                             setActiveMethod(method.id);
                                                             setPaidSimulated(false);
                                                         }}
-                                                        className={`px-3 py-2 rounded-xl text-xs font-medium transition-all text-start flex flex-col justify-between ${
-                                                            isSelected
+                                                        className={`px-3 py-2 rounded-xl text-xs font-medium transition-all text-start flex flex-col justify-between ${isSelected
                                                                 ? "bg-accent/15 text-foreground shadow-sm"
                                                                 : "bg-card/60 text-muted-foreground hover:bg-card hover:text-foreground"
-                                                        }`}
+                                                            }`}
                                                     >
                                                         <span className="font-semibold truncate">{method.name}</span>
                                                         <span className="text-[10px] text-muted-foreground mt-0.5">{method.badge}</span>
@@ -269,22 +268,20 @@ export default function DigitalExperienceSection() {
                                             <button
                                                 type="button"
                                                 onClick={() => setBilingualView("ar")}
-                                                className={`px-2.5 py-0.5 text-xs rounded-full font-medium transition-all ${
-                                                    bilingualView === "ar"
+                                                className={`px-2.5 py-0.5 text-xs rounded-full font-medium transition-all ${bilingualView === "ar"
                                                         ? "bg-card text-foreground shadow-xs"
                                                         : "text-muted-foreground hover:text-foreground"
-                                                }`}
+                                                    }`}
                                             >
                                                 العربية
                                             </button>
                                             <button
                                                 type="button"
                                                 onClick={() => setBilingualView("en")}
-                                                className={`px-2.5 py-0.5 text-xs rounded-full font-medium transition-all ${
-                                                    bilingualView === "en"
+                                                className={`px-2.5 py-0.5 text-xs rounded-full font-medium transition-all ${bilingualView === "en"
                                                         ? "bg-card text-foreground shadow-xs"
                                                         : "text-muted-foreground hover:text-foreground"
-                                                }`}
+                                                    }`}
                                             >
                                                 English
                                             </button>
@@ -440,7 +437,7 @@ export default function DigitalExperienceSection() {
                                         <h4 className="font-semibold text-sm sm:text-base text-foreground font-headline tracking-tight mb-2">
                                             {tDiff(titleKey)}
                                         </h4>
-                                        <p className="text-xs text-muted-foreground leading-relaxed">
+                                        <p className="text-sm text-muted-foreground leading-relaxed">
                                             {tDiff(descKey)}
                                         </p>
                                     </div>

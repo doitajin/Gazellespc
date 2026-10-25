@@ -17,6 +17,8 @@ type BlurTextProps = {
   easing?: Easing | Easing[];
   onAnimationComplete?: () => void;
   stepDuration?: number;
+  /** HTML element to render. Use `h1` for the hero headline so the page has a proper top-level heading. */
+  as?: 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'div';
 };
 
 const buildKeyframes = (
@@ -33,18 +35,19 @@ const buildKeyframes = (
 };
 
 const BlurText: React.FC<BlurTextProps> = ({
-  text = '',
-  delay = 200,
-  className = '',
-  animateBy = 'words',
-  direction = 'top',
-  threshold = 0.1,
-  rootMargin = '0px',
-  animationFrom,
-  animationTo,
-  easing = "linear",
-  onAnimationComplete,
-  stepDuration = 0.35
+    text = '',
+    delay = 200,
+    className = '',
+    animateBy = 'words',
+    direction = 'top',
+    threshold = 0.1,
+    rootMargin = '0px',
+    animationFrom,
+    animationTo,
+    easing = "linear",
+    onAnimationComplete,
+    stepDuration = 0.35,
+    as: Tag = 'p'
 }) => {
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
   const [inView, setInView] = useState(false);
@@ -93,7 +96,7 @@ const BlurText: React.FC<BlurTextProps> = ({
   const times = Array.from({ length: stepCount }, (_, i) => (stepCount === 1 ? 0 : i / (stepCount - 1)));
 
   return (
-    <p ref={ref} className={`blur-text ${className} flex flex-wrap justify-center`}>
+    <Tag ref={ref as React.Ref<HTMLParagraphElement>} className={`blur-text ${className} flex flex-wrap justify-center`}>
       {elements.map((segment, index) => {
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
 
@@ -121,7 +124,7 @@ const BlurText: React.FC<BlurTextProps> = ({
           </motion.span>
         );
       })}
-    </p>
+    </Tag>
   );
 };
 

@@ -51,12 +51,20 @@ export default function SectionNav() {
     };
   }, []);
 
-  const handleClick = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
+    const handleClick = (id: string) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        // Route through Lenis when smooth scrolling is active so anchors stay
+        // in sync with the smooth-scroll engine; fall back to native smooth scroll.
+        const lenis = (window as unknown as {
+            __lenis?: { scrollTo: (target: Element, options?: { offset?: number }) => void };
+        }).__lenis;
+        if (lenis) {
+            lenis.scrollTo(el, { offset: -140 });
+        } else {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    };
 
   return (
     <nav

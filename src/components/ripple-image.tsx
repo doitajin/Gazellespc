@@ -11,6 +11,20 @@ interface RippleImageProps extends React.HTMLAttributes<HTMLDivElement> {
     className?: string;
 }
 
+/**
+ * "Cover" scale for the full-viewport quad: the mesh is scaled *up* on the
+ * axis where the image is relatively wider, so the image always fills the
+ * container edge-to-edge (cropping the overflow) instead of letterboxing.
+ */
+const coverScale = (canvasAspect: number, imageAspect: number) => {
+    if (!isFinite(canvasAspect) || !isFinite(imageAspect) || canvasAspect <= 0 || imageAspect <= 0) {
+        return { x: 1, y: 1 };
+    }
+    return canvasAspect > imageAspect
+        ? { x: canvasAspect / imageAspect, y: 1 }
+        : { x: 1, y: imageAspect / canvasAspect };
+};
+
 const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...props }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -38,15 +52,10 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
         const texture = textureLoader.load(imageUrl, (tex) => {
-            // Update aspect ratio once texture is loaded
+            // Fill the container edge-to-edge ("cover"), cropping overflow.
             const canvasAspect = container.clientWidth / container.clientHeight;
             const imageAspect = tex.image.width / tex.image.height;
-            const scale = new THREE.Vector2(1, 1);
-            if (canvasAspect > imageAspect) {
-                scale.set(1, imageAspect / canvasAspect);
-            } else {
-                scale.set(canvasAspect / imageAspect, 1);
-            }
+            const scale = coverScale(canvasAspect, imageAspect);
             mesh.scale.set(scale.x, scale.y, 1);
         });
 
@@ -97,6 +106,15 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
 
         let reqId: number;
 
+        // Size the drawing buffer to the container immediately — without this
+        // the canvas renders at the default 300x150 until the first resize,
+        // and inline styles are left to the CSS classes (updateStyle=false).
+        renderer.setSize(
+            Math.max(1, container.clientWidth),
+            Math.max(1, container.clientHeight),
+            false
+        );
+
         function animate() {
             reqId = requestAnimationFrame(animate);
             material.uniforms.uTime.value += 0.05;
@@ -136,18 +154,12 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
                 if (resizeRaf) cancelAnimationFrame(resizeRaf);
                 resizeRaf = requestAnimationFrame(() => {
                     const { width, height } = entries[0].contentRect;
-                    renderer.setSize(width, height);
-                    camera.updateProjectionMatrix();
+                    renderer.setSize(Math.max(1, width), Math.max(1, height), false);
 
-                    // Recalculate aspect ratio correction on resize
+                    // Recalculate cover-fit on resize
                     const canvasAspect = width / height;
                     const imageAspect = material.uniforms.uTexture.value.image ? material.uniforms.uTexture.value.image.width / material.uniforms.uTexture.value.image.height : 1;
-                    const scale = new THREE.Vector2(1, 1);
-                    if (canvasAspect > imageAspect) {
-                        scale.set(1, imageAspect / canvasAspect);
-                    } else {
-                        scale.set(canvasAspect / imageAspect, 1);
-                    }
+                    const scale = coverScale(canvasAspect, imageAspect);
                     mesh.scale.set(scale.x, scale.y, 1);
                 });
             }

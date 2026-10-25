@@ -12,6 +12,11 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
+
+  // Tree-shake icon libraries and other barrels: only imported icons ship.
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'react-icons/lu', 'react-icons/fi', 'react-icons/si', 'date-fns'],
+  },
   
   async redirects() {
     return [

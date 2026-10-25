@@ -12,6 +12,7 @@ import { LuCalendar, LuFolderCheck, LuUsers, LuTrendingUp } from 'react-icons/lu
 import SectionNav from "@/components/section-nav";
 
 import HeroSection from "@/components/sections/hero-section";
+import ScrollVelocityBand from "@/components/sections/scroll-velocity-band";
 import ServicesSection from "@/components/sections/services-section";
 import InlineCtaBanner from "@/components/sections/inline-cta-banner";
 
@@ -63,6 +64,7 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
     <>
       <SectionNav />
       <HeroSection />
+      <ScrollVelocityBand />
       {/* Metrics Section */}
       <section id="company-metrics" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
         <div className="container px-4 md:px-6">

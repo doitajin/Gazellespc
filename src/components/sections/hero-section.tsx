@@ -2,58 +2,83 @@
 "use client";
 
 import dynamic from 'next/dynamic';
+import { useRef } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShieldCheck, CreditCard, MessageCircle } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
 import { useTheme } from "next-themes";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import BlurText from "@/components/ui/BlurText";
-import { motion } from "framer-motion";
 import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";
 
-const LiquidEther = dynamic(() => import("@/components/ui/liquid-ether"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-full bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background" />
-  ),
+// SoftAurora is a single-pass WebGL2 shader (Perlin-noise aurora bands) —
+// dramatically cheaper than the old multi-pass fluid simulation it replaces,
+// and it pauses itself when off-screen or when the tab is hidden.
+const SoftAurora = dynamic(() => import("@/components/SoftAurora"), {
+    ssr: false,
+    loading: () => (
+        <div className="w-full h-full bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background" />
+    ),
 });
 
 export default function HeroSection() {
     const t = useTranslations('HomePage.Hero');
     const { resolvedTheme } = useTheme();
+    const heroRef = useRef<HTMLDivElement>(null);
+    const prefersReducedMotion = useReducedMotion();
 
-    // Light mode: Deeper brand blue variants (avoiding AI-default #0066FF)
-    const lightColors = ["#0A85D0", "#4FC3F7", "#E1F0FE"];
-    // Dark mode: Muted cyan-blue with depth
-    const darkColors = ["#0D6EB8", "#29B6F6", "#7EC8E3"];
+    // Brand palette: deep brand blue + soft sky cyan (hsl(203 100% 50%) family)
+    const lightColors = { color1: '#0A85D0', color2: '#8FD4F2' };
+    const darkColors = { color1: '#0D6EB8', color2: '#29B6F6' };
+    const palette = resolvedTheme === 'dark' ? darkColors : lightColors;
+
+    // Guided-scroll parallax: the hero content gently lifts and dissolves as
+    // the reader scrolls into the page — motion is skipped for reduced-motion.
+    const { scrollYProgress } = useScroll({
+        target: heroRef,
+        offset: ["start start", "end start"],
+    });
+    const contentY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -72]);
+    const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, prefersReducedMotion ? 1 : 0]);
+    const contentScale = useTransform(scrollYProgress, [0, 1], [1, prefersReducedMotion ? 1 : 0.97]);
 
     return (
-        <div id="hero" className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background" suppressHydrationWarning>
-            {/* LiquidEther Background */}
+        <div
+            ref={heroRef}
+            id="hero"
+            className="relative h-screen h-[100svh] w-full overflow-hidden bg-gradient-to-b from-accent/[0.04] via-background to-background dark:from-accent/[0.12] dark:via-background dark:to-background"
+            suppressHydrationWarning
+        >
+            {/* SoftAurora shader background — the site's signature visual */}
             <div className="absolute inset-0 z-0">
-                <LiquidEther
-                    colors={resolvedTheme === 'dark' ? darkColors : lightColors}
-                    mouseForce={20}
-                    cursorSize={100}
-                    resolution={0.2}
-                    isViscous={true}
-                    viscous={30}
-                    iterationsViscous={4}
-                    iterationsPoisson={4}
-                    dt={0.016}
-                    BFECC={true}
-                    autoDemo={false}
-                    autoSpeed={0.5}
-                    autoIntensity={2.2}
-                    takeoverDuration={0.5}
-                    autoResumeDelay={2000}
-                    autoRampDuration={1.0}
+                <SoftAurora
+                    color1={palette.color1}
+                    color2={palette.color2}
+                    speed={0.45}
+                    scale={2.2}
+                    brightness={0.9}
+                    noiseFrequency={2.2}
+                    noiseAmplitude={0.9}
+                    bandHeight={0.42}
+                    bandSpread={1.1}
+                    octaveDecay={0.12}
+                    layerOffset={0.35}
+                    colorSpeed={0.6}
+                    spectrum={0.55}
+                    tilt={-8}
+                    enableMouseInteraction={!prefersReducedMotion}
+                    mouseInfluence={0.18}
+                    clickPulse={false}
+                    intro
+                    lightMode={resolvedTheme !== 'dark'}
+                    opacity={resolvedTheme === 'dark' ? 0.5 : 0.55}
                     className="w-full h-full"
                 />
             </div>
 
-            {/* Gradient Overlay for better text readability with blue tint */}
+            {/* Gradient overlays for text readability */}
             <div className="absolute inset-0 z-10 bg-gradient-to-b from-background/20 via-transparent to-background/60" />
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-accent/[0.04] via-transparent to-accent/[0.08] dark:from-accent/[0.08] dark:to-accent/[0.04]" />
 
@@ -65,6 +90,7 @@ export default function HeroSection() {
                 initial="hidden"
                 animate="visible"
                 transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
+                style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
                 className="container px-4 md:px-6 relative h-full flex flex-col items-center justify-center text-center z-20 pt-20"
             >
                 <motion.div
@@ -79,6 +105,10 @@ export default function HeroSection() {
                         variant="outline"
                         className="py-1 px-3 text-accent bg-accent/10 border-accent/30 backdrop-blur-sm"
                     >
+                        <span className="relative flex h-2 w-2 me-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent/70" />
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                        </span>
                         {t('badge')}
                     </Badge>
                 </motion.div>
@@ -90,6 +120,7 @@ export default function HeroSection() {
                     transition={{ duration: THESIS_DURATION.feedback, ease: THESIS_EASE }}
                 >
                     <BlurText
+                        as="h1"
                         text={t('title')}
                         delay={80}
                         animateBy="words"
@@ -148,6 +179,25 @@ export default function HeroSection() {
                     </div>
                 </motion.div>
             </motion.div>
+
+            {/* Scroll cue — guided scrolling affordance */}
+            <motion.a
+                href="#company-metrics"
+                aria-label={t('scrollCue')}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.2, duration: 0.6 }}
+                className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-muted-foreground/70 hover:text-accent transition-colors"
+            >
+                <span className="text-[10px] uppercase tracking-[0.2em] font-medium">{t('scrollCue')}</span>
+                <span className="relative h-9 w-5 rounded-full border border-current/60 flex justify-center pt-1.5">
+                    <motion.span
+                        className="h-1.5 w-1.5 rounded-full bg-current"
+                        animate={prefersReducedMotion ? {} : { y: [0, 12, 0], opacity: [1, 0.3, 1] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                </span>
+            </motion.a>
         </div>
     );
 }
