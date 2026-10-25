@@ -4,17 +4,19 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/navigation";
 import Image from "next/image";
 import React, { useState, useMemo, useEffect } from "react";
+import { LuArrowRight } from "react-icons/lu";
 import type { WpCaseStudy, WpCategory } from "@/lib/wordpress-types";
 import { getCaseStudyImage } from "@/lib/wordpress";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Spotlight } from "@/components/ui/spotlight";
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from "next-intl";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import { sanitizeTitle } from "@/lib/sanitize-html";
+import PageHero, { HeroCTAButtons } from "@/components/sections/page-hero";
+import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 
 export default function PortfolioClientPage({ caseStudies, categories }: { caseStudies: WpCaseStudy[], categories: WpCategory[] }) {
   const t = useTranslations('PortfolioPage');
@@ -54,48 +56,43 @@ export default function PortfolioClientPage({ caseStudies, categories }: { caseS
 
   return (
     <div className="bg-background">
-      <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
-        <Spotlight />
-        <div className="container px-4 md:px-6 flex flex-col justify-center relative z-10">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-3">
-              <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline">
-                {t('title')}
-              </h1>
-              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-lg/relaxed xl:text-xl/relaxed">
-                {t('subtitle')}
-              </p>
-            </div>
-            <div className="mt-6 flex justify-center">
-              <Breadcrumbs pageTitle={t('title')} />
-            </div>
-          </div>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={t('heroEyebrow')}
+        title={t('title')}
+        subtitle={t('subtitle')}
+        breadcrumb={<Breadcrumbs pageTitle={t('title')} />}
+        actions={<HeroCTAButtons whatsappMessage={t('heroWhatsappMessage')} />}
+        proof={[t('proof.projects'), t('proof.since'), t('proof.bilingual')]}
+      />
 
       <div className="container px-4 md:px-6 py-6 md:py-12 lg:py-16">
         <div className="max-w-7xl mx-auto">
           {sortedCategories.length > 0 && (
-            <div className="flex justify-center flex-wrap gap-2 mb-12">
-              <Button
-                variant={!activeCategory ? "shine" : "outline"}
-                asChild
-              >
-                <Link href="/portfolio">{t('all')}</Link>
-              </Button>
-              {sortedCategories.map(category => (
+            <Reveal variant="rise" className="mb-10">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
-                  key={category.id}
-                  variant={activeCategory === category.slug ? "shine" : "outline"}
+                  variant={!activeCategory ? "shine" : "outline"}
                   asChild
                 >
-                  <Link href={`/portfolio?category=${category.slug}`}>{category.name}</Link>
+                  <Link href="/portfolio">{t('all')}</Link>
                 </Button>
-              ))}
-            </div>
+                {sortedCategories.map(category => (
+                  <Button
+                    key={category.id}
+                    variant={activeCategory === category.slug ? "shine" : "outline"}
+                    asChild
+                  >
+                    <Link href={`/portfolio?category=${category.slug}`}>{category.name}</Link>
+                  </Button>
+                ))}
+              </div>
+            </Reveal>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <RevealStaggerGroup
+            key={activeCategory ?? 'all'}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
             {filteredStudies.map((study) => {
               const image = getCaseStudyImage(study);
               const excerpt = study.excerpt?.rendered.replace(/<[^>]+>/g, '') || '';
@@ -103,7 +100,7 @@ export default function PortfolioClientPage({ caseStudies, categories }: { caseS
 
               return (
                 <GlowCard key={study.slug} glowColor="blue" customSize={true} className="w-full h-full">
-                  <Card className="overflow-hidden group h-full border-0 bg-transparent shadow-none">
+                  <Card className="group overflow-hidden h-full border-0 bg-transparent shadow-none">
                     <Link href={`/portfolio/${study.slug}`} className="block relative">
                       <div className="w-full aspect-[4/3] overflow-hidden">
                         <Image
@@ -111,14 +108,20 @@ export default function PortfolioClientPage({ caseStudies, categories }: { caseS
                           alt={image.alt}
                           width={600}
                           height={400}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                         />
                       </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                        <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
+                          {t('viewProject')}
+                          <LuArrowRight className="h-4 w-4 rtl:rotate-180" />
+                        </span>
+                      </div>
                     </Link>
                     <CardContent className="p-6">
                       {categories && categories.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mb-2">
+                        <div className="flex flex-wrap gap-2 mb-3">
                           {categories.map(cat => (
                             <Badge key={cat.id} variant="secondary" asChild>
                               <Link href={`/portfolio?category=${cat.slug}`}>{sanitizeTitle(cat.name)}</Link>
@@ -135,10 +138,9 @@ export default function PortfolioClientPage({ caseStudies, categories }: { caseS
                 </GlowCard>
               );
             })}
-          </div>
+          </RevealStaggerGroup>
         </div>
       </div>
     </div>
   );
 }
-

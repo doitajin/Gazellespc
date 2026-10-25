@@ -4,10 +4,13 @@
 import { LuMail, LuPhone, LuMapPin, LuHandshake } from 'react-icons/lu';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import Breadcrumbs from "@/components/breadcrumbs";
-import { Spotlight } from "@/components/ui/spotlight";
 import { event } from "@/lib/analytics-events";
 import { useTranslations } from "next-intl";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import PageHero, { HeroCTAButtons } from "@/components/sections/page-hero";
+import { Reveal, RevealStaggerGroup } from "@/components/reveal";
+
+const ICON_BOX = "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent";
 
 export default function ContactClientPage() {
     const t = useTranslations('ContactPage');
@@ -16,28 +19,18 @@ export default function ContactClientPage() {
 
     return (
         <div className="bg-background">
-            <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
-                <Spotlight />
-                <div className="container px-4 md:px-6 flex flex-col items-center justify-center relative z-10">
-                    <div className="space-y-4 text-center max-w-4xl mx-auto">
-                        <div className="space-y-3">
-                            <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline">
-                                {t('title')}
-                            </h1>
-                            <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed mx-auto">
-                                {t('subtitle')}
-                            </p>
-                        </div>
-                        <div className="mt-6 flex justify-center">
-                            <Breadcrumbs />
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <PageHero
+                eyebrow={t('heroEyebrow')}
+                title={t('title')}
+                subtitle={t('subtitle')}
+                breadcrumb={<Breadcrumbs pageTitle={t('title')} />}
+                actions={<HeroCTAButtons whatsappMessage={t('heroWhatsappMessage')} />}
+                proof={[t('proof.consultation'), t('proof.response'), t('proof.coverage')]}
+            />
             <div className="container px-4 md:px-6 py-6 md:py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto">
-                    <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline text-center mb-12">{t('locationsTitle')}</h2>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline text-foreground mb-10">{t('locationsTitle')}</h2>
+                    <RevealStaggerGroup className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
                         <GlowCard glowColor="blue" customSize={true} className="w-full h-full">
                             <Card className="flex flex-col h-full border-0 bg-transparent shadow-none">
                                 <CardHeader>
@@ -45,14 +38,14 @@ export default function ContactClientPage() {
                                 </CardHeader>
                                 <CardContent className="space-y-6 flex-grow">
                                     <div className="flex items-start gap-4">
-                                        <LuMapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuMapPin className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('address')}</h3>
                                             <p className="text-muted-foreground">{t('omanAddress')}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <LuPhone className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuPhone className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('phone')}</h3>
                                             <a href="tel:+96879223620" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_phone', category: 'contact', label: '+96879223620' })}>+968 79223620</a><br />
@@ -60,7 +53,7 @@ export default function ContactClientPage() {
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <LuMail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuMail className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('email')}</h3>
                                             <a href="mailto:ajin@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_email', category: 'contact', label: 'ajin@gazellespc.com' })}>ajin@gazellespc.com</a><br />
@@ -89,21 +82,21 @@ export default function ContactClientPage() {
                                 </CardHeader>
                                 <CardContent className="space-y-6 flex-grow">
                                     <div className="flex items-start gap-4">
-                                        <LuMapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuMapPin className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('address')}</h3>
                                             <p className="text-muted-foreground">{t('indiaAddress')}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <LuPhone className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuPhone className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('phone')}</h3>
                                             <a href="tel:+918122017770" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_phone', category: 'contact', label: '+918122017770' })}>+91 8122017770</a>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <LuMail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuMail className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('email')}</h3>
                                             <a href="mailto:Info@gazellespc.com" className="text-muted-foreground hover:text-accent transition-colors" onClick={() => event({ action: 'click_email', category: 'contact', label: 'Info@gazellespc.com' })}>Info@gazellespc.com</a>
@@ -124,8 +117,8 @@ export default function ContactClientPage() {
                                 </CardContent>
                             </Card>
                         </GlowCard>
-                    </div>
-                    <div className="grid grid-cols-1 gap-8 mb-16">
+                    </RevealStaggerGroup>
+                    <RevealStaggerGroup className="grid grid-cols-1 gap-8 mb-16">
                         <GlowCard glowColor="purple" customSize={true} className="w-full h-full">
                             <Card className="flex flex-col h-full border-0 bg-transparent shadow-none bg-secondary/10">
                                 <CardHeader>
@@ -133,14 +126,14 @@ export default function ContactClientPage() {
                                 </CardHeader>
                                 <CardContent className="space-y-6 flex-grow">
                                     <div className="flex items-start gap-4">
-                                        <LuHandshake className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuHandshake className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('strategicAlliance')}</h3>
                                             <p className="text-muted-foreground">{t('strategicAllianceDesc')}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
-                                        <LuMail className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                                        <span className={ICON_BOX}><LuMail className="h-5 w-5" /></span>
                                         <div>
                                             <h3 className="font-semibold">{t('uaeInquiries')}</h3>
                                             <p className="text-muted-foreground">{t('uaeInquiriesDesc')}</p>
@@ -150,11 +143,9 @@ export default function ContactClientPage() {
                                 </CardContent>
                             </Card>
                         </GlowCard>
-                    </div>
+                    </RevealStaggerGroup>
                 </div>
             </div>
         </div>
     );
 }
-
-

@@ -2518,6 +2518,13 @@
     "metaDescription": "Get in touch with Gazelle SPC in Muscat, Oman. Call us today for a free consultation on web design, SEO, or digital marketing services for your business.",
     "title": "Let's Grow Your Business in Oman",
     "subtitle": "Ready to get more leads, integrate WhatsApp, and dominate local search results? Our team in Muscat is ready to help you build a digital strategy that works in the GCC.",
+    "heroEyebrow": "Contact",
+    "heroWhatsappMessage": "Hello Gazelle, I'd like to get in touch about a project.",
+    "proof": {
+      "consultation": "Free consultation",
+      "response": "Reply within 1 business day",
+      "coverage": "Muscat · India · Dubai"
+    },
     "locationsTitle": "Our Locations & Partners",
     "omanOffice": "Oman Office (HQ)",
     "address": "Address",
@@ -2539,7 +2546,14 @@
   "BlogPage": {
     "title": "From Our Blog",
     "subtitle": "Insights, trends, and expert advice on digital strategy, design, and technology to help your business thrive.",
+    "heroEyebrow": "Blog",
+    "heroWhatsappMessage": "Hello Gazelle, I'd like to ask about working with your team.",
     "readMore": "Read More",
+    "proof": {
+      "insights": "Marketing & SEO insights",
+      "gcc": "Oman & the wider GCC",
+      "weekly": "Fresh every week"
+    },
     "sidebar": {
       "categories": "Categories",
       "filteredBy": "Filtered by",
@@ -2572,7 +2586,15 @@
   "PortfolioPage": {
     "title": "Our Work",
     "subtitle": "We've helped businesses of all sizes achieve their goals. Here's a look at some of our work and the companies we're proud to have partnered with.",
+    "heroEyebrow": "Portfolio",
+    "heroWhatsappMessage": "Hello Gazelle, I'd like to ask about a project in your portfolio.",
+    "viewProject": "View project",
     "all": "All",
+    "proof": {
+      "projects": "600+ projects delivered",
+      "since": "Working since 2015",
+      "bilingual": "English and Arabic"
+    },
     "meta": {
       "title": "Our Portfolio | Web Design & Digital Marketing Projects in Oman",
       "description": "Browse our portfolio of web design, branding, and digital marketing projects. See how we've helped businesses across Oman achieve measurable success."
