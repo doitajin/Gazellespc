@@ -1,0 +1,17 @@
+
+> gazelle@0.1.0 dev
+> next dev -p 3012 -p 3010
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3010
+- Network:       http://172.16.0.2:3010
+- Environments: .env
+✓ Ready in 3.0s
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3012
+- PID:          21176
+- Dir:          D:\gazelle\website\Gazelle
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 21176 /F to stop it.
