@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Breadcrumbs from '@/components/breadcrumbs';
+import { Reveal } from '@/components/reveal';
 import { Timeline } from '@/components/ui/timeline';
 import AboutHero from '@/components/sections/about/about-hero';
 import AboutMarquee from '@/components/sections/about/about-marquee';
@@ -170,7 +171,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <AboutMarquee />
             <AboutStory />
 
-            {/* Chapter 02 — mission & vision */}
+            {/* Chapter 02 — mission & vision.
+                A glossary rhythm (rule / statement left / body right) so this
+                section reads differently from the two-column story above it. */}
             <section className="bg-background py-20 md:py-28">
                 <div className="container mx-auto max-w-6xl px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
@@ -180,23 +183,25 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                         </span>
                     </div>
 
-                    <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
-                        <div>
-                            <h2 className="font-headline text-2xl font-light tracking-tight text-foreground md:text-3xl">
-                                {t('missionTitle')}
-                            </h2>
-                            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                                {t('missionDescription')}
-                            </p>
-                        </div>
-                        <div className="md:border-s md:border-border/60 md:ps-16">
-                            <h2 className="font-headline text-2xl font-light tracking-tight text-foreground md:text-3xl">
-                                {t('visionTitle')}
-                            </h2>
-                            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                                {t('visionDescription')}
-                            </p>
-                        </div>
+                    {/* divide-y (not border-t on each row) so the label's rule
+                        is the only line above "Our Mission" — two rules 68px
+                        apart read as a mistake. */}
+                    <div className="mt-10 divide-y divide-border/60 border-b border-border/60 md:mt-14">
+                        {[
+                            { title: t('missionTitle'), body: t('missionDescription') },
+                            { title: t('visionTitle'), body: t('visionDescription') },
+                        ].map((item, index) => (
+                            <Reveal key={item.title} variant="rise" duration={0.5} delay={index * 0.08}>
+                                <div className="grid gap-4 py-8 md:grid-cols-12 md:gap-10 md:py-10">
+                                    <h2 className="font-headline text-[clamp(1.45rem,2.5vw,2.05rem)] font-light leading-[1.2] tracking-tight text-foreground md:col-span-5">
+                                        {item.title}
+                                    </h2>
+                                    <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:col-span-7 md:text-lg">
+                                        {item.body}
+                                    </p>
+                                </div>
+                            </Reveal>
+                        ))}
                     </div>
                 </div>
             </section>

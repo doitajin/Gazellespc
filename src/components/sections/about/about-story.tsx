@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Reveal } from '@/components/reveal';
 import ScrollFloat from '@/components/ScrollFloat';
 
@@ -9,9 +11,24 @@ import ScrollFloat from '@/components/ScrollFloat';
  * Chapter 01 — the story, told as an editorial spread:
  * one large pull-quote that floats up on scroll, then two columns of body copy
  * beside a single image. No cards, no gradients.
+ *
+ * The image drifts inside its frame rather than expanding past it: the source
+ * is only 616x462, so any scale-up would visibly soften. The parallax gives it
+ * life at native resolution.
  */
 export default function AboutStory() {
     const t = useTranslations('AboutPage');
+    const frameRef = useRef<HTMLDivElement>(null);
+    const prefersReducedMotion = useReducedMotion();
+
+    const { scrollYProgress } = useScroll({
+        target: frameRef,
+        offset: ['start end', 'end start'],
+    });
+
+    // The media layer is 116% tall and offset by -8%, leaving 8% of slack on
+    // each edge. A 6% drift stays inside that slack, so no gap can appear.
+    const imageY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%']);
 
     return (
         <section className="bg-background py-20 md:py-28">
@@ -42,7 +59,7 @@ export default function AboutStory() {
                 </ScrollFloat>
 
                 <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-16">
-                    <Reveal variant="rise" className="lg:col-span-6">
+                    <Reveal variant="rise" className="lg:col-span-5">
                         <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                             {t('approachDescription')}
                         </p>
@@ -51,17 +68,25 @@ export default function AboutStory() {
                         </p>
                     </Reveal>
 
-                    <Reveal variant="rise" delay={0.12} className="lg:col-span-6">
+                    <Reveal variant="rise" delay={0.12} className="lg:col-span-7">
                         <figure>
-                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-secondary/40">
-                                <Image
-                                    src="/images/about/teamwork.jpg"
-                                    alt={t('heroImageAlt')}
-                                    fill
-                                    priority
-                                    sizes="(min-width: 1024px) 46vw, 100vw"
-                                    className="object-cover"
-                                />
+                            <div
+                                ref={frameRef}
+                                className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-secondary/40"
+                            >
+                                <motion.div
+                                    className="absolute inset-x-0 -top-[8%] h-[116%]"
+                                    style={{ y: prefersReducedMotion ? 0 : imageY }}
+                                >
+                                    <Image
+                                        src="/images/about/teamwork.jpg"
+                                        alt={t('heroImageAlt')}
+                                        fill
+                                        priority
+                                        sizes="(min-width: 1024px) 58vw, 100vw"
+                                        className="object-cover"
+                                    />
+                                </motion.div>
                             </div>
                             <figcaption className="mt-3 text-xs text-muted-foreground">
                                 {t('heroImageCaption')}

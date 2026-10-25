@@ -7,3 +7,5 @@
 - i18n: any new UI string needs keys in both `src/messages/en.json` and `ar.json`.
 - Lenis smooth scroll is active sitewide; instance exposed as `window.__lenis` for programmatic scrolling.
 - Heavy WebGL backgrounds are a perf risk — prefer single-pass shaders (SoftAurora) over fluid sims (LiquidEther was removed 2026-10-22).
+- Image assets are LOW-RES (most about/service images are ~616-1040px wide). Check dimensions before adopting any scale-based effect (ScrollExpand, full-bleed heroes, large parallax) — upscaling a 616px source to viewport width looks soft and reads as a bug, not a feature.
+- The About page intentionally has no closing CTA band: `CtaFormSection` is mounted in the root layout, so every page already ends with the "Let's Discuss Your Project" quote form.
