@@ -2340,6 +2340,163 @@
       }
     }
   },
+  "IndustriesPage": {
+    "seo": {
+      "title": "Industries We Serve in Oman & the GCC | Digital Solutions by Sector",
+      "description": "Sector-specific digital solutions across 14 industries in Oman and the GCC — oil & gas, manufacturing, healthcare, tourism, finance, retail and more. Bilingual, engineered for growth."
+    },
+    "hero": {
+      "eyebrow": "Sector expertise · Oman & GCC",
+      "title": "Digital solutions built for your industry",
+      "subtitle": "Fourteen sectors, one standard of engineering. We study how your industry sells, hires, and complies — then build the platform, content, and funnels that fit it.",
+      "ctaPrimary": "Discuss your project",
+      "ctaSecondary": "Chat on WhatsApp",
+      "whatsappMessage": "Hello Gazelle, I'd like to discuss a digital project for our industry.",
+      "proof1": "14 sectors served across Oman & the GCC",
+      "proof2": "Bilingual delivery — English & Arabic",
+      "proof3": "Muscat-based team, GCC coverage"
+    },
+    "stats": {
+      "sectorsLabel": "Sectors covered",
+      "sectorsValue": "14",
+      "marketsLabel": "GCC markets",
+      "marketsValue": "6",
+      "languagesLabel": "Working languages",
+      "languagesValue": "English & Arabic",
+      "baseLabel": "Home base",
+      "baseValue": "Muscat, Oman"
+    },
+    "explorer": {
+      "eyebrow": "Explore by sector",
+      "title": "Find your sector",
+      "subtitle": "Filter by category or search instantly. Every sector page details the problems we solve, the platforms we build, and the results we target.",
+      "searchLabel": "Search sectors",
+      "searchPlaceholder": "Search sectors (e.g. oil & gas, healthcare, retail…)",
+      "clearSearch": "Clear search",
+      "filterGroupLabel": "Filter sectors by category",
+      "filterAll": "All sectors",
+      "filterEnergy": "Energy & Industrial",
+      "filterCommerce": "Commerce & Hospitality",
+      "filterTech": "Tech & Corporate",
+      "filterHealth": "Health & Education",
+      "resultCount": "Showing {count} of {total} sectors",
+      "explore": "Explore sector",
+      "noResults": "No sectors match your search",
+      "noResultsHint": "Try a different keyword — or clear the filters to browse all fourteen.",
+      "reset": "Reset filters"
+    },
+    "custom": {
+      "eyebrow": "Bespoke GCC sectors",
+      "title": "Operating in a specialized sector we haven't listed?",
+      "subtitle": "We architect bespoke platforms, regulatory workflows, and localized conversion funnels for custom business models across the GCC.",
+      "cta": "Book a sector consultation"
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "title": "Sector-first, not template-first",
+      "subtitle": "The same four-step rhythm runs through every engagement, tuned to the realities of your market.",
+      "steps": [
+        {
+          "title": "Sector discovery",
+          "body": "We map your buyers, compliance landscape, and competitors in your specific market before proposing anything."
+        },
+        {
+          "title": "Architecture",
+          "body": "Information architecture, Arabic-first content structure, and conversion paths designed around how your sector actually decides."
+        },
+        {
+          "title": "Build & launch",
+          "body": "Design, development, and QA in one team — bilingual, accessible, and fast on Omani mobile networks."
+        },
+        {
+          "title": "Measure & grow",
+          "body": "Analytics, SEO, and iteration cycles tied to pipeline, not vanity metrics."
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "Pair it with",
+      "title": "Services that plug into your sector",
+      "subtitle": "Most sector engagements combine several capabilities — start from the one that matters most."
+    },
+    "faq": {
+      "eyebrow": "Questions, answered",
+      "title": "Working with Gazelle on your sector",
+      "subtitle": "The practical questions GCC teams ask before kickoff.",
+      "items": [
+        {
+          "question": "Which industries do you specialize in?",
+          "answer": "We deliver across fourteen sectors — from oil & gas and manufacturing to healthcare, education, tourism, and professional services. Each sector page outlines the specific problems we solve and the platforms we build."
+        },
+        {
+          "question": "Do you build Arabic and English websites?",
+          "answer": "Yes. Every project ships bilingual by default, with native Arabic UX — right-to-left layouts, Arabic typography, and localized conversion paths, not machine-translated English pages."
+        },
+        {
+          "question": "How long does a typical industry project take?",
+          "answer": "Focused sector sites launch in 4–8 weeks. Platforms with ERP, booking, or portal functionality typically run 8–16 weeks. You get a firm timeline after discovery."
+        },
+        {
+          "question": "Can you work with our existing systems?",
+          "answer": "We integrate with ERPNext, CRMs, payment gateways, and legacy databases common across GCC operations — and modernize what's worth modernizing."
+        },
+        {
+          "question": "Do you work with companies outside Muscat?",
+          "answer": "Our home base is Muscat, and we serve clients across Oman, the UAE, Saudi Arabia, Qatar, Bahrain, and Kuwait — remotely or on-site."
+        }
+      ]
+    }
+  },
+  "IndustryTemplate": {
+    "theChallenge": "The problem",
+    "theOpportunity": "The opportunity",
+    "benefits": "What your buyers need",
+    "benefitsFallbackTitle": "What a website has to do in this sector",
+    "sectorDetail": "Sector detail",
+    "capabilities": "What we build",
+    "technology": "Technology",
+    "whyUs": "Why teams in this sector pick us",
+    "details": "Sector requirements",
+    "story": "A real example",
+    "faq": "Common questions",
+    "faqFallbackTitle": "Questions we hear in this sector",
+    "glance": {
+      "sector": "Sector focus",
+      "languages": "Languages",
+      "bilingual": "English and Arabic",
+      "base": "Home base",
+      "muscat": "Muscat, Oman"
+    },
+    "proof": {
+      "since": "Working since 2015",
+      "projects": "600+ projects delivered",
+      "bilingual": "English and Arabic"
+    },
+    "cta": {
+      "primary": "Get a free quote",
+      "secondary": "Ask on WhatsApp",
+      "whatsappMessage": "Hello Gazelle, I'd like to ask about digital solutions for {sector}."
+    },
+    "related": {
+      "eyebrow": "Keep exploring",
+      "title": "Other sectors we work in",
+      "subtitle": "Different buyers, different compliance rules — the same engineering standard.",
+      "view": "View sector"
+    },
+    "nav": {
+      "overview": "Overview",
+      "challenge": "The problem",
+      "benefits": "What buyers need",
+      "sector": "Sector detail",
+      "capabilities": "What we build",
+      "technology": "Technology",
+      "whyUs": "Why us",
+      "details": "Requirements",
+      "story": "Example",
+      "faq": "Questions",
+      "related": "Sectors"
+    }
+  },
   "Step": {
     "step": "Step"
   },
@@ -2549,6 +2706,8 @@
     "about": "About Gazelle SPC",
     "services": "Services",
     "industries": "Industries",
+    "allIndustries": "All Industries",
+    "allIndustriesDesc": "Browse every sector we serve across Oman & the GCC",
     "portfolio": "Portfolio",
     "blog": "Blog",
     "contact": "Contact",

@@ -19,3 +19,9 @@
 - Accent is a bright blue: `text-accent` is only ~2.7:1 on light backgrounds. Use `text-accent-ink` (`--accent-ink`) for any small text, label, icon or link. `--accent` stays for fills, rules and dark-mode text.
 - Tailwind has no scrollbar utility here; `.scrollbar-none` is defined in `globals.css` (`@layer utilities`). Horizontal navs also carry `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden` as a belt-and-braces.
 - Editing `globals.css` or `tailwind.config.ts` does NOT hot-reload reliably in this dev server — restart `npm run dev` and verify the token landed (`getComputedStyle`) before assuming a style change failed.
+
+## Industry pages
+- All 14 industry pages now render through one template: `src/components/industry/industry-detail.tsx`, fed by `src/lib/industry-content.ts` (normalizer runs server-side in `[slug]/page.tsx` via `getMessages()`). `TEMPLATE_SLUGS` controls rollout; the 14 bespoke `*-industry-detail.tsx` files stay wired as fallback.
+- Bundle shapes differ per industry: `hero`, `coreFeatures`, `techSolutions` are optional; the "middle" section has a unique key per slug (`solutions`, `esg`, `booking`, `openHouse`, …). The normalizer treats any unknown top-level object as either a single narrative (has `description`) or a numbered group (`e1..`, `u1..`). Oil & gas is the only page with 4 extra groups.
+- `/industries` index route now exists (`src/app/[locale]/industries/page.tsx` + `industries-page-client.tsx`) — it is the breadcrumb parent for every sector page and is linked from the header's Industries dropdown ("All Industries"). Sector categories live in `src/lib/industry-categories.ts` (shared with the homepage section).
+- Industry imagery is 616×462 (4:3) and mapped by slug in `industry-content.ts`; the template caps width at ~520px. `retail-and-fb` has no asset and renders text-only.

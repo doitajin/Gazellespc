@@ -4,86 +4,13 @@ import { useState, useMemo } from "react";
 import { Link } from "@/navigation";
 import { useLocale, useTranslations } from 'next-intl';
 import { industries } from "@/lib/industries";
+import { INDUSTRY_METADATA, type IndustryCategoryId } from "@/lib/industry-categories";
 import { Reveal } from "@/components/reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, ArrowUpRight, Sparkles, Building2, PhoneCall } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
-// Categorization of industries for intuitive user filtering
-const INDUSTRY_METADATA: Record<string, { category: "energy-industry" | "commerce-lifestyle" | "tech-finance" | "health-education"; tagEn: string; tagAr: string }> = {
-    "oil-and-gas-digital-solutions-muscat": {
-        category: "energy-industry",
-        tagEn: "Upstream / Downstream",
-        tagAr: "التنقيب والإنتاج"
-    },
-    "manufacturing-digital-marketing-muscat": {
-        category: "energy-industry",
-        tagEn: "Industry 4.0 & ERP",
-        tagAr: "المصانع والأنظمة الذكية"
-    },
-    "logistics-digital-marketing-muscat": {
-        category: "commerce-lifestyle",
-        tagEn: "Supply Chain & Tracking",
-        tagAr: "سلاسل الإمداد والتتبع"
-    },
-    "agriculture-digital-marketing-muscat": {
-        category: "health-education",
-        tagEn: "AgriTech & Cold Chain",
-        tagAr: "التقنيات الزراعية"
-    },
-    "tourism-digital-marketing-muscat": {
-        category: "commerce-lifestyle",
-        tagEn: "Experiential & Booking",
-        tagAr: "حجوزات وتجارب سياحية"
-    },
-    "energy-digital-marketing-muscat": {
-        category: "energy-industry",
-        tagEn: "Mining & Natural Assets",
-        tagAr: "التعدين والموارد الطبيعية"
-    },
-    "construction-digital-marketing-muscat": {
-        category: "energy-industry",
-        tagEn: "Tenders & Infrastructure",
-        tagAr: "المناقصات والبنية التحتية"
-    },
-    "financial-services-digital-marketing-muscat": {
-        category: "tech-finance",
-        tagEn: "FinTech & Banking UX",
-        tagAr: "التقنية المالية والمصرفية"
-    },
-    "retail-and-fb-digital-marketing-muscat": {
-        category: "commerce-lifestyle",
-        tagEn: "Omnichannel & WhatsApp",
-        tagAr: "متاجر وقنوات بيع متعددة"
-    },
-    "real-estate-digital-marketing-muscat": {
-        category: "commerce-lifestyle",
-        tagEn: "Virtual Portals & Leads",
-        tagAr: "بوابات عقارية وجولات افتراضية"
-    },
-    "it-digital-marketing-muscat": {
-        category: "tech-finance",
-        tagEn: "B2B SaaS & Telecom",
-        tagAr: "البرمجيات والاتصالات"
-    },
-    "healthcare-digital-marketing-muscat": {
-        category: "health-education",
-        tagEn: "Patient Care & Compliance",
-        tagAr: "الرعاية الصحية والامتثال"
-    },
-    "cleaning-services-digital-marketing-muscat": {
-        category: "tech-finance",
-        tagEn: "Booking Engines & Dispatch",
-        tagAr: "محركات الحجز والجدولة"
-    },
-    "education-digital-marketing-muscat": {
-        category: "health-education",
-        tagEn: "E-Learning & Portals",
-        tagAr: "التعليم الرقمي والمنصات"
-    },
-};
-
-type CategoryId = "all" | "energy-industry" | "commerce-lifestyle" | "tech-finance" | "health-education";
+type CategoryId = IndustryCategoryId;
 
 export default function IndustriesSection() {
     const t = useTranslations('HomePage');
@@ -247,7 +174,7 @@ export default function IndustriesSection() {
                                                     </div>
 
                                                     {/* Industry Title */}
-                                                    <h3 className="text-lg font-semibold font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
+                                                    <h3 className="text-lg font-semibold font-headline tracking-tight text-foreground group-hover:text-accent-ink transition-colors duration-200 mb-2.5">
                                                         {tIndustries(`${industry.slug}.title`)}
                                                     </h3>
 

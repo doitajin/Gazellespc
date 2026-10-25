@@ -1,5 +1,6 @@
 
 import { industries } from "@/lib/industries";
+import { INDUSTRY_METADATA } from "@/lib/industry-categories";
 import { notFound } from "next/navigation";
 import type { Metadata } from 'next';
 import OilGasIndustryDetail from "./oil-gas-industry-detail";
@@ -18,9 +19,20 @@ import RealEstateIndustryDetail from "./real-estate-industry-detail";
 import CleaningIndustryDetail from "./cleaning-industry-detail";
 import InformationTechnologyIndustryDetail from "./information-technology-industry-detail";
 import RetailFbIndustryDetail from "./retail-fb-industry-detail";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { locales } from "@/navigation";
+import IndustryDetail from "@/components/industry/industry-detail";
+import { buildIndustryContent } from "@/lib/industry-content";
+
+/**
+ * Every industry renders through the shared `IndustryDetail` template, fed by
+ * the normaliser in `src/lib/industry-content.ts`. The bespoke components
+ * below stay wired as a fallback so a single slug can be pulled back out of
+ * this set if its page ever needs a different layout — the same pattern the
+ * service pages use.
+ */
+const TEMPLATE_SLUGS = new Set<string>(industries.map((industry) => industry.slug));
 
 type Props = {
   params: Promise<{ slug: string, locale: string }>;
@@ -127,11 +139,23 @@ export default async function IndustryPage({ params }: Props) {
   const title = decodeHtmlEntities(t(`${industry.slug}.title`));
   const shortDescription = decodeHtmlEntities(t(`${industry.slug}.shortDescription`));
 
+  const messages = await getMessages();
+  const bundle =
+    ((messages.Industries ?? {}) as Record<string, Record<string, unknown>>)[industry.slug] ?? {};
+  const meta = INDUSTRY_METADATA[industry.slug];
+
+  const content = buildIndustryContent(industry.slug, bundle, {
+    tag: (locale === 'ar' ? meta?.tagAr : meta?.tagEn) ?? '',
+  });
+
   const industrySchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: title,
-    name: `Digital Solutions for the ${title}`,
+    // `serviceType` carries the intent; `name` stays the human-readable page
+    // subject so it never reads as "Digital Solutions for the Manufacturing in
+    // Muscat, Oman".
+    serviceType: `Digital solutions for the ${title} sector`,
+    name: title,
     description: shortDescription,
     provider: {
       '@type': 'Organization',
@@ -150,6 +174,21 @@ export default async function IndustryPage({ params }: Props) {
       "name": t(`${industry.slug}.serviceOutputName`) || `Digital solutions for the ${title} industry`
     }
   };
+
+  // The FAQ accordion renders from the same normalised content, so the
+  // structured data can never drift from what the visitor sees.
+  const faqSchema =
+    content.faq && content.faq.items.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: content.faq.items.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        }
+      : null;
 
   const renderIndustryContent = () => {
     switch (industry.componentKey) {
@@ -190,6 +229,46 @@ export default async function IndustryPage({ params }: Props) {
     }
   };
 
+  // Not migrated — keep the bespoke layout untouched.
+  if (!TEMPLATE_SLUGS.has(industry.slug)) {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(industrySchema) }}
+        />
+        <div className="w-full bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
+          <Spotlight />
+          <div className="container px-4 md:px-6 relative z-10">
+            <div className="max-w-7xl mx-auto w-full">
+              <div className="text-center">
+                <Badge variant="outline" className="py-1 px-3 mb-4 text-accent bg-accent/10 border-accent/30">
+                  {t('badge')}
+                </Badge>
+                <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline mb-4">
+                  {title}
+                </h1>
+                <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                  {shortDescription}
+                </p>
+                <div className="mt-6 flex justify-center">
+                  <Breadcrumbs pageTitle={title} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full">
+          <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
+            <div className="max-w-7xl mx-auto">
+              <div>{renderIndustryContent()}</div>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
@@ -197,37 +276,13 @@ export default async function IndustryPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(industrySchema) }}
       />
-      <div className="w-full bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
-        <Spotlight />
-        <div className="container px-4 md:px-6 relative z-10">
-          <div className="max-w-7xl mx-auto w-full">
-            <div className="text-center">
-              <Badge variant="outline" className="py-1 px-3 mb-4 text-accent bg-accent/10 border-accent/30">
-                {t('badge')}
-              </Badge>
-              <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline mb-4">
-                {title}
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                {shortDescription}
-              </p>
-              <div className="mt-6 flex justify-center">
-                <Breadcrumbs pageTitle={title} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-full">
-        <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
-          <div className="max-w-7xl mx-auto">
-            <div>
-              {renderIndustryContent()}
-            </div>
-          </div>
-        </div>
-      </div>
+      {faqSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      ) : null}
+      <IndustryDetail content={content} breadcrumb={<Breadcrumbs pageTitle={title} />} />
     </>
   );
 }

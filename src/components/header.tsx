@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "./ui/sheet";
-import { Menu } from "lucide-react";
+import { LayoutGrid, Menu } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import {
   NavigationMenu,
@@ -161,6 +161,12 @@ export default function Header() {
                           </AccordionTrigger>
                           <AccordionContent>
                             <div className={cn("flex flex-col gap-4 mt-2", locale === 'ar' ? 'pr-4' : 'pl-4')}>
+                              <MobileNavLink
+                                href="/industries"
+                                onClick={() => setOpen(false)}
+                              >
+                                <span className="font-headline font-semibold text-foreground">{t('allIndustries')}</span>
+                              </MobileNavLink>
                               {industries.map((industry) => (
                                 <MobileNavLink
                                   key={industry.slug}
@@ -233,6 +239,14 @@ export default function Header() {
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>{t('industries')}</NavigationMenuTrigger>
                   <NavigationMenuContent>
+                    <div className="border-b border-border/40 pb-1.5">
+                      <ListItem
+                        href="/industries"
+                        icon={LayoutGrid}
+                        title={t('allIndustries')}
+                        description={t('allIndustriesDesc')}
+                      />
+                    </div>
                     <ul className="grid w-[320px] gap-1.5 p-3 sm:w-[500px] sm:grid-cols-2 lg:w-[750px] lg:grid-cols-3 xl:w-[900px] xl:grid-cols-3">
                       {industries.map((industry) => (
                         <ListItem
