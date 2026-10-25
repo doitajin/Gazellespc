@@ -57,6 +57,7 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
             const imageAspect = tex.image.width / tex.image.height;
             const scale = coverScale(canvasAspect, imageAspect);
             mesh.scale.set(scale.x, scale.y, 1);
+            render();
         });
 
         const geometry = new THREE.PlaneGeometry(2, 2);
@@ -104,7 +105,36 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
         const mesh = new THREE.Mesh(geometry, material);
         scene.add(mesh);
 
-        let reqId: number;
+        // Render on demand. The shader multiplies the ripple by `uHover`, so any
+        // frame drawn while the pointer is elsewhere is pixel-identical to the
+        // last one — the old unconditional rAF loop burned a WebGL draw per
+        // instance per frame, off-screen included (three of these run on the
+        // home page, ~19k px below the fold).
+        let rafId: number | null = null;
+        let isVisible = false;
+        let isHovered = false;
+        let pageVisible = !document.hidden;
+
+        const render = () => renderer.render(scene, camera);
+        const shouldAnimate = () => isHovered && isVisible && pageVisible;
+
+        const tick = () => {
+            rafId = null;
+            material.uniforms.uTime.value += 0.05;
+            render();
+            if (shouldAnimate()) rafId = requestAnimationFrame(tick);
+        };
+
+        const startLoop = () => {
+            if (rafId === null && shouldAnimate()) rafId = requestAnimationFrame(tick);
+        };
+
+        const stopLoop = () => {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        };
 
         // Size the drawing buffer to the container immediately — without this
         // the canvas renders at the default 300x150 until the first resize,
@@ -114,13 +144,7 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
             Math.max(1, container.clientHeight),
             false
         );
-
-        function animate() {
-            reqId = requestAnimationFrame(animate);
-            material.uniforms.uTime.value += 0.05;
-            renderer.render(scene, camera);
-        }
-        animate();
+        render();
 
         const handleMouseMove = (event: MouseEvent) => {
             const rect = canvas.getBoundingClientRect();
@@ -132,6 +156,8 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
         };
 
         const handleMouseEnter = () => {
+            isHovered = true;
+            startLoop();
             gsap.to(material.uniforms.uHover, {
                 value: 1,
                 duration: 0.5,
@@ -144,6 +170,12 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
                 value: 0,
                 duration: 0.5,
                 ease: "power2.out",
+                // Keep animating through the fade-out, then park the loop.
+                onComplete: () => {
+                    isHovered = false;
+                    stopLoop();
+                    render();
+                },
             });
         };
 
@@ -161,19 +193,48 @@ const RippleImage: React.FC<RippleImageProps> = ({ imageUrl, alt, className, ...
                     const imageAspect = material.uniforms.uTexture.value.image ? material.uniforms.uTexture.value.image.width / material.uniforms.uTexture.value.image.height : 1;
                     const scale = coverScale(canvasAspect, imageAspect);
                     mesh.scale.set(scale.x, scale.y, 1);
+                    render();
                 });
             }
         });
 
         resizeObserver.observe(container);
 
+        // Only a hovered, on-screen, foreground instance may run its loop.
+        const intersectionObserver = new IntersectionObserver(
+            ([entry]) => {
+                isVisible = entry.isIntersecting;
+                if (isVisible) {
+                    render();
+                    startLoop();
+                } else {
+                    stopLoop();
+                }
+            },
+            { rootMargin: "200px" }
+        );
+        intersectionObserver.observe(container);
+
+        const onVisibilityChange = () => {
+            pageVisible = !document.hidden;
+            if (pageVisible) {
+                render();
+                startLoop();
+            } else {
+                stopLoop();
+            }
+        };
+        document.addEventListener("visibilitychange", onVisibilityChange);
+
         container.addEventListener("mousemove", handleMouseMove, { passive: true });
         container.addEventListener("mouseenter", handleMouseEnter, { passive: true });
         container.addEventListener("mouseleave", handleMouseLeave, { passive: true });
 
         return () => {
-            cancelAnimationFrame(reqId);
+            stopLoop();
             if (resizeRaf) cancelAnimationFrame(resizeRaf);
+            document.removeEventListener("visibilitychange", onVisibilityChange);
+            intersectionObserver.disconnect();
             container.removeEventListener("mousemove", handleMouseMove);
             container.removeEventListener("mouseenter", handleMouseEnter);
             container.removeEventListener("mouseleave", handleMouseLeave);

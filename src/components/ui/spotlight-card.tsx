@@ -206,6 +206,9 @@ const GlowCard: React.FC<GlowCardProps> = ({
       style={glowEnabled ? getInlineStyles() : {}}
       whileHover={glowEnabled ? { scale: 1.012, transition: { duration: THESIS_DURATION.hover, ease: THESIS_EASE } } : undefined}
       whileTap={glowEnabled ? { scale: 0.985, transition: { duration: THESIS_DURATION.feedback, ease: THESIS_EASE } } : undefined}
+      // PERF: no backdrop-blur here. These cards sit on a near-flat section
+      // background, so blurring it produced an identical result — but six of
+      // them on screen meant ~1M px² of backdrop re-sampled every scroll frame.
       className={`
 ${getSizeClasses()}
 ${!customSize ? 'aspect-[3/4]' : ''}
@@ -215,7 +218,6 @@ flex flex-col
 shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)]
 dark:shadow-[0_1rem_2rem_-1rem_black]
 gap-2
-backdrop-blur-[5px]
 border border-border/30 dark:border-white/[0.08]
 bg-card/60 dark:bg-card/30
 ${className}

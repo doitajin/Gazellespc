@@ -147,7 +147,11 @@ export default function HeroSection() {
                     className="mt-8 flex flex-wrap items-center justify-center gap-4"
                 >
                     <Button asChild size="lg" variant="shine" className="rounded-full px-7">
-                        <Link href="/about" aria-label={t('learnMoreLabel')}>
+                        {/* The visible label is the accessible name — a separate
+                            aria-label here said something else entirely and failed
+                            label-content-name-mismatch. It also promised a free SEO
+                            audit while pointing at /about. */}
+                        <Link href="/contact">
                             {t('learnMore')} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
                         </Link>
                     </Button>

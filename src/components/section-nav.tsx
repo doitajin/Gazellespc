@@ -68,15 +68,20 @@ export default function SectionNav() {
 
   return (
     <nav
-      // Curtain reveal — clip-path top-down — driven by data-visible so SSR
-      // markup matches first client render exactly. Uses the thesis easing.
+      // Reveal driven by data-visible so SSR markup matches the first client
+      // render exactly. PERF: this used to animate `clip-path`, which repaints
+      // the whole fixed bar on every frame; a translate + fade reads almost
+      // identically and stays on the compositor.
       data-visible={visible}
       className={cn(
-        "fixed left-0 right-0 top-20 z-40 border-b bg-background/80 backdrop-blur-md will-change-[clip-path]",
-        "transition-[clip-path] duration-[320ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+        // PERF: a 12px blur on a fixed bar re-samples the page behind it every
+        // frame; a near-opaque scrim with a 4px blur reads the same and is far
+        // cheaper to composite while scrolling.
+        "fixed left-0 right-0 top-20 z-40 border-b bg-background/90 backdrop-blur-sm will-change-[transform,opacity]",
+        "transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
         visible
-          ? "[clip-path:inset(0_0_0%_0)]"
-          : "[clip-path:inset(0_0_100%_0)] pointer-events-none"
+          ? "translate-y-0 opacity-100"
+          : "-translate-y-2 opacity-0 pointer-events-none"
       )}
     >
       <div className="container mx-auto px-4 overflow-x-auto scrollbar-none">

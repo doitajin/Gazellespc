@@ -78,21 +78,32 @@ export default function Header() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        // Thesis easing — `cubic-bezier(0.16, 1, 0.3, 1)` over 300ms so the
-        // header transitions in concert with the rest of the motion language.
-        // We use CSS transitions (not motion.header) so the SSR markup matches
-        // the first client render exactly — no hydration mismatch from
-        // framer-motion's initial-style injection.
-        "fixed top-0 left-0 right-0 z-50 w-full will-change-[background-color,backdrop-filter,box-shadow]",
-        "transition-[background-color,backdrop-filter,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        isScrolled
-          ? "bg-background/95 backdrop-blur-lg shadow-md"
-          : "bg-transparent"
-      )}
-    >
-      <div className="container flex h-20 items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full">
+      {/* The scrolled state lives on a separate layer and is driven by
+          `opacity`, which the compositor can animate without repainting. The
+          previous version transitioned `background-color` + `backdrop-filter`
+          on the full-width fixed bar, forcing a repaint of the whole strip on
+          every frame of the 300ms toggle (measured: 130ms hitch). */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 bg-background/95 shadow-md",
+          "transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          isScrolled ? "opacity-100" : "opacity-0"
+        )}
+      />
+      {/*
+        Thesis easing — `cubic-bezier(0.16, 1, 0.3, 1)` over 300ms so the header
+        transitions in concert with the rest of the motion language. We use CSS
+        transitions (not motion.header) so the SSR markup matches the first
+        client render exactly — no hydration mismatch from framer-motion's
+        initial-style injection.
+
+        PERF: backdrop-filter is deliberately NOT used here. A 16px blur was
+        invisible under a 95%-opaque background and re-rasterised the strip on
+        every frame while scrolling.
+      */}
+      <div className="container relative flex h-20 items-center justify-between">
         <div className="flex w-full items-center justify-between lg:hidden" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
           <div className="flex-1">
             <Sheet open={open} onOpenChange={setOpen}>

@@ -47,7 +47,11 @@ export default function BottomActionBar() {
             <GlowCard glowColor="blue" customSize={true} className={cn("mx-auto rounded-2xl w-full", locale === 'ar' ? 'max-w-lg' : 'max-w-md')}>
                 <div
                     className={cn(
-                        "bg-background/50 backdrop-blur-xl flex items-center justify-between p-2 gap-1.5 rounded-2xl shadow-xl",
+                        // PERF: was `bg-background/50 backdrop-blur-xl`. A 24px
+                        // backdrop blur on a fixed bar costs the compositor on
+                        // every scroll frame (blur cost scales with radius²), so
+                        // it is traded for a more opaque scrim + a light blur.
+                        "bg-background/85 backdrop-blur-sm flex items-center justify-between p-2 gap-1.5 rounded-2xl shadow-xl",
                     )}
                 >
                     {navLinks.map(link => {
