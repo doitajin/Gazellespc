@@ -2491,6 +2491,59 @@
     "blog": "Blog",
     "faq": "FAQ"
   },
+  "ServiceTemplate": {
+    "theChallenge": "The problem",
+    "ourApproach": "How we fix it",
+    "capabilities": "What you get",
+    "results": "Results",
+    "whyUs": "Why businesses pick us",
+    "industries": "Who it's for",
+    "process": "How it works",
+    "story": "A real example",
+    "faq": "Common questions",
+    "glance": {
+      "timeline": "How long it takes",
+      "languages": "Languages",
+      "investment": "What it costs",
+      "bilingual": "English and Arabic",
+      "customQuote": "Free quote, no obligation",
+      "customTimeline": "Depends on the project"
+    },
+    "cta": {
+      "primary": "Get a free quote",
+      "secondary": "Ask on WhatsApp",
+      "whatsappMessage": "Hello Gazelle, I'd like to ask about {service}.",
+      "nextStep": "Not sure what you need? Describe the problem and we'll tell you what would fix it — even if that means pointing you somewhere else.",
+      "nextStepAction": "Tell us the problem"
+    },
+    "proof": {
+      "since": "Working since 2015",
+      "projects": "600+ projects delivered",
+      "bilingual": "English and Arabic"
+    },
+    "metricLabels": {
+      "successRate": "Projects that succeed",
+      "timeline": "Average time to launch",
+      "retention": "Clients who stay with us",
+      "roi": "Return on your spend"
+    },
+    "related": {
+      "title": "Other services you may need",
+      "subtitle": "These often come up alongside this one.",
+      "view": "See details"
+    },
+    "nav": {
+      "overview": "Overview",
+      "capabilities": "What you get",
+      "results": "Results",
+      "whyUs": "Why us",
+      "industries": "Who it's for",
+      "process": "How it works",
+      "story": "Example",
+      "faq": "Questions",
+      "related": "Related"
+    }
+  },
   "Header": {
     "home": "Home",
     "about": "About Gazelle SPC",

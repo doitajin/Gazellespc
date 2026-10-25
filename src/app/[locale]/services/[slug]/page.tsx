@@ -17,10 +17,24 @@ import ErpSolutionsDetail from "./erp-solutions-detail";
 import GenericServiceDetail from "./generic-service-detail";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { Spotlight } from "@/components/ui/spotlight";
+import ServiceDetail from "@/components/service/service-detail";
+import {
+  buildServiceContent,
+  serviceFacts,
+  type ContentLabels,
+  type ServiceTranslator,
+} from "@/lib/service-content";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { locales } from "@/navigation";
 //import InformationTechnologyServiceDetail from "./information-technology-service-detail";
+
+/**
+ * Services migrated onto the shared `ServiceDetail` template. All 17 are on it
+ * now; the bespoke components below remain wired as a fallback so a single slug
+ * can be pulled back out of this set if its page needs a different layout.
+ */
+const TEMPLATE_SLUGS = new Set<string>(services.map((service) => service.slug));
 
 type Props = {
   params: Promise<{ slug: string; locale: string }>;
@@ -215,43 +229,121 @@ export default async function ServicePage({ params }: Props) {
     }
   };
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
-        <Spotlight />
-        <div className="container px-4 md:px-6 relative z-10">
-          <div className="max-w-7xl mx-auto w-full">
-            <div className="text-center">
-              <Badge variant="outline" className="py-1 px-3 mb-4 text-accent bg-accent/10 border-accent/30">
-                {t('badge')}
-              </Badge>
-              <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline mb-4">
-                {title}
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                {shortDescription}
-              </p>
-              <div className="mt-6 flex justify-center">
-                <Breadcrumbs pageTitle={title} />
+  const serviceScript = (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+    />
+  );
+
+  // Not migrated yet — keep the bespoke layout untouched.
+  if (!TEMPLATE_SLUGS.has(service.slug)) {
+    return (
+      <>
+        {serviceScript}
+        <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
+          <Spotlight />
+          <div className="container px-4 md:px-6 relative z-10">
+            <div className="max-w-7xl mx-auto w-full">
+              <div className="text-center">
+                <Badge variant="outline" className="py-1 px-3 mb-4 text-accent bg-accent/10 border-accent/30">
+                  {t('badge')}
+                </Badge>
+                <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline mb-4">
+                  {title}
+                </h1>
+                <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                  {shortDescription}
+                </p>
+                <div className="mt-6 flex justify-center">
+                  <Breadcrumbs pageTitle={title} />
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="w-full">
-        <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
-          <div className="max-w-7xl mx-auto">
-            <div>
-              {renderServiceContent()}
+        <div className="w-full">
+          <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
+            <div className="max-w-7xl mx-auto">
+              <div>{renderServiceContent()}</div>
             </div>
           </div>
         </div>
-      </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {serviceScript}
+      <TemplateServicePage slug={service.slug} title={title} locale={locale} />
+    </>
+  );
+}
+
+/**
+ * Builds the normalised content on the server so `FAQPage` structured data can
+ * be emitted as real markup rather than injected from a client component.
+ */
+async function TemplateServicePage({
+  slug,
+  title,
+  locale,
+}: {
+  slug: string;
+  title: string;
+  locale: string;
+}) {
+  const t = await getTranslations({ locale, namespace: `Services.${slug}` });
+  const labelsT = await getTranslations({ locale, namespace: 'ServiceTemplate' });
+
+  const labels: ContentLabels = {
+    approachTitle: labelsT('ourApproach'),
+    capabilitiesTitle: labelsT('capabilities'),
+    metricsTitle: labelsT('results'),
+    metricLabels: {
+      successRate: labelsT('metricLabels.successRate'),
+      timeline: labelsT('metricLabels.timeline'),
+      retention: labelsT('metricLabels.retention'),
+      roi: labelsT('metricLabels.roi'),
+    },
+  };
+
+  const content = buildServiceContent(
+    slug,
+    t as unknown as ServiceTranslator,
+    labels,
+    locale
+  );
+  const facts = serviceFacts(slug, locale);
+
+  const faqSchema =
+    content.faq && content.faq.items.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: content.faq.items.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        }
+      : null;
+
+  return (
+    <>
+      {faqSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      ) : null}
+      <ServiceDetail
+        content={content}
+        facts={facts}
+        breadcrumb={<Breadcrumbs pageTitle={title} />}
+      />
     </>
   );
 }

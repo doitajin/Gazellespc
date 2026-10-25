@@ -11,3 +11,11 @@
 - The About page intentionally has no closing CTA band: `CtaFormSection` is mounted in the root layout, so every page already ends with the "Let's Discuss Your Project" quote form.
 - Scroll perf: `backdrop-filter` is the #1 jank source here. Never put it on large cards, fixed bars, or elements already ≥90% opaque — the blur is invisible and costs a full backdrop re-sample per frame. Animate fixed bars with `transform`/`opacity` only (never `clip-path`, `background-color`, or `backdrop-filter`).
 - Any WebGL/`requestAnimationFrame` component must pause when off-screen (`IntersectionObserver`) and when `document.hidden`. `SoftAurora` does this; `ripple-image` was fixed 2026-10-25.
+
+## Service pages
+- All 17 service pages render through one template: `src/components/service/service-detail.tsx`, fed by the normalizer in `src/lib/service-content.ts` (server-side, in `page.tsx`). `TEMPLATE_SLUGS` in `page.tsx` controls rollout; the 14 bespoke `*-detail.tsx` files stay wired as fallback but are no longer used.
+- **There is no `/services` index route** — only `[slug]`. `/services` returns 404. Link to `/contact` or a specific slug instead.
+- `Services.<slug>.metrics.label1..4` are stale/wrong copy ("Projects Delivered / Happy Clients / Client Retention / Team Members") and do NOT describe the values in `serviceMetrics.json`. Labels come from `ServiceTemplate.metricLabels` instead. `roiImprovement` is missing on 7 of 17 services — always guard.
+- Accent is a bright blue: `text-accent` is only ~2.7:1 on light backgrounds. Use `text-accent-ink` (`--accent-ink`) for any small text, label, icon or link. `--accent` stays for fills, rules and dark-mode text.
+- Tailwind has no scrollbar utility here; `.scrollbar-none` is defined in `globals.css` (`@layer utilities`). Horizontal navs also carry `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden` as a belt-and-braces.
+- Editing `globals.css` or `tailwind.config.ts` does NOT hot-reload reliably in this dev server — restart `npm run dev` and verify the token landed (`getComputedStyle`) before assuming a style change failed.

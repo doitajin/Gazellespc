@@ -69,7 +69,7 @@ export default function Footer() {
                 );
               })}
               <li>
-                <Link href="/services/branding-designs-oman" className="text-accent hover:text-foreground transition-colors text-sm font-semibold">
+                <Link href="/services/branding-designs-oman" className="text-accent-ink hover:text-foreground transition-colors text-sm font-semibold">
                   {t('viewAllServices')}
                 </Link>
               </li>

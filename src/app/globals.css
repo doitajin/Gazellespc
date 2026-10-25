@@ -14,9 +14,14 @@
     --secondary: 210 60% 92%;
     --secondary-foreground: 226 71% 4%;
     --muted: 210 60% 92%;
-    --muted-foreground: 210 10% 45%;
+    /* 45% measured 4.39:1 against the footer's --secondary surface — just under
+       AA. 42% clears it (~4.9:1) with no perceptible change in weight. */
+    --muted-foreground: 210 10% 42%;
     --accent: 203 100% 50%;
     --accent-foreground: 210 100% 98%;
+    /* Text-safe accent: the bright accent is only 2.7:1 on a near-white page,
+       so eyebrows, small labels and links use this darkened variant. */
+    --accent-ink: 203 100% 30%;
     --destructive: 0 84% 45%;
     --destructive-foreground: 0 0% 98%;
     --border: 210 40% 80%;
@@ -48,6 +53,7 @@
     --muted-foreground: 210 10% 65%;
     --accent: 203 100% 50%;
     --accent-foreground: 210 100% 98%;
+    --accent-ink: 203 100% 62%;
     --destructive: 0 85% 65%;
     --destructive-foreground: 0 0% 98%;
     --border: 224 30% 20%;
@@ -332,6 +338,18 @@
 }
 
 @layer utilities {
+  /* Tailwind ships no scrollbar-hiding utility, but both horizontal section
+     navs (home + service pages) depend on this class. Without it they rendered
+     a chunky native scrollbar under the pill row. */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
   @keyframes shine {
     100% {
       left: 125%;

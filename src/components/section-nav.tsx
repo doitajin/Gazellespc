@@ -84,7 +84,7 @@ export default function SectionNav() {
           : "-translate-y-2 opacity-0 pointer-events-none"
       )}
     >
-      <div className="container mx-auto px-4 overflow-x-auto scrollbar-none">
+      <div className="container mx-auto px-4 overflow-x-auto scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex items-center gap-1 py-2 text-sm whitespace-nowrap">
           {sections.map((section) => (
             <button

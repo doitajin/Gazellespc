@@ -48,6 +48,9 @@ export default {
         accent: {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
+          // Same hue, darkened in light mode so small accent text clears 4.5:1.
+          // `accent` itself is a bright blue: 2.7:1 on a near-white background.
+          ink: 'hsl(var(--accent-ink))',
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
