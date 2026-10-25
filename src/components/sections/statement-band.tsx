@@ -26,7 +26,7 @@ export default function StatementBand() {
         <section
             id="statement"
             aria-labelledby="statement-heading"
-            className="relative w-full overflow-hidden bg-background py-14 md:py-20"
+            className="relative w-full overflow-hidden bg-background py-6 md:py-10"
         >
             <div className="container px-4 md:px-6">
                 <h2 id="statement-heading" className="sr-only">

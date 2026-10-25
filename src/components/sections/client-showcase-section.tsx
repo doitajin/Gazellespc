@@ -82,14 +82,14 @@ export default function ClientShowcaseSection() {
     ];
 
     return (
-        <section id="clients" className="w-full py-16 md:py-28 lg:py-36 bg-background relative overflow-hidden">
+        <section id="clients" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
             {/* Ambient Background Glows */}
             <div className="absolute top-1/4 -start-36 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
             <div className="absolute bottom-1/3 -end-36 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
             <div className="container px-4 md:px-6 relative">
                 {/* Header & Strategic Positioning */}
-                <div className="flex flex-col items-start max-w-3xl mb-12 sm:mb-16">
+                <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
@@ -111,7 +111,7 @@ export default function ClientShowcaseSection() {
                 </div>
 
                 {/* View All Projects Button */}
-                <div className="flex justify-start mb-16 sm:mb-20">
+                <div className="flex justify-start mb-8 sm:mb-10">
                     <Link
                         href="/portfolio"
                         className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2 group"
@@ -126,8 +126,8 @@ export default function ClientShowcaseSection() {
 
 
                 {/* Verified Omani Founders Testimonial Showcase */}
-                <div className="mb-20">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 mb-8">
+                <div className="mb-10">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 mb-4">
                         <div>
                             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
                                 <Quote className="w-3.5 h-3.5" />

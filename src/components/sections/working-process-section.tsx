@@ -70,14 +70,14 @@ export default function WorkingProcessSection() {
     const [activeTab, setActiveTab] = useState("01");
 
     return (
-        <section id="process" className="w-full py-16 md:py-28 lg:py-36 bg-secondary/15 relative overflow-hidden">
+        <section id="process" className="w-full py-8 md:py-12 lg:py-16 bg-secondary/15 relative overflow-hidden">
             {/* Ambient Lighting */}
             <div className="absolute top-1/3 -start-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
             <div className="absolute bottom-1/4 -end-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
             <div className="container px-4 md:px-6 relative">
                 {/* Section Header */}
-                <div className="flex flex-col items-start max-w-3xl mb-14 sm:mb-20">
+                <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-10">
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ export default function WorkingProcessSection() {
                 </div>
 
                 {/* Interactive Process Stepper Grid */}
-                <div className="space-y-8 lg:space-y-12">
+                <div className="space-y-4 lg:space-y-6">
                     {processSteps.map((item, index) => {
                         const image = PlaceHolderImages.find(p => p.id === item.imageId);
                         const Icon = item.icon;
@@ -124,7 +124,7 @@ export default function WorkingProcessSection() {
                                 variant={isEven ? "drift-end" : "drift-start"}
                                 duration={0.6}
                             >
-                                <GlowCard glowColor={index === 1 ? "orange" : "blue"} customSize className="rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                                <GlowCard glowColor={index === 1 ? "orange" : "blue"} customSize className="rounded-xl p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
                                     {/* Content Side */}
                                     <div className={`lg:col-span-7 flex flex-col justify-between ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                                         <div>
@@ -141,16 +141,16 @@ export default function WorkingProcessSection() {
                                                 </div>
                                             </div>
 
-                                            <h3 className="text-2xl sm:text-3xl font-light font-headline tracking-tight text-foreground mb-3">
+                                            <h3 className="text-2xl sm:text-3xl font-light font-headline tracking-tight text-foreground mb-2">
                                                 {tProcess(item.title as any)}
                                             </h3>
 
-                                            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+                                            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
                                                 {tProcess(item.description as any)}
                                             </p>
 
                                             {/* Key Sub-actions */}
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                                                 {item.details.map((detail) => (
                                                     <div key={detail.title} className="rounded-lg bg-secondary/30 p-4">
                                                         <div className="flex items-center gap-2 mb-1">
@@ -184,7 +184,7 @@ export default function WorkingProcessSection() {
                                         </div>
 
                                         {/* Action Trigger */}
-                                        <div className="pt-6 mt-6">
+                                        <div className="pt-4 mt-4">
                                             <Link
                                                 href="/contact"
                                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 active:scale-95 transition-all shadow-sm group"

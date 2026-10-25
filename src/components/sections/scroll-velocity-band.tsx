@@ -15,7 +15,7 @@ export default function ScrollVelocityBand() {
     return (
         <section
             aria-label={t('ariaLabel')}
-            className="w-full py-10 md:py-14 bg-background overflow-hidden select-none"
+            className="w-full py-4 md:py-6 bg-background overflow-hidden select-none"
         >
             <ScrollVelocity
                 texts={[t('row1'), t('row2')]}

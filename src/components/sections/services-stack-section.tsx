@@ -117,7 +117,7 @@ export default function ServicesStackSection() {
             // sticky scroll container, which silently breaks the pinned left
             // column (and ScrollStack's slots). Clipping lives on the ambient
             // wrapper below instead.
-            className="relative w-full bg-background py-16 md:py-28 lg:py-32"
+            className="relative w-full bg-background py-8 md:py-12 lg:py-16"
         >
             {/* Ambient lighting — clipped by its own wrapper, not the section */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -126,7 +126,7 @@ export default function ServicesStackSection() {
             </div>
 
             <div className="container px-4 md:px-6">
-                <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
                     {/* ---------- LEFT: sticky editorial content ---------- */}
                     <div className="lg:sticky lg:top-[132px] lg:self-start">
                         <Reveal variant="blur-rise">
@@ -227,7 +227,7 @@ export default function ServicesStackSection() {
                                     </div>
 
                                     {/* Body */}
-                                    <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-7">
+                                    <div className="flex flex-1 flex-col justify-between gap-4 p-4 sm:p-6">
                                         <div>
                                             <h3 className="font-headline text-xl font-light tracking-tight text-foreground transition-colors group-hover:text-accent-ink sm:text-2xl">
                                                 {card.title}

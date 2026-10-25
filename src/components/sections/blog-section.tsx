@@ -18,14 +18,14 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
     if (!posts || !posts.length) return null;
 
     return (
-        <section id="blog" className="w-full py-16 md:py-28 lg:py-36 bg-background relative overflow-hidden">
+        <section id="blog" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
             {/* Ambient Lighting */}
             <div className="absolute top-1/4 -start-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
             <div className="absolute bottom-1/4 -end-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
             <div className="container px-4 md:px-6 relative">
                 {/* Section Header */}
-                <div className="flex flex-col items-start max-w-3xl mb-12 sm:mb-16">
+                <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
@@ -47,7 +47,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                 </div>
 
                 {/* Article Cards Grid */}
-                <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-14">
+                <RevealStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
                     {posts.map((post) => {
                         const image = getPostImage(post);
                         const author = post._embedded?.author?.[0];
@@ -80,7 +80,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                                     </Link>
 
                                     {/* Content */}
-                                    <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
+                                    <div className="p-4 sm:p-6 flex flex-col justify-between flex-1">
                                         <div>
                                             <h3 className="text-lg sm:text-xl font-light font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
                                                 <Link

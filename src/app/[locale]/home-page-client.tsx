@@ -34,7 +34,7 @@ type HomePageClientProps = {
 }
 function SectionFallback() {
   return (
-    <div className="w-full py-12 md:py-24 lg:py-32">
+    <div className="w-full py-6 md:py-12 lg:py-16">
       <div className="container px-4 md:px-6 space-y-6">
         <Skeleton className="h-10 w-3/4 mx-auto" />
         <Skeleton className="h-6 w-1/2 mx-auto" />
@@ -68,9 +68,9 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
       <HeroSection />
       <ScrollVelocityBand />
       {/* Metrics Section */}
-      <section id="company-metrics" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
+      <section id="company-metrics" className="w-full py-6 md:py-12 lg:py-16 bg-secondary/20">
         <div className="container px-4 md:px-6">
-          <Reveal variant="blur-rise" className="mb-12">
+          <Reveal variant="blur-rise" className="mb-6">
             <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
               {t('statsTitle')}
             </h2>

@@ -32,14 +32,14 @@ export default function FaqSection() {
     const isRtl = locale === 'ar';
 
     return (
-        <section id="faq" className="w-full py-16 md:py-28 lg:py-36 bg-secondary/15 relative overflow-hidden">
+        <section id="faq" className="w-full py-8 md:py-12 lg:py-16 bg-secondary/15 relative overflow-hidden">
             {/* Ambient Lighting */}
             <div className="absolute top-1/4 -start-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
             <div className="absolute bottom-1/4 -end-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
             <div className="container px-4 md:px-6 relative">
                 {/* Section Header */}
-                <div className="flex flex-col items-start max-w-3xl mb-12 sm:mb-16">
+                <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
@@ -62,7 +62,7 @@ export default function FaqSection() {
 
                 {/* FAQ Accordion Glow Card */}
                 <Reveal variant="rise" delay={0.2} className="mx-auto max-w-3xl w-full">
-                    <GlowCard glowColor="blue" customSize className="rounded-xl p-6 sm:p-10">
+                    <GlowCard glowColor="blue" customSize className="rounded-xl p-4 sm:p-6">
                         <Accordion type="single" collapsible className="w-full space-y-3" suppressHydrationWarning>
                                 {faqs.map((faq, index) => {
                                     const Icon = questionIcons[index % questionIcons.length];

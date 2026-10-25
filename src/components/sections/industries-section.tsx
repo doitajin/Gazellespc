@@ -49,14 +49,14 @@ export default function IndustriesSection() {
     }, [selectedCategory, searchQuery, tIndustries, isRtl]);
 
     return (
-        <section id="industries" className="w-full py-16 md:py-28 lg:py-36 bg-background relative overflow-hidden">
+        <section id="industries" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
             {/* Ambient Backlight */}
             <div className="absolute top-1/3 -start-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
             <div className="absolute bottom-1/4 -end-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
             <div className="container px-4 md:px-6 relative">
                 {/* Section Header */}
-                <div className="flex flex-col items-start max-w-3xl mb-12 sm:mb-16">
+                <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ export default function IndustriesSection() {
                 </div>
 
                 {/* User-Friendly Controls: Filter Pills & Instant Search Bar */}
-                <Reveal variant="rise" delay={0.2} className="mb-10 sm:mb-12">
+                <Reveal variant="rise" delay={0.2} className="mb-6 sm:mb-8">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-2 sm:p-2.5 rounded-xl bg-secondary/30 border border-border/20 backdrop-blur-sm">
                         {/* Interactive Category Selector */}
                         <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 w-full md:w-auto">
@@ -222,8 +222,8 @@ export default function IndustriesSection() {
                 )}
 
                 {/* Bottom Magnet Banner for Custom / Unlisted GCC Sectors */}
-                <Reveal variant="rise" delay={0.25} className="mt-16 sm:mt-20">
-                    <GlowCard glowColor="blue" customSize className="rounded-xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <Reveal variant="rise" delay={0.25} className="mt-8 sm:mt-10">
+                    <GlowCard glowColor="blue" customSize className="rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-4">
                             <div className="max-w-2xl text-center lg:text-start">
                                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
                                     <Sparkles className="w-3.5 h-3.5" />
