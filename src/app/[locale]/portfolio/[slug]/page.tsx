@@ -219,7 +219,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="container px-4 md:px-6 py-12 md:py-16">
+      <div className="container px-4 md:px-6 py-6 md:py-8">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
           <main className="w-full lg:w-3/4">
             <GlowCard glowColor="blue" customSize={true} className="w-full">

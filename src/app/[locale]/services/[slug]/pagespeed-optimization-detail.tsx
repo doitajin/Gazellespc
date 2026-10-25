@@ -131,7 +131,7 @@ export default function PagespeedOptimizationDetail({ }: Props) {
                     <h2 className="text-3xl font-bold font-headline mb-4 text-primary">{t('benefits.title')}</h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{t('benefits.subtitle')}</p>
                 </div>
-                <div className="mx-auto grid max-w-5xl items-start gap-6 py-12 lg:grid-cols-3 lg:gap-12">
+                <div className="mx-auto grid max-w-5xl items-start gap-6 py-6 lg:grid-cols-3 lg:gap-6">
                     {businessBenefits.map((stat, index) => (
                         <div key={index} className="flex flex-col items-center justify-center space-y-2 text-center">
                             <GlowCard glowColor="purple">

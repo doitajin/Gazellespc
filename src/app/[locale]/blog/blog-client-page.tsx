@@ -81,7 +81,7 @@ export default function BlogClientPage({ posts, categories, activeCategory }: { 
                 </div>
             </div>
 
-            <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
+            <div className="container px-4 md:px-6 py-6 md:py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
                     <main className="w-full lg:w-3/4">
                         {posts.length > 0 ? (
@@ -134,7 +134,7 @@ export default function BlogClientPage({ posts, categories, activeCategory }: { 
                                 })}
                             </div>
                         ) : (
-                            <div className="text-center py-16">
+                            <div className="text-center py-8">
                                 <h2 className="text-2xl font-light font-headline mb-2">{t('noPosts.title')}</h2>
                                 <p className="text-muted-foreground mb-4">{t('noPosts.description')}</p>
                                 <Button asChild>

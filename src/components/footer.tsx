@@ -23,7 +23,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t bg-secondary/30">
-      <div className="container py-16">
+      <div className="container py-8 md:py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
 
           <div className="md:col-span-4 flex flex-col gap-4">
@@ -109,7 +109,7 @@ export default function Footer() {
           </div>
 
         </div>
-        <div className="mt-12 border-t pt-8 flex flex-col sm:flex-row justify-between items-center">
+        <div className="mt-8 border-t pt-8 flex flex-col sm:flex-row justify-between items-center">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} {t('copyright')}
           </p>

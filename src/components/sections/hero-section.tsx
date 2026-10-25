@@ -169,7 +169,7 @@ export default function HeroSection() {
                         visible: { opacity: 1, y: 0 },
                     }}
                     transition={{ duration: THESIS_DURATION.enter, delay: 0.3, ease: THESIS_EASE }}
-                    className="mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-muted-foreground/90 font-medium"
+                    className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-muted-foreground/90 font-medium"
                 >
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/60 backdrop-blur-md border border-border/50 shadow-xs">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={2} />

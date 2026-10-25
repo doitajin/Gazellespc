@@ -54,14 +54,14 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
       <div className="container mx-auto max-w-6xl px-4 md:px-6">
         <IndustryGlance content={content} />
 
-        <div className="space-y-20 pb-20 pt-14 md:space-y-28 md:pb-28 md:pt-20">
+        <div className="space-y-12 pb-12 pt-10 md:space-y-16 md:pb-16 md:pt-12">
           {/* Problem → opportunity, in the glossary rhythm used across the site. */}
           {content.narrative.length > 0 ? (
             <section id="challenge" className="scroll-mt-36 md:scroll-mt-40">
               <div className="divide-y divide-border/60 border-y border-border/60">
                 {content.narrative.map((entry, index) => (
                   <Reveal key={entry.title} variant="rise" duration={0.5}>
-                    <div className="grid gap-4 py-9 md:grid-cols-12 md:gap-10 md:py-11">
+                    <div className="grid gap-4 py-6 md:grid-cols-12 md:gap-6 md:py-8">
                       <div className="md:col-span-4">
                         <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-accent-ink">
                           {index === 0 ? t('theChallenge') : t('theOpportunity')}
@@ -147,10 +147,10 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
               </Reveal>
 
               {otherHighlights.length > 0 ? (
-                <div className="mt-12 divide-y divide-border/60 border-t border-border/60">
+                <div className="mt-8 divide-y divide-border/60 border-t border-border/60">
                   {otherHighlights.map((entry) => (
                     <Reveal key={entry.title} variant="rise" duration={0.45}>
-                      <div className="grid gap-4 py-9 md:grid-cols-12 md:gap-10">
+                      <div className="grid gap-4 py-6 md:grid-cols-12 md:gap-6">
                         <h3 className="font-headline text-[clamp(1.2rem,2vw,1.55rem)] font-light leading-[1.2] tracking-tight text-foreground md:col-span-4">
                           {entry.title}
                         </h3>
@@ -262,7 +262,7 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
 
           {/* Extra requirement groups (oil & gas carries five). */}
           {content.extraGroups.length > 0 ? (
-            <div id="details" className="scroll-mt-36 space-y-16 md:scroll-mt-40 md:space-y-20">
+            <div id="details" className="scroll-mt-36 space-y-16 md:scroll-mt-40 md:space-y-12">
               {content.extraGroups.map((group, groupIndex) => (
                 <ServiceSection
                   key={group.id}

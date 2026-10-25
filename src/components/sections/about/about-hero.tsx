@@ -27,7 +27,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
     const t = useTranslations('AboutPage');
 
     return (
-        <section className="relative bg-background pt-28 pb-14 md:pt-36 md:pb-20">
+        <section className="relative bg-background pt-12 pb-10 md:pt-24 md:pb-12">
             {/* Whisper-quiet brand wash — no shader, no layout cost.
                 Starts at zero alpha so the section boundary never shows a seam. */}
             <div
@@ -44,7 +44,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
                     </p>
                 </Reveal>
 
-                <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+                <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
                     <div className="lg:col-span-7">
                         <BlurText
                             as="h1"
@@ -86,7 +86,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
 
                 {/* Credibility row — numerals, not cards */}
                 <Reveal variant="rise" delay={0.28}>
-                    <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-border/60 pt-8 md:mt-20 md:grid-cols-4 md:gap-0">
+                    <dl className="mt-8 grid grid-cols-2 gap-y-8 border-t border-border/60 pt-8 md:mt-8 md:grid-cols-4 md:gap-0">
                         {stats.map((stat, index) => (
                             <div
                                 key={stat.label}

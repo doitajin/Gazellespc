@@ -77,13 +77,13 @@ export default function ServiceDetail({ content, facts, breadcrumb }: ServiceDet
       <div className="container mx-auto max-w-6xl px-4 md:px-6">
         <ServiceGlance facts={facts} />
 
-        <div className="space-y-20 pb-20 pt-14 md:space-y-28 md:pb-28 md:pt-20">
+        <div className="space-y-12 pb-12 pt-10 md:space-y-16 md:pb-16 md:pt-12">
           {/* Problem → approach, in the glossary rhythm used on the About page. */}
           {narrative.length > 0 ? (
             <div className="divide-y divide-border/60 border-y border-border/60">
               {narrative.map((entry) => (
                 <Reveal key={entry.eyebrow} variant="rise" duration={0.5}>
-                  <div className="grid gap-4 py-9 md:grid-cols-12 md:gap-10 md:py-11">
+                  <div className="grid gap-4 py-6 md:grid-cols-12 md:gap-6 md:py-8">
                     <div className="md:col-span-4">
                       {/* When the bundle has no `solution` block the title falls
                           back to the same string as the eyebrow — don't say it twice. */}

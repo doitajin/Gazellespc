@@ -21,14 +21,14 @@ export default function QualityExperienceSection() {
     const image = PlaceHolderImages.find(p => p.id === 'home-automation');
 
     return (
-        <section id="quality-experience" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
+        <section id="quality-experience" className="w-full py-6 md:py-12 lg:py-16 bg-secondary/20">
             <div className="container px-4 md:px-6">
                 <div className="text-center">
                     <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline">
                         {t('qualityTitle')}
                     </h2>
                 </div>
-                <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 grid-cols-2 lg:grid-cols-4 lg:gap-12">
+                <div className="mx-auto grid max-w-5xl items-center gap-6 py-6 grid-cols-2 lg:grid-cols-4 lg:gap-6">
                     {stats.map((stat, index) => (
                         <div key={index} className="flex flex-col items-center justify-center space-y-2 text-center">
                             <GlowCard glowColor="purple" customSize={true} className="w-fit">

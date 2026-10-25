@@ -73,7 +73,7 @@ export default function PortfolioClientPage({ caseStudies, categories }: { caseS
         </div>
       </div>
 
-      <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
+      <div className="container px-4 md:px-6 py-6 md:py-12 lg:py-16">
         <div className="max-w-7xl mx-auto">
           {sortedCategories.length > 0 && (
             <div className="flex justify-center flex-wrap gap-2 mb-12">

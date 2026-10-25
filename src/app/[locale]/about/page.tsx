@@ -174,7 +174,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             {/* Chapter 02 — mission & vision.
                 A glossary rhythm (rule / statement left / body right) so this
                 section reads differently from the two-column story above it. */}
-            <section className="bg-background py-20 md:py-28">
+            <section className="bg-background py-8 md:py-12">
                 <div className="container mx-auto max-w-6xl px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">02</span>
@@ -192,7 +192,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                             { title: t('visionTitle'), body: t('visionDescription') },
                         ].map((item, index) => (
                             <Reveal key={item.title} variant="rise" duration={0.5} delay={index * 0.08}>
-                                <div className="grid gap-4 py-8 md:grid-cols-12 md:gap-10 md:py-10">
+                                <div className="grid gap-4 py-8 md:grid-cols-12 md:gap-6 md:py-10">
                                     <h2 className="font-headline text-[clamp(1.45rem,2.5vw,2.05rem)] font-light leading-[1.2] tracking-tight text-foreground md:col-span-5">
                                         {item.title}
                                     </h2>
@@ -207,7 +207,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </section>
 
             {/* Chapter 03 — journey */}
-            <section className="bg-secondary/20 py-20 md:py-28">
+            <section className="bg-secondary/20 py-8 md:py-12">
                 <div className="container mx-auto max-w-6xl px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">03</span>

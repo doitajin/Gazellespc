@@ -31,7 +31,7 @@ export default function AboutStory() {
     const imageY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%']);
 
     return (
-        <section className="bg-background py-20 md:py-28">
+        <section className="bg-background py-8 md:py-12">
             <div className="container mx-auto max-w-6xl px-4 md:px-6">
                 <Reveal variant="rise" duration={0.5}>
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
@@ -58,7 +58,7 @@ export default function AboutStory() {
                     {t('storyQuote')}
                 </ScrollFloat>
 
-                <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-16">
+                <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
                     <Reveal variant="rise" className="lg:col-span-5">
                         <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                             {t('approachDescription')}

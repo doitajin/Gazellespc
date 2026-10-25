@@ -36,7 +36,7 @@ export default function ServiceHero({ content, breadcrumb }: ServiceHeroProps) {
     <section
       id="overview"
       aria-labelledby="overview-heading"
-      className="relative scroll-mt-24 overflow-hidden bg-background pb-12 pt-28 md:pb-16 md:pt-36"
+      className="relative scroll-mt-24 overflow-hidden bg-background pb-12 pt-12 md:pb-16 md:pt-24"
     >
       {/* Fades from zero alpha so there is no seam against the header. */}
       <div
@@ -93,7 +93,7 @@ export default function ServiceHero({ content, breadcrumb }: ServiceHeroProps) {
           </div>
         </Reveal>
 
-        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-6">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-6">
           {proofPoints.map((point) => (
             <span key={point} className="inline-flex items-center gap-2 text-sm text-muted-foreground">
               <LuCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-accent-ink" />

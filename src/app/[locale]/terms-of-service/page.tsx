@@ -24,7 +24,7 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
   const t = await getTranslations('TermsOfServicePage');
   return (
     <div className="bg-background">
-      <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-20 pb-20 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-12 pb-12 relative overflow-hidden">
         <Spotlight />
         <div className="container px-4 md:px-6 flex flex-col items-center justify-center relative z-10">
           <div className="space-y-4 text-center max-w-4xl mx-auto">
@@ -42,7 +42,7 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
           </div>
         </div>
       </div>
-      <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
+      <div className="container px-4 md:px-6 py-6 md:py-12 lg:py-16">
         <div className="prose prose-lg dark:prose-invert max-w-7xl mx-auto text-foreground/90 prose-headings:font-headline">
           <h2>{t('h2_1')}</h2>
           <p>{t('p1')}</p>

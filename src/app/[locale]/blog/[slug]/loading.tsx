@@ -83,9 +83,9 @@ export default function Loading() {
                 </div>
             </div>
 
-            <div className="container px-4 md:px-6 py-12 md:py-16">
+            <div className="container px-4 md:px-6 py-6 md:py-8">
                 <div className="max-w-7xl mx-auto">
-                    <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+                    <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
                         <main className="w-full lg:w-2/3">
                             <Card>
                                 <CardHeader>

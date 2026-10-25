@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Loading() {
     return (
         <>
-            <div className="w-full bg-gradient-to-br from-secondary/30 via-background to-background pt-20 pb-20 relative">
+            <div className="w-full bg-gradient-to-br from-secondary/30 via-background to-background pt-12 pb-12 relative">
                 <div className="container px-4 md:px-6 relative z-10">
                     <div className="max-w-7xl mx-auto w-full">
                         <div className="text-center">
@@ -20,7 +20,7 @@ export default function Loading() {
             </div>
 
             <div className="w-full">
-                <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
+                <div className="container px-4 md:px-6 py-6 md:py-12 lg:py-16">
                     <div className="max-w-7xl mx-auto space-y-24">
                         {/* Key Benefits Skeleton */}
                         <div>

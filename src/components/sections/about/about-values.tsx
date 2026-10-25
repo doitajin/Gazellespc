@@ -28,7 +28,7 @@ export default function AboutValues({
 }: AboutValuesProps) {
     return (
         <>
-            <section className="bg-background py-20 md:py-28">
+            <section className="bg-background py-8 md:py-12">
                 <div className="container mx-auto max-w-6xl px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">05</span>
@@ -41,7 +41,7 @@ export default function AboutValues({
                         {valuesSubtitle}
                     </p>
 
-                    <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="mt-8 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                         {values.map((value, index) => (
                             <div key={value.title} className="border-t border-border/60 pt-5">
                                 <span className="font-mono text-xs text-accent">{numeral(index)}</span>
@@ -57,7 +57,7 @@ export default function AboutValues({
                 </div>
             </section>
 
-            <section className="bg-background pb-20 md:pb-28">
+            <section className="bg-background pb-8 md:pb-12">
                 <div className="container mx-auto max-w-6xl px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                         <span className="font-mono text-xs text-accent">06</span>
@@ -66,7 +66,7 @@ export default function AboutValues({
                         </span>
                     </div>
 
-                    <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
+                    <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
                         <p className="max-w-md text-base leading-relaxed text-muted-foreground md:text-lg lg:col-span-5">
                             {qualitiesSubtitle}
                         </p>

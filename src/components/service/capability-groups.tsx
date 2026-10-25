@@ -49,7 +49,7 @@ function Bullets({ items }: { items: string[] }) {
  */
 export default function CapabilityGroups({ groups }: CapabilityGroupsProps) {
   return (
-    <div className="space-y-16 md:space-y-20">
+    <div className="space-y-16 md:space-y-12">
       {groups.map((group, groupIndex) => {
         // Group 0's title doubles as the section <h2>, so its items sit at h3.
         // Later groups render their own <h3>, pushing their items to h4 —

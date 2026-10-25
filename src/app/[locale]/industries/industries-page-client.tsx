@@ -59,7 +59,7 @@ function Hero() {
   const proofPoints = [t("hero.proof1"), t("hero.proof2"), t("hero.proof3")];
 
   return (
-    <section className="relative overflow-hidden bg-background pb-12 pt-28 md:pb-16 md:pt-36">
+    <section className="relative overflow-hidden bg-background pb-12 pt-12 md:pb-16 md:pt-24">
       {/* Fades from zero alpha so there is no seam against the fixed header. */}
       <div
         aria-hidden="true"
@@ -101,7 +101,7 @@ function Hero() {
           </div>
         </Reveal>
 
-        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-6">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-6">
           {proofPoints.map((point) => (
             <span key={point} className="inline-flex items-center gap-2 text-sm text-muted-foreground">
               <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-accent-ink" />
@@ -294,7 +294,7 @@ function SectorExplorer() {
   return (
     <section
       id="sectors"
-      className="relative w-full overflow-hidden bg-background py-16 scroll-mt-24 md:py-28 lg:py-36"
+      className="relative w-full overflow-hidden bg-background py-8 scroll-mt-24 md:py-12 lg:py-16"
     >
       {/* Ambient backlight */}
       <div
@@ -475,7 +475,7 @@ function CustomSectorBand() {
   const t = useTranslations("IndustriesPage");
 
   return (
-    <section className="w-full pb-16 md:pb-24">
+    <section className="w-full pb-8 md:pb-12">
       <div className="container px-4 md:px-6">
         <Reveal variant="rise" delay={0.25}>
           <GlowCard
@@ -525,7 +525,7 @@ function ProcessSection() {
   const steps = t.raw("process.steps") as ProcessStep[];
 
   return (
-    <section id="process" className="w-full bg-secondary/15 py-16 scroll-mt-24 md:py-28 lg:py-36">
+    <section id="process" className="w-full bg-secondary/15 py-8 scroll-mt-24 md:py-12 lg:py-16">
       <div className="container px-4 md:px-6">
         <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center sm:mb-16">
           <Reveal variant="blur-rise">
@@ -549,7 +549,7 @@ function ProcessSection() {
         <div className="mx-auto max-w-4xl divide-y divide-border/60 border-y border-border/60">
           {steps.map((step, index) => (
             <Reveal key={step.title} variant="rise" duration={0.5}>
-              <div className="grid gap-4 py-9 md:grid-cols-12 md:gap-10 md:py-11">
+              <div className="grid gap-4 py-6 md:grid-cols-12 md:gap-6 md:py-8">
                 <div className="md:col-span-4">
                   <span className="font-headline text-sm tabular-nums text-accent-ink">
                     {String(index + 1).padStart(2, "0")}
@@ -585,7 +585,7 @@ function ServicesStrip() {
   ).filter((service): service is Service => Boolean(service));
 
   return (
-    <section className="w-full py-16 md:py-24">
+    <section className="w-full py-8 md:py-12">
       <div className="container px-4 md:px-6">
         <div className="mx-auto mb-10 flex max-w-3xl flex-col items-center text-center">
           <Reveal variant="blur-rise">
@@ -638,7 +638,7 @@ function IndustriesFaq({ items }: { items: IndustriesFaqItem[] }) {
   const t = useTranslations("IndustriesPage");
 
   return (
-    <section id="faq" className="w-full bg-secondary/15 py-16 scroll-mt-24 md:py-28 lg:py-36">
+    <section id="faq" className="w-full bg-secondary/15 py-8 scroll-mt-24 md:py-12 lg:py-16">
       <div className="container px-4 md:px-6">
         <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center sm:mb-16">
           <Reveal variant="blur-rise">

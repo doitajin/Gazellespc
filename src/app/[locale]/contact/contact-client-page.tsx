@@ -34,7 +34,7 @@ export default function ContactClientPage() {
                     </div>
                 </div>
             </div>
-            <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
+            <div className="container px-4 md:px-6 py-6 md:py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto">
                     <h2 className="text-3xl font-light tracking-tighter sm:text-4xl font-headline text-center mb-12">{t('locationsTitle')}</h2>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">

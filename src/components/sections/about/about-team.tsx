@@ -46,7 +46,7 @@ export default function AboutTeam({ title, subtitle, founderLabel, members }: Ab
     const roster = members.filter((member) => !member.isFounder);
 
     return (
-        <section className="bg-secondary/20 py-20 md:py-28">
+        <section className="bg-secondary/20 py-8 md:py-12">
             <div className="container mx-auto max-w-6xl px-4 md:px-6">
                 <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
                     <span className="font-mono text-xs text-accent">04</span>
@@ -60,7 +60,7 @@ export default function AboutTeam({ title, subtitle, founderLabel, members }: Ab
                 </p>
 
                 {founder ? (
-                    <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:gap-12">
+                    <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-12 md:gap-12">
                         <div className="md:col-span-4">
                             <GlareHover {...glareProps}>
                                 <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-secondary/60">
@@ -92,7 +92,7 @@ export default function AboutTeam({ title, subtitle, founderLabel, members }: Ab
                     </div>
                 ) : null}
 
-                <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-20 md:grid-cols-3 lg:gap-x-10">
+                <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-8 md:grid-cols-3 lg:gap-x-10">
                     {roster.map((member) => (
                         <li key={member.name} className="group">
                             <GlareHover {...glareProps}>
