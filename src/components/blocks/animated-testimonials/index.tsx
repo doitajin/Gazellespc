@@ -226,5 +226,3 @@ export function AnimatedTestimonials({
     </div>
   );
 }
-
-export default AnimatedTestimonials;

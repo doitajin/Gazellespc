@@ -67,6 +67,13 @@ export type ServiceTranslator = {
   raw: (key: string) => unknown;
 };
 
+/** Unit words used to localise the English-only timelines in `serviceMetrics.json`. */
+export type DurationLabels = {
+  ongoing: string;
+  weeks: string;
+  months: string;
+};
+
 /** Generic strings the normaliser needs when the bundle has no heading of its own. */
 export type ContentLabels = {
   approachTitle: string;
@@ -78,6 +85,7 @@ export type ContentLabels = {
     retention: string;
     roi: string;
   };
+  duration: DurationLabels;
 };
 
 /**
@@ -246,23 +254,31 @@ function formatMetricValue(value: unknown, unit: string): string {
 /**
  * `serviceMetrics.json` stores timelines in English only ("6-8 weeks",
  * "Ongoing"). Every value in that field follows one of three patterns, so the
- * unit words are swapped for the `ServiceTemplate.duration.*` message keys at
+ * unit words are swapped for the `ServiceTemplate.duration.*` messages at
  * render time instead of duplicating the dataset per locale.
+ *
+ * The unit words are passed in as `DurationLabels` rather than resolved from a
+ * translator: the `Services.<slug>` bundle carries no `duration` block, so a
+ * translator scoped to it throws MISSING_MESSAGE on every Arabic service page.
  */
-export function localizeDuration(value: string, locale: string, t: ServiceTranslator): string {
+export function localizeDuration(
+  value: string,
+  locale: string,
+  duration: DurationLabels
+): string {
   if (!locale.startsWith('ar')) return value;
-  if (/^ongoing$/i.test(value.trim())) return t('duration.ongoing');
+  if (/^ongoing$/i.test(value.trim())) return duration.ongoing;
 
   const range = value.match(/^(\d+)\s*[-–]\s*(\d+)\s*(weeks?|months?)$/i);
   if (range) {
     const [, from, to, unit] = range;
-    return `${from}–${to} ${/^w/i.test(unit) ? t('duration.weeks') : t('duration.months')}`;
+    return `${from}–${to} ${/^w/i.test(unit) ? duration.weeks : duration.months}`;
   }
 
   const single = value.match(/^(\d+)\s*(weeks?|months?)$/i);
   if (single) {
     const [, count, unit] = single;
-    return `${count} ${/^w/i.test(unit) ? t('duration.weeks') : t('duration.months')}`;
+    return `${count} ${/^w/i.test(unit) ? duration.weeks : duration.months}`;
   }
 
   return value;
@@ -289,7 +305,7 @@ function buildMetricGroups(
       [data.successRate, '%', labels.metricLabels.successRate],
       [
         typeof data.avgProjectTimeline === 'string'
-          ? localizeDuration(data.avgProjectTimeline, locale, t)
+          ? localizeDuration(data.avgProjectTimeline, locale, labels.duration)
           : data.avgProjectTimeline,
         '',
         labels.metricLabels.timeline,
@@ -486,7 +502,7 @@ export type ServiceFacts = {
 export function serviceFacts(
   slug: string,
   locale: string,
-  t: ServiceTranslator
+  duration: DurationLabels
 ): ServiceFacts {
   const data = (serviceMetrics as Record<string, Record<string, unknown>>)[slug];
   const timelineRaw = data?.avgProjectTimeline;
@@ -494,7 +510,7 @@ export function serviceFacts(
   return {
     timeline:
       typeof timelineRaw === 'string'
-        ? localizeDuration(timelineRaw, locale, t)
+        ? localizeDuration(timelineRaw, locale, duration)
         : timelineRaw === undefined || timelineRaw === null
           ? null
           : String(timelineRaw),

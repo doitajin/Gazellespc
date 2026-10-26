@@ -308,7 +308,7 @@ function VelocityText({
   );
 }
 
-export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
+const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
   scrollContainerRef,
   texts = [],
   velocity = 100,

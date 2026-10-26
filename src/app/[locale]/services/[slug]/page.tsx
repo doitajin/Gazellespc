@@ -308,6 +308,11 @@ async function TemplateServicePage({
       retention: labelsT('metricLabels.retention'),
       roi: labelsT('metricLabels.roi'),
     },
+    duration: {
+      ongoing: labelsT('duration.ongoing'),
+      weeks: labelsT('duration.weeks'),
+      months: labelsT('duration.months'),
+    },
   };
 
   const content = buildServiceContent(
@@ -316,7 +321,7 @@ async function TemplateServicePage({
     labels,
     locale
   );
-  const facts = serviceFacts(slug, locale, labelsT as unknown as ServiceTranslator);
+  const facts = serviceFacts(slug, locale, labels.duration);
 
   const faqSchema =
     content.faq && content.faq.items.length > 0

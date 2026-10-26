@@ -20,13 +20,14 @@
 - `WhatsApp.floatMessage` / `quoteMessage` = pre-filled chat text; `Header.chatOnWhatsApp` is the shared label; `Header.switchToArabic`/`switchToEnglish` label the language toggle.
 - Homepage curation copy: `HomePage.ctaBanner*`, `gccCards.mock.*`, `servicesStack.<slug>.{tag,deliverable1..3}`, `blog{Badge,Tag}`, `industriesCustomEyebrow`, `processDeliverables`, `Testimonials.*`, `caseStudyEyebrow`, `caseStudyCategoryLabel`.
 - Industry sector tags live in `Industries.tags.<slug>`; `src/lib/industry-categories.ts` now holds only the `category` bucket.
-- `ServiceTemplate.duration.{ongoing,weeks,months}` localise the English-only timeline strings in `serviceMetrics.json` (via `localizeDuration(value, locale, t)`).
+- `ServiceTemplate.duration.{ongoing,weeks,months}` localise the English-only timeline strings in `serviceMetrics.json` via `localizeDuration(value, locale, labels.duration)`. They arrive as `ContentLabels.duration` (a plain object), **not** a translator — `Services.<slug>` has no `duration` block, so passing it the per-slug translator throws `MISSING_MESSAGE` on every AR service page. Same for `serviceFacts(slug, locale, duration)`.
 - **Never** reintroduce `isRtl ? "عربي" : "English"` pairs — remaining `isRtl` uses are structural only (direction, slug, initial tab).
 
 ## Service & industry pages
 - All 17 service pages render through `src/components/service/service-detail.tsx`, fed by `src/lib/service-content.ts` (normalizer runs server-side in `page.tsx`). All 14 industry pages use `src/components/industry/industry-detail.tsx` + `src/lib/industry-content.ts`.
 - `TEMPLATE_SLUGS = new Set(services.map(s => s.slug))` — covers **every** slug, so the bespoke `*-detail.tsx` fallback branch is mathematically unreachable (kept as an escape hatch). 28 such files remain, still full of hardcoded English; they also carry stale metric labels. Deleting the branch + files is the correct cleanup if ever wanted.
 - **There is no `/services` index route** — `/services` 404s. Link to `/contact` or a specific slug.
+- Arabic slugs are Arabic text (`arabicSlug` in `src/lib/services.ts`, e.g. `وكالة-تسويق-رقمي-مسقط`). Requesting `/ar/services/<english-slug>` does **not** match → `notFound()`, which answers **HTTP 200** with the not-found page. So curl-testing AR pages with English slugs silently "passes" while proving nothing — always resolve `arabicSlug` first (same for industries).
 - `Services.<slug>.metrics.label1..4` are stale/wrong ("Projects Delivered / Happy Clients / …") and don't describe the values. Labels come from `ServiceTemplate.metricLabels`. `roiImprovement` is missing on 7 of 17 services — always guard.
 - Industry bundle shapes differ per slug: `hero`/`coreFeatures`/`techSolutions` optional; the middle section has a unique key per slug (`solutions`, `esg`, `booking`, `openHouse`, …). Unknown top-level objects become either a single narrative (has `description`) or a numbered group (`e1..`, `u1..`). Oil & gas is the only page with 4 extra groups.
 - `/industries` index exists (`industries/page.tsx` + `industries-page-client.tsx`) and is the breadcrumb parent for every sector page.

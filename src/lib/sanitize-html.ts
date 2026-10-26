@@ -101,5 +101,3 @@ export function decodeHtmlEntities(text: string): string {
   if (!text) return '';
   return serverSanitizeTitle(text); // Uses same logic
 }
-
-export default sanitizeHtml;
