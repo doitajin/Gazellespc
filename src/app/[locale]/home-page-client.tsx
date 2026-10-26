@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import dynamic from 'next/dynamic';
 import { Suspense } from "react";
@@ -23,6 +23,7 @@ import companyMetrics from "@/lib/metrics/companyMetrics.json";
 // Dynamically import non-critical/heavy sections
 const DigitalExperienceSection = dynamic(() => import("@/components/sections/digital-experience-section"));
 const ClientShowcaseSection = dynamic(() => import("@/components/sections/client-showcase-section"));
+const ClientSocialProofSection = dynamic(() => import("@/components/sections/client-showcase-section").then(m => ({ default: m.ClientSocialProofSection })));
 const IndustriesSection = dynamic(() => import("@/components/sections/industries-section"));
 const WorkingProcessSection = dynamic(() => import("@/components/sections/working-process-section"));
 const BlogSection = dynamic(() => import("@/components/sections/blog-section"));
@@ -120,9 +121,9 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
 
       <SectionWrapper><ServicesSection /></SectionWrapper>
       <SectionWrapper><DigitalExperienceSection /></SectionWrapper>
-      <CaseStudiesCarousel caseStudies={recentCaseStudies} />
-
       <SectionWrapper><ClientShowcaseSection /></SectionWrapper>
+      <CaseStudiesCarousel caseStudies={recentCaseStudies} />
+      <SectionWrapper><ClientSocialProofSection /></SectionWrapper>
       <InlineCtaBanner />
       <SectionWrapper><IndustriesSection /></SectionWrapper>
       <SectionWrapper><WorkingProcessSection /></SectionWrapper>

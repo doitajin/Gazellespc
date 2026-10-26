@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from 'next-intl';
 import { clients } from "@/lib/clients";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import type { WpCaseStudy } from "@/lib/wordpress-types";
 import { Reveal } from "@/components/reveal";
 import {
     Sparkles,
@@ -16,18 +15,63 @@ import {
 } from "lucide-react";
 import { AnimatedTestimonials } from "@/components/blocks/animated-testimonials";
 
+// ─── 1. Our Work & Trusted Clients — intro heading + CTA ─────────────────────
 export default function ClientShowcaseSection() {
+    const t = useTranslations('HomePage');
+
+    return (
+        <section id="clients" className="w-full pt-12 pb-8 md:pt-16 md:pb-10 bg-background relative overflow-hidden">
+            <div className="absolute top-1/4 -start-36 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
+
+            <div className="container px-4 md:px-6 relative">
+                <div className="flex flex-col items-start max-w-3xl mb-8">
+                    <Reveal variant="blur-rise">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>{t('clientsBadge')}</span>
+                        </div>
+                    </Reveal>
+
+                    <Reveal variant="rise" delay={0.08}>
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.15]">
+                            {t('clientsTitle')}
+                        </h2>
+                    </Reveal>
+
+                    <Reveal variant="rise" delay={0.16}>
+                        <p className="mt-4 text-base md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl">
+                            {t('clientsSubtitle')}
+                        </p>
+                    </Reveal>
+                </div>
+
+                <Reveal variant="rise" delay={0.22}>
+                    <Link
+                        href="/portfolio"
+                        className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2 group"
+                    >
+                        <span>{t('viewAllProjects')}</span>
+                        <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center ms-1">
+                            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
+                        </div>
+                    </Link>
+                </Reveal>
+            </div>
+        </section>
+    );
+}
+
+// ─── 2. Testimonials + Logo Marquee ──────────────────────────────────────────
+export function ClientSocialProofSection() {
     const t = useTranslations('HomePage');
     const tTestimonials = useTranslations('HomePage.Testimonials');
     const locale = useLocale();
     const isRtl = locale === 'ar';
 
-    // Client logos for marquee
     const duplicatedClients = useMemo(() => {
         return [...clients, ...clients];
     }, []);
 
-    // Motion marquee configuration
     const marqueeVariants = {
         animate: {
             x: isRtl ? ['0%', '50%'] : ['0%', '-50%'],
@@ -42,7 +86,6 @@ export default function ClientShowcaseSection() {
         },
     };
 
-    // Featured client reviews — feeds the animated testimonials carousel
     const testimonials = [
         {
             id: 1,
@@ -82,51 +125,12 @@ export default function ClientShowcaseSection() {
     ];
 
     return (
-        <section id="clients" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
-            {/* Ambient Background Glows */}
-            <div className="absolute top-1/4 -start-36 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
+        <section className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
             <div className="absolute bottom-1/3 -end-36 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-            <div className="container px-4 md:px-6 relative">
-                {/* Header & Strategic Positioning */}
-                <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
-                    <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>{t('clientsBadge')}</span>
-                        </div>
-                    </Reveal>
-
-                    <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.15]">
-                            {t('clientsTitle')}
-                        </h2>
-                    </Reveal>
-
-                    <Reveal variant="rise" delay={0.16}>
-                        <p className="mt-4 text-base md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl">
-                            {t('clientsSubtitle')}
-                        </p>
-                    </Reveal>
-                </div>
-
-                {/* View All Projects Button */}
-                <div className="flex justify-start mb-8 sm:mb-10">
-                    <Link
-                        href="/portfolio"
-                        className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2 group"
-                    >
-                        <span>{t('viewAllProjects')}</span>
-                        <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center ms-1">
-                            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
-                        </div>
-                    </Link>
-                </div>
-
-
-
-                {/* Verified Omani Founders Testimonial Showcase */}
-                <div className="mb-10">
+            <div className="container px-4 md:px-6 relative space-y-10">
+                {/* Testimonials */}
+                <div>
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 mb-4">
                         <div>
                             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
@@ -140,7 +144,6 @@ export default function ClientShowcaseSection() {
                                 {tTestimonials('subtitle')}
                             </p>
                         </div>
-
                     </div>
 
                     <AnimatedTestimonials
@@ -150,7 +153,7 @@ export default function ClientShowcaseSection() {
                     />
                 </div>
 
-                {/* Trusted Clients Header & Infinite Logo Marquee Deck */}
+                {/* Logo Marquee */}
                 <div className="space-y-6">
                     <div className="max-w-2xl">
                         <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground">
@@ -161,7 +164,6 @@ export default function ClientShowcaseSection() {
                         </p>
                     </div>
 
-                    {/* Infinite Logo Marquee Deck */}
                     <div className="rounded-xl bg-card/40 backdrop-blur-md py-6 sm:py-8 border border-border/20 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
                         <motion.div
                             className="flex items-center gap-6 sm:gap-10 whitespace-nowrap"
@@ -194,3 +196,4 @@ export default function ClientShowcaseSection() {
         </section>
     );
 }
+
