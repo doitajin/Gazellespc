@@ -74,8 +74,8 @@ export async function submitContactForm(values: z.input<typeof contactFormSchema
 
   try {
     const { error } = await resend.emails.send({
-      from: "Gazelle Website <noreply@gazellespc.com>",
-      to: "ajin@gazellespc.com",
+      from: "Gazelle Website <noreply@gazelletec.com>",
+      to: "ajin@gazelletec.com",
       subject: `New Contact Message from ${escapeHtml(name)}`,
       reply_to: email,
       html: `
@@ -140,8 +140,8 @@ export async function submitQuoteForm(values: z.infer<typeof quoteFormSchema>) {
 
   try {
     const { data, error } = await resend.emails.send({
-      from: "Gazelle Quote Request <noreply@gazellespc.com>",
-      to: "ajin@gazellespc.com",
+      from: "Gazelle Quote Request <noreply@gazelletec.com>",
+      to: "ajin@gazelletec.com",
       subject: `New Quote Request for ${name}`,
       reply_to: email,
       html: `

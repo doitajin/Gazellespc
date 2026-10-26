@@ -80,7 +80,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       name: 'Gazelle SPC',
       url: SITE,
       telephone: '+96879223620',
-      email: 'Info@gazellespc.com',
+      email: 'ajin@gazelletec.com',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'South Alghubra',

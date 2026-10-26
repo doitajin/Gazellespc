@@ -2698,7 +2698,7 @@
       "successBody": "Your enquiry is with the Muscat team. Expect a reply within one business day; if it's urgent, call +968 7922 3620.",
       "successAgain": "Send another message",
       "errorTitle": "We couldn't send that",
-      "errorBody": "Something went wrong on our side. Please try again, or email Info@gazellespc.com directly.",
+      "errorBody": "Something went wrong on our side. Please try again, or email ajin@gazelletec.com directly.",
       "errors": {
         "name": "Please tell us your name.",
         "email": "Please enter a valid email address.",
@@ -3050,7 +3050,7 @@
     "h2_6": "6. Contact Us",
     "p6": "If you have any questions about these Terms of Service, please contact us.",
     "p7_1": "You can reach us at our headquarters in Muscat, Oman.",
-    "p7_2": "Email: info@gazellespc.com | Phone: +968 79223620",
+    "p7_2": "Email: ajin@gazelletec.com | Phone: +968 79223620",
     "seo": {
       "title": "Terms of Service - Gazelle SPC",
       "description": "Read the Terms of Service for Gazelle SPC before using our website and services. Understand your rights and obligations when working with us."

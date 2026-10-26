@@ -8,7 +8,7 @@ import { event } from '@/lib/analytics-events';
 
 const WHATSAPP_NUMBER = '96879223620';
 const PHONES = ['+968 79223620', '+968 97400919'];
-const EMAILS = ['Info@gazellespc.com', 'ajin@gazellespc.com'];
+const EMAILS = ['ajin@gazelletec.com'];
 const STEPS = [1, 2, 3] as const;
 
 const LABEL = 'text-[0.66rem] font-medium uppercase tracking-[0.16em] text-muted-foreground';
