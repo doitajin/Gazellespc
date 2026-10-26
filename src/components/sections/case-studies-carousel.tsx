@@ -126,7 +126,6 @@ export default function CaseStudiesCarousel({ caseStudies }: { caseStudies: WpCa
             brand="Gazelle"
             eyebrow={t('caseStudyEyebrow')}
             ctaLabel={t('caseStudyView')}
-            className="h-[86svh] min-h-[620px]"
         />
     );
 }

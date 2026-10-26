@@ -15,14 +15,13 @@ export default function ScrollVelocityBand() {
     return (
         <section
             aria-label={t('ariaLabel')}
-            className="w-full py-4 md:py-6 bg-background overflow-hidden select-none"
+            className="w-full py-4 md:py-8 bg-background overflow-hidden select-none"
         >
             <ScrollVelocity
                 texts={[t('row1'), t('row2')]}
                 velocity={70}
                 numCopies={4}
                 skewWithVelocity={2.5}
-                outlineAlternate
                 fadeEdges
                 gap={48}
                 fontSize="clamp(1.5rem, 4vw, 3rem)"

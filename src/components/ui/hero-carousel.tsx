@@ -62,6 +62,7 @@ export default function HeroCarousel({
   const [active, setActive] = useState(() => Math.min(Math.max(defaultIndex, 0), Math.max(count - 1, 0)));
   const [reduced, setReduced] = useState(false);
   const dragRef = useRef<{ x: number; moved: boolean } | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(active);
@@ -91,84 +92,78 @@ export default function HeroCarousel({
     strip.scrollTo({ left: Math.max(0, target), behavior: reduced ? "auto" : "smooth" });
   }, [active, reduced]);
 
-  const go = useCallback(
-    (next: number) => {
+  // Smoothly scroll the page to a specific slide within the sticky container
+  const scrollToSlide = useCallback(
+    (index: number) => {
       if (count === 0) return;
-      setActive(((next % count) + count) % count);
+      const targetIndex = Math.max(0, Math.min(index, count - 1));
+      setActive(targetIndex);
+
+      const container = containerRef.current;
+      if (!container || count < 2) return;
+
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const totalScrollable = rect.height - vh;
+      if (totalScrollable <= 0) return;
+
+      const targetProgress = (targetIndex + 0.5) / count;
+      const targetScrollY = window.scrollY + rect.top + targetProgress * totalScrollable;
+
+      const lenis = (window as unknown as {
+        __lenis?: { scrollTo: (target: number, options?: { immediate?: boolean }) => void };
+      }).__lenis;
+
+      if (lenis) {
+        lenis.scrollTo(targetScrollY);
+      } else {
+        window.scrollTo({ top: targetScrollY, behavior: "smooth" });
+      }
     },
     [count]
   );
 
+  // Sticky-pin natural scroll driver:
+  // Maps scroll progress through the container to the active project slide.
+  // 100% immune to fast-scroll skipping because physical height must be traversed.
   useEffect(() => {
-    if (!autoPlay || count < 2) return;
-    const id = window.setInterval(() => setActive(a => (a + 1) % count), autoPlay);
-    return () => window.clearInterval(id);
-  }, [autoPlay, count]);
+    const container = containerRef.current;
+    if (!container || count < 2) return;
 
-  // Wheel steering.
-  //
-  // Two guards keep this from fighting the page:
-  // 1. The carousel only takes the wheel once it is fully on screen (or, when
-  //    the section is taller than the viewport, once it fills it). Before that
-  //    the wheel scrolls the page normally, so slides never change off-screen.
-  // 2. At the first slide scrolling up and at the last slide scrolling down we
-  //    return WITHOUT preventDefault, handing control back so the section can
-  //    never trap the visitor.
-  // Deltas accumulate so a trackpad flick moves one slide rather than six, and
-  // stopPropagation keeps Lenis from also scrolling underneath us.
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el || count < 2) return;
+    let ticking = false;
 
-    let acc = 0;
-    let lastStep = 0;
-    const STEP_PX = 60;
-    const COOLDOWN_MS = 180;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const rect = container.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const totalScrollable = rect.height - vh;
+        if (totalScrollable <= 0) return;
 
-    const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey) return; // let pinch-zoom through
-      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      const raw = horizontal ? e.deltaX : e.deltaY;
-      if (e.deltaMode === 3) return; // page-mode events have no useful delta
-      const delta = e.deltaMode === 1 ? raw * 16 : e.deltaMode === 2 ? raw * window.innerHeight : raw;
-      if (!delta) return;
-
-      // Guard 1: only steer once the section is as visible as it can get.
-      // `visibleH` covers both "fully revealed" (short section) and "fills the
-      // viewport" (section taller than the viewport) with one comparison.
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const visibleH = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
-      const maxVisibleH = Math.min(rect.height, vh);
-      if (visibleH < maxVisibleH - 2) {
-        acc = 0;
-        return; // section not fully in view yet — let the page scroll
-      }
-
-      const atStart = activeRef.current === 0 && delta < 0;
-      const atEnd = activeRef.current === count - 1 && delta > 0;
-      if (atStart || atEnd) {
-        acc = 0;
-        return; // hand scrolling back to the page
-      }
-
-      e.preventDefault();
-      e.stopPropagation();
-
-      const now = performance.now();
-      if (now - lastStep < COOLDOWN_MS) return;
-      acc += delta;
-      if (Math.abs(acc) < STEP_PX) return;
-
-      const dir = acc > 0 ? 1 : -1;
-      acc = 0;
-      lastStep = now;
-      go(activeRef.current + dir);
+        // Progress from 0 (container top reaches viewport top) to 1 (container bottom reaches viewport bottom)
+        const progress = Math.min(Math.max(-rect.top / totalScrollable, 0), 0.999);
+        const nextIndex = Math.floor(progress * count);
+        if (nextIndex !== activeRef.current) {
+          setActive(nextIndex);
+        }
+      });
     };
 
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [count, go]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [count]);
+
+  useEffect(() => {
+    if (!autoPlay || count < 2) return;
+    const id = window.setInterval(() => {
+      setActive(a => (a + 1) % count);
+    }, autoPlay);
+    return () => window.clearInterval(id);
+  }, [autoPlay, count]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     dragRef.current = { x: e.clientX, moved: false };
@@ -184,22 +179,22 @@ export default function HeroCarousel({
     if (!drag || !drag.moved) return;
     const delta = e.clientX - drag.x;
     if (Math.abs(delta) < 48) return;
-    go(active + (delta < 0 ? 1 : -1));
+    scrollToSlide(active + (delta < 0 ? 1 : -1));
   };
 
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      go(active + 1);
+      scrollToSlide(active + 1);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      go(active - 1);
+      scrollToSlide(active - 1);
     } else if (e.key === "Home") {
       e.preventDefault();
-      go(0);
+      scrollToSlide(0);
     } else if (e.key === "End") {
       e.preventDefault();
-      go(count - 1);
+      scrollToSlide(count - 1);
     }
   };
 
@@ -210,19 +205,24 @@ export default function HeroCarousel({
   const ease = reduced ? "none" : "cubic-bezier(0.32, 0.72, 0, 1)";
 
   return (
-    <section
-      ref={rootRef}
+    <div
+      ref={containerRef}
       id={id}
-      aria-roledescription="carousel"
-      aria-label={brand ? `${brand} — ${t("caseStudies")}` : t("caseStudies")}
-      tabIndex={0}
-      onKeyDown={onKeyDown}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={() => (dragRef.current = null)}
-      className={`relative isolate flex w-full select-none flex-col overflow-hidden bg-[#05060a] text-white outline-none [touch-action:pan-y] ${className}`.trim()}
+      className="relative w-full"
+      style={{ height: `${Math.max(count, 1) * 75 + 25}vh` }}
     >
+      <section
+        ref={rootRef}
+        aria-roledescription="carousel"
+        aria-label={brand ? `${brand} — ${t("caseStudies")}` : t("caseStudies")}
+        tabIndex={0}
+        onKeyDown={onKeyDown}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (dragRef.current = null)}
+        className={`sticky top-0 isolate flex h-[100svh] min-h-[620px] w-full select-none flex-col overflow-hidden bg-[#05060a] text-white outline-none [touch-action:pan-y] ${className}`.trim()}
+      >
       {/* ---------- Backdrop: cross-fading art + accent grade ---------- */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         {items.map((item, i) => (
@@ -355,7 +355,7 @@ export default function HeroCarousel({
                 data-tab-index={i}
                 aria-selected={isActive}
                 aria-label={item.title.replace(/\n/g, " ")}
-                onClick={() => go(i)}
+                onClick={() => scrollToSlide(i)}
                 className="group relative shrink-0 overflow-hidden rounded-lg shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/30 transition-[width,height,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
                 style={{
                   width: "clamp(72px, 9vw, 128px)",
@@ -399,6 +399,7 @@ export default function HeroCarousel({
           to { opacity: 1; transform: translateY(0); }
         }
       `}</style>
-    </section>
+      </section>
+    </div>
   );
 }
