@@ -12,7 +12,7 @@ import { PT_Sans, Poppins } from 'next/font/google';
 import CookieConsent from '@/components/cookie-consent';
 import { QuoteModalProvider } from '@/hooks/use-quote-modal';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import BottomActionBar from '@/components/bottom-action-bar';
 import { NavigationProvider } from '@/hooks/use-navigation-context';
 import WhatsappFloat from '@/components/whatsapp-float';
@@ -36,28 +36,20 @@ const poppins = Poppins({
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  // Fallback metadata only — every route overrides `title`/`description` from
+  // its own `seo` namespace. Localized so an /ar page without its own metadata
+  // never falls back to English.
+  const t = await getTranslations({ locale, namespace: 'Meta' });
+  const keywords = (t.raw('keywords') as string[] | undefined) ?? [];
+
   return {
     metadataBase: new URL('https://www.gazellespc.com'),
     title: {
-      default: 'Top Digital Agency in Oman | Web Design & Marketing | Gazelle',
+      default: t('title'),
       template: '%s | Gazelle SPC',
     },
-    description: 'Gazelle is a leading web design and digital marketing agency in Muscat, Oman. We offer expert SEO, branding, and custom software solutions to grow your business.',
-    keywords: [
-      // English Keywords
-      'Web Design Oman', 'Digital Marketing Muscat', 'SEO services Oman', 'Branding company Oman', 'E-commerce development Oman', 'Mobile App Development Oman', 'Next.js developer Oman',
-      'Website design company', 'Electronic website design', 'Website design and development', 'Website design services',
-      'Professional website design', 'Affordable website design', 'Arabic website design', 'Website design consulting',
-      'Responsive website design', 'E-commerce website design', 'Website design companies in Muscat', 'Website design companies in Dubai',
-      'E-commerce development', 'Online store design', 'E-commerce solutions', 'Online store programming', 'Create an online store',
-      'E-commerce platforms', 'Design a store in Arabic', 'Multilingual e-commerce stores',
-      // Arabic Keywords
-      'شركة تصميم مواقع', 'تصميم مواقع إلكترونية', 'تصميم وتطوير مواقع', 'خدمات تصميم مواقع',
-      'تصميم مواقع احترافية', 'تصميم مواقع بأسعار معقولة', 'تصميم مواقع عربية', 'استشارات تصميم مواقع',
-      'تصميم مواقع متجاوبة', 'تصميم مواقع التجارة الإلكترونية', 'شركات تصميم مواقع في مسqط', 'شركات تصميم مواقع في دبي',
-      'تطوير المتاجر الإلكترونية', 'تصميم مواقع تسوق', 'حلول التجارة الإلكترونية', 'برمجة متجر إلكتروني', 'إنشاء متجر أونلاين',
-      'منصات التجارة الإلكترونية', 'تصميم متجر باللغة العربية', 'متاجر إلكترونية متعددة اللغات'
-    ],
+    description: t('description'),
+    keywords,
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -67,25 +59,25 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       },
     },
     openGraph: {
-      title: 'Gazelle SPC | Leading Digital Agency in Oman',
-      description: 'Expert web design, digital marketing, and software solutions in Muscat, Oman.',
+      title: t('ogTitle'),
+      description: t('ogDescription'),
       url: 'https://www.gazellespc.com',
       siteName: 'Gazelle SPC',
       images: [
         {
-          url: '/og-image.png', // need to check if this exists or generate one
+          url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: 'Gazelle SPC - Digital Agency Oman',
+          alt: t('ogAlt'),
         },
       ],
-      locale: 'en_US',
+      locale: locale === 'ar' ? 'ar_OM' : 'en_OM',
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Gazelle SPC | Leading Digital Agency in Oman',
-      description: 'Expert web design, digital marketing, and software solutions in Muscat, Oman.',
+      title: t('ogTitle'),
+      description: t('ogDescription'),
       site: '@gazelleoman',
       images: ['/og-image.png'],
     },

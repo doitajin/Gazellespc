@@ -19,64 +19,35 @@ import {
     Check
 } from "lucide-react";
 
-// Service-specific metadata: category, icon, bilingual deliverables and tag.
-// Kept local to this section because it is homepage-curation copy, not data
-// that any other route needs.
+// Service-specific presentation metadata: category + icon. All copy (tag and
+// deliverables) lives in the message bundles under `HomePage.servicesStack`.
 const SERVICE_META: Record<string, {
     category: "platforms" | "growth";
     icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-    deliverablesEn: string[];
-    deliverablesAr: string[];
-    tagEn: string;
-    tagAr: string;
 }> = {
     'web-design-company-muscat': {
         category: 'platforms',
         icon: Globe,
-        deliverablesEn: ["Headless Next.js", "Bilingual RTL / LTR", "Speed Score 95+"],
-        deliverablesAr: ["بنية Next.js متقدمة", "عربي وإنجليزي أصيل", "سرعة أداء 95+"],
-        tagEn: "Web Architecture",
-        tagAr: "بنية وتصميم الويب"
     },
     'ecommerce-development-muscat': {
         category: 'platforms',
         icon: ShoppingBag,
-        deliverablesEn: ["Thawani & Debit Pay", "Inventory Sync", "WhatsApp Checkout"],
-        deliverablesAr: ["دفع ثواني والبطاقات", "مزامنة المخزون", "شراء عبر واتساب"],
-        tagEn: "Local E-Commerce",
-        tagAr: "تجارة إلكترونية محلية"
     },
     'ai-solutions-muscat': {
         category: 'platforms',
         icon: Bot,
-        deliverablesEn: ["Custom AI Workflows", "WhatsApp AI Agent", "CRM Automation"],
-        deliverablesAr: ["مسارات ذكاء اصطناعي", "وكيل واتساب ذكي", "أتمتة إدارة العملاء"],
-        tagEn: "AI & Automation",
-        tagAr: "أتمتة وذكاء اصطناعي"
     },
     'digital-marketing-agency-muscat': {
         category: 'growth',
         icon: TrendingUp,
-        deliverablesEn: ["Google Ads Muscat", "Conversion Funnels", "Verified ROI Analytics"],
-        deliverablesAr: ["إعلانات جوجل مسقط", "قنوات تحويل المبيعات", "تقارير أداء وعائد حقيقي"],
-        tagEn: "Performance Ads",
-        tagAr: "إعلانات الأداء المباشر"
     },
     'social-media-management-muscat': {
         category: 'growth',
         icon: Share2,
-        deliverablesEn: ["Instagram Discovery", "Bilingual Copywriting", "Lead Generation"],
-        deliverablesAr: ["استكشاف إنستغرام", "صياغة محتوى احترافي", "توليد عملاء محتملين"],
-        tagEn: "Social Commerce",
-        tagAr: "تجارة عبر المنصات"
     },
     'seo-company-oman': {
         category: 'growth',
         icon: Search,
-        deliverablesEn: ["Google Maps #1", "Muscat Keywords", "Zero Spam Guarantee"],
-        deliverablesAr: ["تصدر خرائط جوجل", "كلمات بحث مسقط التجارية", "توافق تام مع خوارزميات جوجل"],
-        tagEn: "Local Search SEO",
-        tagAr: "تصدر محركات البحث"
     }
 };
 
@@ -93,7 +64,6 @@ export default function ServicesStackSection() {
     const t = useTranslations('HomePage');
     const tServices = useTranslations('Services');
     const locale = useLocale();
-    const isRtl = locale === 'ar';
 
     const cards = services
         .filter(service => allowedSlugs.includes(service.slug))
@@ -106,7 +76,13 @@ export default function ServicesStackSection() {
                 src: service.imageUrl || image?.imageUrl || "/images/services/website-design.jpg",
                 description: tServices(`${service.slug}.shortDescription`),
                 href: `/services/${locale === 'ar' ? service.arabicSlug : service.slug}`,
-                meta
+                meta,
+                tag: t(`servicesStack.${service.slug}.tag`),
+                deliverables: [
+                    t(`servicesStack.${service.slug}.deliverable1`),
+                    t(`servicesStack.${service.slug}.deliverable2`),
+                    t(`servicesStack.${service.slug}.deliverable3`),
+                ]
             };
         });
 
@@ -191,8 +167,8 @@ export default function ServicesStackSection() {
                     >
                         {cards.map(card => {
                             const Icon = card.meta?.icon || Globe;
-                            const tag = isRtl ? card.meta?.tagAr : card.meta?.tagEn;
-                            const deliverables = isRtl ? card.meta?.deliverablesAr : card.meta?.deliverablesEn;
+                            const tag = card.tag;
+                            const deliverables = card.deliverables;
 
                             return (
                                 <Link

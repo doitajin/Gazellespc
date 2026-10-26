@@ -1,6 +1,5 @@
 
 import { industries } from "@/lib/industries";
-import { INDUSTRY_METADATA } from "@/lib/industry-categories";
 import { notFound } from "next/navigation";
 import type { Metadata } from 'next';
 import OilGasIndustryDetail from "./oil-gas-industry-detail";
@@ -142,10 +141,8 @@ export default async function IndustryPage({ params }: Props) {
   const messages = await getMessages();
   const bundle =
     ((messages.Industries ?? {}) as Record<string, Record<string, unknown>>)[industry.slug] ?? {};
-  const meta = INDUSTRY_METADATA[industry.slug];
-
   const content = buildIndustryContent(industry.slug, bundle, {
-    tag: (locale === 'ar' ? meta?.tagAr : meta?.tagEn) ?? '',
+    tag: t(`tags.${industry.slug}`),
   });
 
   const industrySchema = {

@@ -267,7 +267,7 @@ export default function ContactForm() {
             name="honeypot"
             render={({ field }) => (
               <FormItem className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-                <FormLabel>Company website</FormLabel>
+                <FormLabel>{t('form.honeypotLabel')}</FormLabel>
                 <FormControl>
                   <Input {...field} tabIndex={-1} autoComplete="off" />
                 </FormControl>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { WpCaseStudy } from "@/lib/wordpress-types";
 import { getCaseStudyImage } from "@/lib/wordpress";
 import { sanitizeTitle } from "@/lib/sanitize-html";
@@ -85,7 +85,6 @@ function toDisplayTitle(title: string): string {
 
 export default function CaseStudiesCarousel({ caseStudies }: { caseStudies: WpCaseStudy[] }) {
     const t = useTranslations('HomePage');
-    const locale = useLocale();
 
     const items = useMemo<HeroCarouselItem[]>(() => {
         const source: Study[] = caseStudies && caseStudies.length > 0
@@ -103,7 +102,7 @@ export default function CaseStudiesCarousel({ caseStudies }: { caseStudies: WpCa
             })
             : fallbackStudies;
 
-        const categoryLabel = locale === 'ar' ? 'دراسة حالة' : 'Case Study';
+        const categoryLabel = t('caseStudyCategoryLabel');
 
         return source.slice(0, 6).map((study, index) => ({
             title: toDisplayTitle(study.title),
@@ -115,7 +114,7 @@ export default function CaseStudiesCarousel({ caseStudies }: { caseStudies: WpCa
             accent: ACCENTS[index % ACCENTS.length],
             href: `/portfolio/${study.slug}`
         }));
-    }, [caseStudies]);
+    }, [caseStudies, t]);
 
     if (items.length === 0) return null;
 
@@ -125,7 +124,7 @@ export default function CaseStudiesCarousel({ caseStudies }: { caseStudies: WpCa
             items={items}
             defaultIndex={0}
             brand="Gazelle"
-            eyebrow={locale === 'ar' ? 'أعمال مختارة' : 'Selected work'}
+            eyebrow={t('caseStudyEyebrow')}
             ctaLabel={t('caseStudyView')}
             className="h-[86svh] min-h-[620px]"
         />

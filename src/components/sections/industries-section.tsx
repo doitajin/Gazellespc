@@ -42,11 +42,11 @@ export default function IndustriesSection() {
             const query = searchQuery.toLowerCase().trim();
             const title = tIndustries(`${industry.slug}.title`).toLowerCase();
             const desc = tIndustries(`${industry.slug}.shortDescription`).toLowerCase();
-            const tag = isRtl ? (meta?.tagAr?.toLowerCase() || "") : (meta?.tagEn?.toLowerCase() || "");
+            const tag = tIndustries(`tags.${industry.slug}`).toLowerCase();
 
             return title.includes(query) || desc.includes(query) || tag.includes(query);
         });
-    }, [selectedCategory, searchQuery, tIndustries, isRtl]);
+    }, [selectedCategory, searchQuery, tIndustries]);
 
     return (
         <section id="industries" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
@@ -140,9 +140,8 @@ export default function IndustriesSection() {
                         <AnimatePresence mode="popLayout">
                             {filteredIndustries.map((industry) => {
                                 const Icon = industry.icon;
-                                const meta = INDUSTRY_METADATA[industry.slug];
                                 const href = `/industries/${isRtl ? industry.arabicSlug : industry.slug}`;
-                                const tag = isRtl ? meta?.tagAr : meta?.tagEn;
+                                const tag = tIndustries(`tags.${industry.slug}`);
 
                                 return (
                                     <motion.div
@@ -227,7 +226,7 @@ export default function IndustriesSection() {
                             <div className="max-w-2xl text-center lg:text-start">
                                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
                                     <Sparkles className="w-3.5 h-3.5" />
-                                    Bespoke GCC Sector Architecture
+                                    {t('industriesCustomEyebrow')}
                                 </span>
                                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-light font-headline tracking-tight text-foreground">
                                     {t('industriesCustomTitle')}

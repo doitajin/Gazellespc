@@ -245,23 +245,24 @@ function formatMetricValue(value: unknown, unit: string): string {
 
 /**
  * `serviceMetrics.json` stores timelines in English only ("6-8 weeks",
- * "Ongoing"). Every value in that field follows one of three patterns, so they
- * are localised at render time instead of duplicating the dataset per locale.
+ * "Ongoing"). Every value in that field follows one of three patterns, so the
+ * unit words are swapped for the `ServiceTemplate.duration.*` message keys at
+ * render time instead of duplicating the dataset per locale.
  */
-export function localizeDuration(value: string, locale: string): string {
+export function localizeDuration(value: string, locale: string, t: ServiceTranslator): string {
   if (!locale.startsWith('ar')) return value;
-  if (/^ongoing$/i.test(value.trim())) return 'مستمر';
+  if (/^ongoing$/i.test(value.trim())) return t('duration.ongoing');
 
   const range = value.match(/^(\d+)\s*[-–]\s*(\d+)\s*(weeks?|months?)$/i);
   if (range) {
     const [, from, to, unit] = range;
-    return `${from}–${to} ${/^w/i.test(unit) ? 'أسابيع' : 'أشهر'}`;
+    return `${from}–${to} ${/^w/i.test(unit) ? t('duration.weeks') : t('duration.months')}`;
   }
 
   const single = value.match(/^(\d+)\s*(weeks?|months?)$/i);
   if (single) {
     const [, count, unit] = single;
-    return `${count} ${/^w/i.test(unit) ? 'أسابيع' : 'أشهر'}`;
+    return `${count} ${/^w/i.test(unit) ? t('duration.weeks') : t('duration.months')}`;
   }
 
   return value;
@@ -288,7 +289,7 @@ function buildMetricGroups(
       [data.successRate, '%', labels.metricLabels.successRate],
       [
         typeof data.avgProjectTimeline === 'string'
-          ? localizeDuration(data.avgProjectTimeline, locale)
+          ? localizeDuration(data.avgProjectTimeline, locale, t)
           : data.avgProjectTimeline,
         '',
         labels.metricLabels.timeline,
@@ -482,14 +483,18 @@ export type ServiceFacts = {
   timeline: string | null;
 };
 
-export function serviceFacts(slug: string, locale: string): ServiceFacts {
+export function serviceFacts(
+  slug: string,
+  locale: string,
+  t: ServiceTranslator
+): ServiceFacts {
   const data = (serviceMetrics as Record<string, Record<string, unknown>>)[slug];
   const timelineRaw = data?.avgProjectTimeline;
 
   return {
     timeline:
       typeof timelineRaw === 'string'
-        ? localizeDuration(timelineRaw, locale)
+        ? localizeDuration(timelineRaw, locale, t)
         : timelineRaw === undefined || timelineRaw === null
           ? null
           : String(timelineRaw),

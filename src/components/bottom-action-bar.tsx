@@ -15,12 +15,14 @@ import { GlowCard } from './ui/spotlight-card';
 
 export default function BottomActionBar() {
     const t = useTranslations('BottomBar');
+    const tHeader = useTranslations('Header');
+    const tWhatsApp = useTranslations('WhatsApp');
     const { onOpen } = useQuoteModal();
     const pathname = usePathname();
     const [isClient, setIsClient] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const locale = useLocale();
-    const message = encodeURIComponent("Hi Gazelle! I'd like to get a quote for my project.");
+    const message = tWhatsApp('quoteMessage');
 
     const navLinks = [
         { href: "/", label: t('home'), icon: LuHouse },
@@ -80,7 +82,7 @@ export default function BottomActionBar() {
                             href={`https://api.whatsapp.com/send?phone=96879223620&text=${encodeURIComponent(message)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label="Chat on WhatsApp"
+                            aria-label={tHeader('chatOnWhatsApp')}
                             onClick={() => event({ action: 'click_whatsapp', category: 'bottom-bar', label: 'WhatsApp Icon' })}
                         >
                             <WhatsappIcon className="h-5 w-5" />

@@ -62,7 +62,39 @@
       "seasonalMilestone3": "Oman National Day",
       "seasonalStat": "+180% Peak Season Revenue Surge",
       "differentiatorsTitle": "Core Execution Pillars",
-      "differentiatorsSubtitle": "How our architectural discipline translates into unfair commercial advantage for your business."
+      "differentiatorsSubtitle": "How our architectural discipline translates into unfair commercial advantage for your business.",
+      "mock": {
+        "checkoutTitle": "Oman Local Checkout Simulation",
+        "checkoutAmount": "OMR 450.000",
+        "gatewayStandard": "Central Bank of Oman Gateway Standard",
+        "verifiedSettled": "Verified & Settled",
+        "testCheckout": "Test Checkout",
+        "funnelLabel": "Oman / GCC Funnel",
+        "timeUser": "11:42 AM",
+        "timeReply": "11:43 AM",
+        "deskName": "Gazelle Direct Desk",
+        "sandboxTitle": "Bilingual Typography Sandbox",
+        "viewAr": "العربية",
+        "viewEn": "English",
+        "arPreviewBody": "Right-to-left typography and layout built on a local identity",
+        "enPreviewBody": "High-converting digital architecture tailored for GCC",
+        "peak1": "Peak 01",
+        "peak2": "Peak 02",
+        "peak3": "Peak 03",
+        "peak1Desc": "Late night 10 PM - 2 AM conversion optimization",
+        "peak2Desc": "Instant gifting funnels & flash promotional checkouts",
+        "peak3Desc": "National pride campaigns & localized high-intent SEO",
+        "pillarsLabel": "6 Pillars of Execution",
+        "learnStandard": "Learn standard",
+        "methodThawani": "Thawani",
+        "methodDebit": "Debit / OmanNet",
+        "methodApple": "Apple Pay",
+        "methodBenefit": "Benefit / GCC",
+        "badgeOmanStandard": "Oman Standard",
+        "badgeDirectPay": "Direct Pay",
+        "badgeOneTap": "1-Tap",
+        "badgeCrossBorder": "Cross-Border"
+      }
     },
     "clientsTitle": "Our Work & Trusted Clients",
     "clientsSubtitle": "We've helped businesses of all sizes achieve their goals. Here's a look at some of our work and the companies we're proud to have partnered with.",
@@ -112,29 +144,92 @@
       "t1": {
         "quote": "Gazelle understood exactly what we needed. Integrating our WhatsApp Business directly into the site made booking appointments for our clinic much easier. Our local foot traffic has doubled!",
         "name": "Dr. Fatma Al-Harthi",
-        "company": "Founder, Nabta Health Center"
+        "company": "Founder, Nabta Health Center",
+        "role": "Healthcare & Clinics",
+        "highlight": "2x Clinic Bookings via WhatsApp"
       },
       "t2": {
         "quote": "They didn't just give us a generic template. They built a flawless Arabic and English e-commerce site with Thawani payment integration. It feels authentic to our brand and our customers love it.",
         "name": "Mohammed Al-Busaidi",
-        "company": "CEO, Omani Heritage Boutique"
+        "company": "CEO, Omani Heritage Boutique",
+        "role": "Retail & E-Commerce",
+        "highlight": "Bilingual E-Commerce & Thawani"
       },
       "t3": {
         "quote": "Before Gazelle, we were invisible on Google Maps. Now, when contractors in Muscat search for construction supplies, we rank #1. Their local SEO knowledge is exactly what Oman businesses need.",
         "name": "Khalid Al-Amri",
-        "company": "Director, Apex Construction LLC"
+        "company": "Director, Apex Construction LLC",
+        "role": "Construction & Contracting",
+        "highlight": "#1 Rank on Google Muscat"
       },
       "t4": {
         "quote": "Their branding service is exceptional. They took the time to understand our vision and created a brand identity that perfectly represents our values. The feedback has been amazing.",
         "name": "Aisha Al-Balushi",
-        "company": "Owner, Modern Home Boutique"
+        "company": "Owner, Modern Home Boutique",
+        "role": "Branding & Identity"
       },
       "t5": {
         "quote": "The mobile app they developed for us is flawless. It's user-friendly, fast, and has all the features we requested. The team was professional and delivered on time.",
         "name": "Yusuf Al-Rahbi",
         "company": "Operations Manager, City Logistics"
+      },
+      "eyebrow": "Verified Client Feedback"
+    },
+    "ctaBannerBadge": "Free Strategic Consultation • Zero Obligation",
+    "ctaBannerConfidential": "100% Confidential",
+    "ctaBannerProposal": "Proposal in 24 Hours",
+    "ctaBannerLocalTeam": "Muscat Team Support",
+    "ctaBannerWhatsapp": "Instant WhatsApp",
+    "blogBadge": "GCC Practical Digital Guides",
+    "blogTag": "Market Guide",
+    "industriesCustomEyebrow": "Bespoke GCC Sector Architecture",
+    "processDeliverables": "Deliverables:",
+    "servicesStack": {
+      "web-design-company-muscat": {
+        "tag": "Web Architecture",
+        "deliverable1": "Headless Next.js",
+        "deliverable2": "Bilingual RTL / LTR",
+        "deliverable3": "Speed Score 95+"
+      },
+      "ecommerce-development-muscat": {
+        "tag": "Local E-Commerce",
+        "deliverable1": "Thawani & Debit Pay",
+        "deliverable2": "Inventory Sync",
+        "deliverable3": "WhatsApp Checkout"
+      },
+      "ai-solutions-muscat": {
+        "tag": "AI & Automation",
+        "deliverable1": "Custom AI Workflows",
+        "deliverable2": "WhatsApp AI Agent",
+        "deliverable3": "CRM Automation"
+      },
+      "digital-marketing-agency-muscat": {
+        "tag": "Performance Ads",
+        "deliverable1": "Google Ads Muscat",
+        "deliverable2": "Conversion Funnels",
+        "deliverable3": "Verified ROI Analytics"
+      },
+      "social-media-management-muscat": {
+        "tag": "Social Commerce",
+        "deliverable1": "Instagram Discovery",
+        "deliverable2": "Bilingual Copywriting",
+        "deliverable3": "Lead Generation"
+      },
+      "seo-company-oman": {
+        "tag": "Local Search SEO",
+        "deliverable1": "Google Maps #1",
+        "deliverable2": "Muscat Keywords",
+        "deliverable3": "Zero Spam Guarantee"
       }
-    }
+    },
+    "qualityTitle": "Quality and Expertise in Every Detail",
+    "nizwaTitle": "Website Design Company in Muscat, Oman",
+    "expertiseSubtitle": "Deep Industry Experience",
+    "expertiseDescription": "We specialise in web design, speed optimisation, SEO, e-commerce solutions, web development and overall web performance. We focus on measurable outcomes, so your digital presence is not only visually compelling but also high-performing and easy to find. From the first idea through implementation and ongoing support, we deliver an end-to-end service that helps your business thrive online — our methodologies are data-driven and tailored to the unique challenges and goals of your industry and market.",
+    "automationTitle": "Smart Automation",
+    "automationDescription": "Enhance your website with smart automation features that streamline operations and improve user experiences.",
+    "caseStudyEyebrow": "Selected work",
+    "caseStudyCategoryLabel": "Case Study"
   },
   "Stats": {
     "experience": "Years of Experience",
@@ -160,7 +255,19 @@
     "step3Detail1Title": "Smooth Deployment",
     "step3Detail1Description": "A smooth launch process with minimal downtime.",
     "step3Detail2Title": "Performance Tracking",
-    "step3Detail2Description": "Ongoing analysis to drive continuous improvement."
+    "step3Detail2Description": "Ongoing analysis to drive continuous improvement.",
+    "step1Timeframe": "Days 1–7",
+    "step2Timeframe": "Days 8–21",
+    "step3Timeframe": "Days 22–30",
+    "step1Deliverable1": "Competitor Analysis",
+    "step1Deliverable2": "Bilingual User Journey",
+    "step1Deliverable3": "Sitemap & Scope",
+    "step2Deliverable1": "Figma UI Prototypes",
+    "step2Deliverable2": "Next.js Core Architecture",
+    "step2Deliverable3": "WhatsApp / CRM Hooks",
+    "step3Deliverable1": "Thawani Payment Live",
+    "step3Deliverable2": "Local SEO & Speed 95+",
+    "step3Deliverable3": "Staff Handover Training"
   },
   "Differentiators": {
     "d1": "Strategic Design",
@@ -2337,6 +2444,22 @@
         "q4": "Can customers save their favourite orders?",
         "a4": "Yes. Registered customers can save favourite orders, addresses, and payment methods for one-tap reordering. This significantly increases repeat order rates."
       }
+    },
+    "tags": {
+      "oil-and-gas-digital-solutions-muscat": "Upstream / Downstream",
+      "manufacturing-digital-marketing-muscat": "Industry 4.0 & ERP",
+      "logistics-digital-marketing-muscat": "Supply Chain & Tracking",
+      "agriculture-digital-marketing-muscat": "AgriTech & Cold Chain",
+      "tourism-digital-marketing-muscat": "Experiential & Booking",
+      "energy-digital-marketing-muscat": "Mining & Natural Assets",
+      "construction-digital-marketing-muscat": "Tenders & Infrastructure",
+      "financial-services-digital-marketing-muscat": "FinTech & Banking UX",
+      "retail-and-fb-digital-marketing-muscat": "Omnichannel & WhatsApp",
+      "real-estate-digital-marketing-muscat": "Virtual Portals & Leads",
+      "it-digital-marketing-muscat": "B2B SaaS & Telecom",
+      "healthcare-digital-marketing-muscat": "Patient Care & Compliance",
+      "cleaning-services-digital-marketing-muscat": "Booking Engines & Dispatch",
+      "education-digital-marketing-muscat": "E-Learning & Portals"
     }
   },
   "IndustriesPage": {
@@ -2581,7 +2704,8 @@
         "email": "Please enter a valid email address.",
         "topic": "Please choose a topic.",
         "message": "Please add a little more detail (at least 10 characters)."
-      }
+      },
+      "honeypotLabel": "Company website"
     },
     "aside": {
       "title": "Prefer to talk?",
@@ -2746,7 +2870,10 @@
       "successDescription": "Thank you for your quote request. We'll be in touch shortly.",
       "errorTitle": "Uh oh! Something went wrong.",
       "errorDescription": "There was a problem with your request."
-    }
+    },
+    "dialogTitle": "Request a Quote",
+    "dialogDescription": "A multi-step form to get a price estimate for our services.",
+    "phonePlaceholder": "+968 XXXX XXXX"
   },
   "SectionNav": {
     "hero": "Overview",
@@ -2810,6 +2937,11 @@
       "story": "Example",
       "faq": "Questions",
       "related": "Related"
+    },
+    "duration": {
+      "ongoing": "Ongoing",
+      "weeks": "weeks",
+      "months": "months"
     }
   },
   "Header": {
@@ -2827,7 +2959,9 @@
     "logoLabel": "Gazelle SPC Home",
     "switchLanguage": "Switch to Arabic",
     "chatOnWhatsApp": "Chat on WhatsApp",
-    "whatsappHeaderMessage": "Hi Gazelle! I have a question about your services."
+    "whatsappHeaderMessage": "Hi Gazelle! I have a question about your services.",
+    "switchToArabic": "عربي",
+    "switchToEnglish": "EN"
   },
   "Footer": {
     "tagline": "Gazelle SPC is your dedicated partner for navigating the digital landscape and achieving sustainable growth.",
@@ -2847,7 +2981,12 @@
     },
     "viewAllServices": "View All Services...",
     "connectSubtitle": "Follow us on social media to stay updated with our latest news and insights.",
-    "copyright": "Gazelle SPC. All rights reserved."
+    "copyright": "Gazelle SPC. All rights reserved.",
+    "socialFacebook": "Facebook",
+    "socialInstagram": "Instagram",
+    "socialLinkedin": "LinkedIn",
+    "socialYoutube": "YouTube",
+    "socialX": "X (Twitter)"
   },
   "BottomBar": {
     "home": "Home",
@@ -5146,127 +5285,66 @@
       "label": "Medusa JS Ecommerce"
     }
   },
-  "seo-company-oman": {
-    "seo": {
-      "title": "SEO Company in Oman",
-      "description": "Gazelle SPC provides SEO services in Oman."
-    },
-    "title": "SEO Company in Oman",
-    "shortDescription": "We help Omani businesses get found on Google.",
-    "customerProblem": {
-      "title": "You are invisible on Google",
-      "description": "You run a good business in Oman."
-    },
-    "solution": {
-      "title": "SEO that works in Oman",
-      "description": "We build your online presence around how people in Oman search."
-    },
-    "keyBenefits": {
-      "title": "What you get",
-      "items": [
-        {
-          "title": "More enquiries",
-          "description": "People find you first."
-        }
-      ]
-    },
-    "whyGazelle": {
-      "title": "Why Omani businesses choose Gazelle",
-      "items": [
-        {
-          "title": "Oman-first strategy",
-          "description": "We build SEO around how people in Oman search."
-        }
-      ]
-    },
-    "story": {
-      "title": "A construction company went from page 3 to page 1",
-      "paragraph": "Within 4 months of local SEO work they ranked on page 1."
-    },
-    "faq": {
-      "title": "SEO FAQ",
-      "q1": "How long does SEO take?",
-      "a1": "Most businesses see improvements in 3-6 months."
-    }
-  },
-  "erpnext-oman": {
-    "seo": {
-      "title": "ERPNext Partner in Oman",
-      "description": "ERPNext implementation, customization, migration and support for businesses in Oman."
-    },
-    "title": "ERPNext Implementation and Consulting in Oman",
-    "shortDescription": "ERPNext that works for Omani businesses.",
-    "customerProblem": {
-      "title": "Your ERPNext is not working for you",
-      "description": "You bought ERPNext but struggle with customization."
-    },
-    "solution": {
-      "title": "ERPNext built for Omani business reality",
-      "description": "We implement it the way your business works."
-    },
-    "story": {
-      "title": "A trading company stopped using Excel",
-      "paragraph": "A trading company in Sohar managed inventory in spreadsheets."
-    },
-    "faq": {
-      "title": "ERPNext FAQ",
-      "q1": "Is ERPNext expensive?",
-      "a1": "ERPNext is open-source."
-    }
-  },
-  "digital-marketing-oman": {
-    "seo": {
-      "title": "Digital Marketing Agency in Oman",
-      "description": "Grow your Oman business with SEO, Google Ads, social media and content marketing."
-    },
-    "title": "Digital Marketing Agency in Oman",
-    "shortDescription": "Digital marketing that understands Omani customers.",
-    "customerProblem": {
-      "title": "Your marketing is not reaching the right people",
-      "description": "You are spending on digital marketing but the leads are not coming."
-    },
-    "solution": {
-      "title": "Marketing that generates real enquiries in Oman",
-      "description": "We build campaigns that connect Omani businesses with Omani customers."
-    },
-    "story": {
-      "title": "A restaurant went from zero to 30 table bookings a week",
-      "paragraph": "A restaurant in Muscat was spending on print ads with no way to track results."
-    },
-    "faq": {
-      "title": "Digital Marketing FAQ",
-      "q1": "How much does digital marketing cost in Oman?",
-      "a1": "It depends on your goals and channels."
-    }
-  },
-  "web-design-company-oman": {
-    "seo": {
-      "title": "Web Design Company in Oman",
-      "description": "Professional website design and development in Oman with Arabic, English, SEO, WhatsApp and mobile-first experiences."
-    },
-    "title": "Web Design and Website Development Company in Oman",
-    "shortDescription": "Your website should do more than look good.",
-    "customerProblem": {
-      "title": "Your website is not bringing in customers",
-      "description": "You built a website but now it is slow and does not work well on phones."
-    },
-    "solution": {
-      "title": "Websites that work for Omani businesses",
-      "description": "We build websites that load fast, look great on phones, work in Arabic and English."
-    },
-    "story": {
-      "title": "A clinic went from invisible to top search results",
-      "paragraph": "A private clinic in Muscat had a basic brochure site nobody could find on Google."
-    },
-    "faq": {
-      "title": "Website Design FAQ",
-      "q1": "How long does a website take to build?",
-      "a1": "Most business websites take 4-8 weeks."
-    }
-  },
   "VelocityBand": {
     "ariaLabel": "Gazelle capabilities",
     "row1": "Web Design — SEO — Branding — E-Commerce — Web Apps — Digital Marketing —",
     "row2": "Bilingual EN/AR — Speed 95+ — WhatsApp Ready — Muscat, Oman —"
+  },
+  "A11y": {
+    "breadcrumb": "Breadcrumb",
+    "toggleTheme": "Toggle theme",
+    "close": "Close",
+    "sections": "Sections",
+    "quoteProgress": "Quote form completion progress",
+    "caseStudies": "Case studies",
+    "caseStudyThumbnails": "Case study thumbnails",
+    "back": "Back",
+    "menu": "Menu",
+    "previousTestimonial": "Previous testimonial",
+    "nextTestimonial": "Next testimonial",
+    "trustedBy": "Trusted by",
+    "viewCaseStudy": "View case study"
+  },
+  "WhatsApp": {
+    "floatMessage": "Hi Gazelle! I'm exploring your services and would like to discuss my project.",
+    "quoteMessage": "Hi Gazelle! I'd like to get a quote for my project."
+  },
+  "Meta": {
+    "title": "Top Digital Agency in Oman | Web Design & Marketing | Gazelle",
+    "description": "Gazelle is a leading web design and digital marketing agency in Muscat, Oman. We offer expert SEO, branding, and custom software solutions to grow your business.",
+    "ogTitle": "Gazelle SPC | Leading Digital Agency in Oman",
+    "ogDescription": "Expert web design, digital marketing, and software solutions in Muscat, Oman.",
+    "ogAlt": "Gazelle SPC - Digital Agency Oman",
+    "keywords": [
+      "Web Design Oman",
+      "Digital Marketing Muscat",
+      "SEO services Oman",
+      "Branding company Oman",
+      "E-commerce development Oman",
+      "Mobile App Development Oman",
+      "Next.js developer Oman",
+      "Website design company",
+      "Electronic website design",
+      "Website design and development",
+      "Website design services",
+      "Professional website design",
+      "Affordable website design",
+      "Arabic website design",
+      "Website design consulting",
+      "Responsive website design",
+      "E-commerce website design",
+      "Website design companies in Muscat",
+      "Website design companies in Dubai",
+      "E-commerce development",
+      "Online store design",
+      "E-commerce solutions",
+      "Online store programming",
+      "Create an online store",
+      "E-commerce platforms",
+      "Multilingual e-commerce stores",
+      "شركة تصميم مواقع",
+      "تصميم مواقع إلكترونية",
+      "تصميم مواقع احترافية"
+    ]
   }
 }

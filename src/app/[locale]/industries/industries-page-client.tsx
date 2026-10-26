@@ -281,10 +281,10 @@ function SectorExplorer() {
       if (!q) return true;
       const title = tIndustries(`${industry.slug}.title`).toLowerCase();
       const desc = tIndustries(`${industry.slug}.shortDescription`).toLowerCase();
-      const tag = (isRtl ? meta?.tagAr : meta?.tagEn)?.toLowerCase() ?? "";
+      const tag = tIndustries(`tags.${industry.slug}`).toLowerCase();
       return title.includes(q) || desc.includes(q) || tag.includes(q);
     });
-  }, [category, query, tIndustries, isRtl]);
+  }, [category, query, tIndustries]);
 
   const isFiltered = category !== "all" || query.trim().length > 0;
 
@@ -405,12 +405,11 @@ function SectorExplorer() {
           reduceMotion ? (
             <div className={gridClassName}>
               {filtered.map((industry) => {
-                const meta = INDUSTRY_METADATA[industry.slug];
                 return (
                   <SectorCard
                     key={industry.slug}
                     industry={industry}
-                    tag={isRtl ? meta?.tagAr : meta?.tagEn}
+                    tag={tIndustries(`tags.${industry.slug}`)}
                     title={tIndustries(`${industry.slug}.title`)}
                     shortDescription={tIndustries(`${industry.slug}.shortDescription`)}
                     exploreLabel={t("explorer.explore")}
@@ -422,7 +421,6 @@ function SectorExplorer() {
             <motion.div layout className={gridClassName}>
               <AnimatePresence mode="popLayout">
                 {filtered.map((industry) => {
-                  const meta = INDUSTRY_METADATA[industry.slug];
                   return (
                     <motion.div
                       key={industry.slug}
@@ -435,7 +433,7 @@ function SectorExplorer() {
                     >
                       <SectorCard
                         industry={industry}
-                        tag={isRtl ? meta?.tagAr : meta?.tagEn}
+                        tag={tIndustries(`tags.${industry.slug}`)}
                         title={tIndustries(`${industry.slug}.title`)}
                         shortDescription={tIndustries(`${industry.slug}.shortDescription`)}
                         exploreLabel={t("explorer.explore")}

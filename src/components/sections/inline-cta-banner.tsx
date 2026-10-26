@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/navigation";
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Reveal } from "@/components/reveal";
 import {
     Sparkles,
@@ -16,8 +16,6 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function InlineCtaBanner() {
     const t = useTranslations('HomePage');
-    const locale = useLocale();
-    const isRtl = locale === 'ar';
 
     return (
         <section className="w-full py-8 md:py-12 bg-background relative overflow-hidden">
@@ -30,7 +28,7 @@ export default function InlineCtaBanner() {
                             <div className="max-w-2xl text-center lg:text-start relative">
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold uppercase tracking-wider mb-4 border border-accent/20">
                                     <Sparkles className="w-3.5 h-3.5" />
-                                    <span>{isRtl ? "استشارة مجانية • بدون أي التزام" : "Free Strategic Consultation • Zero Obligation"}</span>
+                                    <span>{t('ctaBannerBadge')}</span>
                                 </div>
 
                                 <h3 className="text-2xl sm:text-3xl lg:text-4xl font-light font-headline tracking-tight text-foreground leading-[1.2]">
@@ -45,15 +43,15 @@ export default function InlineCtaBanner() {
                                 <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs text-muted-foreground font-medium pt-2">
                                     <div className="flex items-center gap-1.5">
                                         <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" strokeWidth={2} />
-                                        <span>{isRtl ? "سرية بيانات تامة" : "100% Confidential"}</span>
+                                        <span>{t('ctaBannerConfidential')}</span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                         <Clock className="w-4 h-4 text-accent shrink-0" strokeWidth={2} />
-                                        <span>{isRtl ? "رد وتخطيط خلال 24 ساعة" : "Proposal in 24 Hours"}</span>
+                                        <span>{t('ctaBannerProposal')}</span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                         <MapPin className="w-4 h-4 text-accent shrink-0" strokeWidth={2} />
-                                        <span>{isRtl ? "فريق محلي في مسقط" : "Muscat Team Support"}</span>
+                                        <span>{t('ctaBannerLocalTeam')}</span>
                                     </div>
                                 </div>
                             </div>
@@ -78,7 +76,7 @@ export default function InlineCtaBanner() {
                                     className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm transition-all shadow-md inline-flex items-center justify-center gap-2 active:scale-95"
                                 >
                                     <MessageCircle className="w-4 h-4 fill-white/20" />
-                                    <span>{isRtl ? "محادثة واتساب فورية" : "Instant WhatsApp"}</span>
+                                    <span>{t('ctaBannerWhatsapp')}</span>
                                 </a>
                             </div>
                     </GlowCard>

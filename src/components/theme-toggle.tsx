@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useTranslations } from "next-intl"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { AnimatePresence, motion } from "framer-motion"
@@ -23,6 +24,7 @@ function ThemeIconFallback() {
 }
 
 export function ThemeToggle() {
+  const t = useTranslations('A11y')
   const { setTheme, resolvedTheme } = useTheme()
   // `mounted` flips to true after the first client commit. Until then, render
   // the fallback so SSR markup matches the very first client render.
@@ -45,7 +47,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={toggleTheme}
-      aria-label="Toggle theme"
+      aria-label={t('toggleTheme')}
       className="relative"
       // The button must be reachable before mount (keyboard users land on it
       // during SSR hydration). Disabled only the *visual* swap, not the button.

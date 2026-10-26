@@ -56,18 +56,18 @@ export default function HeroSection() {
             {/* WebThreads shader background — the site's signature visual */}
             <div className="absolute inset-0 z-0">
                 <WebThreads
-                    colors={isLight ? ["#0284c7", "#6366f1"] : ["#3b82f6", "#6366f1"]}
+                    colors={isLight ? ["#bababa", "#daeaff"] : ["#3b82f6", "#6366f1"]}
                     coreColor={isLight ? "#04141c" : "#05090e"}
                     lightMode={isLight}
                     threadCount={9}
-                    spread={0.5}
-                    speed={0.54}
+                    spread={0.8}
+                    speed={0.2}
                     frequency={3.1}
                     taper={0.45}
                     position={0.49}
                     pinch={0.18}
                     angle={24}
-                    glow={isLight ? 0.016 : 0.016}
+                    glow={isLight ? 0.01 : 0.016}
                     thickness={isLight ? 1.2 : 1.3}
                     depth={0.59}
                     pulses={0.57}

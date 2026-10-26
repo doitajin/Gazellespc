@@ -81,27 +81,27 @@ export default function Footer() {
             <p className="text-muted-foreground text-sm mb-4">{t('connectSubtitle')}</p>
             <div className="flex space-x-2">
               <Button variant="ghost" size="icon" asChild>
-                <a href="https://www.facebook.com/gazellebusinesssolutions" target="_blank" rel="noopener noreferrer" aria-label="Facebook" onClick={() => event({ action: 'click_social', category: 'footer', label: 'Facebook' })}>
+                <a href="https://www.facebook.com/gazellebusinesssolutions" target="_blank" rel="noopener noreferrer" aria-label={t('socialFacebook')} onClick={() => event({ action: 'click_social', category: 'footer', label: 'Facebook' })}>
                   <Facebook className="h-5 w-5" />
                 </a>
               </Button>
               <Button variant="ghost" size="icon" asChild>
-                <a href="https://www.instagram.com/gazellebusinesssolutions" target="_blank" rel="noopener noreferrer" aria-label="Instagram" onClick={() => event({ action: 'click_social', category: 'footer', label: 'Instagram' })}>
+                <a href="https://www.instagram.com/gazellebusinesssolutions" target="_blank" rel="noopener noreferrer" aria-label={t('socialInstagram')} onClick={() => event({ action: 'click_social', category: 'footer', label: 'Instagram' })}>
                   <Instagram className="h-5 w-5" />
                 </a>
               </Button>
               <Button variant="ghost" size="icon" asChild>
-                <a href="https://www.linkedin.com/company/gazelle-business-solutions" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" onClick={() => event({ action: 'click_social', category: 'footer', label: 'LinkedIn' })}>
+                <a href="https://www.linkedin.com/company/gazelle-business-solutions" target="_blank" rel="noopener noreferrer" aria-label={t('socialLinkedin')} onClick={() => event({ action: 'click_social', category: 'footer', label: 'LinkedIn' })}>
                   <Linkedin className="h-5 w-5" />
                 </a>
               </Button>
               <Button variant="ghost" size="icon" asChild>
-                <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" onClick={() => event({ action: 'click_social', category: 'footer', label: 'YouTube' })}>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label={t('socialYoutube')} onClick={() => event({ action: 'click_social', category: 'footer', label: 'YouTube' })}>
                   <Youtube className="h-5 w-5" />
                 </a>
               </Button>
               <Button variant="ghost" size="icon" asChild>
-                <a href="https://x.com/gazelleoman" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" onClick={() => event({ action: 'click_social', category: 'footer', label: 'X' })}>
+                <a href="https://x.com/gazelleoman" target="_blank" rel="noopener noreferrer" aria-label={t('socialX')} onClick={() => event({ action: 'click_social', category: 'footer', label: 'X' })}>
                   <Twitter className="h-5 w-5" />
                 </a>
               </Button>

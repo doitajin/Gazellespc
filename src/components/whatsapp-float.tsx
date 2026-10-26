@@ -5,17 +5,19 @@ import { WhatsappIcon } from "./icons";
 import { event } from "@/lib/analytics-events";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function WhatsappFloat() {
   const locale = useLocale();
-  const message = encodeURIComponent("Hi Gazelle! I'm exploring your services and would like to discuss my project.");
+  const t = useTranslations('Header');
+  const tWhatsApp = useTranslations('WhatsApp');
+  const message = tWhatsApp('floatMessage');
   return (
     <motion.a
         href={`https://api.whatsapp.com/send?phone=96879223620&text=${encodeURIComponent(message)}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label={t('chatOnWhatsApp')}
         onClick={() => event({ action: 'click_whatsapp', category: 'floating_button', label: 'WhatsApp Float' })}
         className={cn(
             "fixed bottom-4 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform lg:flex",

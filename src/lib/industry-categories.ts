@@ -1,6 +1,9 @@
 /**
  * Shared sector categorization for the industries index page and the homepage
  * industries section. Kept in one place so the two never drift apart.
+ *
+ * Only the category bucket lives here — the visible sector tag is localized and
+ * therefore lives in the message bundles under `Industries.tags.<slug>`.
  */
 
 export type IndustryCategoryId =
@@ -12,81 +15,23 @@ export type IndustryCategoryId =
 
 export interface IndustryCategoryMeta {
   category: Exclude<IndustryCategoryId, "all">;
-  tagEn: string;
-  tagAr: string;
 }
 
 export const INDUSTRY_METADATA: Record<string, IndustryCategoryMeta> = {
-  "oil-and-gas-digital-solutions-muscat": {
-    category: "energy-industry",
-    tagEn: "Upstream / Downstream",
-    tagAr: "التنقيب والإنتاج",
-  },
-  "manufacturing-digital-marketing-muscat": {
-    category: "energy-industry",
-    tagEn: "Industry 4.0 & ERP",
-    tagAr: "المصانع والأنظمة الذكية",
-  },
-  "logistics-digital-marketing-muscat": {
-    category: "commerce-lifestyle",
-    tagEn: "Supply Chain & Tracking",
-    tagAr: "سلاسل الإمداد والتتبع",
-  },
-  "agriculture-digital-marketing-muscat": {
-    category: "health-education",
-    tagEn: "AgriTech & Cold Chain",
-    tagAr: "التقنيات الزراعية",
-  },
-  "tourism-digital-marketing-muscat": {
-    category: "commerce-lifestyle",
-    tagEn: "Experiential & Booking",
-    tagAr: "حجوزات وتجارب سياحية",
-  },
-  "energy-digital-marketing-muscat": {
-    category: "energy-industry",
-    tagEn: "Mining & Natural Assets",
-    tagAr: "التعدين والموارد الطبيعية",
-  },
-  "construction-digital-marketing-muscat": {
-    category: "energy-industry",
-    tagEn: "Tenders & Infrastructure",
-    tagAr: "المناقصات والبنية التحتية",
-  },
-  "financial-services-digital-marketing-muscat": {
-    category: "tech-finance",
-    tagEn: "FinTech & Banking UX",
-    tagAr: "التقنية المالية والمصرفية",
-  },
-  "retail-and-fb-digital-marketing-muscat": {
-    category: "commerce-lifestyle",
-    tagEn: "Omnichannel & WhatsApp",
-    tagAr: "متاجر وقنوات بيع متعددة",
-  },
-  "real-estate-digital-marketing-muscat": {
-    category: "commerce-lifestyle",
-    tagEn: "Virtual Portals & Leads",
-    tagAr: "بوابات عقارية وجولات افتراضية",
-  },
-  "it-digital-marketing-muscat": {
-    category: "tech-finance",
-    tagEn: "B2B SaaS & Telecom",
-    tagAr: "البرمجيات والاتصالات",
-  },
-  "healthcare-digital-marketing-muscat": {
-    category: "health-education",
-    tagEn: "Patient Care & Compliance",
-    tagAr: "الرعاية الصحية والامتثال",
-  },
-  "cleaning-services-digital-marketing-muscat": {
-    category: "tech-finance",
-    tagEn: "Booking Engines & Dispatch",
-    tagAr: "محركات الحجز والجدولة",
-  },
-  "education-digital-marketing-muscat": {
-    category: "health-education",
-    tagEn: "E-Learning & Portals",
-    tagAr: "التعليم الرقمي والمنصات",
-  },
+  "oil-and-gas-digital-solutions-muscat": { category: "energy-industry" },
+  "manufacturing-digital-marketing-muscat": { category: "energy-industry" },
+  "logistics-digital-marketing-muscat": { category: "commerce-lifestyle" },
+  "agriculture-digital-marketing-muscat": { category: "health-education" },
+  "tourism-digital-marketing-muscat": { category: "commerce-lifestyle" },
+  "energy-digital-marketing-muscat": { category: "energy-industry" },
+  "construction-digital-marketing-muscat": { category: "energy-industry" },
+  "financial-services-digital-marketing-muscat": { category: "tech-finance" },
+  "retail-and-fb-digital-marketing-muscat": { category: "commerce-lifestyle" },
+  "real-estate-digital-marketing-muscat": { category: "commerce-lifestyle" },
+  "it-digital-marketing-muscat": { category: "tech-finance" },
+  "healthcare-digital-marketing-muscat": { category: "health-education" },
+  "cleaning-services-digital-marketing-muscat": { category: "tech-finance" },
+  "education-digital-marketing-muscat": { category: "health-education" },
 };
 
 export const INDUSTRY_CATEGORY_IDS: IndustryCategoryId[] = [

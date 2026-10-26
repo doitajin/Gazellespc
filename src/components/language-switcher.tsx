@@ -33,7 +33,7 @@ export default function LanguageSwitcher() {
     });
   };
 
-  const buttonText = localActive === 'en' ? 'عربي' : 'EN';
+  const buttonText = localActive === 'en' ? t('switchToArabic') : t('switchToEnglish');
   const nextLocale = localActive === 'en' ? 'ar' : 'en';
 
   return (

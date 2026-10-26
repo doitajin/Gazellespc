@@ -24,40 +24,40 @@ const processSteps = [
     {
         step: "01",
         icon: Compass,
-        timeframe: "Days 1–7",
+        timeframeKey: "step1Timeframe",
         title: "step1Title",
         description: "step1Description",
         details: [
             { title: "step1Detail1Title", description: "step1Detail1Description" },
             { title: "step1Detail2Title", description: "step1Detail2Description" }
         ],
-        deliverables: ["Competitor Analysis", "Bilingual User Journey", "Sitemap & Scope"],
+        deliverableKeys: ["step1Deliverable1", "step1Deliverable2", "step1Deliverable3"],
         imageId: "home-process-1"
     },
     {
         step: "02",
         icon: Palette,
-        timeframe: "Days 8–21",
+        timeframeKey: "step2Timeframe",
         title: "step2Title",
         description: "step2Description",
         details: [
             { title: "step2Detail1Title", description: "step2Detail1Description" },
             { title: "step2Detail2Title", description: "step2Detail2Description" }
         ],
-        deliverables: ["Figma UI Prototypes", "Next.js Core Architecture", "WhatsApp / CRM Hooks"],
+        deliverableKeys: ["step2Deliverable1", "step2Deliverable2", "step2Deliverable3"],
         imageId: "home-process-2"
     },
     {
         step: "03",
         icon: Rocket,
-        timeframe: "Days 22–30",
+        timeframeKey: "step3Timeframe",
         title: "step3Title",
         description: "step3Description",
         details: [
             { title: "step3Detail1Title", description: "step3Detail1Description" },
             { title: "step3Detail2Title", description: "step3Detail2Description" }
         ],
-        deliverables: ["Thawani Payment Live", "Local SEO & Speed 95+", "Staff Handover Training"],
+        deliverableKeys: ["step3Deliverable1", "step3Deliverable2", "step3Deliverable3"],
         imageId: "home-process-3"
     },
 ];
@@ -137,7 +137,7 @@ export default function WorkingProcessSection() {
 
                                                 <div className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-secondary/60 px-2.5 py-0.5 rounded-full">
                                                     <Clock className="w-3 h-3 text-accent" />
-                                                    <span>{item.timeframe}</span>
+                                                    <span>{tProcess(item.timeframeKey as any)}</span>
                                                 </div>
                                             </div>
 
@@ -170,14 +170,14 @@ export default function WorkingProcessSection() {
                                             <div className="flex flex-wrap items-center gap-2 pt-1">
                                                 <span className="text-[11px] font-mono text-muted-foreground me-1 flex items-center gap-1">
                                                     <FileCheck className="w-3 h-3 text-accent" />
-                                                    Deliverables:
+                                                    {t('processDeliverables')}
                                                 </span>
-                                                {item.deliverables.map((deliv) => (
+                                                {item.deliverableKeys.map((delivKey) => (
                                                     <span
-                                                        key={deliv}
+                                                        key={delivKey}
                                                         className="px-2.5 py-0.5 rounded-full bg-card text-foreground text-[10px] sm:text-[11px] font-medium shadow-xs"
                                                     >
-                                                        {deliv}
+                                                        {tProcess(delivKey as any)}
                                                     </span>
                                                 ))}
                                             </div>

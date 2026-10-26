@@ -133,6 +133,7 @@ const ServiceSelection = () => {
 
 export default function RequestQuoteWizard() {
   const t = useTranslations('QuoteForm');
+  const tA11y = useTranslations('A11y');
   const tIndustries = useTranslations('Industries');
   const { toast } = useToast();
   const { onClose } = useQuoteModal();
@@ -213,7 +214,7 @@ export default function RequestQuoteWizard() {
     <FormProvider {...methods}>
       <div className="flex flex-col h-full">
         <div className="px-6 pt-6 mb-4">
-          <Progress value={progressValue} className="mb-4" aria-label="Quote form completion progress" />
+          <Progress value={progressValue} className="mb-4" aria-label={tA11y('quoteProgress')} />
           <div className="flex items-start justify-between gap-4">
             <AnimatePresence mode="wait">
               <motion.div
@@ -356,7 +357,7 @@ export default function RequestQuoteWizard() {
                         <FormItem><FormLabel>{t('step4.email')}</FormLabel><FormControl><Input placeholder={t('step4.emailPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
                       )} />
                       <FormField control={methods.control} name="phone" render={({ field }) => (
-                        <FormItem className="md:col-span-2"><FormLabel>{t('step4.phone')}</FormLabel><FormControl><Input placeholder="+968 XXXX XXXX" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem className="md:col-span-2"><FormLabel>{t('step4.phone')}</FormLabel><FormControl><Input placeholder={t('phonePlaceholder')} dir="ltr" {...field} /></FormControl><FormMessage /></FormItem>
                       )} />
                     </div>
                   )}

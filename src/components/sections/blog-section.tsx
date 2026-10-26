@@ -13,7 +13,6 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 export default function BlogSection({ posts }: { posts: WpPost[] }) {
     const t = useTranslations('HomePage');
     const locale = useLocale();
-    const isRtl = locale === 'ar';
 
     if (!posts || !posts.length) return null;
 
@@ -29,7 +28,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                     <Reveal variant="blur-rise">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
-                            <span>{isRtl ? "مقالات واستراتيجيات رقمية" : "GCC Practical Digital Guides"}</span>
+                            <span>{t('blogBadge')}</span>
                         </div>
                     </Reveal>
 
@@ -74,7 +73,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                                         <div className="absolute top-3.5 start-3.5">
                                             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
                                                 <BookOpen className="w-3 h-3 text-accent" />
-                                                <span>{isRtl ? "دليل عملي" : "Market Guide"}</span>
+                                                <span>{t('blogTag')}</span>
                                             </span>
                                         </div>
                                     </Link>

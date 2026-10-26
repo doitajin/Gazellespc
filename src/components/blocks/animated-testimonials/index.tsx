@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Star, ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export type Testimonial = {
   id?: number | string;
@@ -44,6 +45,7 @@ export function AnimatedTestimonials({
   trustedCompanies,
   className,
 }: AnimatedTestimonialsProps) {
+  const t = useTranslations("A11y");
   const [active, setActive] = useState(0);
 
   const handleNext = () =>
@@ -188,7 +190,7 @@ export function AnimatedTestimonials({
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Previous testimonial"
+                aria-label={t("previousTestimonial")}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
@@ -196,7 +198,7 @@ export function AnimatedTestimonials({
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="Next testimonial"
+                aria-label={t("nextTestimonial")}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 <ChevronRight className="h-5 w-5 rtl:rotate-180" />
@@ -206,7 +208,7 @@ export function AnimatedTestimonials({
             {trustedCompanies && trustedCompanies.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs text-muted-foreground">
-                  Trusted by
+                  {t("trustedBy")}
                 </span>
                 {trustedCompanies.map((company) => (
                   <span

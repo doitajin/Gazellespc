@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 /**
  * Full-bleed editorial filmstrip carousel.
@@ -52,9 +53,11 @@ export default function HeroCarousel({
   onBack,
   onMenu,
   className = "",
-  ctaLabel = "View case study",
+  ctaLabel,
   autoPlay,
 }: HeroCarouselProps) {
+  const t = useTranslations("A11y");
+  const resolvedCtaLabel = ctaLabel ?? t("viewCaseStudy");
   const count = items.length;
   const [active, setActive] = useState(() => Math.min(Math.max(defaultIndex, 0), Math.max(count - 1, 0)));
   const [reduced, setReduced] = useState(false);
@@ -211,7 +214,7 @@ export default function HeroCarousel({
       ref={rootRef}
       id={id}
       aria-roledescription="carousel"
-      aria-label={brand ? `${brand} case studies` : "Case studies"}
+      aria-label={brand ? `${brand} — ${t("caseStudies")}` : t("caseStudies")}
       tabIndex={0}
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
@@ -262,7 +265,7 @@ export default function HeroCarousel({
               onClick={onBack}
               className="rounded-full border border-white/25 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
             >
-              Back
+              {t("back")}
             </button>
           )}
           {brand && (
@@ -282,7 +285,7 @@ export default function HeroCarousel({
               onClick={onMenu}
               className="rounded-full border border-white/25 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
             >
-              Menu
+              {t("menu")}
             </button>
           )}
         </div>
@@ -325,7 +328,7 @@ export default function HeroCarousel({
               href={current.href}
               className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-black transition-transform hover:scale-[1.03]"
             >
-              {ctaLabel}
+              {resolvedCtaLabel}
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                 <path d="M7 17 17 7M17 7H8m9 0v9" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -339,7 +342,7 @@ export default function HeroCarousel({
         <div
           ref={stripRef}
           role="tablist"
-          aria-label="Case study thumbnails"
+          aria-label={t("caseStudyThumbnails")}
           className="flex items-start justify-start gap-2 overflow-x-auto pb-1 sm:justify-center sm:gap-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {items.map((item, i) => {

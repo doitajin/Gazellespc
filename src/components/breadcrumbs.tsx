@@ -15,6 +15,7 @@ type BreadcrumbsProps = {
 const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
   const { pathname } = useNavigationContext();
   const t = useTranslations('Header');
+  const tA11y = useTranslations('A11y');
 
   if (!pathname) return null;
 
@@ -57,7 +58,7 @@ const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
 
 
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label={tA11y('breadcrumb')}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

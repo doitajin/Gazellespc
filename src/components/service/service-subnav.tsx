@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 
 export type SubNavItem = { id: string; label: string };
@@ -19,6 +20,7 @@ type ServiceSubNavProps = {
  * which is exactly the kind of jank this page is being rebuilt to remove.
  */
 export default function ServiceSubNav({ items }: ServiceSubNavProps) {
+  const t = useTranslations('A11y');
   const [activeId, setActiveId] = useState(items[0]?.id ?? '');
   const [visible, setVisible] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
@@ -114,7 +116,7 @@ export default function ServiceSubNav({ items }: ServiceSubNavProps) {
 
   return (
     <nav
-      aria-label="Sections"
+      aria-label={t('sections')}
       data-visible={visible}
       className={cn(
         'fixed inset-x-0 top-20 z-40 border-b bg-background/90 backdrop-blur-sm will-change-[transform,opacity]',

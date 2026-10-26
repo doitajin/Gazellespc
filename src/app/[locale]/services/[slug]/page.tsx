@@ -316,7 +316,7 @@ async function TemplateServicePage({
     labels,
     locale
   );
-  const facts = serviceFacts(slug, locale);
+  const facts = serviceFacts(slug, locale, labelsT as unknown as ServiceTranslator);
 
   const faqSchema =
     content.faq && content.faq.items.length > 0

@@ -37,8 +37,7 @@ export default function RelatedIndustries({ slug }: { slug: string }) {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {related.map((industry, index) => {
         const Icon = industry.icon;
-        const meta = INDUSTRY_METADATA[industry.slug];
-        const tag = locale === 'ar' ? meta?.tagAr : meta?.tagEn;
+        const tag = tIndustries(`tags.${industry.slug}`);
 
         return (
           <Reveal key={industry.slug} variant="rise" duration={0.45} delay={index * 0.06}>

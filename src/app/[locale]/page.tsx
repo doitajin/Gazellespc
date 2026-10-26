@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           alt: t('seo.title'),
         },
       ],
-      locale: locale === 'ar' ? 'ar_OM' : 'en_US',
+      locale: locale === 'ar' ? 'ar_OM' : 'en_OM',
       type: 'website',
     },
     twitter: {
