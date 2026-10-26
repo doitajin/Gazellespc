@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       card: 'summary_large_image',
       title: t('ogTitle'),
       description: t('ogDescription'),
-      site: '@gazelleoman',
+      site: '@gazelletecho',
       images: ['/og-image.png'],
     },
     icons: {

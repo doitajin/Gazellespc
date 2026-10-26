@@ -108,7 +108,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         'https://www.facebook.com/gazelletech.o',
         'https://www.linkedin.com/company/gazelle-business-solutions',
         'https://www.youtube.com/channel/UCWuWQKVwCF1qmm4UdiDwquA',
-        'https://x.com/gazelletechom',
+        'https://x.com/gazelletecho',
         'https://www.instagram.com/gazelletech.om/',
       ],
     },
