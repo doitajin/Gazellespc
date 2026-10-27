@@ -135,8 +135,8 @@ export default function DigitalExperienceSection() {
                                                             setPaidSimulated(false);
                                                         }}
                                                         className={`px-3 py-2 rounded-xl text-xs font-medium transition-all text-start flex flex-col justify-between ${isSelected
-                                                                ? "bg-accent/15 text-foreground shadow-sm"
-                                                                : "bg-card/60 text-muted-foreground hover:bg-card hover:text-foreground"
+                                                            ? "bg-accent/15 text-foreground shadow-sm"
+                                                            : "bg-card/60 text-muted-foreground hover:bg-card hover:text-foreground"
                                                             }`}
                                                     >
                                                         <span className="font-semibold truncate">{t(`gccCards.mock.${method.nameKey}`)}</span>
@@ -269,8 +269,8 @@ export default function DigitalExperienceSection() {
                                                 type="button"
                                                 onClick={() => setBilingualView("ar")}
                                                 className={`px-2.5 py-0.5 text-xs rounded-full font-medium transition-all ${bilingualView === "ar"
-                                                        ? "bg-card text-foreground shadow-xs"
-                                                        : "text-muted-foreground hover:text-foreground"
+                                                    ? "bg-card text-foreground shadow-xs"
+                                                    : "text-muted-foreground hover:text-foreground"
                                                     }`}
                                             >
                                                 {t('gccCards.mock.viewAr')}
@@ -279,8 +279,8 @@ export default function DigitalExperienceSection() {
                                                 type="button"
                                                 onClick={() => setBilingualView("en")}
                                                 className={`px-2.5 py-0.5 text-xs rounded-full font-medium transition-all ${bilingualView === "en"
-                                                        ? "bg-card text-foreground shadow-xs"
-                                                        : "text-muted-foreground hover:text-foreground"
+                                                    ? "bg-card text-foreground shadow-xs"
+                                                    : "text-muted-foreground hover:text-foreground"
                                                     }`}
                                             >
                                                 {t('gccCards.mock.viewEn')}
@@ -441,10 +441,7 @@ export default function DigitalExperienceSection() {
                                         </p>
                                     </div>
 
-                                    <div className="pt-3 mt-3 flex items-center justify-between text-[11px] text-accent/80 group-hover:text-accent font-medium">
-                                        <span>{t('gccCards.mock.learnStandard')}</span>
-                                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                                    </div>
+
                                 </GlowCard>
                             </div>
                         );
