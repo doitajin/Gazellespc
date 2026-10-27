@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { Link } from "@/navigation";
 
 /**
  * Full-bleed editorial filmstrip carousel.
@@ -324,15 +325,29 @@ export default function HeroCarousel({
 
         {current.href && (
           <div className="mt-7">
-            <a
-              href={current.href}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-black transition-transform hover:scale-[1.03]"
-            >
-              {resolvedCtaLabel}
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                <path d="M7 17 17 7M17 7H8m9 0v9" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            {current.href.startsWith("http") ? (
+              <a
+                href={current.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-black transition-transform hover:scale-[1.03]"
+              >
+                {resolvedCtaLabel}
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                  <path d="M7 17 17 7M17 7H8m9 0v9" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            ) : (
+              <Link
+                href={current.href}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-black transition-transform hover:scale-[1.03]"
+              >
+                {resolvedCtaLabel}
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                  <path d="M7 17 17 7M17 7H8m9 0v9" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+            )}
           </div>
         )}
       </div>
