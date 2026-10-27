@@ -41,7 +41,7 @@ export default function HeroSection() {
         <div
             ref={heroRef}
             id="hero"
-            className="relative h-screen h-[100svh] w-full overflow-hidden bg-background"
+            className="relative min-h-[100svh] min-h-[700px] sm:min-h-[740px] md:min-h-[780px] w-full overflow-hidden bg-background flex flex-col justify-center"
             suppressHydrationWarning
         >
             {/* GSAP-driven ambient gradient background */}
@@ -60,7 +60,7 @@ export default function HeroSection() {
                 animate="visible"
                 transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
                 style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
-                className="container px-4 md:px-6 relative h-full flex flex-col items-center justify-center text-center z-20 pt-20"
+                className="container px-4 md:px-6 relative flex flex-col items-center justify-center text-center z-20 pt-20 pb-24 sm:pb-28"
             >
                 <motion.div
                     variants={{
