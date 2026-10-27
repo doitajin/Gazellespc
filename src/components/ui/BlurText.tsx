@@ -96,7 +96,7 @@ const BlurText: React.FC<BlurTextProps> = ({
   const times = Array.from({ length: stepCount }, (_, i) => (stepCount === 1 ? 0 : i / (stepCount - 1)));
 
   return (
-    <Tag ref={ref as React.Ref<HTMLParagraphElement>} className={`blur-text ${className} flex flex-wrap justify-center`}>
+    <Tag ref={ref as React.Ref<HTMLParagraphElement>} className={`blur-text flex flex-wrap ${className.includes('justify-') ? '' : 'justify-center'} ${className}`}>
       {elements.map((segment, index) => {
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
 
