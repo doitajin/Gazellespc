@@ -69,11 +69,11 @@ export function AnimatedTestimonials({
   const activeTestimonial = testimonials[active];
 
   return (
-    <div className={cn("w-full", className)}>
+    <div className={cn("w-full isolate", className)}>
       <div className="relative grid grid-cols-1 items-center gap-10 md:grid-cols-2">
         {/* Animated avatar / image stack */}
         <div className="relative mx-auto w-full max-w-sm">
-          <div className="relative h-64 w-full sm:h-80">
+          <div className="relative h-64 w-full sm:h-80 isolate">
             <AnimatePresence>
               {testimonials.map((testimonial, index) => (
                 <motion.div
@@ -90,7 +90,7 @@ export function AnimatedTestimonials({
                     z: isActive(index) ? 0 : -100,
                     rotate: isActive(index) ? 0 : randomRotateY(),
                     zIndex: isActive(index)
-                      ? 999
+                      ? 20
                       : testimonials.length + 2 - index,
                     y: isActive(index) ? [0, -60, 0] : 0,
                   }}

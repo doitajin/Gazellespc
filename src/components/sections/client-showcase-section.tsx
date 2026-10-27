@@ -125,7 +125,7 @@ export function ClientSocialProofSection() {
     ];
 
     return (
-        <section className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
+        <section className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden isolate">
             <div className="absolute bottom-1/3 -end-36 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
             <div className="container px-4 md:px-6 relative space-y-10">
