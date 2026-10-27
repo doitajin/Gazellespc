@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import RippleImage from "@/components/ripple-image";
 import {
     Compass,
     Palette,
@@ -19,6 +19,15 @@ import {
 import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 import ScrollFloat from "@/components/ScrollFloat";
 import { GlowCard } from "@/components/ui/spotlight-card";
+
+/**
+ * One decorative WebGL spine for the whole section — previously each of the
+ * three image slots mounted its own renderer. Loaded client-side only so
+ * `three` stays off the critical path.
+ */
+const ProcessField = dynamic(() => import("@/components/gl/process-field"), {
+    ssr: false,
+});
 
 const processSteps = [
     {
@@ -67,15 +76,15 @@ export default function WorkingProcessSection() {
     const tProcess = useTranslations('ProcessSteps');
     const tStep = useTranslations('Step');
 
-    const [activeTab, setActiveTab] = useState("01");
-
     return (
         <section id="process" className="w-full py-8 md:py-12 lg:py-16 bg-secondary/15 relative overflow-hidden">
-            {/* Ambient Lighting */}
-            <div className="absolute top-1/3 -start-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="absolute bottom-1/4 -end-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+            {/* Decorative vertical hairline spine — reads through the translucent
+                cards and carries the empty header column. */}
+            <div className="pointer-events-none absolute inset-0 z-0">
+                <ProcessField />
+            </div>
 
-            <div className="container px-4 md:px-6 relative">
+            <div className="container px-4 md:px-6 relative z-10">
                 {/* Section Header */}
                 <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-10">
                     <Reveal variant="blur-rise">
@@ -201,10 +210,12 @@ export default function WorkingProcessSection() {
                                     <div className={`lg:col-span-5 flex items-center justify-center ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                                         <div className="w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md relative group">
                                             {image && (
-                                                <RippleImage
-                                                    imageUrl={image.imageUrl}
+                                                <Image
+                                                    src={image.imageUrl}
                                                     alt={tProcess(item.title as any)}
-                                                    data-ai-hint={image.imageHint}
+                                                    fill
+                                                    sizes="(max-width: 1024px) 100vw, 40vw"
+                                                    className="object-cover"
                                                 />
                                             )}
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />

@@ -3,7 +3,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LuGem, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuShield, LuSearch, LuArrowRight, LuGlobe, LuChartLine, LuSettings, LuShieldCheck, LuRoute, LuLeaf, LuTrendingUp, LuCamera, LuCalendar, LuBuilding, LuSmartphone, LuHouse, LuCode, LuServer, LuCloud, LuHeartPulse, LuMap, LuStar, LuGraduationCap, LuSchool, LuLaptop, LuShoppingCart } from 'react-icons/lu';
-import RippleImage from "@/components/ripple-image";
+import SectionImage from "@/components/section-image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -73,7 +73,7 @@ export default function MiningMineralsIndustryDetail() {
                 </div>
                 {Image && (
                     <div className="w-full aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={Image.imageUrl} alt={t('esg.title')} data-ai-hint={Image.imageHint} />
+                        <SectionImage imageUrl={Image.imageUrl} alt={t('esg.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>

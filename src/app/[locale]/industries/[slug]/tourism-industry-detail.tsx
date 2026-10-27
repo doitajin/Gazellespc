@@ -2,7 +2,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LuDollarSign, LuTrendingUp, LuRefreshCw, LuDiamond, LuPlane, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuCamera, LuSearch, LuArrowRight, LuMap, LuShield, LuGlobe, LuChartLine, LuSettings, LuShieldCheck, LuRoute, LuLeaf, LuCalendar, LuBuilding, LuSmartphone, LuHouse, LuCode, LuServer, LuCloud, LuHeartPulse, LuStar, LuGraduationCap, LuSchool, LuLaptop, LuShoppingCart } from 'react-icons/lu';
-import RippleImage from "@/components/ripple-image";
+import SectionImage from "@/components/section-image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -121,7 +121,7 @@ export default function TourismIndustryDetail() {
                 </div>
                 {Image && (
                     <div className="w-full md:order-1 aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={Image.imageUrl} alt={t('inspireEngageConvert.title')} data-ai-hint={Image.imageHint} />
+                        <SectionImage imageUrl={Image.imageUrl} alt={t('inspireEngageConvert.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>

@@ -3,7 +3,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LuDollarSign, LuTrendingUp, LuSmartphone, LuLightbulb, LuCircleCheck, LuInfo, LuChartLine, LuUsers, LuFileText, LuBriefcase, LuHandshake, LuBrain, LuLock, LuVibrate, LuGlobe, LuSearch, LuCode, LuEye, LuShield, LuSettings, LuChartBar, LuShieldCheck, LuRoute, LuLeaf, LuCamera, LuCalendar, LuBuilding, LuHouse, LuServer, LuCloud, LuHeartPulse, LuMap, LuStar, LuGraduationCap, LuSchool, LuLaptop, LuShoppingCart } from 'react-icons/lu';
-import RippleImage from "@/components/ripple-image";
+import SectionImage from "@/components/section-image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -156,7 +156,7 @@ export default function OilGasIndustryDetail() {
                 </div>
                 {financeImage && (
                     <div className="w-full aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={financeImage.imageUrl} alt={t('investorRelations.title')} data-ai-hint={financeImage.imageHint} />
+                        <SectionImage imageUrl={financeImage.imageUrl} alt={t('investorRelations.title')} data-ai-hint={financeImage.imageHint} />
                     </div>
                 )}
             </div>
@@ -168,7 +168,7 @@ export default function OilGasIndustryDetail() {
                 </div>
                 {projectImage && (
                     <div className="w-full md:order-1 aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={projectImage.imageUrl} alt={t('projectShowcase.title')} data-ai-hint={projectImage.imageHint} />
+                        <SectionImage imageUrl={projectImage.imageUrl} alt={t('projectShowcase.title')} data-ai-hint={projectImage.imageHint} />
                     </div>
                 )}
             </div>

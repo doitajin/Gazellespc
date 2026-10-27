@@ -2,7 +2,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LuDollarSign, LuTrendingUp, LuClock, LuWrench, LuHardHat, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuBuilding, LuSearch, LuArrowRight, LuLayers, LuShield, LuGlobe, LuChartLine, LuSettings, LuShieldCheck, LuRoute, LuLeaf, LuCamera, LuCalendar, LuSmartphone, LuHouse, LuCode, LuServer, LuCloud, LuHeartPulse, LuMap, LuStar, LuGraduationCap, LuSchool, LuLaptop, LuShoppingCart } from 'react-icons/lu';
-import RippleImage from "@/components/ripple-image";
+import SectionImage from "@/components/section-image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -123,7 +123,7 @@ export default function ConstructionIndustryDetail() {
                 </div>
                 {Image && (
                     <div className="w-full aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={Image.imageUrl} alt={t('masterpieces.title')} data-ai-hint={Image.imageHint} />
+                        <SectionImage imageUrl={Image.imageUrl} alt={t('masterpieces.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>

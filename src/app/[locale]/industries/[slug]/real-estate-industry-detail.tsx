@@ -2,7 +2,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LuTrendingUp, LuRefreshCw, LuBuilding2, LuCircleCheck, LuLightbulb, LuUsers, LuChartBar, LuFileText, LuBot, LuSearch, LuHouse, LuDollarSign, LuKeyRound, LuShield, LuGlobe, LuChartLine, LuSettings, LuShieldCheck, LuRoute, LuLeaf, LuCamera, LuCalendar, LuBuilding, LuSmartphone, LuCode, LuServer, LuCloud, LuHeartPulse, LuMap, LuStar, LuGraduationCap, LuSchool, LuLaptop, LuShoppingCart } from 'react-icons/lu';
-import RippleImage from "@/components/ripple-image";
+import SectionImage from "@/components/section-image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -121,7 +121,7 @@ export default function RealEstateIndustryDetail() {
                 </div>
                 {Image && (
                     <div className="w-full md:order-1 aspect-[4/3] rounded-lg shadow-lg overflow-hidden">
-                        <RippleImage imageUrl={Image.imageUrl} alt={t('openHouse.title')} data-ai-hint={Image.imageHint} />
+                        <SectionImage imageUrl={Image.imageUrl} alt={t('openHouse.title')} data-ai-hint={Image.imageHint} />
                     </div>
                 )}
             </div>

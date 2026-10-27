@@ -2,7 +2,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { LuClock, LuRefreshCw, LuDollarSign, LuCircleCheck, LuSearch, LuMegaphone, LuChartBar, LuUsers, LuMail, LuTrendingUp, LuBot, LuHandshake, LuBrainCircuit, LuTarget, LuBookOpen, LuScaling, LuAward } from 'react-icons/lu';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import RippleImage from "@/components/ripple-image";
+import SectionImage from "@/components/section-image";
 import { useTranslations } from "next-intl";
 import { CSSProperties } from "react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -21,7 +21,7 @@ const ServiceImageCard = ({ title, items, imageId }: { title: string, items: str
             <Card className="h-full flex flex-col group border-0 bg-transparent shadow-none">
                 {Image && (
                     <div className="overflow-hidden aspect-video rounded-t-xl">
-                        <RippleImage
+                        <SectionImage
                             imageUrl={Image.imageUrl}
                             alt={title}
                             data-ai-hint={Image.imageHint}

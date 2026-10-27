@@ -2,7 +2,7 @@
 
 ## Conventions
 - Motion: section entrances go through `Reveal` / `lib/motion` (thesis easing); always respect `prefers-reduced-motion`. GSAP SplitText is club-only since 3.13+ — don't use.
-- Registry components: `npx shadcn@latest add @react-bits/<Name>-TS-TW`. Files importing `motion/react` must be switched to `framer-motion` (project is on v11). ReactBits is reached through the `shadcn` MCP server (no standalone reactbits MCP). Hand-patched vendored file: `WarpText.tsx` (RTL patches marked `PATCHED (Gazelle)` — lost on re-install).
+- Registry components: `npx shadcn@latest add @react-bits/<Name>-TS-TW`. Files importing `motion/react` must be switched to `framer-motion` (project is on v11). ReactBits is reached through the `shadcn` MCP server (no standalone reactbits MCP).
 - 21st.dev: ships real section-level blocks. `mcp__21st__search` is free; **code retrieval is capped at 2/day** and the same counter is shared by `mcp__21st__get_component` and the `npx shadcn add https://21st.dev/r/...?api_key=` URL, so a failed install also burns one. Auth is query-param only (`?api_key=`); an `x-api-key` header 403s. Key lives in `~/.workbuddy-ai/mcp.json` → `mcpServers["21st"].headers["x-api-key"]` (swapped between accounts — re-read, don't cache).
 - Lenis smooth scroll sitewide, exposed as `window.__lenis`.
 - Heavy WebGL backgrounds are a perf risk — prefer single-pass shaders (SoftAurora) over fluid sims (LiquidEther removed 2026-10-22).
@@ -13,8 +13,19 @@
 - Accent is a bright blue: `text-accent` is ~2.7:1 on light. Use `text-accent-ink` for small text/labels/links; `--accent` is for fills, rules and dark-mode text.
 - The About page has no closing CTA band — `CtaFormSection` is mounted in the root layout, so every page already ends with the quote form.
 
+## WebGL
+- **Only three live contexts sitewide, all on the homepage**: hero fluid sim (`canvas/fluid-particles-canvas.tsx`), statement band, working process. `RippleImage`, `WarpText`, `quality-experience-section` deleted 2026-10-27; `ogl` uninstalled. Do not reintroduce per-card canvases — `capability-groups.tsx` already learned that lesson once.
+- All new decorative GL goes through `src/lib/gl/`: `createRenderer` (`powerPreference: "default"`, `antialias: false`, `failIfMajorPerformanceCaveat: true`), `useGLStage` (pause + DPR + resize + context loss + `still` for reduced motion), `hairline-field.ts` (the instanced-line primitive). Mount via `next/dynamic({ ssr:false })`.
+- `useGLStage` **creates its own canvas** — never render one in JSX. `forceContextLoss()` on cleanup permanently kills a canvas, so a React-rendered canvas breaks on the next mount (StrictMode/HMR/locale switch).
+- **A uniform shared by vertex and fragment shaders must use the same precision**, or `VALIDATE_STATUS` fails with "Precisions of uniform 'X' differ" and nothing renders. Keep both `highp`.
+- **Compute sub-pixel line coverage per-fragment from `gl_FragCoord`**, not an interpolated varying. A 1px quad with an interpolated AA plateau integrates to ~0 and disappears; draw a quad ~4× the line width instead.
+- Beware two fades cancelling: a horizontal edge fade plus a text mask can leave the only visible region at zero alpha.
+- **Next dev HMR does not reliably propagate into `next/dynamic` chunks** — always hard-reload (`ignoreCache: true`) before judging a visual change, or you will "fix" the same non-bug repeatedly.
+- `next/image` `quality` must be in `images.qualities` (default `[75]`); anything else is silently served as 75 in dev and fails a production build.
+- `npm uninstall <pkg>` fails repo-wide on a pre-existing peer conflict (`three-fluid-fx` wants `three >=0.183`, installed 0.165). Use `--legacy-peer-deps`; plain `--force` risks bumping `three`.
+
 ## i18n
-- Both bundles at **exact leaf-key parity (2789 each)**. Three guards in `scripts/`: `i18n-parity.mjs` (key diff + identical/empty values), `i18n-validate.mjs` (AST-walks every `t('key')` call site, ~2044 static lookups), `i18n-scan.mjs` (AST-scans for hardcoded copy — noisy, needs manual triage). Run all three before shipping copy changes.
+- Both bundles at **exact leaf-key parity (2789 each)**. Three guards in `scripts/`: `i18n-parity.mjs` (key diff + identical/empty values), `i18n-validate.mjs` (AST-walks every `t('key')` call site, 1986 static lookups after the 2026-10-27 deletions), `i18n-scan.mjs` (AST-scans for hardcoded copy — noisy, needs manual triage). Run all three before shipping copy changes.
 - `A11y` namespace holds accessibility-only copy: `breadcrumb`, `toggleTheme`, `close`, `sections`, `quoteProgress`, `caseStudies`, `caseStudyThumbnails`, `back`, `menu`, `previousTestimonial`, `nextTestimonial`, `trustedBy`, `viewCaseStudy`.
 - `Meta` namespace = root-layout fallback metadata (title/description/og*/keywords, keywords read via `t.raw()`). Every route overrides with its own `seo` namespace.
 - `WhatsApp.floatMessage` / `quoteMessage` = pre-filled chat text; `Header.chatOnWhatsApp` is the shared label; `Header.switchToArabic`/`switchToEnglish` label the language toggle.
