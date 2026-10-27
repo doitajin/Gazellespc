@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
@@ -19,15 +18,6 @@ import {
 import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 import ScrollFloat from "@/components/ScrollFloat";
 import { GlowCard } from "@/components/ui/spotlight-card";
-
-/**
- * One decorative WebGL spine for the whole section — previously each of the
- * three image slots mounted its own renderer. Loaded client-side only so
- * `three` stays off the critical path.
- */
-const ProcessField = dynamic(() => import("@/components/gl/process-field"), {
-    ssr: false,
-});
 
 const processSteps = [
     {
@@ -78,12 +68,6 @@ export default function WorkingProcessSection() {
 
     return (
         <section id="process" className="w-full py-8 md:py-12 lg:py-16 bg-secondary/15 relative overflow-hidden">
-            {/* Decorative vertical hairline spine — reads through the translucent
-                cards and carries the empty header column. */}
-            <div className="pointer-events-none absolute inset-0 z-0">
-                <ProcessField />
-            </div>
-
             <div className="container px-4 md:px-6 relative z-10">
                 {/* Section Header */}
                 <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-10">
