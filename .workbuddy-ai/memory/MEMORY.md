@@ -20,6 +20,7 @@ Next.js 16 App Router, next-intl (en/ar), Tailwind, framer-motion v11, Lenis. Ma
 - Category listings canonicalise to `/blog` (category param dropped), so they are treated as duplicates of the main listing and won't rank on their own. Deliberate-or-not, unconfirmed with the user.
 
 ## Conventions
+- **No scroll-driven word/char animation on headings** (2026-10-29, user request): `ScrollFloat.tsx` was deleted and both call sites — the homepage process heading ("How Your Project Takes Shape") and the About page pull-quote — are now plain `<h2><span>`. Don't reintroduce word-splitting heading animation. Still animated by explicit choice: `BlurText` in the hero headings and `WarpText` in the statement band ("Results, engineered.").
 - Motion: section entrances via `Reveal` / `lib/motion` (thesis easing); always respect `prefers-reduced-motion`. GSAP SplitText is club-only since 3.13+ — don't use.
 - Registry components: `npx shadcn@latest add @react-bits/<Name>-TS-TW`; switch `motion/react` imports to `framer-motion` (v11). ReactBits is reached via the `shadcn` MCP server.
 - 21st.dev: `mcp__21st__search` is free; code retrieval capped at **2/day**, shared counter with `npx shadcn add https://21st.dev/r/...?api_key=`, so a failed install burns one. Auth is query-param only (`?api_key=`); `x-api-key` header 403s. Key in `~/.workbuddy-ai/mcp.json` → `mcpServers["21st"]` (re-read, don't cache).

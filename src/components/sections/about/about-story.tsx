@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Reveal } from '@/components/reveal';
-import ScrollFloat from '@/components/ScrollFloat';
 
 /**
  * Chapter 01 — the story, told as an editorial spread:
@@ -42,21 +41,11 @@ export default function AboutStory() {
                     </div>
                 </Reveal>
 
-                <ScrollFloat
-                    effect="float"
-                    splitBy="words"
-                    direction="up"
-                    distance={10}
-                    stagger={0.04}
-                    animationDuration={0.8}
-                    ease="power3.out"
-                    scrollStart="top 92%"
-                    scrollEnd="top 55%"
-                    containerClassName="mt-10 max-w-4xl relative"
-                    textClassName="!text-[clamp(1.5rem,3.4vw,2.6rem)] font-light leading-[1.2] tracking-tight font-headline text-foreground"
-                >
-                    {t('storyQuote')}
-                </ScrollFloat>
+                <h2 className="mt-10 max-w-4xl">
+                    <span className="inline-block text-center text-[clamp(1.5rem,3.4vw,2.6rem)] font-light leading-[1.5] tracking-tight font-headline text-foreground">
+                        {t('storyQuote')}
+                    </span>
+                </h2>
 
                 <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
                     <Reveal variant="rise" className="lg:col-span-5">

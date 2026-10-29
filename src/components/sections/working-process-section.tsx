@@ -15,8 +15,7 @@ import {
     Clock,
     FileCheck
 } from "lucide-react";
-import { Reveal, RevealStaggerGroup } from "@/components/reveal";
-import ScrollFloat from "@/components/ScrollFloat";
+import { Reveal } from "@/components/reveal";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
 const processSteps = [
@@ -78,24 +77,11 @@ export default function WorkingProcessSection() {
                         </div>
                     </Reveal>
 
-                    {/* Scroll-driven heading: words float up as the section
-                        enters the viewport (GSAP ScrollTrigger, scrubbed) */}
-                    <ScrollFloat
-                        effect="float"
-                        splitBy="words"
-                        direction="up"
-                        order="start"
-                        distance={12}
-                        stagger={0.05}
-                        animationDuration={0.9}
-                        ease="power3.out"
-                        scrollStart="top 90%"
-                        scrollEnd="top 45%"
-                        containerClassName="max-w-3xl relative"
-                        textClassName="!text-[clamp(1.875rem,4vw,3rem)] font-light tracking-tight font-headline text-foreground leading-[1.15]"
-                    >
-                        {t('processTitle')}
-                    </ScrollFloat>
+                    <h2 className="my-5 max-w-3xl">
+                        <span className="inline-block text-center text-[clamp(1.875rem,4vw,3rem)] font-light tracking-tight font-headline text-foreground leading-[1.15]">
+                            {t('processTitle')}
+                        </span>
+                    </h2>
 
                     <Reveal variant="rise" delay={0.16}>
                         <p className="mt-4 text-base md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl">
