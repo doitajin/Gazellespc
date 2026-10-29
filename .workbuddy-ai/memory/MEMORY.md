@@ -1,64 +1,81 @@
 # Gazelle Project Memory
 
+Next.js 16 App Router, next-intl (en/ar), Tailwind, framer-motion v11, Lenis. Marketing site for a Muscat digital agency.
+
+## Analytics & consent
+- **GTM + GA4, both consent-gated.** `src/components/google-tag-manager.tsx` loads container `GTM-W9QQBNDD` (env `NEXT_PUBLIC_GTM_ID`, added 2026-10-29) via the official `gtm.js` snippet + a `<noscript>` iframe; `src/components/analytics.tsx` loads GA4 `gtag.js` for `NEXT_PUBLIC_GA_ID` (= `G-0DVNPC3ZC0`). Both are `afterInteractive` `next/script` tags.
+- **Never add the `function gtag(){dataLayer.push(arguments)}` stub to the GTM snippet.** `window.gtag` belongs to `gtag.js`; the stub would overwrite it and turn every `analytics-events.ts` call into a raw dataLayer push GA4 never receives.
+- Mounted **only through `CookieConsent`** (`src/components/cookie-consent.tsx`, in `[locale]/layout.tsx`): both render only when `localStorage.cookie_consent === 'granted'`. Denied/unset ⇒ zero tags. Consent banner appears after 5s or 100px scroll. Because of that gate neither component is ever SSR'd — no `<noscript>` hydration mismatch.
+- **Double-count risk:** if the GTM container also has a GA4 Configuration tag for `G-0DVNPC3ZC0`, pageviews count twice. Either delete that tag in GTM or drop the direct `gtag.js` (but then `analytics-events.ts` needs a dataLayer rewrite).
+- Events go through `src/lib/analytics-events.ts` (`pageview`, `event`), both no-op unless `window.gtag` exists and the ID is set. Call sites: header, footer, bottom-action-bar, whatsapp-float, request-quote-wizard, contact form/aside/office-switcher.
+- Known pre-existing bugs in `analytics.tsx`: the inline `gtag('config')` plus the `pageview()` effect both fire on first load (double initial pageview), and `pageview` builds `pathname + searchParams.toString()` with no `?` separator.
+- Verified 2026-10-29 with headless Chromium: `gtm.js?id=GTM-W9QQBNDD` and `gtag/js?id=G-0DVNPC3ZC0` both request, `typeof window.gtag === 'function'`, dataLayer = `["gtm.js","js","config","config","config"]`.
+
+## Blog
+- `/blog` is paginated (2026-10-29): `?page=N`, 12 per page, `getPostsPage()` in `lib/wordpress.ts` reads `X-WP-Total`/`X-WP-TotalPages`. UI is `src/components/blog-pagination.tsx` (first/last + ±2 window + gaps), rendered inside `<main>` in `blog-client-page.tsx`. Page 1 and "no category" are dropped from the URL so the canonical stays bare.
+- Paginated pages self-canonicalise (`/en/blog?page=2`) and carry the page param in hreflang; titles get `- Page N` via `BlogPage.pagination.pageTitle`.
+- Out-of-range `?page=` → `notFound()`. WordPress answers **400 `rest_post_invalid_page_number`**, which `fetchWpPaginated` reports as `outOfRange` rather than an error.
+- **`notFound()` answers HTTP 200 app-wide** (soft 404). Unmatched routes 404 correctly, but a `notFound()` thrown from a page renders the not-found page with status 200 and `x-nextjs-prerender: 1` — confirmed on `/en/blog/<bogus>` and `/en/blog?page=99`. Pre-existing, unrelated to pagination, needs a separate fix.
+- `getPosts()` with no limit returns only WordPress' default **10**. The site has 108 published posts, so anything that needs "all posts" must page through — `getAllPostSlugs()` does this (used by `post-sitemap.xml`, which listed 20 of 216 URLs before).
+- Category listings canonicalise to `/blog` (category param dropped), so they are treated as duplicates of the main listing and won't rank on their own. Deliberate-or-not, unconfirmed with the user.
+
 ## Conventions
-- Motion: section entrances go through `Reveal` / `lib/motion` (thesis easing); always respect `prefers-reduced-motion`. GSAP SplitText is club-only since 3.13+ — don't use.
-- Registry components: `npx shadcn@latest add @react-bits/<Name>-TS-TW`. Files importing `motion/react` must be switched to `framer-motion` (project is on v11). ReactBits is reached through the `shadcn` MCP server (no standalone reactbits MCP).
-- 21st.dev: ships real section-level blocks. `mcp__21st__search` is free; **code retrieval is capped at 2/day** and the same counter is shared by `mcp__21st__get_component` and the `npx shadcn add https://21st.dev/r/...?api_key=` URL, so a failed install also burns one. Auth is query-param only (`?api_key=`); an `x-api-key` header 403s. Key lives in `~/.workbuddy-ai/mcp.json` → `mcpServers["21st"].headers["x-api-key"]` (swapped between accounts — re-read, don't cache).
-- Lenis smooth scroll sitewide, exposed as `window.__lenis`.
-- Heavy WebGL backgrounds are a perf risk — prefer single-pass shaders (SoftAurora) over fluid sims (LiquidEther removed 2026-10-22).
-- Image assets are LOW-RES (616–1040px). Check dimensions before adopting scale-based effects — upscaling a 616px source reads as a bug.
-- `backdrop-filter` is the #1 jank source. Never on large cards, fixed bars, or ≥90%-opaque surfaces. Animate fixed bars with `transform`/`opacity` only.
-- Any WebGL/rAF component must pause off-screen (`IntersectionObserver`) and when `document.hidden`.
-- **No glow effects site-wide** (2026-10-25): homepage `SoftAurora`, hero `drop-shadow-lg`, and every `data-glow` spotlight on `GlowCard` were removed. `GlowCard` keeps `glowColor` for API compat but it does nothing — don't re-add without an explicit request.
-- Accent is a bright blue: `text-accent` is ~2.7:1 on light. Use `text-accent-ink` for small text/labels/links; `--accent` is for fills, rules and dark-mode text.
-- The About page has no closing CTA band — `CtaFormSection` is mounted in the root layout, so every page already ends with the quote form.
+- Motion: section entrances via `Reveal` / `lib/motion` (thesis easing); always respect `prefers-reduced-motion`. GSAP SplitText is club-only since 3.13+ — don't use.
+- Registry components: `npx shadcn@latest add @react-bits/<Name>-TS-TW`; switch `motion/react` imports to `framer-motion` (v11). ReactBits is reached via the `shadcn` MCP server.
+- 21st.dev: `mcp__21st__search` is free; code retrieval capped at **2/day**, shared counter with `npx shadcn add https://21st.dev/r/...?api_key=`, so a failed install burns one. Auth is query-param only (`?api_key=`); `x-api-key` header 403s. Key in `~/.workbuddy-ai/mcp.json` → `mcpServers["21st"]` (re-read, don't cache).
+- Lenis sitewide, exposed as `window.__lenis`.
+- Image assets are LOW-RES (616–1040px). Check dimensions before scale-based effects.
+- `backdrop-filter` is the #1 jank source — never on large cards, fixed bars, or ≥90%-opaque surfaces; animate fixed bars with `transform`/`opacity` only.
+- Any WebGL/rAF component must pause off-screen (`IntersectionObserver`) and on `document.hidden`.
+- **No glow effects site-wide** (2026-10-25). `GlowCard` keeps `glowColor` for API compat but it does nothing — don't re-add without an explicit request.
+- Accent is a bright blue: `text-accent` is ~2.7:1 on light. Use `text-accent-ink` for small text/labels/links; `--accent` for fills, rules, dark-mode text.
+- The About page has no closing CTA band — `CtaFormSection` is in the root layout, so every page already ends with the quote form.
+- `next/image` `quality` must be listed in `images.qualities` (default `[75]`), else silently 75 in dev and a build failure in prod.
+- `npm uninstall <pkg>` fails repo-wide on a pre-existing peer conflict (`three-fluid-fx` wants `three >=0.183`, installed 0.165). Use `--legacy-peer-deps`; `--force` risks bumping `three`.
 
 ## WebGL
-- **Exactly one live context sitewide: the homepage hero fluid sim** (`canvas/fluid-particles-canvas.tsx`). Everything else is CSS/type. `RippleImage`, `WarpText`, `quality-experience-section` deleted 2026-10-27. The instanced **hairline field** (`src/lib/gl/`, `src/components/gl/`) was built 2026-10-27 and **deleted 2026-10-28 at the user's request** — see the lesson below. `ogl` uninstalled. Do not reintroduce per-card canvases — `capability-groups.tsx` already learned that lesson once.
-- **Decorative GL behind a translucent-content section is a trap.** The statement band at 56 lines over a 276px band = ~5px pitch, which stops reading as a rule pattern and becomes CRT scanline noise, hard-cut at the section edges. In the process section the vertical lines showed straight through the translucent `GlowCard`s and across the `next/image` photos, so the layout read as broken. Rule: no line/stripe fields, and never layer GL behind content that isn't fully opaque. The user's verdict was blunt — "it collapse the design".
-- **Prefer real text over canvas-rasterised text.** Promoting the statement band's `sr-only` `<h2>` to visible type removed 790 lines of `WarpText` plus its RTL glyph-rasteriser patches; Arabic now shapes natively. That win stands independently of any effect.
-- **A stage hook must create its own canvas** — never render one in JSX. `forceContextLoss()` on cleanup permanently kills a canvas, so a React-rendered canvas breaks on the next mount (StrictMode/HMR/locale switch).
-- **A uniform shared by vertex and fragment shaders must use the same precision**, or `VALIDATE_STATUS` fails with "Precisions of uniform 'X' differ" and nothing renders. Keep both `highp`.
-- **Compute sub-pixel line coverage per-fragment from `gl_FragCoord`**, not an interpolated varying. A 1px quad with an interpolated AA plateau integrates to ~0 and disappears; draw a quad ~4× the line width instead.
-- Beware two fades cancelling: a horizontal edge fade plus a text mask can leave the only visible region at zero alpha.
-- **Next dev HMR does not reliably propagate into `next/dynamic` chunks** — always hard-reload (`ignoreCache: true`) before judging a visual change, or you will "fix" the same non-bug repeatedly.
-- `next/image` `quality` must be in `images.qualities` (default `[75]`); anything else is silently served as 75 in dev and fails a production build.
-- `npm uninstall <pkg>` fails repo-wide on a pre-existing peer conflict (`three-fluid-fx` wants `three >=0.183`, installed 0.165). Use `--legacy-peer-deps`; plain `--force` risks bumping `three`.
+- **Live contexts: hero fluid sim** (`canvas/fluid-particles-canvas.tsx`) + **`WarpText`** in the statement band. `RippleImage` and `quality-experience-section` deleted 2026-10-27. The instanced hairline field (`src/lib/gl/`) was built 2026-10-27 and deleted 2026-10-28 by the user. No per-card canvases — `capability-groups.tsx` already learned that.
+- **`WarpText` is the only `ogl` consumer and was restored 2026-10-28 on explicit request.** `ogl` was uninstalled 2026-10-27 — restore with `npm i ogl@^1.0.11 --legacy-peer-deps` or the import breaks. It was deleted upstream (`ad08aa3`), not by me.
+- **Decorative GL behind translucent content is a trap.** Line/stripe fields at ~5px pitch read as CRT scanlines, hard-cut at section edges, and show through translucent `GlowCard`s and photos. User verdict: "it collapse the design". Rule: no line/stripe fields, never layer GL behind non-opaque content.
+- The statement band's visible heading **is** WarpText's canvas; the real `<h2>` is `sr-only`. The visible-type variant (plain `<h2>`, no canvas) shipped 2026-10-27 and was **reverted by the user** — don't re-propose it.
+- A stage hook must **create its own canvas**, never render one in JSX: `forceContextLoss()` on cleanup permanently kills a canvas, breaking the next mount (StrictMode/HMR/locale switch).
+- A uniform shared by vertex + fragment shaders needs the **same precision** or `VALIDATE_STATUS` fails ("Precisions of uniform 'X' differ") and nothing renders. Keep both `highp`.
+- Compute sub-pixel line coverage per-fragment from `gl_FragCoord`, not an interpolated varying — a 1px quad with an AA plateau integrates to ~0. Draw a quad ~4× the line width.
+- Beware two fades cancelling: horizontal edge fade + text mask can leave the visible region at zero alpha.
+- **Next dev HMR does not reliably propagate into `next/dynamic` chunks** — hard-reload (`ignoreCache: true`) before judging a visual change.
 
 ## i18n
-- Both bundles at **exact leaf-key parity (2789 each)**. Three guards in `scripts/`: `i18n-parity.mjs` (key diff + identical/empty values), `i18n-validate.mjs` (AST-walks every `t('key')` call site, 1986 static lookups after the 2026-10-27 deletions), `i18n-scan.mjs` (AST-scans for hardcoded copy — noisy, needs manual triage). Run all three before shipping copy changes.
-- `A11y` namespace holds accessibility-only copy: `breadcrumb`, `toggleTheme`, `close`, `sections`, `quoteProgress`, `caseStudies`, `caseStudyThumbnails`, `back`, `menu`, `previousTestimonial`, `nextTestimonial`, `trustedBy`, `viewCaseStudy`.
-- `Meta` namespace = root-layout fallback metadata (title/description/og*/keywords, keywords read via `t.raw()`). Every route overrides with its own `seo` namespace.
-- `WhatsApp.floatMessage` / `quoteMessage` = pre-filled chat text; `Header.chatOnWhatsApp` is the shared label; `Header.switchToArabic`/`switchToEnglish` label the language toggle.
-- Homepage curation copy: `HomePage.ctaBanner*`, `gccCards.mock.*`, `servicesStack.<slug>.{tag,deliverable1..3}`, `blog{Badge,Tag}`, `industriesCustomEyebrow`, `processDeliverables`, `Testimonials.*`, `caseStudyEyebrow`, `caseStudyCategoryLabel`.
-- Industry sector tags live in `Industries.tags.<slug>`; `src/lib/industry-categories.ts` now holds only the `category` bucket.
-- `ServiceTemplate.duration.{ongoing,weeks,months}` localise the English-only timeline strings in `serviceMetrics.json` via `localizeDuration(value, locale, labels.duration)`. They arrive as `ContentLabels.duration` (a plain object), **not** a translator — `Services.<slug>` has no `duration` block, so passing it the per-slug translator throws `MISSING_MESSAGE` on every AR service page. Same for `serviceFacts(slug, locale, duration)`.
-- **Never** reintroduce `isRtl ? "عربي" : "English"` pairs — remaining `isRtl` uses are structural only (direction, slug, initial tab).
+- Bundles at **exact leaf-key parity (2789 each)**. Three guards in `scripts/`: `i18n-parity.mjs` (key diff + identical/empty values), `i18n-validate.mjs` (AST-walks `t('key')` call sites, 1986 static lookups), `i18n-scan.mjs` (hardcoded copy, noisy). Run all three before shipping copy changes.
+- `A11y` = accessibility-only copy (breadcrumb, toggleTheme, close, sections, quoteProgress, caseStudies, caseStudyThumbnails, back, menu, prev/nextTestimonial, trustedBy, viewCaseStudy).
+- `Meta` = root-layout fallback metadata; every route overrides with its own `seo` namespace.
+- Homepage curation copy: `HomePage.ctaBanner*`, `gccCards.mock.*`, `servicesStack.<slug>.{tag,deliverable1..3}`, `blog{Badge,Tag}`, `industriesCustomEyebrow`, `processDeliverables`, `Testimonials.*`, `caseStudyEyebrow`, `caseStudyCategoryLabel`. Industry sector tags: `Industries.tags.<slug>`.
+- `ServiceTemplate.duration.{ongoing,weeks,months}` localise English-only timeline strings from `serviceMetrics.json` via `localizeDuration(value, locale, labels.duration)`. Pass `ContentLabels.duration` (a plain object), **not** a translator — `Services.<slug>` has no `duration` block, so a translator throws `MISSING_MESSAGE` on every AR service page. Same for `serviceFacts(slug, locale, duration)`.
+- **Never** reintroduce `isRtl ? "عربي" : "English"` pairs — remaining `isRtl` uses are structural only.
 
 ## Service & industry pages
-- All 17 service pages render through `src/components/service/service-detail.tsx`, fed by `src/lib/service-content.ts` (normalizer runs server-side in `page.tsx`). All 14 industry pages use `src/components/industry/industry-detail.tsx` + `src/lib/industry-content.ts`.
-- `TEMPLATE_SLUGS = new Set(services.map(s => s.slug))` — covers **every** slug, so the bespoke `*-detail.tsx` fallback branch is mathematically unreachable (kept as an escape hatch). 28 such files remain, still full of hardcoded English; they also carry stale metric labels. Deleting the branch + files is the correct cleanup if ever wanted.
-- **There is no `/services` index route** — `/services` 404s. Link to `/contact` or a specific slug.
-- Arabic slugs are Arabic text (`arabicSlug` in `src/lib/services.ts`, e.g. `وكالة-تسويق-رقمي-مسقط`). Requesting `/ar/services/<english-slug>` does **not** match → `notFound()`, which answers **HTTP 200** with the not-found page. So curl-testing AR pages with English slugs silently "passes" while proving nothing — always resolve `arabicSlug` first (same for industries).
-- `Services.<slug>.metrics.label1..4` are stale/wrong ("Projects Delivered / Happy Clients / …") and don't describe the values. Labels come from `ServiceTemplate.metricLabels`. `roiImprovement` is missing on 7 of 17 services — always guard.
-- Industry bundle shapes differ per slug: `hero`/`coreFeatures`/`techSolutions` optional; the middle section has a unique key per slug (`solutions`, `esg`, `booking`, `openHouse`, …). Unknown top-level objects become either a single narrative (has `description`) or a numbered group (`e1..`, `u1..`). Oil & gas is the only page with 4 extra groups.
-- `/industries` index exists (`industries/page.tsx` + `industries-page-client.tsx`) and is the breadcrumb parent for every sector page.
-- Industry imagery is 616×462 (4:3), mapped by slug in `industry-content.ts`, template caps width ~520px. `retail-and-fb` has no asset (text-only).
-- Tailwind has no scrollbar utility; `.scrollbar-none` is in `globals.css` (`@layer utilities`). Horizontal navs also carry `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden`.
-- Editing `globals.css` or `tailwind.config.ts` does NOT hot-reload reliably — restart `npm run dev` and verify via `getComputedStyle`.
+- 17 service pages → `service/service-detail.tsx` + `lib/service-content.ts` (normalizer runs server-side). 14 industry pages → `industry/industry-detail.tsx` + `lib/industry-content.ts`.
+- `TEMPLATE_SLUGS` covers **every** slug, so the bespoke `*-detail.tsx` fallback branch is unreachable (28 stale files with hardcoded English remain — deleting branch + files is the correct cleanup).
+- **There is no `/services` index route** — it 404s. Link to `/contact` or a specific slug. `/industries` index does exist and is the breadcrumb parent.
+- Arabic slugs are Arabic text (`arabicSlug` in `lib/services.ts`). `/ar/services/<english-slug>` → `notFound()`, which answers **HTTP 200**, so curl-testing AR pages with English slugs silently "passes". Resolve `arabicSlug` first.
+- `Services.<slug>.metrics.label1..4` are stale/wrong — labels come from `ServiceTemplate.metricLabels`. `roiImprovement` missing on 7 of 17 services — always guard.
+- Industry bundle shapes differ per slug: `hero`/`coreFeatures`/`techSolutions` optional; middle section has a unique key (`solutions`, `esg`, `booking`, `openHouse`…). Unknown top-level objects become a narrative (has `description`) or a numbered group (`e1..`, `u1..`). Oil & gas has 4 extra groups.
+- Industry imagery is 616×462, mapped by slug in `industry-content.ts`, template caps ~520px. `retail-and-fb` is text-only.
+- Tailwind has no scrollbar utility; `.scrollbar-none` lives in `globals.css`. Horizontal navs also carry `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden`.
+- Editing `globals.css` or `tailwind.config.ts` does NOT hot-reload reliably — restart `npm run dev`, verify via `getComputedStyle`.
 
 ## Contact page
-- Composed from `src/components/contact/` (`contact-form`, `contact-aside`, `office-switcher`, `contact-faq`). Hero CTAs are WhatsApp + `tel:`, deliberately not `HeroCTAButtons` — the quote modal would compete with the form below.
-- Short form posts to `submitContactForm` in `src/app/actions.ts`, separate from `submitQuoteForm`. Its param type must be `z.input<typeof schema>`, not `z.infer` (`.optional().default("")` makes `phone` required in the output type).
-- The office switcher mounts only the active tab's Maps iframe (one embed, not two). Keep it that way.
-- `page.tsx` emits `ContactPage` + `FAQPage` JSON-LD from the same message keys the page renders; do **not** add a `BreadcrumbList` — `Breadcrumbs` already injects one.
+- `src/components/contact/` (`contact-form`, `contact-aside`, `office-switcher`, `contact-faq`). Hero CTAs are WhatsApp + `tel:`, deliberately not `HeroCTAButtons` (the quote modal would compete with the form).
+- Short form → `submitContactForm` in `src/app/actions.ts`, separate from `submitQuoteForm`. Param type must be `z.input<typeof schema>`, not `z.infer` (`.optional().default("")` makes `phone` required in the output type).
+- Office switcher mounts only the active tab's Maps iframe (one embed). Keep it.
+- `page.tsx` emits `ContactPage` + `FAQPage` JSON-LD from the same keys it renders; do **not** add `BreadcrumbList` — `Breadcrumbs` already injects one.
 
 ## FAQs
-- One design sitewide: `src/components/sections/faq-block.tsx` (`<FaqBlock>`), used by homepage, service pages, industry pages, industries index and contact. Never hand-roll an `<Accordion>` for FAQs — extend `FaqBlock`.
-- It is presentation-only (strings are props) and renders its own `<section id aria-labelledby>`; the call site owns outer padding/background. `footer` is an optional slot.
-- `src/components/sections/section-heading.tsx` is the shared eyebrow→h2→lede heading; `service/service-section.tsx` keeps a near-duplicate because it also has an `actions` slot.
+- One design sitewide: `sections/faq-block.tsx` (`<FaqBlock>`) — homepage, service, industry, industries index, contact. Never hand-roll an `<Accordion>`.
+- Presentation-only (strings are props), renders its own `<section id aria-labelledby>`; the call site owns outer padding/background. `footer` is an optional slot.
+- `sections/section-heading.tsx` is the shared eyebrow→h2→lede heading; `service/service-section.tsx` keeps a near-duplicate because it also has an `actions` slot.
 
 ## Tooling gotchas
-- `next lint` does not work: Next 16 removed it, and eslint 9 wants `eslint.config.js` while the repo only has `.eslintrc.json`. Gate with `npx tsc --noEmit` + a dev-server render.
-- Chrome headless clamps `--window-size` to ~500px wide on Windows; captures below that are cropped from a 500px layout (looks like overflow, isn't). Verify mobile at ≥500px. Pages with `next/dynamic` sections never hydrate inside `--virtual-time-budget` and `whileInView` Reveals stay at `opacity:0` — temporarily hardcode `prefersReducedMotion = true` in `reveal.tsx`, capture, then `git checkout --`.
-- This repo has **mixed** line endings. `bottom-action-bar.tsx`, `breadcrumbs.tsx`, `footer.tsx`, `request-quote-wizard.tsx`, `whatsapp-float.tsx` are CRLF *in git*; everything else is LF. The Edit/Write tools emit CRLF, so check `git show HEAD:<file>` and match per file, or the diff shows the whole file as rewritten.
+- `next lint` does not work: Next 16 removed it and eslint 9 wants `eslint.config.js` while the repo has `.eslintrc.json`. Gate with `npx tsc --noEmit` + a dev-server render.
+- Chrome headless clamps `--window-size` to ~500px on Windows — verify mobile at ≥500px. Pages with `next/dynamic` never hydrate inside `--virtual-time-budget` and `whileInView` Reveals stay at `opacity:0`; temporarily hardcode `prefersReducedMotion = true` in `reveal.tsx`, capture, then `git checkout --`.
+- **Mixed line endings — verify per file, never assume.** The Edit/Write tools emit CRLF, so any edit to an LF file rewrites the whole file unless you normalise afterwards. The reverse also bites. Measure with node (`(s.match(/\r\n/g)||[]).length` over `git show HEAD:<path>`) — **`grep -c $'\r'` in this Git Bash does not expand `$'\r'` and reports every line as a match**, which produced a completely wrong CRLF list once. Known CRLF-in-git: `bottom-action-bar.tsx`, `breadcrumbs.tsx`, `footer.tsx`, `request-quote-wizard.tsx`, `whatsapp-float.tsx`, `blog/blog-client-page.tsx`. Everything else checked so far is LF.
+- Tailwind is **v4** (4.1.18), despite the `tailwind.config.ts` file. `rotate-*` sets the CSS `rotate` property, not `transform`, so `getComputedStyle(el).transform` reads `none` on a rotated icon — check `.rotate`. The `rtl:` variant does work.

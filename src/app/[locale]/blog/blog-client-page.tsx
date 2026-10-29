@@ -15,6 +15,7 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 import { sanitizeTitle } from "@/lib/sanitize-html";
 import PageHero, { HeroCTAButtons } from "@/components/sections/page-hero";
 import { Reveal, RevealStaggerGroup } from "@/components/reveal";
+import BlogPagination from "@/components/blog-pagination";
 
 function Sidebar({ categories, activeCategory }: { categories: WpCategory[], activeCategory?: string }) {
     const t = useTranslations('BlogPage');
@@ -58,7 +59,7 @@ function Sidebar({ categories, activeCategory }: { categories: WpCategory[], act
 }
 
 
-export default function BlogClientPage({ posts, categories, activeCategory }: { posts: WpPost[], categories: WpCategory[], activeCategory?: string }) {
+export default function BlogClientPage({ posts, categories, activeCategory, currentPage, totalPages }: { posts: WpPost[], categories: WpCategory[], activeCategory?: string, currentPage: number, totalPages: number }) {
     const t = useTranslations('BlogPage');
 
     return (
@@ -77,7 +78,7 @@ export default function BlogClientPage({ posts, categories, activeCategory }: { 
                     <main className="w-full lg:w-3/4">
                         {posts.length > 0 ? (
                             <RevealStaggerGroup
-                                key={activeCategory ?? 'all'}
+                                key={`${activeCategory ?? 'all'}-${currentPage}`}
                                 className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"
                             >
                                 {posts.map((post) => {
@@ -135,6 +136,14 @@ export default function BlogClientPage({ posts, categories, activeCategory }: { 
                                     <Link href="/blog">{t('noPosts.button')}</Link>
                                 </Button>
                             </div>
+                        )}
+
+                        {posts.length > 0 && (
+                            <BlogPagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                activeCategory={activeCategory}
+                            />
                         )}
                     </main>
                     <Sidebar categories={categories} activeCategory={activeCategory} />

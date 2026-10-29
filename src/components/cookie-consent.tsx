@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/navigation';
 import Analytics from '@/components/analytics';
+import GoogleTagManager from '@/components/google-tag-manager';
 import { useTranslations } from 'next-intl';
 
 export default function CookieConsent() {
@@ -70,7 +71,12 @@ export default function CookieConsent() {
   };
 
   if (analyticsEnabled) {
-    return <Analytics />;
+    return (
+      <>
+        <GoogleTagManager />
+        <Analytics />
+      </>
+    );
   }
 
   if (!showConsent) {

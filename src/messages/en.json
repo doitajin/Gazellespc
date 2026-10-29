@@ -2763,6 +2763,13 @@
     "heroEyebrow": "Blog",
     "heroWhatsappMessage": "Hello Gazelle, I'd like to ask about working with your team.",
     "readMore": "Read More",
+    "pagination": {
+      "label": "Blog pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "goToPage": "Go to page {page}",
+      "pageTitle": "Page {page}"
+    },
     "proof": {
       "insights": "Marketing & SEO insights",
       "gcc": "Oman & the wider GCC",
