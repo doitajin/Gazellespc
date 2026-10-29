@@ -473,7 +473,7 @@ function createBillboardGeometry(data: {
 }
 
 function makeDataTexture(size: number, data: Float32Array): DataTexture {
-  const texture = new DataTexture(data as unknown as BufferSource, size, size, RGBAFormat, FloatType);
+  const texture = new DataTexture(data, size, size, RGBAFormat, FloatType);
   texture.minFilter = NearestFilter;
   texture.magFilter = NearestFilter;
   texture.wrapS = ClampToEdgeWrapping;
