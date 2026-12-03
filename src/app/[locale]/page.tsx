@@ -60,11 +60,6 @@ export default async function Home({ params }: Props) {
     '@type': 'WebSite',
     name: 'Gazelle SPC',
     url: 'https://www.gazellespc.com',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://www.gazellespc.com/search?q={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
   };
 
   return (

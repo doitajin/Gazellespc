@@ -26,10 +26,10 @@ export function buildAlternateLinks(slug: string, pathPrefix: string): string {
     .join('\n');
 }
 
-export function buildUrlEntry(loc: string, lastmod: string, changefreq: string, priority: number, altLinks: string): string {
+export function buildUrlEntry(loc: string, lastmod: string | undefined, changefreq: string, priority: number, altLinks: string): string {
+  const lastmodLine = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
   return `  <url>
-    <loc>${escapeXml(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeXml(loc)}</loc>${lastmodLine}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${altLinks}
@@ -44,11 +44,10 @@ ${urls.join('\n')}
 </urlset>`;
 }
 
-export function wrapSitemapIndex(sitemaps: { loc: string; lastmod: string }[]): string {
+export function wrapSitemapIndex(sitemaps: { loc: string; lastmod?: string }[]): string {
   const entries = sitemaps
     .map((s) => `  <sitemap>
-    <loc>${escapeXml(s.loc)}</loc>
-    <lastmod>${s.lastmod}</lastmod>
+    <loc>${escapeXml(s.loc)}</loc>${s.lastmod ? `\n    <lastmod>${s.lastmod}</lastmod>` : ''}
   </sitemap>`)
     .join('\n');
 

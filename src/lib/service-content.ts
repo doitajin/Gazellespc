@@ -125,6 +125,23 @@ const asRecord = (value: unknown): Record<string, unknown> | undefined =>
     ? (value as Record<string, unknown>)
     : undefined;
 
+/** Result data is displayable only with a source, period, baseline and method. */
+function hasMeasurementEvidence(value: unknown): boolean {
+  const evidence = asRecord(value);
+  return Boolean(
+    asString(evidence?.sourceUrl) &&
+    asString(evidence?.measurementPeriod) &&
+    asString(evidence?.baseline) &&
+    asString(evidence?.method)
+  );
+}
+
+/** Case stories also need an explicit reference confirming publication permission. */
+function hasStoryEvidence(value: unknown): boolean {
+  const evidence = asRecord(value);
+  return hasMeasurementEvidence(value) && Boolean(asString(evidence?.permissionReference));
+}
+
 /** `t.raw` throws (or warns loudly) on a missing key; probe with `has` first. */
 function read(t: ServiceTranslator, key: string): unknown {
   try {
@@ -295,7 +312,7 @@ function buildMetricGroups(
   const metricsBlock = asRecord(read(t, 'metrics'));
   const data = (serviceMetrics as Record<string, Record<string, unknown>>)[slug];
 
-  if (data) {
+  if (data && hasMeasurementEvidence(data.evidence)) {
     // Labels are derived from what each value actually *is*, not from the
     // `metrics.label1..4` strings. Those read "Projects Delivered / Happy
     // Clients / Client Retention / Team Members" on every service, while the
@@ -334,7 +351,7 @@ function buildMetricGroups(
   // `benefits` (website-speed-optimization) carries hard outcome stats of its
   // own — value/label pairs rather than service lines.
   const benefits = asRecord(read(t, 'benefits'));
-  if (benefits) {
+  if (benefits && hasMeasurementEvidence(read(t, 'benefitsEvidence'))) {
     const items = numberedEntries(benefits)
       .map(asRecord)
       .filter((entry): entry is Record<string, unknown> => Boolean(entry))
@@ -412,6 +429,7 @@ export function buildServiceContent(
   const storyRecord = asRecord(read(t, 'story'));
   const storyTitle = asString(storyRecord?.title);
   const storyParagraph = asString(storyRecord?.paragraph);
+  const storyEvidence = read(t, 'storyEvidence');
 
   const industriesRecord = asRecord(read(t, 'industries'));
   const industryItems = Array.isArray(industriesRecord?.items)
@@ -463,7 +481,7 @@ export function buildServiceContent(
     capabilityGroups: buildCapabilityGroups(t, labels),
     metricGroups: buildMetricGroups(slug, t, labels, locale),
     story:
-      storyTitle && storyParagraph
+      storyTitle && storyParagraph && hasStoryEvidence(storyEvidence)
         ? { title: storyTitle, paragraph: storyParagraph }
         : null,
     differentiators: buildDifferentiators(t),
@@ -495,7 +513,7 @@ export function buildServiceContent(
 }
 
 export type ServiceFacts = {
-  /** Straight from the metrics bundle — real, not inferred. */
+  /** Shown only when the metrics bundle includes verifiable measurement context. */
   timeline: string | null;
 };
 
@@ -509,10 +527,8 @@ export function serviceFacts(
 
   return {
     timeline:
-      typeof timelineRaw === 'string'
+      hasMeasurementEvidence(data?.evidence) && typeof timelineRaw === 'string'
         ? localizeDuration(timelineRaw, locale, duration)
-        : timelineRaw === undefined || timelineRaw === null
-          ? null
-          : String(timelineRaw),
+        : null,
   };
 }

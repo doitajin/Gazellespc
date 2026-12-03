@@ -2,6 +2,7 @@
 import { getCaseStudyBySlug, getCaseStudies, getCaseStudyImage } from "@/lib/wordpress";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import NextLink from "next/link";
 import { Link } from "@/navigation";
 import { ArrowLeft, Clock, Calendar, Folder } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -50,10 +51,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const excerpt = study.excerpt?.rendered.replace(/<[^>]+>/g, '') || '';
   const image = getCaseStudyImage(study);
+  const t = await getTranslations({ locale, namespace: 'PortfolioPostPage' });
+  const description = locale === 'ar' ? t('arabicNarrativeUnavailable') : excerpt;
 
   return {
     title: sanitizeTitle(study.title.rendered),
-    description: excerpt,
+    description,
     alternates: {
       canonical: `/${locale}/portfolio/${study.slug}`,
       languages: locales.reduce((acc, l) => {
@@ -65,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       title: sanitizeTitle(study.title.rendered),
-      description: excerpt,
+      description,
       images: [
         {
           url: image.src,
@@ -79,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: sanitizeTitle(study.title.rendered),
-      description: excerpt,
+      description,
       images: [image.src],
     },
   };
@@ -174,10 +177,12 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <article>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
+      {locale === 'en' ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        />
+      ) : null}
       <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-32 relative overflow-hidden">
         <Spotlight />
         <div className="container px-4 md:px-6 relative z-10">
@@ -235,10 +240,24 @@ export default async function CaseStudyPage({ params }: Props) {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div
-                    className="prose prose-lg dark:prose-invert max-w-none text-foreground/90 prose-headings:font-headline border-t pt-8"
-                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(study.content?.rendered || '') }}
-                  />
+                  {locale === 'ar' ? (
+                    <div lang="ar" dir="rtl" className="space-y-4 border-t pt-8 text-right">
+                      <p className="text-base leading-relaxed text-muted-foreground">
+                        {t('arabicNarrativeUnavailable')}
+                      </p>
+                      <NextLink
+                        href={`/en/portfolio/${study.slug}`}
+                        className="inline-flex text-sm font-medium text-accent-ink underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                      >
+                        {t('viewEnglishCaseStudy')}
+                      </NextLink>
+                    </div>
+                  ) : (
+                    <div
+                      className="prose prose-lg dark:prose-invert max-w-none text-foreground/90 prose-headings:font-headline border-t pt-8"
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(study.content?.rendered || '') }}
+                    />
+                  )}
                 </CardContent>
               </Card>
             </GlowCard>
@@ -249,4 +268,3 @@ export default async function CaseStudyPage({ params }: Props) {
     </article>
   );
 }
-

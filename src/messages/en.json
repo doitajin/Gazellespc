@@ -185,7 +185,7 @@
     "industriesCustomEyebrow": "Bespoke GCC Sector Architecture",
     "processDeliverables": "Deliverables:",
     "servicesStack": {
-      "web-design-company-muscat": {
+      "web-design-company-oman": {
         "tag": "Web Architecture",
         "deliverable1": "Headless Next.js",
         "deliverable2": "Bilingual RTL / LTR",
@@ -203,9 +203,9 @@
         "deliverable2": "WhatsApp AI Agent",
         "deliverable3": "CRM Automation"
       },
-      "digital-marketing-agency-muscat": {
+      "digital-marketing-oman": {
         "tag": "Performance Ads",
-        "deliverable1": "Google Ads Muscat",
+        "deliverable1": "Google Ads Oman",
         "deliverable2": "Conversion Funnels",
         "deliverable3": "Verified ROI Analytics"
       },
@@ -540,7 +540,7 @@
         "q3": "Do you offer bilingual solutions for Arabic and English teams?",
         "a3": "Absolutely. Every platform we build supports both Arabic and English, with proper RTL support and culturally appropriate interfaces for local and international teams.",
         "q4": "How long does a typical digital transformation project take?",
-        "a4": "Timelines vary based on scope, but most projects take 8-16 weeks from discovery to deployment. We phase implementations to maintain operational continuity."
+        "a4": "Timing depends on integrations, site access, information approvals and operational constraints. We agree a schedule after reviewing the project scope."
       }
     },
     "manufacturing-digital-marketing-muscat": {
@@ -828,7 +828,7 @@
         "q3": "Is the customer portal available in Arabic?",
         "a3": "Yes, fully. Both the customer portal and driver app are available in Arabic and English, with automatic language detection.",
         "q4": "How long does implementation take?",
-        "a4": "Basic dispatch and tracking can be live in 4-6 weeks. Full implementation with integrations typically takes 8-12 weeks."
+        "a4": "Timing depends on the fleet tools, data access, integrations and rollout requirements. We agree a schedule after reviewing the current systems and project scope."
       }
     },
     "agriculture-digital-marketing-muscat": {
@@ -1141,13 +1141,14 @@
         "a4": "We integrate with Thawani, OmanNet, and international gateways like Stripe and PayPal, giving your customers the payment options they prefer."
       }
     },
-    "energy-digital-marketing-muscat": {
+    "mining-and-minerals-digital-solutions-oman": {
       "title": "Mining & Minerals",
-      "shortDescription": "Digital solutions for Oman's mining, minerals, and resource extraction sectors.",
-      "longDescription": "We provide specialized digital marketing and web development services for Oman's mining and minerals sector. From showcasing extraction capabilities to engaging with government and private stakeholders, we build your digital presence.",
+      "shortDescription": "Digital project and website scope for Oman’s mining and minerals sector.",
+      "longDescription": "We scope company, site and project information around material the client approves for publication. Data feeds, dashboards and system connections depend on verified sources, provider support and access; they are not assumed.",
       "seo": {
-        "title": "Mining & Minerals Digital Marketing in Muscat | Gazelle SPC",
-        "description": "Expert digital solutions for the mining and energy industry in Oman. We provide asset management software, safety monitoring, and data analytics services."
+        "title": "Mining and Minerals Digital Solutions in Oman | Gazelle SPC",
+        "description": "Web content and digital project scope for mining and minerals organizations in Oman. Data sources, system connections and reporting are confirmed per project.",
+        "keywords": "mining digital solutions Oman, minerals website Oman, mining sector digital services Oman"
       },
       "hero": {
         "title": "A Digital Gateway to Global Resources",
@@ -1187,8 +1188,8 @@
         "title": "Essential Features for a Mining Website",
         "subtitle": "A best-in-class mining website must be transparent, data-rich, and cater to a diverse audience of investors, partners, and regulators.",
         "f1": {
-          "title": "Investor Relations Portal",
-          "description": "Corporate portals aligned with Ministry of Energy and Minerals guidelines, replacing generic global frameworks."
+          "title": "Company and project information",
+          "description": "Publish company, site and project details that the client has approved for release."
         },
         "f2": {
           "title": "ESG & Sustainability Reports",
@@ -1231,58 +1232,54 @@
           "description": "A secure and searchable library for technical reports, feasibility studies, and regulatory filings."
         }
       },
-      "seoKeywords": "energy digital marketing Muscat",
-      "serviceOutputName": "Custom websites and digital marketing for the mining and minerals industry",
+      "seoKeywords": "mining digital solutions Oman, minerals website Oman, mining sector digital services Oman",
+      "serviceOutputName": "Websites and digital project support for mining and minerals organizations",
       "cta": {
         "title": "Let's Discuss Your Project",
         "description": "Tell us about your business goals and we'll create a plan that works for your industry.",
         "button": "Start the Conversation"
       },
       "customerProblem": {
-        "title": "Energy Sector Digital Transformation Challenges",
-        "description": "Energy companies in Oman — from renewables to traditional power — face pressure to optimise operations, meet ESG reporting requirements, and attract investment. Legacy infrastructure, complex regulatory requirements, and the need for real-time data make digital transformation essential but difficult to execute without disrupting operations."
+        "title": "Mining and minerals project information",
+        "description": "Teams may need to present site details, project updates and approved operational information to different audiences. The page scope depends on which information the client can verify and publish."
       },
       "whyGazelle": {
-        "title": "Why Energy Companies Trust Gazelle",
-        "subtitle": "Digital solutions built for the energy sector's unique requirements.",
+        "title": "Project scope for mining and minerals",
+        "subtitle": "Pages and data connections depend on approved information and verified project sources.",
         "items": [
           {
-            "icon": "LuGlobe",
-            "title": "ESG Reporting",
-            "description": "Automated ESG data collection and reporting dashboards for investors and regulators."
+            "icon": "LuGem",
+            "title": "Mining project pages",
+            "description": "Organize company and project details using information approved for publication."
           },
           {
             "icon": "LuShield",
-            "title": "Regulatory Compliance",
-            "description": "Solutions that meet Oman's energy sector regulations and international standards."
+            "title": "Verified data sources",
+            "description": "Include operational or environmental data only when the client confirms its source, units and reporting scope."
           },
           {
-            "icon": "LuChartLine",
-            "title": "Operational Analytics",
-            "description": "Real-time dashboards for production monitoring, maintenance tracking, and performance optimisation."
+            "icon": "LuGlobe",
+            "title": "Stakeholder information",
+            "description": "Define which information is intended for investors, partners, staff or the public before publishing."
           },
           {
             "icon": "LuUsers",
-            "title": "Stakeholder Portals",
-            "description": "Bilingual portals for investors, partners, and regulatory bodies with role-based access."
+            "title": "Project access",
+            "description": "Any restricted information or user access depends on the systems and permissions included in scope."
           }
         ]
       },
-      "story": {
-        "title": "From Monthly Reports to Real-Time ESG Dashboards",
-        "paragraph": "A renewable energy company in Duqm needed to provide monthly ESG reports to their investors. The data was scattered across spreadsheets, email chains, and manual meter readings. We built an integrated platform that automatically collected environmental data, calculated key metrics, and generated investor-ready reports. What used to take a full-time analyst a week now takes minutes, and investors get real-time access to their dashboard."
-      },
       "faq": {
-        "title": "Frequently Asked Questions",
-        "subtitle": "Common questions about digital solutions for the energy sector.",
-        "q1": "How do you ensure data accuracy for ESG reporting?",
-        "a1": "We implement automated data collection from sensors and meters where possible, with validation rules and audit trails to ensure data integrity for regulatory reporting.",
-        "q2": "Can your solutions work in remote field locations?",
-        "a2": "Yes. Our platforms are designed for areas with limited connectivity, with offline data collection capabilities that sync when connections are available.",
-        "q3": "Do you integrate with existing SCADA systems?",
-        "a3": "Yes. We have experience integrating with SCADA, DCS, and other industrial control systems commonly used in the energy sector.",
-        "q4": "How long does implementation typically take?",
-        "a4": "Most energy sector projects take 10-16 weeks, depending on the number of data sources and integration complexity."
+        "title": "Mining and Minerals FAQ",
+        "subtitle": "Questions about project information, data sources and system access.",
+        "q1": "What project data can appear on a website or dashboard?",
+        "a1": "Only information the client approves and can verify. The source, units, date range and update responsibility should be agreed before publication.",
+        "q2": "Can a site connect to operational or field systems?",
+        "a2": "That depends on the system interface, data access and site connectivity. We check provider support and permissions before including an integration in scope.",
+        "q3": "Can separate mining projects have their own pages?",
+        "a3": "Page structure can be scoped around project information the client provides and approves. Live status or resource data is not assumed.",
+        "q4": "How do you prepare information for different audiences?",
+        "a4": "The client defines which approved information is intended for investors, partners, staff or public visitors before the page structure is agreed."
       }
     },
     "construction-digital-marketing-muscat": {
@@ -1575,11 +1572,12 @@
     },
     "real-estate-digital-marketing-muscat": {
       "title": "Real Estate in Muscat, Oman",
-      "shortDescription": "Elevating property showcases with immersive digital experiences.",
-      "longDescription": "We transform real estate marketing with high-performance property portals and virtual tours. Whether you're selling ITC properties like Al Mouj or local rentals, our solutions accelerate sales and streamline property management.",
+      "shortDescription": "Property websites and digital work scoped around the listing data and systems each client already uses.",
+      "longDescription": "We scope property pages, filters, enquiry forms and related content around information the client approves. Listing feeds, virtual tours, calculators, alerts and CRM connections depend on the selected providers and access. No Oman MLS or IDX compatibility is assumed.",
       "seo": {
-        "title": "Real Estate Digital Marketing in Muscat, Oman",
-        "description": "Grow your real estate business in Oman with our digital solutions — property portals, CRM systems, and virtual tour integrations that sell properties faster."
+        "title": "Real Estate Websites and Digital Marketing in Muscat, Oman",
+        "description": "Real estate websites and digital marketing in Muscat, Oman. Scope may include listing pages, filters and enquiry forms; data feeds and third-party connections are confirmed for each provider.",
+        "keywords": "real estate website Oman, property website Muscat, property enquiries Oman"
       },
       "hero": {
         "title": "Your Digital Real Estate Brokerage",
@@ -1607,8 +1605,8 @@
           "description": "Use chatbots and automated emails to instantly respond to inquiries and nurture leads."
         },
         "b6": {
-          "title": "Analyze Market Trends",
-          "description": "Integrate with MLS/IDX data to display real-time market statistics and property values."
+          "title": "Review listing data options",
+          "description": "Any reporting view depends on data the client can share from selected systems. No MLS or IDX feed is assumed."
         }
       },
       "openHouse": {
@@ -1623,8 +1621,8 @@
           "description": "A powerful, filterable search engine for users to find properties by location, price, size, and features."
         },
         "f2": {
-          "title": "IDX/MLS Integration",
-          "description": "Easily integrate with your Multiple Listing Service to display up-to-date property listings automatically."
+          "title": "Listing data sources",
+          "description": "Automatic updates depend on a compatible provider API or export and client access. We verify these before promising a feed."
         },
         "f3": {
           "title": "High-Quality Listing Pages",
@@ -1666,8 +1664,8 @@
       "seoKeywords": "real estate digital marketing Muscat",
       "coreServices": {
         "f2": {
-          "title": "IDX/MLS Integration",
-          "description": "Easily integrate with your Multiple Listing Service to display up-to-date property listings automatically."
+          "title": "Listing data sources",
+          "description": "Automatic updates depend on a compatible provider API or export and client access. We verify these before promising a feed."
         },
         "f3": {
           "title": "High-Quality Listing Pages",
@@ -1698,7 +1696,7 @@
       },
       "whyGazelle": {
         "title": "Why Real Estate Agencies Choose Gazelle",
-        "subtitle": "Digital platforms that sell properties faster.",
+        "subtitle": "Property pages and enquiry routes scoped around approved listing information and available systems.",
         "items": [
           {
             "icon": "LuHouse",
@@ -1722,21 +1720,17 @@
           }
         ]
       },
-      "story": {
-        "title": "From PDF Brochures to a Digital Property Marketplace",
-        "paragraph": "A real estate agency in Muscat had a library of PDF property brochures that were outdated within weeks. Agents spent hours on the phone answering basic questions about properties. We built a complete property portal with live MLS integration, virtual tours, automated WhatsApp enquiry responses, and a client portal for buyers to save favourites. The agency's website traffic tripled and the time from listing to offer decreased by 40%."
-      },
       "faq": {
         "title": "Frequently Asked Questions",
         "subtitle": "Common questions about digital solutions for real estate.",
-        "q1": "Can you integrate with existing MLS platforms in Oman?",
-        "a1": "Yes. We integrate with major MLS platforms and can also build custom MLS solutions if your agency manages its own listings.",
-        "q2": "Do you offer virtual tour creation services?",
-        "a2": "Yes. We can produce 360-degree virtual tours, floor plans, and video walkthroughs for your properties, all integrated into the listing pages.",
-        "q3": "How do you handle enquiries from the website?",
-        "a3": "Enquiries can go to email, WhatsApp, or your CRM automatically. We recommend WhatsApp integration since that's how most Omani buyers prefer to communicate.",
-        "q4": "Is the portal optimised for mobile?",
-        "a4": "Yes. Over 70% of property searches happen on mobile in Oman. Our portals are designed mobile-first with fast loading, smooth scrolling, and easy contact options."
+        "q1": "Can my site sync with our property data source?",
+        "a1": "Only if the selected provider offers a compatible API or export and the client can provide access. We verify this before promising automatic listings; no Oman MLS feed is assumed.",
+        "q2": "Can property pages include virtual tours?",
+        "a2": "That depends on the tour provider, available media and the way the client wants to publish it. We confirm these details before including a tour connection in scope.",
+        "q3": "Where do website enquiries go?",
+        "a3": "We agree the recipient and route for each form. Email, WhatsApp or CRM delivery depends on the selected setup and available access.",
+        "q4": "Can visitors use the property pages on a phone?",
+        "a4": "The page layout can be scoped for phone and desktop sizes. Search, maps and external media depend on the selected tools and their behavior."
       }
     },
     "it-digital-marketing-muscat": {
@@ -1891,11 +1885,12 @@
     },
     "healthcare-digital-marketing-muscat": {
       "title": "Healthcare & Pharma in Muscat, Oman",
-      "shortDescription": "Advancing patient care through secure digital health solutions.",
-      "longDescription": "We develop secure, compliant digital platforms for the healthcare sector. Our solutions improve patient engagement, streamline appointment scheduling, and enhance telemedicine capabilities.",
+      "shortDescription": "Healthcare websites and patient information pages, scoped with the clinic’s approved content and selected systems.",
+      "longDescription": "We plan clinic pages and enquiry flows around content the care team approves. Before adding forms, booking links or system connections, we confirm what information the site handles, where it goes, who may access it and which providers are involved. Security and legal requirements depend on the actual setup and must be verified for each project.",
       "seo": {
-        "title": "Healthcare Digital Marketing in Muscat, Oman",
-        "description": "Improve patient care with our health-tech solutions for hospitals and clinics in Oman. We develop EHR systems, telemedicine platforms, and patient portals."
+        "title": "Healthcare Websites and Digital Projects in Muscat, Oman",
+        "description": "Healthcare website content and digital project scope for clinics in Muscat, Oman. Appointment forms and system connections depend on the selected provider and confirmed requirements.",
+        "keywords": "healthcare website Muscat, clinic website Oman, patient information website Oman"
       },
       "hero": {
         "title": "The Digital Front Door to Patient Care",
@@ -1928,12 +1923,12 @@
         }
       },
       "empoweringPatients": {
-        "title": "Empowering Patients Through Technology",
-        "description": "Modern healthcare is about empowering patients. A secure patient portal where they can view lab results, request prescription refills, and communicate with their doctor gives them active control over their health journey. Integrating features like online appointment booking reduces phone call volume while strictly adhering to Oman's Personal Data Protection Law (PDPL)."
+        "title": "Clinic-approved information and contact routes",
+        "description": "A clinic can publish approved service information and direct visitors to its chosen booking or patient system. The website does not replace clinical advice or verify health information."
       },
       "coreFeatures": {
         "title": "Core Components of a Healthcare Website",
-        "subtitle": "A successful healthcare website must be accessible, informative, and completely secure.",
+        "subtitle": "Clinic websites need clear service information and contact routes. Forms and system links depend on the provider, data and access in scope.",
         "f1": {
           "title": "Doctor & Staff Profiles",
           "description": "Detailed profiles of medical professionals with their specialties, credentials, and philosophies of care."
@@ -1943,12 +1938,12 @@
           "description": "A comprehensive, easy-to-navigate directory of medical services, treatments, and departments."
         },
         "f3": {
-          "title": "Online Appointment Booking",
-          "description": "A secure, PDPL-compliant system for patients to book and manage their appointments online."
+          "title": "Appointment request flow",
+          "description": "Required fields, recipients and data destinations are confirmed with the clinic before a form is implemented."
         },
         "f4": {
-          "title": "Secure Patient Portal",
-          "description": "Allow patients to access their medical records, test results, and communicate with their care team."
+          "title": "Link to an existing patient service",
+          "description": "A link or connection is included only when the selected provider supports it and the clinic confirms the route."
         },
         "f5": {
           "title": "Health Information Library",
@@ -1960,23 +1955,23 @@
         }
       },
       "techSolutions": {
-        "title": "Integrating Health-Tech Solutions",
-        "subtitle": "Leverage technology to provide better care, improve access, and streamline administrative processes.",
+        "title": "Forms and provider connections",
+        "subtitle": "Any connection depends on the clinic’s selected providers, access and confirmed requirements.",
         "s1": {
-          "title": "Telehealth Integration",
-          "description": "Embed a secure video consultation platform for remote patient appointments."
+          "title": "Telehealth links",
+          "description": "Link to a clinic-selected service only after the provider and the required data flow are confirmed."
         },
         "s2": {
-          "title": "Symptom Checker Chatbot",
-          "description": "An AI-powered tool to help patients identify potential conditions and guide them to the right service."
+          "title": "Service navigation",
+          "description": "A website can direct visitors to clinic-approved services and contact details. It should not assess symptoms, diagnose conditions or recommend treatment."
         },
         "s3": {
-          "title": "Digital Patient Intake Forms",
-          "description": "Allow patients to fill out registration and history forms online before their visit."
+          "title": "Patient enquiry forms",
+          "description": "The clinic defines the fields, recipient, storage and access before patient information is collected."
         },
         "s4": {
-          "title": "PDPL-Compliant Hosting",
-          "description": "Ensure your website and data are hosted in a secure, PDPL-compliant environment that meets Ministry of Health standards."
+          "title": "Data-flow and provider review",
+          "description": "The clinic and its selected providers define hosting, access and data flow for each form or connection. Required controls must be verified before any compliance claim is made."
         }
       },
       "seoKeywords": "healthcare digital marketing Muscat",
@@ -1991,28 +1986,28 @@
         "description": "Patients in Oman expect to book appointments online, access medical records, and communicate with providers digitally. But many clinics and hospitals still operate with phone-based booking, paper records, and limited online presence. Healthcare providers who invest in digital patient experiences not only attract more patients but also improve operational efficiency and reduce no-show rates."
       },
       "whyGazelle": {
-        "title": "Why Healthcare Providers Choose Gazelle",
-        "subtitle": "Digital solutions that improve patient care and operational efficiency.",
+        "title": "Project scope for healthcare websites",
+        "subtitle": "The clinic approves the information, providers and data handling included in each project.",
         "items": [
           {
             "icon": "LuHeartPulse",
-            "title": "Patient Portal",
-            "description": "Online appointment booking, medical records access, and secure messaging with providers."
+            "title": "Patient information pages",
+            "description": "Present clinic-approved service information and routes to existing booking or patient systems. Provider connections require separate verification."
           },
           {
             "icon": "LuSmartphone",
-            "title": "Mobile Health",
-            "description": "Patient apps for appointment reminders, prescription refills, and telehealth consultations."
+            "title": "Responsive clinic pages",
+            "description": "Scope service details and contact routes for mobile screens. Apps, reminders and telehealth are separate integrations, not assumed features."
           },
           {
             "icon": "LuShield",
-            "title": "Data Privacy",
-            "description": "HIPAA-compliant and PDPL-compliant solutions for patient data protection."
+            "title": "Data flow and access",
+            "description": "Map form fields, destinations, providers and access before collecting patient information. The clinic confirms applicable requirements with qualified advisors."
           },
           {
             "icon": "LuUsers",
-            "title": "Practice Management",
-            "description": "Digital scheduling, billing, and patient communication tools for clinic staff."
+            "title": "Clinic workflows",
+            "description": "Appointment and enquiry routing depends on the clinic’s existing system and the selected provider’s capabilities."
           }
         ]
       },
@@ -2023,14 +2018,14 @@
       "faq": {
         "title": "Frequently Asked Questions",
         "subtitle": "Common questions about digital solutions for healthcare.",
-        "q1": "How do you ensure patient data privacy?",
-        "a1": "Our healthcare solutions are designed for PDPL and HIPAA compliance. We implement encryption, access controls, audit trails, and data localisation to protect patient information.",
-        "q2": "Can you integrate with existing EHR systems?",
-        "a2": "Yes. We integrate with major EHR platforms including Epic, Cerner, and locally used systems in Oman, ensuring seamless data flow between systems.",
-        "q3": "Do you offer telehealth capabilities?",
-        "a3": "Yes. We build HIPAA-compliant video consultation platforms that integrate with your scheduling and billing systems, supporting both Arabic and English.",
-        "q4": "Is the booking system available in Arabic?",
-        "a4": "Yes. The entire patient experience — from booking to reminders to follow-up — is available in Arabic and English, with language selection remembered for returning patients."
+        "q1": "How do you scope patient data on a website?",
+        "a1": "We identify the form fields, where submissions go, who can access them and which providers process them. The clinic and its providers confirm applicable legal and security requirements. This page makes no blanket compliance promise.",
+        "q2": "Can a website connect to our EHR or appointment system?",
+        "a2": "Only after checking provider support, interface access, data mapping and permissions. We confirm the specific system and scope before proposing a connection.",
+        "q3": "Can the site link to a telehealth or patient service?",
+        "a3": "That depends on the clinic’s selected provider and approved configuration. We do not promise an embedded platform or claim that a provider meets a standard without verification.",
+        "q4": "Can patient pages be available in Arabic and English?",
+        "a4": "We can agree a language scope for selected pages and forms. The clinic team should review translated clinical content, and bilingual delivery is not assumed for every feature."
       }
     },
     "cleaning-services-digital-marketing-muscat": {
@@ -2451,7 +2446,7 @@
       "logistics-digital-marketing-muscat": "Supply Chain & Tracking",
       "agriculture-digital-marketing-muscat": "AgriTech & Cold Chain",
       "tourism-digital-marketing-muscat": "Experiential & Booking",
-      "energy-digital-marketing-muscat": "Mining & Natural Assets",
+      "mining-and-minerals-digital-solutions-oman": "Mining & Minerals",
       "construction-digital-marketing-muscat": "Tenders & Infrastructure",
       "financial-services-digital-marketing-muscat": "FinTech & Banking UX",
       "retail-and-fb-digital-marketing-muscat": "Omnichannel & WhatsApp",
@@ -2827,7 +2822,9 @@
   },
   "PortfolioPostPage": {
     "otherProjects": "Other Projects",
-    "backToPortfolio": "Back to Portfolio"
+    "backToPortfolio": "Back to Portfolio",
+    "arabicNarrativeUnavailable": "The case narrative is currently available only in English.",
+    "viewEnglishCaseStudy": "View the case study in English"
   },
   "CtaForm": {
     "title": "Let's Discuss Your Project",
@@ -3019,10 +3016,10 @@
     "p1": "Gazelle SPC (\"us\", \"we\", or \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website https://www.gazellespc.com.",
     "h2_1": "Information We Collect",
     "p2": "We may collect personal information from you in a variety of ways, including, but not limited to, when you visit our site, fill out a form, and in connection with other activities, services, features or resources we make available on our Site. Users may be asked for, as appropriate, name, email address, phone number.",
-    "li1_strong": "Usage Data:",
-    "li1_text": "We automatically collect information on how the Site is accessed and used. This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Site that you visit, the time and date of your visit, the time spent on those pages.",
-    "li2_strong": "Tracking & Cookies Data:",
-    "li2_text": "We use cookies and similar tracking technologies to track the activity on our Site and hold certain information.",
+    "li1_strong": "Analytics after consent:",
+    "li1_text": "Google Analytics and tags loaded through Google Tag Manager may process usage information after you grant consent. The details depend on the tools’ configuration.",
+    "li2_strong": "Consent and browser storage:",
+    "li2_text": "The site saves your consent choice in this browser’s local storage. Google Analytics and Google Tag Manager load only after you grant consent. If you decline, these tools do not load.",
     "h2_2": "How We Use Your Information",
     "p3": "We may use the information we collect for various purposes:",
     "li3_1": "To provide and maintain our Site",
@@ -3038,7 +3035,7 @@
     "p6_2": "If you have any questions about this Privacy Policy, please contact us.",
     "seo": {
       "title": "Privacy Policy - Gazelle SPC",
-      "description": "Read the Privacy Policy for Gazelle SPC to understand how we collect, use, and protect your personal data in compliance with Oman's PDPL regulations."
+      "description": "Read how Gazelle SPC describes information use and how analytics consent controls work on the site."
     }
   },
   "TermsOfServicePage": {
@@ -3073,7 +3070,7 @@
   },
   "CookieConsent": {
     "title": "We Value Your Privacy",
-    "description": "We use cookies to enhance your browsing experience and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies. Read our <link>Privacy Policy</link>.",
+    "description": "Google Analytics and Google Tag Manager load only after you accept. If you decline, these tools do not load. We save your choice in this browser. Read our <link>Privacy Policy</link>.",
     "decline": "Decline",
     "acceptAll": "Accept All"
   },
@@ -3082,28 +3079,28 @@
       "badge": "Our Services",
       "title": "WordPress Opt. in Muscat, Oman",
       "seo": {
-        "title": "WordPress Optimization in Muscat, Oman | Gazelle SPC",
-        "description": "WordPress optimization in Muscat, Oman. Fix slow sites, improve PageSpeed scores, reduce bounce rates, and boost Google rankings for Omani audiences.",
-        "keywords": "WordPress optimization Muscat, speed up WordPress Oman, slow WordPress fix Gulf"
+        "title": "WordPress Performance Review in Muscat, Oman | Gazelle SPC",
+        "description": "WordPress performance review in Muscat, Oman. Scope may include theme and plugin review, database, media handling and caching based on the site setup.",
+        "keywords": "WordPress performance Oman, WordPress theme review Muscat, WordPress plugin review Oman"
       },
-      "shortDescription": "A slow WordPress site loses visitors and rankings. We fix the underlying issues and get your load times under 2 seconds.",
-      "longDescription": "If your WordPress site takes more than 3 seconds to load, you're losing customers. We identify exactly what's slowing your site down — bloated plugins, uncompressed images, slow database queries — and fix each issue methodically. The result is a faster site that ranks better on Google and keeps visitors on your pages longer.",
+      "shortDescription": "WordPress-specific performance work for the theme, plugins, database and hosting a site uses.",
+      "longDescription": "We inspect the WordPress installation, active theme and plugins, database, media handling and hosting. The review defines changes that fit the site and its access constraints. We re-test the agreed pages after those changes. Results vary with the site, device, network and third-party services.",
       "coreServices": {
         "s1": {
-          "title": "Performance & Speed",
-          "description": "Page caching, image compression, and code minification to reduce load times significantly."
+          "title": "Theme and plugin review",
+          "description": "Review the active theme and plugins, their versions and dependencies before proposing changes."
         },
         "s2": {
-          "title": "Database Optimization",
-          "description": "Cleaning and indexing your database for faster queries and a more responsive backend."
+          "title": "WordPress media and database",
+          "description": "Check media handling and database activity in the context of the installed site and hosting."
         },
         "s3": {
-          "title": "Plugin & Theme Review",
-          "description": "Identifying and removing unnecessary plugins, and optimizing your active theme's code."
+          "title": "WordPress caching and updates",
+          "description": "Review existing caching and update settings before changing them, since compatibility varies by setup."
         },
         "s4": {
-          "title": "Security & Malware Cleanup",
-          "description": "Fixing vulnerabilities, removing malware, and locking down your site against future attacks."
+          "title": "Site environment",
+          "description": "Check the WordPress and PHP versions, hosting limits and external services that affect the pages in scope."
         },
         "s5": {
           "title": "SEO Optimization",
@@ -3112,7 +3109,8 @@
         "s6": {
           "title": "CDN Integration",
           "description": "Setting up a CDN to serve your content faster to visitors across Oman and beyond."
-        }
+        },
+        "title": "WordPress-specific review areas"
       },
       "keyBenefits": {
         "title": "Key Benefits of WordPress Optimization",
@@ -3125,52 +3123,44 @@
         "b6": "Lower Bounce Rate"
       },
       "process": {
-        "title": "Our Optimization Process",
-        "subtitle": "A clear process to diagnose, fix, and confirm performance improvements with before-and-after proof.",
+        "title": "WordPress review and testing",
+        "subtitle": "The work is scoped to the installation and pages available for review.",
         "step1": {
-          "title": "Comprehensive Website Audit",
-          "description": "We begin with a deep analysis of your website's current speed, performance bottlenecks, and security vulnerabilities."
+          "title": "Review the installation",
+          "description": "Record the WordPress version, theme, plugins, database and hosting details available to the project."
         },
         "step2": {
-          "title": "Strategic Optimization Plan",
-          "description": "Based on the audit, we create a detailed action plan prioritizing the most impactful tasks to achieve the best results quickly."
+          "title": "Agree the change list",
+          "description": "Prioritize proposed changes and note the access or provider dependencies before implementation."
         },
         "step3": {
-          "title": "Technical Optimization",
-          "description": "Our team gets to work implementing technical fixes, from code minification to server-side enhancements."
+          "title": "Apply scoped changes",
+          "description": "Make only the changes agreed for the WordPress setup and pages in scope."
         },
         "step4": {
-          "title": "Security & Backup Setup",
-          "description": "We harden your website's security, scan for malware, and configure a reliable automated backup system for peace of mind."
+          "title": "Check site behavior",
+          "description": "Review the agreed pages and key functions after changes. The test scope depends on the access provided."
         },
         "step5": {
-          "title": "Testing & Reporting",
-          "description": "We provide comprehensive before-and-after performance reports from tools like GTmetrix and Google PageSpeed Insights to show the improvements."
+          "title": "Compare the same pages",
+          "description": "Repeat the agreed checks and record the conditions and remaining constraints."
         },
         "step6": {
-          "title": "Ongoing Monitoring (Optional)",
-          "description": "As an optional service, we offer ongoing monitoring and maintenance to ensure your site remains fast and optimized over time."
+          "title": "Separate ongoing work",
+          "description": "Updates, monitoring and maintenance are separate unless the project scope includes them."
         }
       },
       "faq": {
-        "title": "Frequently Asked Questions",
-        "subtitle": "Common questions about our WordPress optimization services.",
-        "q1": {
-          "question": "How much faster will my website become?",
-          "answer": "While results vary depending on the site's initial state, our clients typically see a 50-80% reduction in load time. We provide a 'before and after' report to show you the exact improvement."
-        },
-        "q2": {
-          "question": "Will optimization affect my website’s design or functionality?",
-          "answer": "No, our work is purely technical and works behind the scenes. Your website's visual design, content, and functionality will remain exactly the same, just much faster."
-        },
-        "q3": {
-          "question": "Can you optimize WooCommerce stores?",
-          "answer": "Yes, we specialize in WooCommerce optimization. We focus on speeding up product pages, category archives, and the checkout process to reduce cart abandonment and increase sales."
-        },
-        "q4": {
-          "question": "Do you offer ongoing monitoring and maintenance?",
-          "answer": "Yes, we offer optional monthly maintenance and monitoring packages to ensure your website remains fast. This includes regular checks, updates, and performance tweaks as needed."
-        }
+        "title": "WordPress Performance FAQ",
+        "subtitle": "Questions about WordPress-specific review and remediation.",
+        "q1": "What do you review on a WordPress site?",
+        "q2": "Could changes affect my design or site functions?",
+        "q3": "Can WooCommerce be included?",
+        "q4": "Are updates and monitoring included?",
+        "a1": "The review can cover the active theme, plugins, database, media handling, caching and hosting, based on the access and pages available.",
+        "a2": "They could. We identify likely dependencies and agree the changes and checks before implementation; the exact test scope depends on site access.",
+        "a3": "WooCommerce pages can be included after checkout and plugin dependencies are reviewed. The affected pages and test criteria are agreed in scope.",
+        "a4": "Ongoing updates and monitoring are not part of a performance review unless they are listed in the project scope."
       },
       "customerProblem": {
         "title": "Your WordPress Site Was Fast Once. What Happened?",
@@ -3316,7 +3306,7 @@
         "title": "Frequently Asked Questions",
         "q1": {
           "question": "How many logo concepts will I receive?",
-          "answer": "Our standard branding package includes 2-3 initial logo concepts for you to review. We then refine your chosen concept based on your feedback until it's perfect."
+          "answer": "We confirm the number of initial concepts and included revision rounds in the selected package."
         },
         "q2": {
           "question": "Can you create bilingual (English & Arabic) branding?",
@@ -3328,7 +3318,7 @@
         },
         "q4": {
           "question": "How long does the branding process take?",
-          "answer": "A typical branding project takes between 3 to 6 weeks, depending on the scope and the speed of feedback. A simple logo design may be quicker, while a full brand strategy and identity project will be on the longer end of that range."
+          "answer": "Timing depends on the deliverables, review rounds and approval process. We confirm a schedule after defining the project scope."
         }
       },
       "metrics": {
@@ -3509,7 +3499,7 @@
         },
         "q2": {
           "question": "How long will it take to get my new website?",
-          "answer": "Most projects take between 6 to 10 weeks from start to launch. The timeline depends on the complexity of your site and how quickly content and feedback are provided. We'll agree on a timeline upfront."
+          "answer": "Timing depends on page count, features, content readiness and review cycles. We agree the schedule after confirming the scope."
         },
         "q3": {
           "question": "Will I be able to update the website myself?",
@@ -3753,7 +3743,7 @@
         "subtitle": "Common questions about our digital marketing services.",
         "q1": {
           "question": "How long does it take to see results from SEO?",
-          "answer": "SEO is a long-term strategy. While some improvements can be seen in a few weeks, significant results like ranking on the first page typically take 4-6 months, depending on the competitiveness of your industry."
+          "answer": "Search visibility depends on the current site, competition, content and technical changes. We do not guarantee a ranking or a date; we agree the work and reporting measures for the project."
         },
         "q2": {
           "question": "Do you provide monthly reports?",
@@ -3894,7 +3884,7 @@
         },
         "q4": {
           "question": "How soon can I expect to see results?",
-          "answer": "You can typically see initial improvements in engagement and follower growth within the first 1-2 months. However, building a strong, organic social media presence is a long-term effort, with more significant results developing over 3-6 months."
+          "answer": "Progress depends on the account, audience, content, budget and platform changes. We do not promise a follower or engagement timeline; we agree reporting measures for the work in scope."
         }
       },
       "metrics": {
@@ -4001,7 +3991,7 @@
         "subtitle": "Common questions about our e-commerce development services.",
         "q1": {
           "question": "How long does it take to build an e-commerce website?",
-          "answer": "A standard e-commerce website typically takes 8 to 14 weeks to build. The timeline can vary based on the complexity of the design, the number of custom features, and the size of your product catalog."
+          "answer": "Timing depends on the catalogue, design, integrations, payment and delivery requirements. We confirm a schedule after reviewing the agreed scope."
         },
         "q2": {
           "question": "Can you connect with local Oman payment gateways like OmanNet?",
@@ -4140,7 +4130,7 @@
         "subtitle": "Common questions about custom WordPress development.",
         "q1": {
           "question": "How long does a custom WordPress site take?",
-          "answer": "Most projects take between 4 to 10 weeks, depending on the features you need. We'll agree on a timeline upfront after understanding your requirements."
+          "answer": "Timing depends on the pages, features, content and integrations in scope. We agree the schedule after reviewing the requirements and access."
         },
         "q2": {
           "question": "Can you make my website work in both English and Arabic?",
@@ -4168,45 +4158,46 @@
       "badge": "Our Services",
       "title": "PageSpeed Opt. in Muscat, Oman",
       "seo": {
-        "title": "Website Speed Optimization in Muscat, Oman | Gazelle SPC",
-        "description": "Website speed optimization in Muscat, Oman. Improve Google PageSpeed scores, Core Web Vitals, and rankings with our proven performance optimization services.",
-        "keywords": "website speed optimization Muscat, page speed optimization Oman, Core Web Vitals Oman"
+        "title": "Website Performance Review in Muscat, Oman | Gazelle SPC",
+        "description": "Platform-agnostic website performance review in Muscat, Oman. Scope is based on selected pages, test conditions and verified bottlenecks.",
+        "keywords": "website performance Oman, Core Web Vitals review Muscat, page speed diagnostics Oman"
       },
-      "shortDescription": "If your site takes more than 3 seconds to load, half your visitors leave before seeing it. We fix that.",
-      "longDescription": "Speed directly affects your Google rankings, your bounce rate, and your sales. In Oman, where mobile data speeds vary and competition is growing, a slow website costs you real business. We identify exactly what's slowing your site down — from bloated images to slow server response times — and fix each issue methodically. The result: a faster site, happier visitors, and better Google rankings.",
+      "shortDescription": "Platform-agnostic performance review and fixes, scoped around measured page bottlenecks and Core Web Vitals.",
+      "longDescription": "We assess the selected pages under agreed device and test conditions, review issues such as image delivery, render-blocking assets, scripts and server response, then implement scoped changes and repeat the same checks. Scores vary by page, device, network and third-party dependencies. We do not guarantee a score or sales result.",
       "coreServices": {
         "s1": {
-          "title": "Speed Audit & Benchmarking",
-          "description": "We measure LCP, FID, CLS, and total load time to identify exactly what's slowing your site down."
+          "title": "Baseline and test conditions",
+          "description": "Agree the URLs, device profile and test conditions, then record the available performance measures."
         },
         "s2": {
-          "title": "Code Minification",
-          "description": "Compressing HTML, CSS, and JavaScript files so the browser loads your pages faster."
+          "title": "Page assets",
+          "description": "Review image, font, CSS and JavaScript loading where the selected tests show a bottleneck."
         },
         "s3": {
-          "title": "Image Optimization",
-          "description": "Implementing lazy loading, WebP format, and resized images so your pages aren't weighed down by large files."
+          "title": "Server response",
+          "description": "Review server response and hosting dependencies where access and available measurements allow."
         },
         "s4": {
-          "title": "Server & Hosting Enhancements",
-          "description": "Reducing Time to First Byte (TTFB) and optimizing database queries so your server responds faster."
+          "title": "Caching and delivery",
+          "description": "Check current caching and content-delivery settings before proposing changes."
         },
         "s5": {
-          "title": "Caching & CDN Setup",
-          "description": "Setting up browser caching and a CDN like Cloudflare to serve your content faster to visitors."
+          "title": "Third-party scripts",
+          "description": "Identify scripts affecting the pages in scope and agree any change with the site owner."
         },
         "s6": {
-          "title": "Mobile Optimization",
-          "description": "Fine-tuning performance specifically for mobile devices — where most of your customers will find you."
+          "title": "Mobile test profile",
+          "description": "Review selected pages under an agreed mobile test profile; actual field results vary by device and network."
         },
         "s7": {
-          "title": "Third-party Script Management",
-          "description": "Deferring or loading non-critical scripts asynchronously so they don't block your main content from loading."
+          "title": "Core Web Vitals review",
+          "description": "Review available LCP, INP and CLS data for the selected pages without promising a passing score."
         },
         "s8": {
-          "title": "Core Web Vitals Compliance",
-          "description": "Targeting 90+ scores on Google PageSpeed Insights so your site meets Google's benchmarks for user experience."
-        }
+          "title": "Repeat the checks",
+          "description": "Run the same tests after approved changes and document the conditions and remaining dependencies."
+        },
+        "title": "Platform-agnostic performance review"
       },
       "benefits": {
         "title": "Business Benefits of Speed",
@@ -4225,27 +4216,27 @@
         }
       },
       "process": {
-        "title": "Our Optimization Process",
-        "subtitle": "A clear process to diagnose, fix, and verify performance improvements — with before-and-after proof.",
+        "title": "Performance review process",
+        "subtitle": "The comparison uses the same pages and test conditions before and after agreed changes.",
         "step1": {
-          "title": "Audit & Consultation",
-          "description": "We start with a comprehensive audit of your site to identify all performance issues and discuss the findings with you."
+          "title": "Choose pages and conditions",
+          "description": "Agree which URLs, devices and test conditions are included in the review."
         },
         "step2": {
-          "title": "Strategy Planning",
-          "description": "Based on the audit, we create a detailed, prioritized action plan to tackle the most impactful issues first."
+          "title": "Record a baseline",
+          "description": "Capture the available measurements and note network, hosting and third-party dependencies."
         },
         "step3": {
-          "title": "Implementation & Optimization",
-          "description": "Our team gets to work implementing technical fixes, from code minification to server-side enhancements."
+          "title": "Prioritize findings",
+          "description": "Separate issues the project can address from items controlled by hosting providers or external services."
         },
         "step4": {
-          "title": "Testing & Validation",
-          "description": "We rigorously test the changes to ensure everything works perfectly and the speed improvements are significant."
+          "title": "Apply approved changes",
+          "description": "Implement the changes agreed with the site owner for the pages in scope."
         },
         "step5": {
-          "title": "Reporting & Handover",
-          "description": "You receive a detailed report showing before-and-after metrics, so you can see the concrete results of our work."
+          "title": "Repeat and report",
+          "description": "Re-run the same checks and document results, test conditions and remaining constraints."
         },
         "step6": {
           "title": "Ongoing Support (Optional)",
@@ -4253,24 +4244,16 @@
         }
       },
       "faq": {
-        "title": "Frequently Asked Questions",
-        "subtitle": "Common questions about our website speed optimization services.",
-        "q1": {
-          "question": "How long does the optimization process take?",
-          "answer": "A standard optimization project typically takes 1-2 weeks. For more complex sites, it might take longer. We'll provide a clear timeline after the initial audit."
-        },
-        "q2": {
-          "question": "Will optimization affect my website's design or functionality?",
-          "answer": "No. Our work focuses on the underlying code and infrastructure. Your site's design and layout will look exactly the same — just faster."
-        },
-        "q3": {
-          "question": "Can you optimize e-commerce sites like WooCommerce or multilingual sites?",
-          "answer": "Yes. We regularly optimize complex sites including WooCommerce stores and multilingual platforms, making sure every language version loads fast."
-        },
-        "q4": {
-          "question": "Do you offer ongoing performance monitoring?",
-          "answer": "Yes, we offer optional monthly maintenance packages that include regular speed checks, updates, and performance tweaks."
-        }
+        "title": "Website Performance FAQ",
+        "subtitle": "Questions about performance testing and scope.",
+        "q1": "Which performance checks do you run?",
+        "q2": "Could performance work change how my site behaves?",
+        "q3": "Can you review a store or multilingual website?",
+        "q4": "Are ongoing monitoring and maintenance included?",
+        "a1": "We agree the pages and test conditions first, then use the measures available for that setup. Results are comparable only when the same conditions are used.",
+        "a2": "Some changes can affect page behavior. We agree the changes and the functions to check before implementation; test access varies by site.",
+        "a3": "Yes, when the required pages and flows are accessible for review. Checkout, language variants and third-party tools are included only when specified in scope.",
+        "a4": "They are separate from a one-time performance review unless the project scope explicitly includes them."
       },
       "metrics": {
         "title": "PageSpeed Impact by the Numbers",
@@ -4514,8 +4497,8 @@
           "answer": "Yes, we specialize in cloud security. We can help you configure your cloud environment securely, manage access controls, and monitor for threats to protect your data in the cloud."
         },
         "q3": {
-          "question": "Do you offer 24/7 monitoring services?",
-          "answer": "Yes, we offer 24/7 security monitoring as part of our advanced and enterprise packages. This ensures that threats are detected and responded to in real-time, day or night."
+          "question": "What monitoring coverage can be included?",
+          "answer": "Monitoring depends on the selected tools, access, package and service agreement. We confirm coverage hours, response responsibilities and exclusions before work begins."
         },
         "q4": {
           "question": "How do you handle a data breach or security incident?",
@@ -4630,7 +4613,7 @@
         "subtitle": "Common questions about our mobile app development services.",
         "q1": {
           "question": "How long does it take to build a mobile app?",
-          "answer": "The timeline for building a mobile app can range from 3 to 9 months, depending on the complexity of the features, the platform (iOS, Android, or cross-platform), and the design requirements. We provide a detailed timeline after the initial discovery phase."
+          "answer": "We estimate timing after the feature list, target platforms, integrations and testing requirements are defined."
         },
         "q2": {
           "question": "Do you develop for both iOS and Android?",
@@ -4678,13 +4661,13 @@
       "badge": "Our Services",
       "title": "ERP Solutions in Oman",
       "seo": {
-        "title": "ERP Solutions & ERPNext Implementation in Oman | Gazelle SPC",
-        "description": "ERP solutions and ERPNext implementation in Oman for Omani businesses. Streamline operations with localized ERP, HR, accounting, and inventory modules. ERPNext partner in Oman for SMEs and enterprises.",
-        "keywords": "ERP solutions Oman, ERPNext Oman, ERP for Omani businesses, ERPNext partner Oman, ERPNext implementation Oman, ERPNext consultant Oman"
+        "title": "ERPNext Implementation in Oman | Gazelle SPC",
+        "description": "ERPNext implementation scope for businesses in Oman. Modules, localization, data migration and third-party integrations depend on project requirements and confirmed access.",
+        "keywords": "ERPNext implementation Oman, ERPNext configuration Oman, ERP solutions Oman"
       },
       "shortDescription": "Stop juggling spreadsheets and disconnected software. An ERP brings your accounting, HR, inventory, and sales into one system.",
-      "longDescription": "If your business has grown beyond spreadsheets, you know the pain of data entry across multiple systems. We implement ERPNext — an open-source ERP built for companies that need accounting, HR, inventory, sales, and manufacturing in one platform. Our deployments are tailored for Omani businesses, with local tax compliance, Arabic support, and integration with the tools you already use.",
-      "platformDescription": "Unlike generic global software resellers, our ERPNext deployments are proven in the GCC. We have successfully launched live, comprehensive ERP systems for Muscat-based clients, including localized telephony and helpdesk integrations hosted securely in the region.",
+      "longDescription": "We implement ERPNext when it fits the project requirements. Scope can cover accounting, HR, inventory, sales and manufacturing modules. Localization, tax settings, Arabic content, data migration, hosting and third-party connections are agreed and checked against current systems and provider access.",
+      "platformDescription": "This page describes ERPNext implementation. The platform and project scope must be confirmed against each client’s requirements.",
       "coreServices": {
         "title": "Our Core ERPNext Services",
         "s1": {
@@ -4803,7 +4786,7 @@
         "subtitle": "Common questions about our ERPNext services.",
         "q1": {
           "question": "How long does it take to implement ERPNext?",
-          "answer": "A standard implementation can take anywhere from 8 to 20 weeks, depending on the number of modules, the complexity of customization, and the amount of data to be migrated. We provide a detailed timeline after the discovery phase."
+          "answer": "We estimate timing after reviewing the module scope, customizations, data migration and integrations. We confirm a schedule after discovery."
         },
         "q2": {
           "question": "Can ERPNext integrate with my existing CRM and e-commerce site?",
@@ -4818,8 +4801,8 @@
           "answer": "ERPNext is versatile and cost-effective, making it an excellent choice for businesses of all sizes. Its modular design allows small businesses to start with core functions and add more as they grow."
         },
         "q5": {
-          "question": "Do you offer cloud hosting or can we deploy it on our own servers?",
-          "answer": "We offer both. You can choose to have your ERPNext instance hosted on our secure cloud servers, or we can deploy it on your own on-premise infrastructure, giving you full control."
+          "question": "How is ERPNext hosted?",
+          "answer": "Hosting depends on the project environment, security requirements and provider responsibilities. We confirm the environment and access before scoping deployment."
         }
       },
       "metrics": {
@@ -4832,10 +4815,6 @@
       "customerProblem": {
         "title": "Your Spreadsheets Are Costing You More Than an ERP Would",
         "description": "Sales enters orders in one spreadsheet. Inventory tracks stock in another. Finance reconciles manually. Every month-end, someone spends three days matching numbers across documents that never quite align. Your business has outgrown the tools that got you here, and every hour spent on manual data entry is an hour not spent on growth. An ERP isn't an expense — it's the system that lets you scale without adding headcount."
-      },
-      "story": {
-        "title": "From Month-End Chaos to Real-Time Visibility",
-        "paragraph": "A construction materials supplier in Barka had 12 employees whose primary job was data entry across four different systems. Sales data, inventory, purchasing, and accounting all lived in separate spreadsheets. Month-end closing took five working days. We implemented Odoo ERP with customisations for their construction-specific workflows — project-based costing, supplier contract management, and delivery scheduling. Month-end closing dropped from five days to one, and they reallocated three data entry staff to customer-facing roles."
       },
       "industries": {
         "title": "Industries We Implement ERP For",
@@ -4921,7 +4900,7 @@
         "subtitle": "Common questions about SEO in Oman.",
         "q1": {
           "question": "How long does SEO take to work?",
-          "answer": "Most businesses see improvements in 3-6 months. Google needs time to trust new signals. We focus on quick wins first while building long-term authority."
+          "answer": "Timing depends on the site, competition, content and technical work required. We do not guarantee a ranking date; we agree the work and tracked measures for the project."
         },
         "q2": {
           "question": "Do you only target Muscat?",
@@ -5029,20 +5008,20 @@
     },
     "digital-marketing-oman": {
       "seo": {
-        "title": "Digital Marketing Agency in Oman | SEO & Google Ads",
-        "description": "Grow your Oman business with SEO, Google Ads, social media and content marketing designed for customers in Muscat and across Oman.",
-        "keywords": "digital marketing agency Oman, digital marketing Muscat, SEO services Oman, Google Ads Oman, social media marketing Oman"
+        "title": "Digital Marketing Agency in Oman | Search, Ads and Social",
+        "description": "Digital marketing in Oman with search, paid-media, social and content scope agreed around your audience, target locations and campaign goals.",
+        "keywords": "digital marketing Oman, SEO Oman, paid media Oman, social media marketing Oman"
       },
       "title": "Digital Marketing Agency in Oman",
-      "shortDescription": "Digital marketing that understands Omani customers.",
-      "longDescription": "Most digital agencies in Oman apply the same playbook they use everywhere else. They post on Instagram. They run Google Ads. They call it 'digital marketing.' But Omani customers search differently, buy differently, and communicate differently. We build strategies that fit the Omani reality.",
+      "shortDescription": "Digital marketing scope for businesses serving customers in Oman, with channels and target locations agreed before launch.",
+      "longDescription": "We plan search, paid media, social and content around the audiences, locations and languages you name. Before launch, we agree which channels, budget, account access and enquiry measures are in scope. Campaigns can focus on Muscat or include other locations you specify.",
       "customerProblem": {
-        "title": "Your marketing isn't reaching the right people",
-        "description": "You're spending on digital marketing but the leads aren't coming. Maybe your Google Ads are targeting the wrong keywords. Maybe your social media is generating likes but not enquiries. In Oman, WhatsApp is how business happens. If your marketing doesn't drive conversations on WhatsApp, it's not working."
+        "title": "Activity and enquiries are hard to connect",
+        "description": "You may be paying for clicks or publishing regularly without a clear way to connect that activity to enquiries. We start by reviewing your audience, current channels, target locations and how enquiries are captured. WhatsApp is included only when it fits the customer journey and setup."
       },
       "solution": {
-        "title": "Marketing that generates real enquiries in Oman",
-        "description": "We build campaigns that connect Omani businesses with Omani customers. Google Ads targeting Muscat construction companies. Instagram strategies that work for Omani retail. WhatsApp-integrated funnels that turn followers into buyers."
+        "title": "Campaign scope set around your audience",
+        "description": "We agree the target locations, audience, channels, language, budget and tracking before launch. Search, paid media, social and content are included only where they fit the brief and the required account access is available."
       },
       "keyBenefits": {
         "title": "What's in it for you",
@@ -5094,43 +5073,35 @@
       },
       "faq": {
         "title": "Digital Marketing FAQ",
-        "subtitle": "Common questions about digital marketing in Oman.",
-        "q1": {
-          "question": "How much does digital marketing cost in Oman?",
-          "answer": "It depends on your goals and channels. Most SMEs in Oman start with a focused package covering Google Ads and local SEO. We give transparent pricing with no surprises."
-        },
-        "q2": {
-          "question": "Do you manage Google Ads?",
-          "answer": "Yes. We build, launch, and optimise Google Ads campaigns targeting Omani customers — with clear reporting on cost per lead."
-        },
-        "q3": {
-          "question": "Can you help with social media?",
-          "answer": "Absolutely. We manage Instagram, Facebook, TikTok, and LinkedIn with content that works for Omani audiences — including bilingual Arabic-English posts."
-        },
-        "q4": {
-          "question": "How do you measure success?",
-          "answer": "By enquiries, calls, and WhatsApp messages. Not vanity metrics."
-        }
+        "subtitle": "Questions about campaign scope, budgets and measurement in Oman.",
+        "q1": "How is a digital marketing budget scoped?",
+        "q2": "Can you manage Google Ads?",
+        "q3": "Can social media work be included?",
+        "q4": "How will campaign activity be measured?",
+        "a1": "Cost depends on the selected channels, work required and media budget. A proposal should show campaign management separately from advertising spend.",
+        "a2": "If Google Ads is in scope, we confirm account access, target locations, budget, conversion tracking and reporting before launch.",
+        "a3": "It can be included when the platforms, post formats, language, approvals and publishing responsibilities are defined in the brief.",
+        "a4": "We agree measures before launch, such as forms, calls or WhatsApp requests. Available reporting depends on platform access and the tracking setup."
       },
       "badge": "Digital Marketing in Oman",
       "label": "Digital Marketing (Oman)"
     },
     "web-design-company-oman": {
       "seo": {
-        "title": "Web Design Company in Oman | Gazelle SPC",
-        "description": "Professional website design and development in Oman with Arabic, English, SEO, WhatsApp and mobile-first experiences for local businesses.",
-        "keywords": "web design company Oman, website design Oman, web development Oman, website design Muscat, corporate website Oman"
+        "title": "Web Design and Development in Oman | Gazelle SPC",
+        "description": "Website design and development in Oman. Project scope can include responsive business pages, Arabic and English content, ecommerce or integrations when confirmed.",
+        "keywords": "web design Oman, website development Oman, bilingual website Oman, ecommerce website Oman"
       },
       "title": "Web Design & Website Development Company in Oman",
-      "shortDescription": "Your website should do more than look good.",
-      "longDescription": "Your website is not a brochure. It's your salesperson, your storefront, and your first impression — all at once. If it doesn't generate enquiries, build trust, and work on someone's phone at 10 PM, it's not doing its job.",
+      "shortDescription": "Website design and development for businesses serving Oman, with scope set around pages, content, features and integrations.",
+      "longDescription": "We plan and build business websites around an agreed scope: page structure, visual design, development and launch checks. Projects can cover corporate sites, landing pages, content-managed sites or ecommerce. Arabic and English versions, forms, payment providers and third-party connections are included only when they are defined and supported for the project.",
       "customerProblem": {
         "title": "Your website isn't bringing in customers",
         "description": "You built a website a few years ago. It looked fine at launch. But now it's slow, it doesn't work well on phones, and nobody can find it on Google. Or maybe you haven't built one yet because you're not sure where to start. Either way, you're losing customers to competitors who have better websites."
       },
       "solution": {
-        "title": "Websites that work for Omani businesses",
-        "description": "We build websites that load fast, look great on phones, work in Arabic and English, integrate with WhatsApp, and actually bring in enquiries. From corporate sites to eCommerce to bilingual experiences — we build what your customers need."
+        "title": "Website scope shaped around your business",
+        "description": "We agree the page structure, content, design and development with your team. Arabic and English versions, forms, ecommerce and third-party connections are included only where defined and supported."
       },
       "keyBenefits": {
         "title": "What you get",
@@ -5176,32 +5147,39 @@
           }
         ]
       },
-      "story": {
-        "title": "A clinic went from invisible to top search results",
-        "paragraph": "A private clinic in Muscat had a basic brochure site that nobody could find on Google. It wasn't mobile-friendly and it didn't have online booking. We built them a bilingual website with patient pages, appointment scheduling, Google Maps integration, and local SEO. Within three months, their appointment bookings increased by 40% and they ranked for every relevant search in Muscat."
-      },
       "faq": {
         "title": "Website Design FAQ",
-        "subtitle": "Common questions about website design in Oman.",
-        "q1": {
-          "question": "How long does a website take to build?",
-          "answer": "Most business websites take 4-8 weeks. We start with discovery, then design, develop, and launch. Complex sites like eCommerce take longer."
-        },
-        "q2": {
-          "question": "Do you build in Arabic and English?",
-          "answer": "Yes. Every website we build is bilingual from the start — not translated later."
-        },
-        "q3": {
-          "question": "Can you redesign my existing website?",
-          "answer": "Absolutely. We've redesigned plenty of existing sites. Sometimes all it needs is a fresh structure, faster loading, and better content."
-        },
-        "q4": {
-          "question": "Will my website work on phones?",
-          "answer": "It has to. Most of your customers are on their phones. We design mobile-first."
-        }
+        "subtitle": "Questions about website scope and delivery in Oman.",
+        "q1": "How is a website schedule estimated?",
+        "q2": "Can a website include Arabic and English?",
+        "q3": "Can you redesign an existing website?",
+        "q4": "How do you check mobile layouts?",
+        "a1": "We set a schedule after the page list, features, access and content responsibilities are clear. The timing depends on the agreed scope and review process.",
+        "a2": "Yes, when required. The pages, translation and review responsibilities, and right-to-left checks are agreed before development.",
+        "a3": "Yes. We first review the current pages, access and URLs or content you need to keep, then define the redesign and migration scope.",
+        "a4": "We agree the target devices and review responsive layouts at phone and desktop sizes. Loading behavior also depends on assets, hosting and third-party tools."
       },
       "badge": "Web Design in Oman",
-      "label": "Web Design & Development"
+      "label": "Web Design & Development",
+      "coreServices": {
+        "title": "Website work we can scope",
+        "s1": {
+          "title": "Business website structure",
+          "description": "Agree page hierarchy, service information, contact routes and content ownership before development."
+        },
+        "s2": {
+          "title": "Responsive website design",
+          "description": "Plan layouts for phone and desktop use. Performance depends on the site, hosting and external services."
+        },
+        "s3": {
+          "title": "Arabic and English pages",
+          "description": "Selected pages can be structured for both languages. Translation, review and update responsibilities are agreed in scope."
+        },
+        "s4": {
+          "title": "Ecommerce and integrations",
+          "description": "Product catalogues, checkout and provider connections depend on the selected systems, access and project requirements."
+        }
+      }
     },
     "medusa-js-ecommerce-oman": {
       "seo": {
@@ -5281,7 +5259,7 @@
         },
         "q3": {
           "question": "How much does a Medusa store cost in Oman?",
-          "answer": "A typical Medusa build for an Omani SME ranges from a focused storefront to a full B2B/B2C platform depending on integrations. It's a one-time development investment instead of perpetual monthly fees — most stores break even against Shopify within 12–18 months. We quote per project with no surprises."
+          "answer": "Build and running costs depend on implementation scope, hosting, support and provider fees. Compare a project-specific estimate with the selected Shopify plan; do not assume a break-even period."
         },
         "q4": {
           "question": "Can you migrate our existing store to Medusa?",

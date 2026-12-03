@@ -28,14 +28,6 @@ export const services: Service[] = [
     imageUrl: "/images/services/website-design.jpg",
   },
   {
-    slug: "digital-marketing-agency-muscat",
-    arabicSlug: "وكالة-تسويق-رقمي-مسقط",
-    componentKey: "digitalMarketing",
-    imageId: "service-marketing",
-    icon: LuMegaphone,
-    imageUrl: "/images/services/digital-marketing.jpg",
-  },
-  {
     slug: "social-media-management-muscat",
     arabicSlug: "إدارة-منصات-التواصل-مسقط",
     componentKey: "socialMedia",

@@ -5,8 +5,6 @@ import { locales } from '@/navigation';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const now = new Date().toISOString();
-
   const urls = industries.flatMap((industry) =>
     locales.map((locale) => {
       const slug = locale === 'ar' ? industry.arabicSlug : industry.slug;
@@ -14,7 +12,7 @@ export async function GET() {
       const altLinks = locales
         .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${baseUrl}/${l}/industries/${l === 'ar' ? industry.arabicSlug : industry.slug}" />`)
         .join('\n');
-      return buildUrlEntry(loc, now, 'monthly', 0.7, altLinks);
+      return buildUrlEntry(loc, undefined, 'monthly', 0.7, altLinks);
     })
   );
 

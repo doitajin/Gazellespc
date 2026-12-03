@@ -15,12 +15,10 @@ const staticPages = [
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const now = new Date().toISOString();
-
   const urls = staticPages.flatMap((page) =>
     locales.map((locale) => {
       const loc = `${baseUrl}/${locale}${page.path === '/' ? '' : page.path}`;
-      return buildUrlEntry(loc, now, page.changefreq, page.priority, buildAlternateLinks(page.path === '/' ? '' : page.path.slice(1), ''));
+      return buildUrlEntry(loc, undefined, page.changefreq, page.priority, buildAlternateLinks(page.path === '/' ? '' : page.path.slice(1), ''));
     })
   );
 

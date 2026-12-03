@@ -39,8 +39,8 @@ export const industries: Industry[] = [
         icon: LuPlane,
     },
     { 
-        slug: "energy-digital-marketing-muscat",
-        arabicSlug: "تسويق-رقمي-طاقة-مسقط",
+        slug: "mining-and-minerals-digital-solutions-oman",
+        arabicSlug: "حلول-رقمية-للتعدين-والمعادن-عمان",
         componentKey: "mining",
         icon: LuGem,
     },

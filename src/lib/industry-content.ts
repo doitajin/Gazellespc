@@ -80,7 +80,7 @@ const INDUSTRY_IMAGES: Record<string, string> = {
   "logistics-digital-marketing-muscat": "/images/industries/logistics/tracking.jpg",
   "agriculture-digital-marketing-muscat": "/images/industries/agriculture/tech.jpg",
   "tourism-digital-marketing-muscat": "/images/industries/tourism/booking.jpg",
-  "energy-digital-marketing-muscat": "/images/industries/mining/esg.jpg",
+  "mining-and-minerals-digital-solutions-oman": "/images/industries/mining/esg.jpg",
   "construction-digital-marketing-muscat": "/images/industries/construction/portfolio.jpg",
   "financial-services-digital-marketing-muscat": "/images/industries/finance/security.jpg",
   "real-estate-digital-marketing-muscat": "/images/industries/real-estate/tour.jpg",
@@ -104,6 +104,7 @@ const KNOWN_KEYS = new Set([
   "techSolutions",
   "whyGazelle",
   "story",
+  "storyEvidence",
   "faq",
   "cta",
   "customerProblem",
@@ -130,6 +131,18 @@ function asString(value: unknown): string {
 
 function asArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
+}
+
+function hasStoryEvidence(value: unknown): boolean {
+  const evidence = asRecord(value);
+  return Boolean(
+    evidence &&
+      asString(evidence.sourceUrl) &&
+      asString(evidence.measurementPeriod) &&
+      asString(evidence.baseline) &&
+      asString(evidence.method) &&
+      asString(evidence.permissionReference)
+  );
 }
 
 /** Collects `b1..bN`, `f1..fN`, `s1..sN`, `e1..eN`, … into a flat list. */
@@ -244,6 +257,7 @@ export function buildIndustryContent(
   const hero = asRecord(bundle.hero);
   const problem = asRecord(bundle.customerProblem);
   const story = asRecord(bundle.story);
+  const storyEvidence = bundle.storyEvidence;
   const cta = asRecord(bundle.cta);
   const why = asRecord(bundle.whyGazelle);
 
@@ -305,7 +319,10 @@ export function buildIndustryContent(
         : null,
     extraGroups: groups,
     story:
-      story && asString(story.title) && asString(story.paragraph)
+      story &&
+      asString(story.title) &&
+      asString(story.paragraph) &&
+      hasStoryEvidence(storyEvidence)
         ? {
             title: asString(story.title),
             paragraph: asString(story.paragraph),

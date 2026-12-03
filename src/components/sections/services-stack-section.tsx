@@ -25,7 +25,7 @@ const SERVICE_META: Record<string, {
     category: "platforms" | "growth";
     icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
 }> = {
-    'web-design-company-muscat': {
+    'web-design-company-oman': {
         category: 'platforms',
         icon: Globe,
     },
@@ -37,7 +37,7 @@ const SERVICE_META: Record<string, {
         category: 'platforms',
         icon: Bot,
     },
-    'digital-marketing-agency-muscat': {
+    'digital-marketing-oman': {
         category: 'growth',
         icon: TrendingUp,
     },
@@ -52,9 +52,9 @@ const SERVICE_META: Record<string, {
 };
 
 const allowedSlugs = [
-    'web-design-company-muscat',
+    'web-design-company-oman',
     'ecommerce-development-muscat',
-    'digital-marketing-agency-muscat',
+    'digital-marketing-oman',
     'seo-company-oman',
     'ai-solutions-muscat',
     'social-media-management-muscat'
@@ -67,6 +67,7 @@ export default function ServicesStackSection() {
 
     const cards = services
         .filter(service => allowedSlugs.includes(service.slug))
+        .sort((a, b) => allowedSlugs.indexOf(a.slug) - allowedSlugs.indexOf(b.slug))
         .map(service => {
             const image = PlaceHolderImages.find(p => p.id === service.imageId);
             const meta = SERVICE_META[service.slug];

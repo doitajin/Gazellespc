@@ -23,7 +23,7 @@ export const INDUSTRY_METADATA: Record<string, IndustryCategoryMeta> = {
   "logistics-digital-marketing-muscat": { category: "commerce-lifestyle" },
   "agriculture-digital-marketing-muscat": { category: "health-education" },
   "tourism-digital-marketing-muscat": { category: "commerce-lifestyle" },
-  "energy-digital-marketing-muscat": { category: "energy-industry" },
+  "mining-and-minerals-digital-solutions-oman": { category: "energy-industry" },
   "construction-digital-marketing-muscat": { category: "energy-industry" },
   "financial-services-digital-marketing-muscat": { category: "tech-finance" },
   "retail-and-fb-digital-marketing-muscat": { category: "commerce-lifestyle" },
