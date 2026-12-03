@@ -88,11 +88,11 @@ export default function ServiceDetail({ content, facts, breadcrumb }: ServiceDet
                       {/* When the bundle has no `solution` block the title falls
                           back to the same string as the eyebrow — don't say it twice. */}
                       {entry.eyebrow !== entry.title ? (
-                        <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-accent-ink">
+                        <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
                           {entry.eyebrow}
                         </p>
                       ) : null}
-                      <h2 className="mt-3 font-headline text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.2] tracking-tight text-foreground">
+                      <h2 className="mt-3 font-headline text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.26] rtl:leading-[1.36] tracking-tight text-foreground">
                         {entry.title}
                       </h2>
                     </div>

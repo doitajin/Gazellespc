@@ -72,10 +72,10 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
       <section id="company-metrics" className="w-full py-6 md:py-12 lg:py-16 bg-secondary/20">
         <div className="container px-4 md:px-6">
           <Reveal variant="blur-rise" className="mb-6">
-            <h2 className="text-3xl font-light tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
+            <h2 className="text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
               {t('statsTitle')}
             </h2>
-            <p className="max-w-[700px] text-muted-foreground md:text-xl mt-4">
+            <p className="max-w-[700px] text-muted-foreground md:text-xl mt-4 leading-relaxed">
               {t('statsSubtitle')}
             </p>
           </Reveal>

@@ -114,7 +114,7 @@ export default function ServicesStackSection() {
                         </Reveal>
 
                         <Reveal variant="rise" delay={0.08}>
-                            <h2 className="font-headline text-3xl font-light leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                                 {t('servicesTitle')}
                             </h2>
                         </Reveal>
@@ -136,7 +136,7 @@ export default function ServicesStackSection() {
                                             href={card.href}
                                             className="group flex items-baseline gap-4 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
                                         >
-                                            <span className="font-mono text-[11px] tabular-nums text-muted-foreground/60">
+                                            <span className="font-mono text-xs tabular-nums text-muted-foreground">
                                                 {String(index + 1).padStart(2, '0')}
                                             </span>
                                             <span className="flex-1 font-light">{card.title}</span>
@@ -196,7 +196,7 @@ export default function ServicesStackSection() {
                                                 <Icon className="h-4 w-4 text-accent" strokeWidth={1.75} />
                                             </div>
                                             {tag && (
-                                                <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+                                                <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
                                                     {tag}
                                                 </span>
                                             )}
@@ -204,9 +204,9 @@ export default function ServicesStackSection() {
                                     </div>
 
                                     {/* Body */}
-                                    <div className="flex flex-1 flex-col justify-between gap-4 p-4 sm:p-6">
+                                    <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 p-4 sm:p-6">
                                         <div>
-                                            <h3 className="font-headline text-xl font-light tracking-tight text-foreground transition-colors group-hover:text-accent-ink sm:text-2xl">
+                                            <h3 className="font-headline text-xl font-light leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent-ink sm:text-2xl">
                                                 {card.title}
                                             </h3>
                                             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
@@ -218,7 +218,7 @@ export default function ServicesStackSection() {
                                                     {deliverables.map(deliv => (
                                                         <li
                                                             key={deliv}
-                                                            className="inline-flex items-center gap-1 rounded-full bg-secondary/60 px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:text-[11px]"
+                                                            className="inline-flex items-center gap-1 rounded-full bg-secondary/60 px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
                                                         >
                                                             <Check className="h-2.5 w-2.5 shrink-0 text-emerald-500" />
                                                             <span>{deliv}</span>

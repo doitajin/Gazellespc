@@ -2909,7 +2909,8 @@
     "chatOnWhatsApp": "دردشة عبر واتساب",
     "whatsappHeaderMessage": "مرحباً جازيل! لدي استفسار حول خدماتكم.",
     "switchToArabic": "عربي",
-    "switchToEnglish": "EN"
+    "switchToEnglish": "EN",
+    "skipToContent": "تخطي إلى المحتوى الرئيسي"
   },
   "Footer": {
     "tagline": "جازيل لحلول الأعمال هي شريكك المتخصص للتنقل في المشهد الرقمي وتحقيق النمو المستدام.",

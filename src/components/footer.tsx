@@ -23,28 +23,28 @@ export default function Footer() {
 
   return (
     <footer className="border-t bg-secondary/30">
-      <div className="container py-8 md:py-10">
+      <div className="container py-8 pb-28 md:py-10 md:pb-28 lg:py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
 
           <div className="md:col-span-4 flex flex-col gap-4">
             <Logo />
-            <p className="text-muted-foreground max-w-md">
+            <p className="text-muted-foreground max-w-md leading-relaxed">
               {t('tagline')}
             </p>
             <div className="mt-4 space-y-4">
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
-                <p className="text-muted-foreground text-sm">{t('address')}</p>
+                <MapPin className="h-5 w-5 text-accent-ink mt-1 flex-shrink-0" aria-hidden="true" />
+                <p className="text-muted-foreground text-sm leading-relaxed">{t('address')}</p>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
-                <a href="tel:+96879223620" className="text-muted-foreground hover:text-accent transition-colors text-sm" onClick={() => event({ action: 'click_phone', category: 'footer', label: 'Phone Number' })}>+968 79223620</a>
+                <Phone className="h-5 w-5 text-accent-ink mt-1 flex-shrink-0" aria-hidden="true" />
+                <a href="tel:+96879223620" dir="ltr" className="text-muted-foreground hover:text-accent-ink transition-colors text-sm" onClick={() => event({ action: 'click_phone', category: 'footer', label: 'Phone Number' })}>+968 79223620</a>
               </div>
             </div>
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="font-semibold mb-4 font-headline text-lg">{t('headings.company')}</h3>
+            <h3 className="font-semibold mb-4 font-headline text-lg leading-snug">{t('headings.company')}</h3>
             <ul className="space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.href}>
@@ -57,7 +57,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-semibold mb-4 font-headline text-lg">{t('headings.services')}</h3>
+            <h3 className="font-semibold mb-4 font-headline text-lg leading-snug">{t('headings.services')}</h3>
             <ul className="space-y-3">
               {mainServices.map((service) => {
                 return (
@@ -77,9 +77,9 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-semibold mb-4 font-headline text-lg">{t('headings.connect')}</h3>
-            <p className="text-muted-foreground text-sm mb-4">{t('connectSubtitle')}</p>
-            <div className="flex gap-2">
+            <h3 className="font-semibold mb-4 font-headline text-lg leading-snug">{t('headings.connect')}</h3>
+            <p className="text-muted-foreground text-sm mb-4 leading-relaxed">{t('connectSubtitle')}</p>
+            <div className="flex flex-wrap gap-2">
               <Button variant="ghost" size="icon" asChild>
                 <a href="https://www.facebook.com/gazelletech.o" target="_blank" rel="noopener noreferrer" aria-label={t('socialFacebook')} onClick={() => event({ action: 'click_social', category: 'footer', label: 'Facebook' })}>
                   <Facebook className="h-5 w-5" />
@@ -109,11 +109,11 @@ export default function Footer() {
           </div>
 
         </div>
-        <div className="mt-8 border-t pt-8 flex flex-col sm:flex-row justify-between items-center">
+        <div className="mt-8 border-t pt-8 flex flex-col sm:flex-row flex-wrap justify-between items-center gap-4 text-center sm:text-start">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} {t('copyright')}
           </p>
-          <div className="flex gap-4 mt-4 sm:mt-0 text-sm text-muted-foreground">
+          <div className="flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
             <Link href="/privacy-policy">{t('links.privacy')}</Link>
             <Link href="/terms-of-service">{t('links.terms')}</Link>
           </div>

@@ -1,7 +1,16 @@
 
 import type { WpPost, WpCategory, WpCaseStudy } from './wordpress-types';
 
-const WP_API_URL = process.env.NEXT_PUBLIC_WP_API_URL || 'https://gazellespc.com/wp-json/wp/v2';
+function normalizeWpApiUrl(rawUrl?: string): string {
+    const fallback = 'https://www.gazelletech.om/wp-json/wp/v2';
+    const trimmed = (rawUrl || '').trim().replace(/\/+$/, '');
+    if (!trimmed) return fallback;
+    if (trimmed.endsWith('/wp-json/wp')) return `${trimmed}/v2`;
+    if (trimmed.endsWith('/wp-json')) return `${trimmed}/wp/v2`;
+    return trimmed;
+}
+
+const WP_API_URL = normalizeWpApiUrl(process.env.NEXT_PUBLIC_WP_API_URL);
 
 async function fetchWpApi(endpoint: string, options: RequestInit = {}) {
     try {

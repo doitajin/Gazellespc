@@ -3,6 +3,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   motion,
+  type MotionStyle,
   useAnimationFrame,
   useMotionValue,
   useReducedMotion,
@@ -278,7 +279,7 @@ function VelocityText({
 
   const typeStyle: React.CSSProperties = {
     ...(fontSize !== undefined
-      ? { fontSize: typeof fontSize === 'number' ? `${fontSize}px` : fontSize, lineHeight: 1 }
+      ? { fontSize: typeof fontSize === 'number' ? `${fontSize}px` : fontSize, lineHeight: 1.18 }
       : {}),
     ...(fontWeight !== undefined ? { fontWeight } : {}),
     ...(color ? { color } : {}),
@@ -299,8 +300,8 @@ function VelocityText({
       onClickCapture={draggable ? handleClickCapture : undefined}
     >
       <motion.div
-        className={`${scrollerClassName} flex whitespace-nowrap text-center font-sans text-4xl font-bold tracking-[-0.02em] drop-shadow md:text-[5rem] md:leading-[5rem]`}
-        style={{ x, skewX, scaleY, ...typeStyle, ...scrollerStyle }}
+        className={`${scrollerClassName} flex whitespace-nowrap text-center font-sans text-4xl font-bold leading-[1.18] tracking-[-0.02em] drop-shadow md:text-[5rem] md:leading-[1.12] rtl:leading-[1.3]`}
+        style={{ x, skewX, scaleY, ...typeStyle, ...scrollerStyle } as MotionStyle}
       >
         {spans}
       </motion.div>

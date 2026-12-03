@@ -34,7 +34,7 @@ export default function AboutStory() {
             <div className="container mx-auto px-4 md:px-6">
                 <Reveal variant="rise" duration={0.5}>
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
-                        <span className="font-mono text-xs text-accent">01</span>
+                        <span className="font-mono text-xs text-accent-ink">01</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
                             {t('storyLabel')}
                         </span>

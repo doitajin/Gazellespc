@@ -8,7 +8,7 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import CtaFormSection from '@/components/cta-form-section';
-import { PT_Sans, Poppins } from 'next/font/google';
+import { PT_Sans, Poppins, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import CookieConsent from '@/components/cookie-consent';
 import { QuoteModalProvider } from '@/hooks/use-quote-modal';
 import { NextIntlClientProvider } from 'next-intl';
@@ -20,6 +20,7 @@ import { locales } from '@/navigation';
 import RequestQuoteModalLazy from '@/components/request-quote-modal-lazy';
 import SmoothScroll from '@/components/smooth-scroll';
 import ScrollProgress from '@/components/scroll-progress';
+import MotionProvider from '@/components/motion-provider';
 
 
 const pt_sans = PT_Sans({
@@ -32,6 +33,12 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '600'],
   variable: '--font-poppins',
+});
+
+const ibm_plex_arabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-arabic',
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -174,6 +181,7 @@ export default async function RootLayout({
   const { locale } = await params;
   setRequestLocale(locale);
   const messages = await getMessages();
+  const tHeader = await getTranslations({ locale, namespace: 'Header' });
 
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-scroll-behavior="smooth" suppressHydrationWarning>
@@ -193,36 +201,44 @@ export default async function RootLayout({
       </head>
       <body
         className={cn(
-          "min-h-screen bg-background font-body antialiased",
-          pt_sans.variable, poppins.variable
+          "min-h-[100dvh] bg-background font-body antialiased",
+          pt_sans.variable, poppins.variable, ibm_plex_arabic.variable
         )}
         suppressHydrationWarning
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <QuoteModalProvider>
-              <NavigationProvider>
-                <SmoothScroll />
-                <ScrollProgress />
-                <div id="app-container" className="relative flex flex-col min-h-screen">
-                  <Header />
-                  <main className="relative flex-1 pb-12">{children}</main>
-                  <CtaFormSection />
-                  <Footer />
-                </div>
-                <Toaster />
-                <CookieConsent />
-                <RequestQuoteModalLazy />
-                <WhatsappFloat />
-                <BottomActionBar />
-              </NavigationProvider>
-            </QuoteModalProvider>
-          </ThemeProvider>
+          <MotionProvider>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+              <QuoteModalProvider>
+                <NavigationProvider>
+                  <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg focus:outline focus:outline-2 focus:outline-ring focus:outline-offset-2"
+                  >
+                    {tHeader('skipToContent')}
+                  </a>
+                  <SmoothScroll />
+                  <ScrollProgress />
+                  <div id="app-container" className="relative flex flex-col min-h-[100dvh] overflow-x-clip">
+                    <Header />
+                    <main id="main-content" tabIndex={-1} className="relative flex-1 pb-12 outline-none">{children}</main>
+                    <CtaFormSection />
+                    <Footer />
+                  </div>
+                  <Toaster />
+                  <CookieConsent />
+                  <RequestQuoteModalLazy />
+                  <WhatsappFloat />
+                  <BottomActionBar />
+                </NavigationProvider>
+              </QuoteModalProvider>
+            </ThemeProvider>
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

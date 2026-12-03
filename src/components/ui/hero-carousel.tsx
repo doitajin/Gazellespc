@@ -222,7 +222,7 @@ export default function HeroCarousel({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (dragRef.current = null)}
-        className={`sticky top-0 isolate flex h-[100svh] min-h-[620px] w-full select-none flex-col overflow-hidden bg-[#05060a] text-white outline-none [touch-action:pan-y] ${className}`.trim()}
+        className={`sticky top-0 isolate flex h-[100svh] min-h-[620px] w-full select-none flex-col overflow-hidden bg-[#05060a] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 [touch-action:pan-y] ${className}`.trim()}
       >
       {/* ---------- Backdrop: cross-fading art + accent grade ---------- */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -264,7 +264,7 @@ export default function HeroCarousel({
             <button
               type="button"
               onClick={onBack}
-              className="rounded-full border border-white/25 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
+              className="rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
             >
               {t("back")}
             </button>
@@ -277,14 +277,14 @@ export default function HeroCarousel({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[11px] tabular-nums text-white/55">
+          <span className="font-mono text-xs tabular-nums text-white/55">
             {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </span>
           {onMenu && (
             <button
               type="button"
               onClick={onMenu}
-              className="rounded-full border border-white/25 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
+              className="rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
             >
               {t("menu")}
             </button>
@@ -295,12 +295,12 @@ export default function HeroCarousel({
       {/* ---------- Type block ---------- */}
       <div className="relative z-20 flex flex-1 flex-col justify-center px-5 py-8 md:px-10 md:py-10">
         {eyebrow && (
-          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.24em] text-white/60">{eyebrow}</p>
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-white/60">{eyebrow}</p>
         )}
 
         <h2
           key={current.title}
-          className="max-w-[16ch] whitespace-pre-line font-headline text-[clamp(2.5rem,7vw,5.5rem)] font-light leading-[0.95] tracking-tight text-white"
+          className="max-w-[16ch] whitespace-pre-line font-headline text-[clamp(2.5rem,7vw,5.5rem)] font-light leading-[1.15] rtl:leading-[1.3] tracking-tight text-white"
           style={{ animation: reduced ? undefined : "hero-carousel-rise 620ms cubic-bezier(0.22,1,0.36,1) both" }}
         >
           {current.title}
@@ -311,7 +311,7 @@ export default function HeroCarousel({
         )}
 
         {current.meta && current.meta.length > 0 && (
-          <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] uppercase tracking-[0.16em] text-white/55">
+          <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs uppercase tracking-[0.16em] text-white/55">
             {current.meta.map(entry => (
               <li key={entry} className="flex items-center gap-3">
                 <span>{entry}</span>

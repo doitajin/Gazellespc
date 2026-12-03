@@ -71,12 +71,12 @@ function Hero() {
         </div>
 
         <Reveal variant="blur-rise" duration={0.6}>
-          <p className="flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-accent-ink">
+          <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
             <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
             {t("hero.eyebrow")}
           </p>
 
-          <h1 className="mt-5 max-w-4xl font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.06] tracking-tight text-foreground">
+          <h1 className="mt-5 max-w-4xl font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground">
             {t("hero.title")}
           </h1>
 
@@ -132,10 +132,10 @@ function StatsBand() {
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border/60 bg-border/40 md:grid-cols-4">
         {cells.map((cell) => (
           <div key={cell.label} className="bg-background px-5 py-6 md:px-6 md:py-7">
-            <dt className="text-[0.66rem] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
               {cell.label}
             </dt>
-            <dd className="mt-2 font-headline text-[clamp(1rem,1.7vw,1.3rem)] font-light leading-tight text-foreground">
+            <dd className="mt-2 font-headline text-[clamp(1rem,1.7vw,1.3rem)] font-light leading-snug text-foreground">
               {cell.value}
             </dd>
           </div>
@@ -190,7 +190,7 @@ function SectorCard({
             </div>
 
             {tag ? (
-              <span className="inline-flex items-center rounded-full border border-border/50 bg-secondary/80 px-2.5 py-1 text-[11px] font-medium tracking-tight text-muted-foreground transition-colors group-hover:text-foreground">
+              <span className="inline-flex items-center rounded-full border border-border/50 bg-secondary/80 px-2.5 py-1 text-xs font-medium tracking-tight text-muted-foreground transition-colors group-hover:text-foreground">
                 {tag}
               </span>
             ) : null}
@@ -313,7 +313,7 @@ function SectorExplorer() {
           </Reveal>
 
           <Reveal variant="rise" delay={0.08}>
-            <h2 className="font-headline text-3xl font-light leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {t("explorer.title")}
             </h2>
           </Reveal>
@@ -368,7 +368,7 @@ function SectorExplorer() {
                 value={query}
                 onChange={(event) => handleQueryChange(event.target.value)}
                 placeholder={t("explorer.searchPlaceholder")}
-                className="w-full rounded-lg border border-border/30 bg-card py-2 pe-9 ps-10 text-xs text-foreground transition-all placeholder:text-muted-foreground/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 sm:text-sm"
+                className="w-full rounded-lg border border-input bg-card py-2 pe-9 ps-10 text-xs text-foreground transition-all placeholder:text-muted-foreground focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent/40 sm:text-sm"
               />
               {query ? (
                 <button
@@ -532,7 +532,7 @@ function ProcessSection() {
             </span>
           </Reveal>
           <Reveal variant="rise" delay={0.08}>
-            <h2 className="font-headline text-3xl font-light leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {t("process.title")}
             </h2>
           </Reveal>
@@ -551,7 +551,7 @@ function ProcessSection() {
                   <span className="font-headline text-sm tabular-nums text-accent-ink">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 font-headline text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.2] tracking-tight text-foreground">
+                  <h3 className="mt-3 font-headline text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.26] rtl:leading-[1.36] tracking-tight text-foreground">
                     {step.title}
                   </h3>
                 </div>
@@ -592,7 +592,7 @@ function ServicesStrip() {
             </span>
           </Reveal>
           <Reveal variant="rise" delay={0.08}>
-            <h2 className="font-headline text-3xl font-light leading-[1.15] tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl">
               {t("services.title")}
             </h2>
           </Reveal>

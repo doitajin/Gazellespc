@@ -1,7 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import Logo from "./logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -38,7 +36,8 @@ import { event } from "@/lib/analytics-events";
 import { WhatsappIcon } from "./icons";
 import LanguageSwitcher from "./language-switcher";
 import { useLocale, useTranslations } from 'next-intl';
-import { Link } from "@/navigation";
+import { Link, usePathname } from "@/navigation";
+import { NAV_LINKS } from "@/lib/constants";
 
 const industryTranslationMap: Record<string, string> = {
   "financial-services": "banking-and-finance",
@@ -125,7 +124,7 @@ export default function Header() {
                   <Logo onClick={() => setOpen(false)} />
                 </SheetHeader>
                 <div className="p-4">
-                  <ScrollArea className="h-[calc(100vh-8rem)]">
+                  <ScrollArea className="h-[calc(100dvh-7.5rem)]">
                     <nav className={cn("flex flex-col gap-4 mt-8", locale === 'ar' ? 'pl-4' : 'pr-4')}>
                       {NAV_LINKS.map((link) => (
                         <MobileNavLink
@@ -138,7 +137,7 @@ export default function Header() {
                       ))}
                       <Accordion type="single" collapsible className="w-full">
                         <AccordionItem value="services" className="border-b-0">
-                          <AccordionTrigger className="text-lg font-medium transition-colors hover:text-foreground/80 text-foreground/60 py-2 hover:no-underline">
+                          <AccordionTrigger className="text-lg font-medium transition-colors hover:text-foreground text-muted-foreground py-2 hover:no-underline">
                             <span>{t('services')}</span>
                           </AccordionTrigger>
                           <AccordionContent>
@@ -156,7 +155,7 @@ export default function Header() {
                           </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="industries" className="border-b-0">
-                          <AccordionTrigger className="text-lg font-medium transition-colors hover:text-foreground/80 text-foreground/60 py-2 hover:no-underline">
+                          <AccordionTrigger className="text-lg font-medium transition-colors hover:text-foreground text-muted-foreground py-2 hover:no-underline">
                             <span>{t('industries')}</span>
                           </AccordionTrigger>
                           <AccordionContent>
@@ -223,7 +222,7 @@ export default function Header() {
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>{t('services')}</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-[320px] gap-1.5 p-3 sm:w-[500px] sm:grid-cols-2 lg:w-[750px] lg:grid-cols-3 xl:w-[900px] xl:grid-cols-3">
+                    <ul className="grid w-[min(92vw,320px)] gap-1.5 p-3 sm:w-[min(92vw,520px)] sm:grid-cols-2 lg:w-[min(92vw,750px)] lg:grid-cols-3 xl:w-[min(92vw,900px)] xl:grid-cols-3">
                       {services.map((service) => (
                         <ListItem
                           key={service.slug}
@@ -249,7 +248,7 @@ export default function Header() {
                         description={t('allIndustriesDesc')}
                       />
                     </ul>
-                    <ul className="grid w-[320px] gap-1.5 p-3 sm:w-[500px] sm:grid-cols-2 lg:w-[750px] lg:grid-cols-3 xl:w-[900px] xl:grid-cols-3">
+                    <ul className="grid w-[min(92vw,320px)] gap-1.5 p-3 sm:w-[min(92vw,520px)] sm:grid-cols-2 lg:w-[min(92vw,750px)] lg:grid-cols-3 xl:w-[min(92vw,900px)] xl:grid-cols-3">
                       {industries.map((industry) => (
                         <ListItem
                           key={industry.slug}
@@ -312,7 +311,7 @@ function NavLink({
 
   return (
     <NavigationMenuLink asChild active={isActive}>
-      <Link href={href} className={navigationMenuTriggerStyle()}>
+      <Link href={href} aria-current={isActive ? "page" : undefined} className={navigationMenuTriggerStyle()}>
         {children}
       </Link>
     </NavigationMenuLink>
@@ -337,9 +336,10 @@ function MobileNavLink({
     <Link
       href={href}
       onClick={onClick}
+      aria-current={isActive ? "page" : undefined}
       className={cn(
-        "text-lg font-medium transition-colors hover:text-foreground/80",
-        isActive ? "text-foreground" : "text-foreground/60"
+        "text-lg font-medium transition-colors hover:text-foreground",
+        isActive ? "text-foreground" : "text-muted-foreground"
       )}
     >
       {children}
@@ -370,11 +370,11 @@ const ListItem = React.forwardRef<
         >
           {Icon && (
             <div className="flex-shrink-0 mr-4 rtl:mr-0 rtl:ml-4">
-              <Icon className="h-6 w-6 text-accent group-hover:scale-110 transition-transform duration-200" strokeWidth={1.5} />
+              <Icon className="h-6 w-6 text-accent-ink group-hover:scale-110 transition-transform duration-200" strokeWidth={1.5} />
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <div className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors leading-tight">
+            <div className="text-sm font-semibold text-foreground group-hover:text-accent-ink transition-colors leading-snug">
               {title}
             </div>
             {description && (

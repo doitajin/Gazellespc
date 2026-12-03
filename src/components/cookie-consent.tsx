@@ -12,6 +12,14 @@ export default function CookieConsent() {
   const t = useTranslations('CookieConsent');
   const [showConsent, setShowConsent] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+  const [isBarVisible, setIsBarVisible] = useState(false);
+
+  useEffect(() => {
+    const syncBar = () => setIsBarVisible(window.scrollY >= 100);
+    window.addEventListener('scroll', syncBar, { passive: true });
+    syncBar();
+    return () => window.removeEventListener('scroll', syncBar);
+  }, []);
 
   useEffect(() => {
     try {
@@ -84,17 +92,21 @@ export default function CookieConsent() {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[60] p-4 lg:p-6">
-      <div className="p-6 bg-secondary/80 backdrop-blur-lg rounded-lg border border-border/20 shadow-lg max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
-        <div className="flex-grow">
-          <h3 className="font-bold text-lg font-headline">{t('title')}</h3>
-          <p className="text-sm text-muted-foreground">
+    <div
+      className={`fixed inset-x-0 z-[60] p-3 sm:p-4 lg:bottom-0 lg:p-6 transition-[bottom] duration-200 ${
+        isBarVisible ? 'bottom-20 lg:bottom-0' : 'bottom-0'
+      }`}
+    >
+      <div className="p-4 sm:p-6 bg-secondary/90 backdrop-blur-lg rounded-lg border border-border/20 shadow-lg max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
+        <div className="flex-grow min-w-0">
+          <h3 className="font-bold text-base sm:text-lg font-headline leading-snug">{t('title')}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             {t.rich('description', {
               link: (chunks) => <Link href="/privacy-policy" className="underline hover:text-primary">{chunks}</Link>
             })}
           </p>
         </div>
-        <div className="flex gap-4 flex-shrink-0">
+        <div className="flex flex-wrap gap-3 w-full md:w-auto justify-end flex-shrink-0">
           <Button variant="outline" onClick={declineConsent}>{t('decline')}</Button>
           <Button onClick={acceptConsent}>{t('acceptAll')}</Button>
         </div>

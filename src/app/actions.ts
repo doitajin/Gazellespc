@@ -6,7 +6,13 @@ import { Resend } from "resend";
 import React from 'react';
 import { headers } from "next/headers";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResendClient(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+  return new Resend(apiKey);
+}
 
 const quoteFormSchema = z.object({
   service: z.array(z.string()).refine(value => value.some(item => item), {
@@ -73,6 +79,12 @@ export async function submitContactForm(values: z.input<typeof contactFormSchema
   const submissionTime = new Date().toLocaleString("en-US", { timeZone: "Asia/Muscat" });
 
   try {
+    const resend = getResendClient();
+    if (!resend) {
+      console.warn("[AI Studio] RESEND_API_KEY is not configured — skipping email delivery.");
+      return { success: false, error: "Email delivery is not configured in this environment." };
+    }
+
     const { error } = await resend.emails.send({
       from: "Gazelle Website <noreply@gazelletec.com>",
       to: "ajin@gazelletec.com",
@@ -139,6 +151,12 @@ export async function submitQuoteForm(values: z.infer<typeof quoteFormSchema>) {
   const servicesList = service.join(', ');
 
   try {
+    const resend = getResendClient();
+    if (!resend) {
+      console.warn("[AI Studio] RESEND_API_KEY is not configured — skipping email delivery.");
+      return { success: false, error: "Email delivery is not configured in this environment." };
+    }
+
     const { data, error } = await resend.emails.send({
       from: "Gazelle Quote Request <noreply@gazelletec.com>",
       to: "ajin@gazelletec.com",

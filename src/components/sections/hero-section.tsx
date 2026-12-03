@@ -39,7 +39,7 @@ export default function HeroSection() {
         <div
             ref={heroRef}
             id="hero"
-            className="relative min-h-[100svh] min-h-[720px] sm:min-h-[760px] md:min-h-[820px] w-full overflow-hidden bg-background flex flex-col justify-center"
+            className="relative min-h-[100svh] lg:min-h-[760px] xl:min-h-[820px] w-full overflow-hidden bg-background flex flex-col justify-center"
             suppressHydrationWarning
         >
             {/* GSAP-driven ambient gradient background */}
@@ -56,7 +56,7 @@ export default function HeroSection() {
                 animate="visible"
                 transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
                 style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
-                className="container px-4 sm:px-6 md:px-8 relative z-20 pt-24 sm:pt-28 pb-24 lg:py-28"
+                className="container px-4 sm:px-6 md:px-8 relative z-20 pt-24 sm:pt-28 pb-16 sm:pb-24 lg:py-28"
             >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-14 items-center">
                     
@@ -73,11 +73,11 @@ export default function HeroSection() {
                         >
                             <Badge
                                 variant="outline"
-                                className="py-1 px-3 text-accent bg-accent/10 border-accent/30 backdrop-blur-sm"
+                                className="py-1 px-3 text-accent-ink bg-accent/10 border-accent/30 backdrop-blur-sm"
                             >
                                 <span className="relative flex h-2 w-2 me-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent/70" />
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                                    <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent/70" />
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-ink" />
                                 </span>
                                 {t('badge')}
                             </Badge>
@@ -98,7 +98,7 @@ export default function HeroSection() {
                                 delay={80}
                                 animateBy="words"
                                 direction="top"
-                                className="font-headline text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-light tracking-tighter text-primary leading-[1.12] justify-center lg:justify-start"
+                                className="font-headline text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-light tracking-tighter text-primary leading-[1.2] md:leading-[1.16] rtl:leading-[1.34] md:rtl:leading-[1.28] justify-center lg:justify-start"
                             />
                         </motion.div>
 
@@ -140,14 +140,14 @@ export default function HeroSection() {
                                 visible: { opacity: 1, y: 0 },
                             }}
                             transition={{ duration: THESIS_DURATION.enter, delay: 0.3, ease: THESIS_EASE }}
-                            className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs text-muted-foreground/90 font-medium"
+                            className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs text-muted-foreground font-medium"
                         >
                             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card/60 backdrop-blur-md border border-border/50 shadow-xs">
                                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={2} />
                                 <span>{t('trustMilestones')}</span>
                             </div>
                             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card/60 backdrop-blur-md border border-border/50 shadow-xs">
-                                <CreditCard className="w-3.5 h-3.5 text-accent shrink-0" strokeWidth={2} />
+                                <CreditCard className="w-3.5 h-3.5 text-accent-ink shrink-0" strokeWidth={2} />
                                 <span>{t('trustPayments')}</span>
                             </div>
                             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card/60 backdrop-blur-md border border-border/50 shadow-xs">
@@ -179,9 +179,9 @@ export default function HeroSection() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.6 }}
-                className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-muted-foreground/70 hover:text-accent transition-colors"
+                className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-1.5 text-muted-foreground hover:text-accent-ink transition-colors"
             >
-                <span className="text-[10px] uppercase tracking-[0.2em] font-medium">{t('scrollCue')}</span>
+                <span className="text-xs uppercase tracking-[0.2em] font-medium">{t('scrollCue')}</span>
                 <span className="relative h-8 w-5 rounded-full border border-current/60 flex justify-center pt-1">
                     <motion.span
                         className="h-1.5 w-1.5 rounded-full bg-current"

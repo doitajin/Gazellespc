@@ -58,14 +58,14 @@ export default function IndustriesSection() {
                 {/* Section Header */}
                 <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>{t('industriesBadge')}</span>
                         </div>
                     </Reveal>
 
                     <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.15]">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('industriesTitle')}
                         </h2>
                     </Reveal>
@@ -88,6 +88,7 @@ export default function IndustriesSection() {
                                     <button
                                         key={cat.id}
                                         type="button"
+                                        aria-pressed={isActive}
                                         onClick={() => setSelectedCategory(cat.id)}
                                         className={`relative px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                                             isActive
@@ -115,7 +116,7 @@ export default function IndustriesSection() {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder={t('industriesSearchPlaceholder')}
-                                className="w-full ps-10 pe-9 py-2 rounded-lg bg-card border border-border/30 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
+                                className="w-full ps-10 pe-9 py-2 rounded-lg bg-card border border-input text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:border-accent transition-all"
                             />
                             {searchQuery && (
                                 <button
@@ -161,19 +162,19 @@ export default function IndustriesSection() {
                                                 <div>
                                                     {/* Top Row: Icon + Sector Badge */}
                                                     <div className="flex items-center justify-between gap-3 mb-5">
-                                                        <div className="w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300 shadow-xs">
+                                                        <div className="w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-ink group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300 shadow-xs">
                                                             <Icon className="h-6 w-6" strokeWidth={1.75} />
                                                         </div>
 
                                                         {tag && (
-                                                            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary/80 text-muted-foreground text-[11px] font-medium tracking-tight border border-border/50 group-hover:text-foreground transition-colors">
+                                                            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary/80 text-muted-foreground text-xs font-medium tracking-tight border border-border/50 group-hover:text-foreground transition-colors">
                                                                 {tag}
                                                             </span>
                                                         )}
                                                     </div>
 
                                                     {/* Industry Title */}
-                                                    <h3 className="text-lg font-semibold font-headline tracking-tight text-foreground group-hover:text-accent-ink transition-colors duration-200 mb-2.5">
+                                                    <h3 className="text-lg font-semibold font-headline leading-snug tracking-tight text-foreground group-hover:text-accent-ink transition-colors duration-200 mb-2.5">
                                                         {tIndustries(`${industry.slug}.title`)}
                                                     </h3>
 
@@ -224,11 +225,11 @@ export default function IndustriesSection() {
                 <Reveal variant="rise" delay={0.25} className="mt-8 sm:mt-10">
                     <GlowCard glowColor="blue" customSize className="rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-4">
                             <div className="max-w-2xl text-center lg:text-start">
-                                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
+                                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink uppercase tracking-wider mb-2">
                                     <Sparkles className="w-3.5 h-3.5" />
                                     {t('industriesCustomEyebrow')}
                                 </span>
-                                <h3 className="text-xl sm:text-2xl lg:text-3xl font-light font-headline tracking-tight text-foreground">
+                                <h3 className="text-xl sm:text-2xl lg:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
                                     {t('industriesCustomTitle')}
                                 </h3>
                                 <p className="mt-2 text-sm sm:text-base text-muted-foreground font-light leading-relaxed">

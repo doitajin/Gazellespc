@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 
 const TOPICS = ['website', 'seo', 'marketing', 'branding', 'app', 'software', 'other'] as const;
 
-const FIELD = 'h-11 rounded-lg bg-background text-base md:text-sm placeholder:text-muted-foreground/70';
+const FIELD = 'h-11 rounded-lg bg-background text-base md:text-sm placeholder:text-muted-foreground';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -219,8 +219,8 @@ export default function ContactForm() {
                       className={cn(
                         FIELD,
                         'w-full appearance-none border border-input px-3 pe-10 text-foreground',
-                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-                        !field.value && 'text-muted-foreground/70'
+                        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                        !field.value && 'text-muted-foreground'
                       )}
                     >
                       <option value="">{t('form.topicPlaceholder')}</option>
@@ -252,7 +252,7 @@ export default function ContactForm() {
                     {...field}
                     rows={5}
                     placeholder={t('form.messagePlaceholder')}
-                    className="min-h-[132px] resize-y rounded-lg bg-background text-base md:text-sm placeholder:text-muted-foreground/70"
+                    className="min-h-[132px] resize-y rounded-lg bg-background text-base md:text-sm placeholder:text-muted-foreground"
                   />
                 </FormControl>
                 <FormMessage />

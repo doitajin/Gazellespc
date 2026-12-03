@@ -177,7 +177,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <section className="bg-background py-8 md:py-12">
                 <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
-                        <span className="font-mono text-xs text-accent">02</span>
+                        <span className="font-mono text-xs text-accent-ink">02</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
                             {t('missionVisionLabel')}
                         </span>
@@ -193,7 +193,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                         ].map((item, index) => (
                             <Reveal key={item.title} variant="rise" duration={0.5} delay={index * 0.08}>
                                 <div className="grid gap-4 py-8 md:grid-cols-12 md:gap-6 md:py-10">
-                                    <h2 className="font-headline text-[clamp(1.45rem,2.5vw,2.05rem)] font-light leading-[1.2] tracking-tight text-foreground md:col-span-5">
+                                    <h2 className="font-headline text-[clamp(1.45rem,2.5vw,2.05rem)] font-light leading-[1.26] rtl:leading-[1.36] tracking-tight text-foreground md:col-span-5">
                                         {item.title}
                                     </h2>
                                     <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:col-span-7 md:text-lg">
@@ -210,7 +210,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <section className="bg-secondary/20 py-8 md:py-12">
                 <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
-                        <span className="font-mono text-xs text-accent">03</span>
+                        <span className="font-mono text-xs text-accent-ink">03</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
                             {t('journeyTitle')}
                         </span>

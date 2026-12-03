@@ -48,7 +48,7 @@ export default function ServiceHero({ content, breadcrumb }: ServiceHeroProps) {
 
         <Reveal variant="blur-rise" duration={0.6}>
           {content.badge ? (
-            <p className="flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-accent-ink">
+            <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
               <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
               {content.badge}
             </p>
@@ -56,7 +56,7 @@ export default function ServiceHero({ content, breadcrumb }: ServiceHeroProps) {
 
           <h1
             id="overview-heading"
-            className="mt-5 max-w-4xl font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.06] tracking-tight text-foreground"
+            className="mt-5 max-w-4xl font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground"
           >
             {content.title}
           </h1>

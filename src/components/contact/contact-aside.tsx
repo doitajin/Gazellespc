@@ -11,7 +11,7 @@ const PHONES = ['+968 79223620', '+968 97400919'];
 const EMAILS = ['ajin@gazelletec.com'];
 const STEPS = [1, 2, 3] as const;
 
-const LABEL = 'text-[0.66rem] font-medium uppercase tracking-[0.16em] text-muted-foreground';
+const LABEL = 'text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground';
 const LINK =
   'text-foreground underline decoration-border decoration-1 underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent/60';
 

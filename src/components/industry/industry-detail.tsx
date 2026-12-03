@@ -63,10 +63,10 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
                   <Reveal key={entry.title} variant="rise" duration={0.5}>
                     <div className="grid gap-4 py-6 md:grid-cols-12 md:gap-6 md:py-8">
                       <div className="md:col-span-4">
-                        <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-accent-ink">
+                        <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
                           {index === 0 ? t('theChallenge') : t('theOpportunity')}
                         </p>
-                        <h2 className="mt-3 font-headline text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.2] tracking-tight text-foreground">
+                        <h2 className="mt-3 font-headline text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.26] rtl:leading-[1.36] tracking-tight text-foreground">
                           {entry.title}
                         </h2>
                       </div>
@@ -119,11 +119,11 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
               <Reveal variant="rise" duration={0.5}>
                 <div className="grid items-start gap-8 md:grid-cols-12 md:gap-12">
                   <div className="md:col-span-7">
-                    <p className="mb-3 flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-accent-ink">
+                    <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
                       <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
                       {t('sectorDetail')}
                     </p>
-                    <h2 className="font-headline text-[clamp(1.6rem,3.2vw,2.6rem)] font-light leading-[1.14] tracking-tight text-foreground">
+                    <h2 className="font-headline text-[clamp(1.6rem,3.2vw,2.6rem)] font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground">
                       {firstHighlight.title}
                     </h2>
                     <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -151,7 +151,7 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
                   {otherHighlights.map((entry) => (
                     <Reveal key={entry.title} variant="rise" duration={0.45}>
                       <div className="grid gap-4 py-6 md:grid-cols-12 md:gap-6">
-                        <h3 className="font-headline text-[clamp(1.2rem,2vw,1.55rem)] font-light leading-[1.2] tracking-tight text-foreground md:col-span-4">
+                        <h3 className="font-headline text-[clamp(1.2rem,2vw,1.55rem)] font-light leading-[1.26] rtl:leading-[1.36] tracking-tight text-foreground md:col-span-4">
                           {entry.title}
                         </h3>
                         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:col-span-8">
@@ -293,10 +293,10 @@ export default function IndustryDetail({ content, breadcrumb }: IndustryDetailPr
             <section id="story" className="scroll-mt-36 md:scroll-mt-40">
               <Reveal variant="rise" duration={0.5}>
                 <div className="border-s-2 border-accent/60 ps-6 md:ps-8">
-                  <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-accent-ink">
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
                     {t('story')}
                   </p>
-                  <h2 className="mt-3 max-w-3xl font-headline text-[clamp(1.5rem,3vw,2.4rem)] font-light leading-[1.18] tracking-tight text-foreground">
+                  <h2 className="mt-3 max-w-3xl font-headline text-[clamp(1.5rem,3vw,2.4rem)] font-light leading-[1.24] rtl:leading-[1.35] tracking-tight text-foreground">
                     {content.story.title}
                   </h2>
                   <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">

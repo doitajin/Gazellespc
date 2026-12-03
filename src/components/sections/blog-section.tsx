@@ -26,14 +26,14 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                 {/* Section Header */}
                 <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>{t('blogBadge')}</span>
                         </div>
                     </Reveal>
 
                     <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.15]">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('blogTitle')}
                         </h2>
                     </Reveal>
@@ -71,7 +71,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
                                         <div className="absolute top-3.5 start-3.5">
-                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
+                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-medium border border-white/15">
                                                 <BookOpen className="w-3 h-3 text-accent" />
                                                 <span>{t('blogTag')}</span>
                                             </span>
@@ -81,7 +81,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                                     {/* Content */}
                                     <div className="p-4 sm:p-6 flex flex-col justify-between flex-1">
                                         <div>
-                                            <h3 className="text-lg sm:text-xl font-light font-headline tracking-tight text-foreground group-hover:text-accent transition-colors duration-200 mb-2.5">
+                                            <h3 className="text-lg sm:text-xl font-light font-headline leading-snug tracking-tight text-foreground group-hover:text-accent-ink transition-colors duration-200 mb-2.5">
                                                 <Link
                                                     href={`/blog/${post.slug}`}
                                                     dangerouslySetInnerHTML={{ __html: sanitizeTitle(post.title.rendered) }}
@@ -94,10 +94,10 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
 
                                         {/* Card Footer with Author, Date & Button-in-Button */}
                                         <div className="pt-4 mt-4 flex items-center justify-between text-xs text-muted-foreground">
-                                            <div className="flex items-center gap-2 text-[11px]">
+                                            <div className="flex items-center gap-2 text-xs">
                                                 {author && (
                                                     <span className="flex items-center gap-1">
-                                                        <User className="w-3.5 h-3.5 text-accent" />
+                                                        <User className="w-3.5 h-3.5 text-accent-ink" />
                                                         <span className="truncate max-w-[100px]">{author.name}</span>
                                                     </span>
                                                 )}

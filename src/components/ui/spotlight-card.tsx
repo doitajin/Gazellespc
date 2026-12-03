@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, type MotionStyle } from 'framer-motion';
 import { THESIS_DURATION, THESIS_EASE } from '@/lib/motion';
 
 interface GlowCardProps {
@@ -67,7 +67,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
   return (
     <motion.div
       ref={cardRef}
-      style={getInlineStyles()}
+      style={getInlineStyles() as MotionStyle}
       whileHover={{ scale: 1.012, transition: { duration: THESIS_DURATION.hover, ease: THESIS_EASE } }}
       whileTap={{ scale: 0.985, transition: { duration: THESIS_DURATION.feedback, ease: THESIS_EASE } }}
       // PERF: no backdrop-blur here. These cards sit on a near-flat section

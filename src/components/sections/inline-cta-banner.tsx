@@ -26,12 +26,12 @@ export default function InlineCtaBanner() {
                         <div className="absolute top-0 end-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
 
                             <div className="max-w-2xl text-center lg:text-start relative">
-                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold uppercase tracking-wider mb-4 border border-accent/20">
+                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent-ink text-xs font-semibold uppercase tracking-wider mb-4 border border-accent/20">
                                     <Sparkles className="w-3.5 h-3.5" />
                                     <span>{t('ctaBannerBadge')}</span>
                                 </div>
 
-                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-light font-headline tracking-tight text-foreground leading-[1.2]">
+                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-light font-headline tracking-tight text-foreground leading-[1.28] rtl:leading-[1.36]">
                                     {t('ctaTitle')}
                                 </h3>
 
@@ -46,11 +46,11 @@ export default function InlineCtaBanner() {
                                         <span>{t('ctaBannerConfidential')}</span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
-                                        <Clock className="w-4 h-4 text-accent shrink-0" strokeWidth={2} />
+                                        <Clock className="w-4 h-4 text-accent-ink shrink-0" strokeWidth={2} aria-hidden="true" />
                                         <span>{t('ctaBannerProposal')}</span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
-                                        <MapPin className="w-4 h-4 text-accent shrink-0" strokeWidth={2} />
+                                        <MapPin className="w-4 h-4 text-accent-ink shrink-0" strokeWidth={2} aria-hidden="true" />
                                         <span>{t('ctaBannerLocalTeam')}</span>
                                     </div>
                                 </div>

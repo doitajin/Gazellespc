@@ -39,7 +39,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
                 {breadcrumb ? <div className="py-12">{breadcrumb}</div> : null}
 
                 <Reveal variant="rise" duration={0.5}>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent">
+                    <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent-ink">
                         {t('eyebrow')}
                     </p>
                 </Reveal>
@@ -52,7 +52,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
                             delay={70}
                             animateBy="words"
                             direction="top"
-                            className="!justify-start text-4xl font-light leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline"
+                            className="!justify-start text-4xl font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline"
                         />
                     </div>
 
@@ -104,7 +104,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
                                     <span dir="ltr" className="inline-block">
                                         {stat.value}
                                         {stat.suffix ? (
-                                            <span className="text-accent">{stat.suffix}</span>
+                                            <span className="text-accent-ink">{stat.suffix}</span>
                                         ) : null}
                                     </span>
                                 </dd>

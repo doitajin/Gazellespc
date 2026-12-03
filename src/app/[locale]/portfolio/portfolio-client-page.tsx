@@ -112,7 +112,7 @@ export default function PortfolioClientPage({ caseStudies, categories }: { caseS
                         />
                       </div>
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                         <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
                           {t('viewProject')}
                           <LuArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -130,7 +130,7 @@ export default function PortfolioClientPage({ caseStudies, categories }: { caseS
                         </div>
                       )}
                       <h3 className="text-xl font-light font-headline mb-2">
-                        <Link href={`/portfolio/${study.slug}`} className="hover:text-accent transition-colors" dangerouslySetInnerHTML={{ __html: sanitizeTitle(study.title.rendered) }} />
+                        <Link href={`/portfolio/${study.slug}`} className="hover:text-accent-ink transition-colors" dangerouslySetInnerHTML={{ __html: sanitizeTitle(study.title.rendered) }} />
                       </h3>
                       <p className="text-muted-foreground text-sm line-clamp-2">{excerpt}</p>
                     </CardContent>

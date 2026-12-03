@@ -3,11 +3,10 @@
 
 import { LuFileText, LuHouse, LuBriefcase, LuMail } from 'react-icons/lu';
 import { Button } from './ui/button';
-import { Link } from "@/navigation";
+import { Link, usePathname } from "@/navigation";
 import { event } from '@/lib/analytics-events';
 import { useQuoteModal } from '@/hooks/use-quote-modal';
 import { cn } from '@/lib/utils';
-import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { WhatsappIcon } from './icons';
 import { useLocale, useTranslations } from 'next-intl';
@@ -45,29 +44,29 @@ export default function BottomActionBar() {
     }
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-2 pb-3 flex lg:hidden">
-            <GlowCard glowColor="blue" customSize={true} className={cn("mx-auto rounded-2xl w-full", locale === 'ar' ? 'max-w-lg' : 'max-w-md')}>
+        <div className="fixed bottom-0 left-0 right-0 z-50 px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex lg:hidden">
+            <GlowCard glowColor="blue" customSize={true} className={cn("mx-auto rounded-2xl w-full max-w-full", locale === 'ar' ? 'sm:max-w-lg' : 'sm:max-w-md')}>
                 <div
                     className={cn(
                         // PERF: was `bg-background/50 backdrop-blur-xl`. A 24px
                         // backdrop blur on a fixed bar costs the compositor on
                         // every scroll frame (blur cost scales with radius²), so
                         // it is traded for a more opaque scrim + a light blur.
-                        "bg-background/85 backdrop-blur-sm flex items-center justify-between p-2 gap-1.5 rounded-2xl shadow-xl",
+                        "bg-background/85 backdrop-blur-sm flex items-center justify-between p-1.5 sm:p-2 gap-0.5 sm:gap-1.5 rounded-2xl shadow-xl",
                     )}
                 >
                     {navLinks.map(link => {
-                        const isActive = pathname === link.href;
+                        const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
                         return (
                             <Button
                                 key={link.href}
                                 variant="ghost"
-                                className={cn("rounded-full flex flex-col items-center h-auto p-2 gap-1 text-xs hover:bg-transparent", isActive ? "text-accent" : "text-muted-foreground")}
+                                className={cn("flex-1 min-w-0 rounded-full flex flex-col items-center h-auto px-1.5 py-2 sm:p-2 gap-1 text-xs leading-tight hover:bg-transparent", isActive ? "text-accent-ink font-semibold" : "text-muted-foreground")}
                                 asChild
                             >
-                                <Link href={link.href}>
-                                    <link.icon className="h-5 w-5" />
-                                    <span>{link.label}</span>
+                                <Link href={link.href} aria-current={isActive ? "page" : undefined}>
+                                    <link.icon className="h-5 w-5 shrink-0" />
+                                    <span className="max-w-full truncate">{link.label}</span>
                                 </Link>
                             </Button>
                         );
@@ -75,7 +74,7 @@ export default function BottomActionBar() {
 
                     <Button
                         variant="ghost"
-                        className="rounded-full flex flex-col items-center h-auto p-2 gap-1 text-xs text-muted-foreground hover:bg-transparent"
+                        className="flex-1 min-w-0 rounded-full flex flex-col items-center h-auto px-1.5 py-2 sm:p-2 gap-1 text-xs leading-tight text-muted-foreground hover:bg-transparent"
                         asChild
                     >
                         <a
@@ -85,20 +84,20 @@ export default function BottomActionBar() {
                             aria-label={tHeader('chatOnWhatsApp')}
                             onClick={() => event({ action: 'click_whatsapp', category: 'bottom-bar', label: 'WhatsApp Icon' })}
                         >
-                            <WhatsappIcon className="h-5 w-5" />
-                            <span>{t('whatsapp')}</span>
+                            <WhatsappIcon className="h-5 w-5 shrink-0" />
+                            <span className="max-w-full truncate">{t('whatsapp')}</span>
                         </a>
                     </Button>
 
                     <Button
-                        className="rounded-xl flex flex-col items-center h-auto p-2 gap-1 text-xs text-accent dark:text-accent-foreground bg-accent/20 backdrop-blur-sm border border-accent/30 hover:bg-accent hover:text-accent-foreground hover:border-accent/80 transition-all"
+                        className="flex-1 min-w-0 rounded-xl flex flex-col items-center h-auto px-1.5 py-2 sm:p-2 gap-1 text-xs leading-tight font-medium text-accent-ink bg-accent/15 backdrop-blur-sm border border-accent/30 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
                         onClick={() => {
                             onOpen();
                             event({ action: 'click_quote', category: 'bottom-bar', label: 'Request a Quote' });
                         }}
                     >
-                        <LuFileText className="h-5 w-5" />
-                        <span>{t('getQuote')}</span>
+                        <LuFileText className="h-5 w-5 shrink-0" />
+                        <span className="max-w-full truncate">{t('getQuote')}</span>
                     </Button>
                 </div>
             </GlowCard>

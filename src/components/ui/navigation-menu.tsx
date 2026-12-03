@@ -44,7 +44,7 @@ NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName
 const NavigationMenuItem = NavigationMenuPrimitive.Item
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent hover:[text-shadow:0_0_10px_hsl(var(--accent)/0.8)] focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent/50 data-[active]:bg-transparent data-[active]:text-accent data-[active]:[text-shadow:0_0_8px_hsl(var(--accent)/0.6)]"
+  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-ink focus:bg-accent/15 focus:text-accent-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent/20 data-[active]:bg-transparent data-[active]:text-accent-ink"
 )
 
 const NavigationMenuTrigger = React.forwardRef<
@@ -86,10 +86,10 @@ const NavigationMenuViewport = React.forwardRef<
   React.ComponentRef<typeof NavigationMenuPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
-  <div className={cn("absolute left-1/2 -translate-x-1/2 top-full flex justify-center rtl:left-1/2 rtl:-translate-x-1/2")}>
+  <div className={cn("absolute left-1/2 -translate-x-1/2 top-full flex w-max max-w-[calc(100vw-2rem)] justify-center rtl:left-1/2 rtl:-translate-x-1/2")}>
     <NavigationMenuPrimitive.Viewport
       className={cn(
-        "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] overflow-hidden rounded-md border bg-background/95 backdrop-blur-lg text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 w-[var(--radix-navigation-menu-viewport-width)]",
+        "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] max-w-full overflow-hidden rounded-md border bg-background/95 backdrop-blur-lg text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90",
         "ltr:origin-top-center rtl:origin-top-center",
         className
       )}

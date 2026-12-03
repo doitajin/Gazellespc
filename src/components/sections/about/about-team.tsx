@@ -49,7 +49,7 @@ export default function AboutTeam({ title, subtitle, founderLabel, members }: Ab
         <section className="bg-secondary/20 py-8 md:py-12">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
-                    <span className="font-mono text-xs text-accent">04</span>
+                    <span className="font-mono text-xs text-accent-ink">04</span>
                     <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
                         {title}
                     </span>
@@ -76,7 +76,7 @@ export default function AboutTeam({ title, subtitle, founderLabel, members }: Ab
                             </GlareHover>
                         </div>
                         <div className="flex flex-col justify-center md:col-span-8">
-                            <span className="text-[11px] uppercase tracking-[0.18em] text-accent">
+                            <span className="text-xs uppercase tracking-[0.18em] text-accent-ink">
                                 {founderLabel}
                             </span>
                             <h3 className="mt-3 font-headline text-2xl font-light tracking-tight text-foreground md:text-3xl">

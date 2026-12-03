@@ -11,15 +11,19 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: {
+        DEFAULT: "1rem",
+        sm: "1.5rem",
+        lg: "2rem",
+      },
       screens: {
         "2xl": "1400px",
       },
     },
     extend: {
       fontFamily: {
-        body: ['var(--font-pt-sans)', 'sans-serif'],
-        headline: ['var(--font-poppins)', 'sans-serif'],
+        body: ['var(--font-pt-sans)', 'var(--font-arabic)', 'sans-serif'],
+        headline: ['var(--font-poppins)', 'var(--font-arabic)', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -100,7 +104,7 @@ export default {
             '--tw-prose-body': theme('colors.foreground / 0.9'),
             '--tw-prose-headings': theme('colors.foreground'),
             '--tw-prose-lead': theme('colors.foreground'),
-            '--tw-prose-links': theme('colors.accent.DEFAULT'),
+            '--tw-prose-links': theme('colors.accent.ink'),
             '--tw-prose-bold': theme('colors.foreground'),
             '--tw-prose-counters': theme('colors.muted.foreground'),
             '--tw-prose-bullets': theme('colors.muted.foreground'),

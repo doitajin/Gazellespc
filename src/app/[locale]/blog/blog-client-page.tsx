@@ -32,7 +32,7 @@ function Sidebar({ categories, activeCategory }: { categories: WpCategory[], act
                             <div className="mb-4">
                                 <h3 className="font-semibold text-sm mb-2">{t('sidebar.filteredBy')}:</h3>
                                 <div className="flex items-center gap-2">
-                                    <span className="font-bold text-accent">{activeCategoryName}</span>
+                                    <span className="font-bold text-accent-ink">{activeCategoryName}</span>
                                     <Button variant="ghost" size="icon" className="h-6 w-6" asChild>
                                         <Link href="/blog" aria-label={t('sidebar.clearFilter')}>
                                             <LuX className="h-4 w-4" />
@@ -44,7 +44,7 @@ function Sidebar({ categories, activeCategory }: { categories: WpCategory[], act
                         <ul className="space-y-2">
                             {categories.filter(cat => cat.count > 0).map(category => (
                                 <li key={category.id}>
-                                    <Link href={`/blog?category=${category.slug}`} className={cn("text-muted-foreground hover:text-accent transition-colors flex justify-between", { "text-accent font-bold": category.slug === activeCategory })}>
+                                    <Link href={`/blog?category=${category.slug}`} className={cn("text-muted-foreground hover:text-accent-ink transition-colors flex justify-between", { "text-accent-ink font-bold": category.slug === activeCategory })}>
                                         <span>{category.name}</span>
                                         <span>({category.count})</span>
                                     </Link>
@@ -101,7 +101,7 @@ export default function BlogClientPage({ posts, categories, activeCategory, curr
                                                 </Link>
                                                 <CardHeader>
                                                     <CardTitle className="font-headline text-xl leading-snug">
-                                                            <Link href={`/blog/${post.slug}`} className="hover:text-accent transition-colors" dangerouslySetInnerHTML={{ __html: sanitizeTitle(post.title.rendered) }} />
+                                                            <Link href={`/blog/${post.slug}`} className="hover:text-accent-ink transition-colors" dangerouslySetInnerHTML={{ __html: sanitizeTitle(post.title.rendered) }} />
                                                         </CardTitle>
                                                 </CardHeader>
                                                 <CardContent className="flex-grow">
@@ -118,7 +118,7 @@ export default function BlogClientPage({ posts, categories, activeCategory, curr
                                                             <LuCalendar className="h-4 w-4" />
                                                             <span>{new Date(post.date).toLocaleDateString("en-US", { year: 'numeric', month: 'short', day: 'numeric' })}</span>
                                                         </div>
-                                                        <Link href={`/blog/${post.slug}`} className="flex items-center text-accent font-semibold">
+                                                        <Link href={`/blog/${post.slug}`} className="flex items-center text-accent-ink font-semibold">
                                                             {t('readMore')} <LuArrowRight className="h-4 w-4 ms-1 rtl:rotate-180" />
                                                         </Link>
                                                     </CardFooter>

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { motion, Transition, Easing } from 'framer-motion';
+import { motion, Transition, Easing, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, useMemo } from 'react';
 
 type BlurTextProps = {
@@ -52,6 +52,7 @@ const BlurText: React.FC<BlurTextProps> = ({
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
   const [inView, setInView] = useState(false);
   const ref = useRef<HTMLParagraphElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!ref.current) return;
@@ -110,13 +111,13 @@ const BlurText: React.FC<BlurTextProps> = ({
         return (
           <motion.span
             key={index}
-            initial={fromSnapshot}
-            animate={inView ? animateKeyframes : fromSnapshot}
-            transition={spanTransition}
+            initial={prefersReducedMotion ? { opacity: 1 } : fromSnapshot}
+            animate={prefersReducedMotion ? { opacity: 1 } : (inView ? animateKeyframes : fromSnapshot)}
+            transition={prefersReducedMotion ? { duration: 0 } : spanTransition}
             onAnimationComplete={index === elements.length - 1 ? onAnimationComplete : undefined}
             style={{
               display: 'inline-block',
-              willChange: 'transform, filter, opacity'
+              willChange: prefersReducedMotion ? undefined : 'transform, filter, opacity'
             }}
           >
             {segment === ' ' ? '\u00A0' : segment}

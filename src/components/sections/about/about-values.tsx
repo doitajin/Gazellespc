@@ -31,7 +31,7 @@ export default function AboutValues({
             <section className="bg-background py-8 md:py-12">
                 <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
-                        <span className="font-mono text-xs text-accent">05</span>
+                        <span className="font-mono text-xs text-accent-ink">05</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
                             {valuesTitle}
                         </span>
@@ -44,7 +44,7 @@ export default function AboutValues({
                     <div className="mt-8 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                         {values.map((value, index) => (
                             <div key={value.title} className="border-t border-border/60 pt-5">
-                                <span className="font-mono text-xs text-accent">{numeral(index)}</span>
+                                <span className="font-mono text-xs text-accent-ink">{numeral(index)}</span>
                                 <h3 className="mt-3 font-headline text-lg font-normal tracking-tight text-foreground">
                                     {value.title}
                                 </h3>
@@ -60,7 +60,7 @@ export default function AboutValues({
             <section className="bg-background pb-8 md:pb-12">
                 <div className="container mx-auto px-4 md:px-6">
                     <div className="flex items-baseline gap-4 border-b border-border/60 pb-4">
-                        <span className="font-mono text-xs text-accent">06</span>
+                        <span className="font-mono text-xs text-accent-ink">06</span>
                         <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
                             {qualitiesTitle}
                         </span>
@@ -77,7 +77,7 @@ export default function AboutValues({
                                     key={quality.title}
                                     className="flex gap-5 border-b border-border/50 py-5 first:pt-0 last:border-b-0"
                                 >
-                                    <span className="mt-0.5 font-mono text-xs text-accent">
+                                    <span className="mt-0.5 font-mono text-xs text-accent-ink">
                                         {numeral(index)}
                                     </span>
                                     <div>

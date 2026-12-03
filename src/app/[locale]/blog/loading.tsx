@@ -42,16 +42,16 @@ function CategoriesSkeleton() {
 export default function Loading() {
     return (
          <div className="bg-background">
-            <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-12 pb-12 relative">
+            <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-24 pb-12 relative">
                 <div className="container px-4 md:px-6 flex flex-col items-center justify-center relative z-10">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center">
-                    <div className="space-y-2">
-                         <Skeleton className="h-10 w-80 mx-auto" />
-                         <Skeleton className="h-5 w-[600px] mx-auto" />
-                         <Skeleton className="h-5 w-[500px] mx-auto" />
+                <div className="w-full max-w-2xl flex flex-col items-center justify-center space-y-4 text-center">
+                    <div className="w-full space-y-2">
+                         <Skeleton className="h-10 w-full max-w-xs mx-auto" />
+                         <Skeleton className="h-5 w-full max-w-[600px] mx-auto" />
+                         <Skeleton className="h-5 w-4/5 max-w-[500px] mx-auto" />
                     </div>
                      <div className="mt-4 flex justify-center">
-                        <Skeleton className="h-10 w-48" />
+                        <Skeleton className="h-10 w-48 max-w-full" />
                     </div>
                 </div>
                 </div>

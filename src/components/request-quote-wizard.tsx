@@ -105,21 +105,23 @@ const ServiceSelection = () => {
               const serviceLabel = tServices(`${item.slug}.label`);
               const isSelected = field.value?.includes(serviceLabel);
               return (
-                <motion.div
+                <motion.button
                   key={item.slug}
+                  type="button"
+                  aria-pressed={isSelected}
                   onClick={() => handleClick(item.slug)}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: THESIS_DURATION.feedback, ease: THESIS_EASE }}
                   className={cn(
-                    "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] flex flex-col items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300",
+                    "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] flex flex-col items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-ring",
                     isSelected
                       ? "border-accent bg-accent/10 shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
                       : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                   )}
                 >
-                  <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
-                  <span className={cn("text-center text-sm font-medium leading-tight transition-colors", isSelected ? "text-accent" : "")}>{serviceLabel}</span>
-                </motion.div>
+                  <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent-ink" : "text-muted-foreground")} aria-hidden="true" />
+                  <span className={cn("text-center text-sm font-medium leading-snug transition-colors", isSelected ? "text-accent-ink font-semibold" : "")}>{serviceLabel}</span>
+                </motion.button>
               );
             })}
           </div>
@@ -276,8 +278,8 @@ export default function RequestQuoteWizard() {
                                           ? "border-accent bg-accent/10 shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
                                           : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                                       )}>
-                                        <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent" : "text-muted-foreground")} />
-                                        <span className={cn("text-center font-medium transition-colors", isSelected ? "text-accent" : "")}>{industryTitle}</span>
+                                        <item.icon className={cn("h-8 w-8 mb-2 transition-colors", isSelected ? "text-accent-ink" : "text-muted-foreground")} aria-hidden="true" />
+                                        <span className={cn("text-center font-medium transition-colors", isSelected ? "text-accent-ink font-semibold" : "")}>{industryTitle}</span>
                                       </Label>
                                     </motion.div>
                                   </FormItem>
@@ -306,7 +308,7 @@ export default function RequestQuoteWizard() {
                                       <Label htmlFor={`budget-${option}`} className={cn(
                                         "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
                                         isSelected
-                                          ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                          ? "border-accent bg-accent/10 text-accent-ink font-semibold shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
                                           : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                                       )}>{option}</Label>
                                     </motion.div>
@@ -332,7 +334,7 @@ export default function RequestQuoteWizard() {
                                       <Label htmlFor={`timeline-${key}`} className={cn(
                                         "flex items-center justify-center rounded-xl border-2 bg-popover/80 backdrop-blur-sm p-4 cursor-pointer h-full transition-all duration-300 font-medium",
                                         isSelected
-                                          ? "border-accent bg-accent/10 text-accent shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
+                                          ? "border-accent bg-accent/10 text-accent-ink font-semibold shadow-[0_0_15px_hsl(var(--accent) / 0.3)] dark:shadow-[0_0_20px_hsl(var(--accent) / 0.4)]"
                                           : "border-input hover:border-accent/50 hover:bg-accent/5 hover:shadow-[0_0_10px_hsl(var(--accent) / 0.15)]"
                                       )}>
                                         {t(`step3.timelineOptions.${key}`)}

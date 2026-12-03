@@ -27,10 +27,10 @@ export default function IndustryGlance({ content }: { content: IndustryContent }
       >
         {cells.map((cell) => (
           <div key={cell.label} className="bg-background px-5 py-6 md:px-6 md:py-7">
-            <dt className="text-[0.66rem] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
               {cell.label}
             </dt>
-            <dd className="mt-2 font-headline text-[clamp(1rem,1.7vw,1.3rem)] font-light leading-tight text-foreground">
+            <dd className="mt-2 font-headline text-[clamp(1rem,1.7vw,1.3rem)] font-light leading-snug text-foreground">
               {cell.value}
             </dd>
           </div>

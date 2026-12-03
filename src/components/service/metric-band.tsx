@@ -37,10 +37,10 @@ export default function MetricBand({ groups }: MetricBandProps) {
             >
               {group.items.map((item) => (
                 <div key={item.label} className="bg-background px-5 py-7 md:px-6 md:py-8">
-                  <p className="font-headline text-[clamp(1.6rem,3vw,2.35rem)] font-light leading-none tracking-tight text-foreground tabular-nums">
+                  <p className="font-headline text-[clamp(1.6rem,3vw,2.35rem)] font-light leading-[1.15] rtl:leading-[1.3] tracking-tight text-foreground tabular-nums">
                     {item.value}
                   </p>
-                  <p className="mt-2.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="mt-2.5 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                     {item.label}
                   </p>
                 </div>

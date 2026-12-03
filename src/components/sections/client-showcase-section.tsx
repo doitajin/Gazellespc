@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from 'next-intl';
 import { clients } from "@/lib/clients";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -26,14 +26,14 @@ export default function ClientShowcaseSection() {
             <div className="container px-4 md:px-6 relative">
                 <div className="flex flex-col items-start max-w-3xl mb-8">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>{t('clientsBadge')}</span>
                         </div>
                     </Reveal>
 
                     <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.15]">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('clientsTitle')}
                         </h2>
                     </Reveal>
@@ -67,6 +67,7 @@ export function ClientSocialProofSection() {
     const tTestimonials = useTranslations('HomePage.Testimonials');
     const locale = useLocale();
     const isRtl = locale === 'ar';
+    const shouldReduceMotion = useReducedMotion();
 
     const duplicatedClients = useMemo(() => {
         return [...clients, ...clients];
@@ -133,11 +134,11 @@ export function ClientSocialProofSection() {
                 <div>
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 mb-4">
                         <div>
-                            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
+                            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink uppercase tracking-wider mb-2">
                                 <Quote className="w-3.5 h-3.5" />
                                 <span>{tTestimonials('eyebrow')}</span>
                             </div>
-                            <h3 className="text-2xl sm:text-3xl font-light font-headline tracking-tight text-foreground">
+                            <h3 className="text-2xl sm:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
                                 {tTestimonials('title')}
                             </h3>
                             <p className="text-sm sm:text-base text-muted-foreground mt-1 max-w-xl">
@@ -168,7 +169,7 @@ export function ClientSocialProofSection() {
                         <motion.div
                             className="flex items-center gap-6 sm:gap-10 whitespace-nowrap"
                             variants={marqueeVariants}
-                            animate="animate"
+                            animate={shouldReduceMotion ? undefined : "animate"}
                         >
                             {duplicatedClients.map((client, index) => {
                                 const image = PlaceHolderImages.find(p => p.id === client.imageId);

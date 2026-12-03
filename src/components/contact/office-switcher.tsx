@@ -16,7 +16,7 @@ const INDIA_MAP =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.44433748366!2d77.4070349!3d8.1874498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8586e457df191%3A0xe1f71adf2d91d203!2sGazelle%20Business%20Solutions%20Pvt.%20Ltd.!5e0!3m2!1sen!2som!4v1720512901287!5m2!1sen!2som';
 const INDIA_DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&destination=8.1874498,77.4070349';
 
-const LABEL = 'text-[0.66rem] font-medium uppercase tracking-[0.16em] text-muted-foreground';
+const LABEL = 'text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground';
 const LINK =
   'text-foreground underline decoration-border decoration-1 underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent/60';
 
@@ -88,7 +88,7 @@ export default function OfficeSwitcher() {
               <TabsTrigger
                 key={office.id}
                 value={office.id}
-                className="flex-1 whitespace-normal rounded-lg px-3 py-2.5 text-center text-sm font-medium leading-tight text-muted-foreground transition-colors data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-none md:flex-none md:whitespace-nowrap md:px-4"
+                className="flex-1 whitespace-normal rounded-lg px-3 py-2.5 text-center text-sm font-medium leading-snug text-muted-foreground transition-colors data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-none md:flex-none md:whitespace-nowrap md:px-4"
               >
                 {office.tab}
               </TabsTrigger>

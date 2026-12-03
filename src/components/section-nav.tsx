@@ -89,11 +89,13 @@ export default function SectionNav() {
           {sections.map((section) => (
             <button
               key={section.id}
+              type="button"
+              aria-current={activeSection === section.id ? "true" : undefined}
               onClick={() => handleClick(section.id)}
               className={cn(
                 "px-3 py-1.5 rounded-full transition-colors text-xs font-medium",
                 activeSection === section.id
-                  ? "bg-accent/10 text-accent"
+                  ? "bg-accent/15 text-accent-ink font-semibold"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >

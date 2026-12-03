@@ -60,14 +60,14 @@ export default function DigitalExperienceSection() {
                 {/* Header & Strategic Narrative */}
                 <div className="max-w-3xl mb-6 md:mb-8">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium tracking-wide uppercase mb-4">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>{t('experienceBadge')}</span>
                         </div>
                     </Reveal>
 
                     <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.15]">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('experienceTitle')}
                         </h2>
                     </Reveal>
@@ -95,12 +95,12 @@ export default function DigitalExperienceSection() {
                         <GlowCard glowColor="blue" customSize className="w-full rounded-xl p-4 sm:p-6 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
-                                    <div className="flex items-center justify-between gap-4 mb-3">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent-ink text-xs font-semibold">
                                             <CreditCard className="w-3.5 h-3.5" />
                                             <span>{t('gccCards.paymentsTag')}</span>
                                         </div>
-                                        <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-medium">
+                                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
                                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                                             <span>{t('gccCards.paymentsVerified')}</span>
                                         </div>
@@ -119,7 +119,7 @@ export default function DigitalExperienceSection() {
                                     <div className="rounded-lg bg-secondary/30 p-3">
                                         <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
                                             <span className="font-medium">{t('gccCards.mock.checkoutTitle')}</span>
-                                            <span className="font-mono text-accent font-semibold">{t('gccCards.mock.checkoutAmount')}</span>
+                                            <span className="font-mono text-accent-ink font-semibold">{t('gccCards.mock.checkoutAmount')}</span>
                                         </div>
 
                                         {/* Gateway pills */}
@@ -140,7 +140,7 @@ export default function DigitalExperienceSection() {
                                                             }`}
                                                     >
                                                         <span className="font-semibold truncate">{t(`gccCards.mock.${method.nameKey}`)}</span>
-                                                        <span className="text-[10px] text-muted-foreground mt-0.5">{t(`gccCards.mock.${method.badgeKey}`)}</span>
+                                                        <span className="text-xs text-muted-foreground mt-0.5">{t(`gccCards.mock.${method.badgeKey}`)}</span>
                                                     </button>
                                                 );
                                             })}
@@ -148,7 +148,7 @@ export default function DigitalExperienceSection() {
 
                                         {/* Action Bar */}
                                         <div className="flex items-center justify-between gap-3 pt-2">
-                                            <div className="text-[11px] text-muted-foreground flex items-center gap-1">
+                                            <div className="text-xs text-muted-foreground flex items-center gap-1">
                                                 <ShieldCheck className="w-3 h-3 text-emerald-500 shrink-0" />
                                                 <span>{t('gccCards.mock.gatewayStandard')}</span>
                                             </div>
@@ -182,13 +182,13 @@ export default function DigitalExperienceSection() {
                         <GlowCard glowColor="green" customSize className="w-full rounded-xl p-4 sm:p-6 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
-                                    <div className="flex items-center justify-between gap-4 mb-3">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent-ink text-xs font-semibold">
                                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                             <MessageCircle className="w-3.5 h-3.5" />
                                             <span>{t('gccCards.whatsappTag')}</span>
                                         </div>
-                                        <span className="text-[11px] font-mono text-muted-foreground">{t('gccCards.mock.funnelLabel')}</span>
+                                        <span className="text-xs font-mono text-muted-foreground">{t('gccCards.mock.funnelLabel')}</span>
                                     </div>
 
                                     <h3 className="text-xl sm:text-2xl font-light font-headline tracking-tight text-foreground">
@@ -206,9 +206,9 @@ export default function DigitalExperienceSection() {
                                         <div className="flex justify-end">
                                             <div className="max-w-[85%] rounded-lg rounded-tr-none px-3.5 py-2 bg-accent/15 text-foreground text-xs leading-relaxed border border-accent/20">
                                                 <p>{t('gccCards.whatsappUserMsg')}</p>
-                                                <div className="flex items-center justify-end gap-1 mt-1 text-[9px] text-muted-foreground">
+                                                <div className="flex items-center justify-end gap-1 mt-1 text-xs text-muted-foreground">
                                                     <span>{t('gccCards.mock.timeUser')}</span>
-                                                    <Check className="w-2.5 h-2.5 text-accent" />
+                                                    <Check className="w-3 h-3 text-accent-ink" />
                                                 </div>
                                             </div>
                                         </div>
@@ -216,9 +216,9 @@ export default function DigitalExperienceSection() {
                                         {/* Response Bubble */}
                                         <div className="flex justify-start">
                                             <div className="max-w-[85%] rounded-lg rounded-tl-none px-3.5 py-2 bg-card text-foreground text-xs leading-relaxed shadow-xs">
-                                                <p className="font-medium text-emerald-600 dark:text-emerald-400 text-[10px] mb-0.5">{t('gccCards.mock.deskName')}</p>
+                                                <p className="font-medium text-emerald-700 dark:text-emerald-400 text-xs mb-0.5">{t('gccCards.mock.deskName')}</p>
                                                 <p>{t('gccCards.whatsappReplyMsg')}</p>
-                                                <div className="flex items-center justify-end gap-1 mt-1 text-[9px] text-muted-foreground">
+                                                <div className="flex items-center justify-end gap-1 mt-1 text-xs text-muted-foreground">
                                                     <span>{t('gccCards.mock.timeReply')}</span>
                                                 </div>
                                             </div>
@@ -241,12 +241,12 @@ export default function DigitalExperienceSection() {
                         <GlowCard glowColor="purple" customSize className="w-full rounded-xl p-4 sm:p-6 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
-                                    <div className="flex items-center justify-between gap-4 mb-3">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent-ink text-xs font-semibold">
                                             <Languages className="w-3.5 h-3.5" />
                                             <span>{t('gccCards.bilingualTag')}</span>
                                         </div>
-                                        <span className="text-[11px] text-emerald-500 font-semibold flex items-center gap-1">
+                                        <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
                                             <CheckCircle2 className="w-3 h-3" />
                                             {t('gccCards.bilingualStatus')}
                                         </span>
@@ -299,10 +299,10 @@ export default function DigitalExperienceSection() {
                                                     transition={{ duration: 0.2 }}
                                                     className="space-y-1"
                                                 >
-                                                    <p className="text-base font-semibold text-foreground font-headline">
+                                                    <p className="text-base font-semibold text-foreground font-headline leading-snug">
                                                         {t('gccCards.bilingualArPreview')}
                                                     </p>
-                                                    <p className="text-[11px] text-muted-foreground">
+                                                    <p className="text-xs text-muted-foreground">
                                                         {t('gccCards.mock.arPreviewBody')}
                                                     </p>
                                                 </motion.div>
@@ -315,10 +315,10 @@ export default function DigitalExperienceSection() {
                                                     transition={{ duration: 0.2 }}
                                                     className="space-y-1"
                                                 >
-                                                    <p className="text-base font-semibold text-foreground font-headline">
+                                                    <p className="text-base font-semibold text-foreground font-headline leading-snug">
                                                         {t('gccCards.bilingualEnPreview')}
                                                     </p>
-                                                    <p className="text-[11px] text-muted-foreground">
+                                                    <p className="text-xs text-muted-foreground">
                                                         {t('gccCards.mock.enPreviewBody')}
                                                     </p>
                                                 </motion.div>
@@ -335,12 +335,12 @@ export default function DigitalExperienceSection() {
                         <GlowCard glowColor="orange" customSize className="w-full rounded-xl p-4 sm:p-6 flex flex-col justify-between">
                             <div className="flex flex-col justify-between h-full relative overflow-hidden">
                                 <div>
-                                    <div className="flex items-center justify-between gap-4 mb-3">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent-ink text-xs font-semibold">
                                             <CalendarDays className="w-3.5 h-3.5" />
                                             <span>{t('gccCards.seasonalTag')}</span>
                                         </div>
-                                        <div className="flex items-center gap-1.5 text-xs font-semibold text-accent">
+                                        <div className="flex items-center gap-1.5 text-xs font-semibold text-accent-ink">
                                             <TrendingUp className="w-3.5 h-3.5" />
                                             <span>{t('gccCards.seasonalStat')}</span>
                                         </div>
@@ -359,36 +359,36 @@ export default function DigitalExperienceSection() {
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div className="rounded-lg bg-secondary/30 p-3 flex flex-col justify-between">
                                             <div>
-                                                <span className="text-xs font-mono text-accent font-semibold block mb-1">{t('gccCards.mock.peak1')}</span>
+                                                <span className="text-xs font-mono text-accent-ink font-semibold block mb-1">{t('gccCards.mock.peak1')}</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
                                                     {t('gccCards.seasonalMilestone1')}
                                                 </h4>
                                             </div>
-                                            <p className="text-[11px] text-muted-foreground mt-2">
+                                            <p className="text-xs text-muted-foreground mt-2">
                                                 {t('gccCards.mock.peak1Desc')}
                                             </p>
                                         </div>
 
                                         <div className="rounded-lg bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
-                                                <span className="text-xs font-mono text-accent font-semibold block mb-1">{t('gccCards.mock.peak2')}</span>
+                                                <span className="text-xs font-mono text-accent-ink font-semibold block mb-1">{t('gccCards.mock.peak2')}</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
                                                     {t('gccCards.seasonalMilestone2')}
                                                 </h4>
                                             </div>
-                                            <p className="text-[11px] text-muted-foreground mt-2">
+                                            <p className="text-xs text-muted-foreground mt-2">
                                                 {t('gccCards.mock.peak2Desc')}
                                             </p>
                                         </div>
 
                                         <div className="rounded-lg bg-secondary/30 p-3.5 flex flex-col justify-between">
                                             <div>
-                                                <span className="text-xs font-mono text-accent font-semibold block mb-1">{t('gccCards.mock.peak3')}</span>
+                                                <span className="text-xs font-mono text-accent-ink font-semibold block mb-1">{t('gccCards.mock.peak3')}</span>
                                                 <h4 className="text-xs sm:text-sm font-semibold text-foreground">
                                                     {t('gccCards.seasonalMilestone3')}
                                                 </h4>
                                             </div>
-                                            <p className="text-[11px] text-muted-foreground mt-2">
+                                            <p className="text-xs text-muted-foreground mt-2">
                                                 {t('gccCards.mock.peak3Desc')}
                                             </p>
                                         </div>
@@ -409,7 +409,7 @@ export default function DigitalExperienceSection() {
                             {t('gccCards.differentiatorsSubtitle')}
                         </p>
                     </div>
-                    <span className="text-xs font-mono text-muted-foreground/80 tracking-wider uppercase">
+                    <span className="text-xs font-mono text-muted-foreground tracking-wider uppercase">
                         {t('gccCards.mock.pillarsLabel')}
                     </span>                </div>
 
@@ -425,10 +425,10 @@ export default function DigitalExperienceSection() {
                                 <GlowCard glowColor="blue" customSize className="group h-full rounded-xl p-4 flex flex-col justify-between">
                                     <div>
                                         <div className="flex items-center justify-between mb-3">
-                                            <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">
+                                            <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-ink group-hover:scale-110 transition-transform duration-300">
                                                 <Icon className="h-5 w-5" strokeWidth={1.75} />
                                             </div>
-                                            <span className="text-[10px] font-mono text-muted-foreground/70">
+                                            <span className="text-xs font-mono text-muted-foreground">
                                                 0{index + 1}
                                             </span>
                                         </div>
