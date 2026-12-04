@@ -2912,6 +2912,7 @@
     "blog": "المدونة",
     "contact": "اتصل بنا",
     "openMenu": "افتح القائمة",
+    "closeMenu": "إغلاق القائمة",
     "mobileMenu": "قائمة الجوال",
     "logoLabel": "جازيل لحلول الأعمال - الصفحة الرئيسية",
     "switchLanguage": "تغيير اللغة إلى الإنجليزية",
@@ -2919,7 +2920,50 @@
     "whatsappHeaderMessage": "مرحباً جازيل! لدي استفسار حول خدماتكم.",
     "switchToArabic": "عربي",
     "switchToEnglish": "EN",
-    "skipToContent": "تخطي إلى المحتوى الرئيسي"
+    "skipToContent": "تخطي إلى المحتوى الرئيسي",
+    "requestQuote": "اطلب عرض سعر",
+    "requestQuoteFull": "اطلب عرض سعر",
+    "megaMenu": {
+      "servicesHeading": "الخدمات الرقمية",
+      "industriesHeading": "الصناعات والقطاعات",
+      "categoryAll": "الكل",
+      "searchServicesPlaceholder": "ابحث في الخدمات (مثال: سيو، مواقع، ERP، ذكاء اصطناعي)…",
+      "searchIndustriesPlaceholder": "ابحث في القطاعات (مثال: النفط، التجزئة، المالية)…",
+      "clearSearch": "مسح البحث",
+      "resultCount": "{count} من {total}",
+      "noResults": "لا توجد نتائج مطابقة",
+      "noResultsHint": "جرّب كلمة أوسع أو أعد ضبط تصنيفات البحث.",
+      "resetFilters": "إعادة ضبط الفلاتر",
+      "exploreService": "استكشف الخدمة",
+      "exploreIndustry": "استكشف القطاع",
+      "spotlightFallbackTag": "مميز",
+      "footerPrompt": "هل تحتاج خارطة طريق رقمية مخصصة في عُمان أو الخليج؟",
+      "serviceCategories": {
+        "all": "جميع الخدمات",
+        "platforms-commerce": "الويب والجوال والمتاجر",
+        "growth-brand": "النمو والسيو والهوية",
+        "ai-enterprise-speed": "الذكاء الاصطناعي وERP والأداء"
+      },
+      "industryCategories": {
+        "all": "جميع القطاعات",
+        "energy-industry": "الطاقة والصناعة",
+        "commerce-lifestyle": "التجارة والضيافة",
+        "tech-finance": "التقنية والشركات",
+        "health-education": "الصحة والتعليم"
+      }
+    },
+    "mobile": {
+      "searchPlaceholder": "ابحث في الخدمات والقطاعات…",
+      "clearSearch": "مسح البحث",
+      "navigationLabel": "التنقل",
+      "noResults": "لا توجد خدمات أو قطاعات مطابقة",
+      "noResultsHint": "جرّب كلمة مختلفة أو امسح البحث.",
+      "resetSearch": "مسح البحث",
+      "servicesCount": "{count} خدمة",
+      "industriesCount": "{count} قطاعاً",
+      "quoteCta": "اطلب عرض سعر",
+      "whatsappCta": "واتساب"
+    }
   },
   "Footer": {
     "tagline": "جازيل لحلول الأعمال هي شريكك المتخصص للتنقل في المشهد الرقمي وتحقيق النمو المستدام.",

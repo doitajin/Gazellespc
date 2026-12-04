@@ -19,7 +19,7 @@ export default function Logo({ className, onClick }: LogoProps) {
 			onClick={onClick}
 			aria-label={t('logoLabel')}
 		>
-			<svg aria-hidden="true" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 1080" style={{ fill: "currentColor", width: "120px", height: "auto" }} enableBackground="new 0 0 1920 1080" xmlSpace="preserve">
+			<svg aria-hidden="true" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 1080" className="h-auto w-[98px] xl:w-[118px]" style={{ fill: "currentColor" }} enableBackground="new 0 0 1920 1080" xmlSpace="preserve">
 				<style type="text/css">
 					{`
 	.st0_svg{fill:#42AFFF;}

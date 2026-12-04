@@ -2968,6 +2968,7 @@
     "blog": "Blog",
     "contact": "Contact",
     "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "mobileMenu": "Mobile Menu",
     "logoLabel": "Gazelle SPC Home",
     "switchLanguage": "Switch to Arabic",
@@ -2975,7 +2976,50 @@
     "whatsappHeaderMessage": "Hi Gazelle! I have a question about your services.",
     "switchToArabic": "عربي",
     "switchToEnglish": "EN",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "requestQuote": "Request Quote",
+    "requestQuoteFull": "Request a Quote",
+    "megaMenu": {
+      "servicesHeading": "Digital Services",
+      "industriesHeading": "Industries & Sectors",
+      "categoryAll": "All",
+      "searchServicesPlaceholder": "Search services (e.g. SEO, web, ERP, AI)…",
+      "searchIndustriesPlaceholder": "Search industries (e.g. oil, retail, finance)…",
+      "clearSearch": "Clear search",
+      "resultCount": "{count} of {total}",
+      "noResults": "No matching entries",
+      "noResultsHint": "Try a broader keyword or reset category filters.",
+      "resetFilters": "Reset filters",
+      "exploreService": "Explore service",
+      "exploreIndustry": "Explore sector",
+      "spotlightFallbackTag": "Featured",
+      "footerPrompt": "Need a tailored digital roadmap in Oman or across the GCC?",
+      "serviceCategories": {
+        "all": "All Services",
+        "platforms-commerce": "Web, Mobile & Commerce",
+        "growth-brand": "Growth, SEO & Brand",
+        "ai-enterprise-speed": "AI, ERP & Performance"
+      },
+      "industryCategories": {
+        "all": "All Industries",
+        "energy-industry": "Energy & Industrial",
+        "commerce-lifestyle": "Commerce & Hospitality",
+        "tech-finance": "Tech & Corporate",
+        "health-education": "Health & Education"
+      }
+    },
+    "mobile": {
+      "searchPlaceholder": "Search services & industries…",
+      "clearSearch": "Clear search",
+      "navigationLabel": "Navigation",
+      "noResults": "No matching services or industries",
+      "noResultsHint": "Try a different keyword or clear search.",
+      "resetSearch": "Clear search",
+      "servicesCount": "{count} services",
+      "industriesCount": "{count} sectors",
+      "quoteCta": "Request a Quote",
+      "whatsappCta": "WhatsApp"
+    }
   },
   "Footer": {
     "tagline": "Gazelle SPC is your dedicated partner for navigating the digital landscape and achieving sustainable growth.",

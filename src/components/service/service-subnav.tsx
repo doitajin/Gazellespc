@@ -120,8 +120,10 @@ export default function ServiceSubNav({ items }: ServiceSubNavProps) {
       data-visible={visible}
       className={cn(
         'fixed inset-x-0 top-20 z-40 border-b bg-background/90 backdrop-blur-sm will-change-[transform,opacity]',
-        'transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
-        visible ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0 pointer-events-none'
+        'transition-[transform,opacity] duration-[300ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
+        visible
+          ? 'translate-y-0 opacity-100 [[data-header-hidden=true]_&]:-translate-y-20'
+          : '-translate-y-24 opacity-0 pointer-events-none'
       )}
     >
       <div

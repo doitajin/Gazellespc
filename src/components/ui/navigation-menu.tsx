@@ -33,7 +33,7 @@ const NavigationMenuList = React.forwardRef<
   <NavigationMenuPrimitive.List
     ref={ref}
     className={cn(
-      "group flex flex-1 list-none items-center justify-center space-x-1",
+      "group relative flex flex-1 list-none items-center justify-center gap-0.5 xl:gap-1",
       className
     )}
     {...props}
@@ -44,7 +44,7 @@ NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName
 const NavigationMenuItem = NavigationMenuPrimitive.Item
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent-ink focus:bg-accent/15 focus:text-accent-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent/20 data-[active]:bg-transparent data-[active]:text-accent-ink"
+  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-transparent px-3 xl:px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-foreground data-[active]:text-foreground whitespace-nowrap shrink-0"
 )
 
 const NavigationMenuTrigger = React.forwardRef<
@@ -58,7 +58,7 @@ const NavigationMenuTrigger = React.forwardRef<
   >
     {children}{" "}
     <ChevronDown
-      className="relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180"
+      className="relative top-[1px] ms-1 h-3.5 w-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180"
       aria-hidden="true"
     />
   </NavigationMenuPrimitive.Trigger>
@@ -86,11 +86,14 @@ const NavigationMenuViewport = React.forwardRef<
   React.ComponentRef<typeof NavigationMenuPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
-  <div className={cn("absolute left-1/2 -translate-x-1/2 top-full flex w-max max-w-[calc(100vw-2rem)] justify-center rtl:left-1/2 rtl:-translate-x-1/2")}>
+  <div
+    style={{ left: "50%", transform: "translateX(-50%)" }}
+    className="pointer-events-none absolute top-full flex w-max max-w-[calc(100vw-2rem)] justify-center pt-2.5"
+  >
     <NavigationMenuPrimitive.Viewport
+      data-lenis-prevent
       className={cn(
-        "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] max-w-full overflow-hidden rounded-md border bg-background/95 backdrop-blur-lg text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90",
-        "ltr:origin-top-center rtl:origin-top-center",
+        "mega-scrollbar overscroll-contain pointer-events-auto origin-top relative h-[var(--radix-navigation-menu-viewport-height)] max-h-[calc(100dvh-6.25rem)] w-[var(--radix-navigation-menu-viewport-width)] max-w-[calc(100vw-2rem)] overflow-y-auto overflow-x-hidden rounded-2xl border border-border/80 bg-popover/98 text-popover-foreground shadow-[0_24px_64px_-18px_hsl(var(--foreground)/0.16)] dark:shadow-[0_24px_64px_-18px_hsl(0_0%_0%/0.65)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         className
       )}
       ref={ref}

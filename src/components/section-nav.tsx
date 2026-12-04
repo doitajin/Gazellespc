@@ -78,10 +78,10 @@ export default function SectionNav() {
         // frame; a near-opaque scrim with a 4px blur reads the same and is far
         // cheaper to composite while scrolling.
         "fixed left-0 right-0 top-20 z-40 border-b bg-background/90 backdrop-blur-sm will-change-[transform,opacity]",
-        "transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "transition-[transform,opacity] duration-[300ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
         visible
-          ? "translate-y-0 opacity-100"
-          : "-translate-y-2 opacity-0 pointer-events-none"
+          ? "translate-y-0 opacity-100 [[data-header-hidden=true]_&]:-translate-y-20"
+          : "-translate-y-24 opacity-0 pointer-events-none"
       )}
     >
       <div className="container mx-auto px-4 overflow-x-auto scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
