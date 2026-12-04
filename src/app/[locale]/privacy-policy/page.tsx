@@ -1,7 +1,7 @@
 
 import type { Metadata } from 'next';
 import Breadcrumbs from "@/components/breadcrumbs";
-import { Spotlight } from '@/components/ui/spotlight';
+import AmbientRefractiveWash from '@/components/canvas/ambient-refractive-wash';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -25,12 +25,12 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
   const t = await getTranslations('PrivacyPolicyPage');
   return (
     <div className="bg-background">
-      <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-12 pb-12 relative overflow-hidden">
-        <Spotlight />
+      <div className="bg-background pt-16 pb-12 relative overflow-hidden">
+        <AmbientRefractiveWash variant="hero" interactivePointer />
         <div className="container px-4 md:px-6 flex flex-col items-center justify-center relative z-10">
           <div className="space-y-4 text-center max-w-4xl mx-auto">
             <div className="space-y-2">
-              <h1 className="text-3xl font-light tracking-tighter sm:text-5xl font-headline">
+              <h1 className="text-balance text-3xl font-light tracking-tighter sm:text-5xl font-headline">
                 {t('title')}
               </h1>
               <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed mx-auto">

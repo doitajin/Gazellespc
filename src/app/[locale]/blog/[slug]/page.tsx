@@ -9,7 +9,7 @@ import type { Metadata } from 'next';
 import Breadcrumbs from "@/components/breadcrumbs";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import type { WpPost, WpCategory } from "@/lib/wordpress-types";
-import { Spotlight } from "@/components/ui/spotlight";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 import { cn } from "@/lib/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales } from "@/navigation";
@@ -304,16 +304,16 @@ export default async function BlogPostPage({ params }: Props) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
             />
-            <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-32 relative overflow-hidden">
-                <Spotlight />
+            <div className="bg-background pt-32 pb-32 relative overflow-hidden">
+                <AmbientRefractiveWash variant="hero" interactivePointer />
                 <div className="container px-4 md:px-6 relative z-10">
                     <header className="mb-8 text-center max-w-4xl mx-auto">
-                        <div className="flex items-center justify-center gap-2 text-sm text-accent mb-4">
+                        <div className="flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-accent-ink mb-4">
                             {postCategories?.map(cat => (
                                 <Link key={cat.id} href={`/blog?category=${cat.slug}`} className="hover:underline">{cat.name}</Link>
                             ))}
                         </div>
-                        <h1 className="text-4xl font-light tracking-tighter sm:text-5xl font-headline mb-6" dangerouslySetInnerHTML={{ __html: sanitizeTitle(post.title.rendered) }} />
+                        <h1 className="text-balance text-4xl font-light tracking-tight sm:text-5xl font-headline mb-6" dangerouslySetInnerHTML={{ __html: sanitizeTitle(post.title.rendered) }} />
                         <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
                             {author && (
                                 <div className="flex items-center gap-2">

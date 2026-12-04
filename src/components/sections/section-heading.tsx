@@ -27,7 +27,7 @@ export default function SectionHeading({ id, eyebrow, title, subtitle, className
       ) : null}
       <h2
         id={id}
-        className="font-headline text-[clamp(1.6rem,3.2vw,2.6rem)] font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground"
+        className="text-balance font-headline text-[clamp(1.6rem,3.2vw,2.6rem)] font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground"
       >
         {title}
       </h2>

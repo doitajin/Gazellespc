@@ -7,8 +7,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Reveal } from "@/components/reveal";
 import ScrollStack from "@/components/ScrollStack";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 import {
-    Sparkles,
     ArrowUpRight,
     Globe,
     ShoppingBag,
@@ -96,25 +96,22 @@ export default function ServicesStackSection() {
             // wrapper below instead.
             className="relative w-full bg-background py-8 md:py-12 lg:py-16"
         >
-            {/* Ambient lighting — clipped by its own wrapper, not the section */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-                <div className="absolute top-1/4 -start-32 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
-                <div className="absolute bottom-1/4 -end-32 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
-            </div>
+            {/* Ambient refractive glass wash — clipped by its own wrapper, not the section */}
+            <AmbientRefractiveWash variant="section" />
 
-            <div className="container px-4 md:px-6">
+            <div className="container relative z-10 px-4 md:px-6">
                 <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
                     {/* ---------- LEFT: sticky editorial content ---------- */}
                     <div className="lg:sticky lg:top-[132px] lg:self-start">
                         <Reveal variant="blur-rise">
-                            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wide text-accent-ink">
-                                <Sparkles className="h-3.5 w-3.5" />
-                                <span>{t('servicesBadge')}</span>
-                            </div>
+                            <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                                <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+                                {t('servicesBadge')}
+                            </p>
                         </Reveal>
 
                         <Reveal variant="rise" delay={0.08}>
-                            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                            <h2 className="text-balance font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                                 {t('servicesTitle')}
                             </h2>
                         </Reveal>
@@ -192,11 +189,11 @@ export default function ServicesStackSection() {
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent sm:bg-gradient-to-r sm:from-black/55 sm:via-black/10 sm:to-transparent" />
 
                                         <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                                            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/55 text-white backdrop-blur-md">
+                                            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/75 text-white">
                                                 <Icon className="h-4 w-4 text-accent" strokeWidth={1.75} />
                                             </div>
                                             {tag && (
-                                                <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+                                                <span className="rounded-md border border-white/15 bg-black/75 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-white">
                                                     {tag}
                                                 </span>
                                             )}
@@ -214,13 +211,13 @@ export default function ServicesStackSection() {
                                             </p>
 
                                             {deliverables && (
-                                                <ul className="mt-4 flex flex-wrap gap-1.5">
+                                                <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/45 pt-3 text-xs text-muted-foreground">
                                                     {deliverables.map(deliv => (
                                                         <li
                                                             key={deliv}
-                                                            className="inline-flex items-center gap-1 rounded-full bg-secondary/60 px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
+                                                            className="inline-flex items-center gap-1.5 font-medium"
                                                         >
-                                                            <Check className="h-2.5 w-2.5 shrink-0 text-emerald-500" />
+                                                            <Check className="h-3 w-3 shrink-0 text-emerald-500" />
                                                             <span>{deliv}</span>
                                                         </li>
                                                     ))}

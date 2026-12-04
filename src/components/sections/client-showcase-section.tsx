@@ -9,11 +9,11 @@ import { clients } from "@/lib/clients";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Reveal } from "@/components/reveal";
 import {
-    Sparkles,
     ArrowUpRight,
     Quote,
 } from "lucide-react";
 import { AnimatedTestimonials } from "@/components/blocks/animated-testimonials";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 
 // ─── 1. Our Work & Trusted Clients — intro heading + CTA ─────────────────────
 export default function ClientShowcaseSection() {
@@ -21,19 +21,19 @@ export default function ClientShowcaseSection() {
 
     return (
         <section id="clients" className="w-full pt-12 pb-8 md:pt-16 md:pb-10 bg-background relative overflow-hidden">
-            <div className="absolute top-1/4 -start-36 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
+            <AmbientRefractiveWash variant="section" />
 
-            <div className="container px-4 md:px-6 relative">
+            <div className="container px-4 md:px-6 relative z-10">
                 <div className="flex flex-col items-start max-w-3xl mb-8">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>{t('clientsBadge')}</span>
-                        </div>
+                        <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                            <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+                            {t('clientsBadge')}
+                        </p>
                     </Reveal>
 
                     <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
+                        <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('clientsTitle')}
                         </h2>
                     </Reveal>
@@ -132,18 +132,19 @@ export function ClientSocialProofSection() {
 
     return (
         <section className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden isolate">
-            <div className="absolute bottom-1/3 -end-36 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+            <AmbientRefractiveWash variant="section" />
 
-            <div className="container px-4 md:px-6 relative space-y-10">
+            <div className="container px-4 md:px-6 relative z-10 space-y-10">
                 {/* Testimonials */}
                 <div>
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 mb-4">
                         <div>
-                            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink uppercase tracking-wider mb-2">
+                            <p className="inline-flex items-center gap-2.5 text-xs font-medium text-accent-ink uppercase tracking-[0.2em] mb-2">
+                                <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
                                 <Quote className="w-3.5 h-3.5" />
                                 <span>{tTestimonials('eyebrow')}</span>
-                            </div>
-                            <h3 className="text-2xl sm:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
+                            </p>
+                            <h3 className="text-balance text-2xl sm:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
                                 {tTestimonials('title')}
                             </h3>
                             <p className="text-sm sm:text-base text-muted-foreground mt-1 max-w-xl">
@@ -170,7 +171,7 @@ export function ClientSocialProofSection() {
                         </p>
                     </div>
 
-                    <div className="rounded-xl bg-card/40 backdrop-blur-md py-6 sm:py-8 border border-border/20 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
+                    <div className="rounded-xl bg-card/85 py-6 sm:py-8 border border-border/50 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
                         <motion.div
                             className="flex items-center gap-6 sm:gap-10 whitespace-nowrap"
                             variants={marqueeVariants}

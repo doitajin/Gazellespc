@@ -16,7 +16,7 @@ import MobileAppDevelopmentDetail from "./mobile-app-development-detail";
 import ErpSolutionsDetail from "./erp-solutions-detail";
 import GenericServiceDetail from "./generic-service-detail";
 import Breadcrumbs from "@/components/breadcrumbs";
-import { Spotlight } from "@/components/ui/spotlight";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 import ServiceDetail from "@/components/service/service-detail";
 import {
   buildServiceContent,
@@ -25,7 +25,6 @@ import {
   type ServiceTranslator,
 } from "@/lib/service-content";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Badge } from "@/components/ui/badge";
 import { locales } from "@/navigation";
 //import InformationTechnologyServiceDetail from "./information-technology-service-detail";
 
@@ -241,15 +240,17 @@ export default async function ServicePage({ params }: Props) {
     return (
       <>
         {serviceScript}
-        <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
-          <Spotlight />
+        <div className="bg-background pt-32 pb-24 md:pt-40 md:pb-32 relative overflow-hidden min-h-[40vh] flex items-center">
+          <AmbientRefractiveWash variant="hero" interactivePointer />
           <div className="container px-4 md:px-6 relative z-10">
             <div className="max-w-7xl mx-auto w-full">
               <div className="text-center">
-                <Badge variant="outline" className="py-1 px-3 mb-4 text-accent bg-accent/10 border-accent/30">
+                <p className="inline-flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink mb-4">
+                  <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
                   {t('badge')}
-                </Badge>
-                <h1 className="text-4xl font-light tracking-tighter sm:text-5xl md:text-6xl font-headline mb-4">
+                  <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+                </p>
+                <h1 className="text-balance text-4xl font-light tracking-tight sm:text-5xl md:text-6xl font-headline mb-4">
                   {title}
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-3xl mx-auto">

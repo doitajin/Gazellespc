@@ -8,6 +8,7 @@ import { Reveal } from '@/components/reveal';
 import { WhatsappIcon } from '@/components/icons';
 import { useQuoteModal } from '@/hooks/use-quote-modal';
 import type { ServiceContent } from '@/lib/service-content';
+import AmbientRefractiveWash from '@/components/canvas/ambient-refractive-wash';
 
 const WHATSAPP_NUMBER = '96879223620';
 
@@ -39,11 +40,8 @@ export default function ServiceHero({ content, breadcrumb }: ServiceHeroProps) {
       className="relative scroll-mt-24 overflow-hidden bg-background pb-12 pt-12 md:pb-16 md:pt-24"
     >
       {/* Fades from zero alpha so there is no seam against the header. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(65%_100%_at_50%_0%,hsl(var(--accent)/0)_0%,hsl(var(--accent)/0.1)_20%,transparent_72%)]"
-      />
-      <div className="container relative mx-auto px-4 md:px-6">
+      <AmbientRefractiveWash variant="hero" interactivePointer />
+      <div className="container relative z-10 mx-auto px-4 md:px-6">
         {breadcrumb ? <div className="py-12">{breadcrumb}</div> : null}
 
         <Reveal variant="blur-rise" duration={0.6}>
@@ -56,7 +54,7 @@ export default function ServiceHero({ content, breadcrumb }: ServiceHeroProps) {
 
           <h1
             id="overview-heading"
-            className="mt-5 max-w-4xl font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground"
+            className="mt-5 max-w-4xl text-balance font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground"
           >
             {content.title}
           </h1>

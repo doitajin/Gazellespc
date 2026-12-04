@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import Breadcrumbs from "@/components/breadcrumbs";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import type { WpCaseStudy } from "@/lib/wordpress-types";
-import { Spotlight } from "@/components/ui/spotlight";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales } from "@/navigation";
 import { GlowCard } from "@/components/ui/spotlight-card";
@@ -183,11 +183,11 @@ export default async function CaseStudyPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
       ) : null}
-      <div className="bg-gradient-to-br from-secondary/30 via-background to-background pt-32 pb-32 relative overflow-hidden">
-        <Spotlight />
+      <div className="bg-background pt-32 pb-32 relative overflow-hidden">
+        <AmbientRefractiveWash variant="hero" interactivePointer />
         <div className="container px-4 md:px-6 relative z-10">
           <header className="mb-8 text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl font-light tracking-tighter sm:text-5xl font-headline mb-4">{decodedTitle}</h1>
+            <h1 className="text-balance text-4xl font-light tracking-tight sm:text-5xl font-headline mb-4">{decodedTitle}</h1>
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />

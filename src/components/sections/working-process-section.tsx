@@ -8,15 +8,14 @@ import {
     Compass,
     Palette,
     Rocket,
-    Sparkles,
     ArrowUpRight,
     CheckCircle2,
-    Check,
     Clock,
     FileCheck
 } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 
 const processSteps = [
     {
@@ -67,18 +66,19 @@ export default function WorkingProcessSection() {
 
     return (
         <section id="process" className="w-full py-8 md:py-12 lg:py-16 bg-secondary/15 relative overflow-hidden">
+            <AmbientRefractiveWash variant="section" />
             <div className="container px-4 md:px-6 relative z-10">
                 {/* Section Header */}
                 <div className="flex flex-col items-start max-w-3xl mb-8 sm:mb-10">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>{t('processBadge')}</span>
-                        </div>
+                        <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                            <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+                            {t('processBadge')}
+                        </p>
                     </Reveal>
 
                     <h2 className="my-5 max-w-3xl">
-                        <span className="inline-block text-start text-[clamp(1.875rem,4vw,3rem)] font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
+                        <span className="inline-block text-balance text-start text-[clamp(1.875rem,4vw,3rem)] font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('processTitle')}
                         </span>
                     </h2>
@@ -108,13 +108,13 @@ export default function WorkingProcessSection() {
                                     <div className={`lg:col-span-7 flex flex-col justify-between ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                                         <div>
                                             {/* Step Header */}
-                                            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent-ink text-xs font-semibold">
+                                            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-border/45 pb-3">
+                                                <div className="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-accent-ink">
                                                     <Icon className="w-3.5 h-3.5" />
-                                                    <span>{tStep('step')} {item.step}</span>
+                                                    <span className="tabular-nums">{tStep('step')} {item.step}</span>
                                                 </div>
 
-                                                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-secondary/60 px-2.5 py-0.5 rounded-full">
+                                                <div className="inline-flex items-center gap-1.5 text-xs font-mono tabular-nums text-muted-foreground">
                                                     <Clock className="w-3 h-3 text-accent-ink" />
                                                     <span>{tProcess(item.timeframeKey as any)}</span>
                                                 </div>
@@ -124,14 +124,14 @@ export default function WorkingProcessSection() {
                                                 {tProcess(item.title as any)}
                                             </h3>
 
-                                            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
+                                            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-5">
                                                 {tProcess(item.description as any)}
                                             </p>
 
-                                            {/* Key Sub-actions */}
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                                            {/* Key Sub-actions (flattened architectural rows) */}
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-border/45 pt-4 mb-5">
                                                 {item.details.map((detail) => (
-                                                    <div key={detail.title} className="rounded-lg bg-secondary/30 p-4">
+                                                    <div key={detail.title}>
                                                         <div className="flex items-center gap-2 mb-1">
                                                             <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                                                             <h4 className="font-semibold text-xs sm:text-sm text-foreground">
@@ -145,18 +145,19 @@ export default function WorkingProcessSection() {
                                                 ))}
                                             </div>
 
-                                            {/* Deliverable Tags */}
-                                            <div className="flex flex-wrap items-center gap-2 pt-1">
-                                                <span className="text-xs font-mono text-muted-foreground me-1 flex items-center gap-1">
-                                                    <FileCheck className="w-3 h-3 text-accent-ink" />
+                                            {/* Deliverable metadata (unboxed scannable row) */}
+                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-border/45 text-xs">
+                                                <span className="font-mono text-muted-foreground flex items-center gap-1.5">
+                                                    <FileCheck className="w-3.5 h-3.5 text-accent-ink" />
                                                     {t('processDeliverables')}
                                                 </span>
-                                                {item.deliverableKeys.map((delivKey) => (
+                                                {item.deliverableKeys.map((delivKey, dIdx) => (
                                                     <span
                                                         key={delivKey}
-                                                        className="px-2.5 py-0.5 rounded-full bg-card text-foreground text-xs font-medium shadow-xs"
+                                                        className="inline-flex items-center gap-3 font-medium text-foreground/90"
                                                     >
-                                                        {tProcess(delivKey as any)}
+                                                        {dIdx > 0 ? <span aria-hidden="true" className="text-muted-foreground/50">·</span> : null}
+                                                        <span>{tProcess(delivKey as any)}</span>
                                                     </span>
                                                 ))}
                                             </div>

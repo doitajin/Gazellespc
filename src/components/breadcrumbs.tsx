@@ -64,7 +64,7 @@ const Breadcrumbs = ({ pageTitle }: BreadcrumbsProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <div className="w-full">
-        <ol className="flex items-center space-x-2 text-sm text-muted-foreground p-3 bg-background/60 backdrop-blur-sm rounded-lg border shadow-sm max-w-max">
+        <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground px-3.5 py-2 bg-card/90 rounded-lg border border-border/60 shadow-xs max-w-max">
           <li>
             <Link
               href="/"

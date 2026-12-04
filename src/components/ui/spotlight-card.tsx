@@ -79,11 +79,13 @@ ${!customSize ? 'aspect-[3/4]' : ''}
 rounded-xl
 relative
 flex flex-col
-shadow-[0_1rem_2rem_-1rem_rgba(0,0,0,0.1)]
-dark:shadow-[0_1rem_2rem_-1rem_black]
+shadow-[0_1rem_2.25rem_-1.25rem_rgba(4,12,28,0.08)]
+dark:shadow-[0_1.25rem_2.5rem_-1.25rem_rgba(0,0,0,0.75)]
 gap-2
-border border-border/30 dark:border-white/[0.08]
-bg-card/60 dark:bg-card/30
+border border-border/55 dark:border-white/[0.09]
+hover:border-border/80 dark:hover:border-white/[0.16]
+bg-card/88 dark:bg-card/65
+transition-colors duration-300
 ${className}
 `.trim().replace(/\s+/g, ' ')}
     >

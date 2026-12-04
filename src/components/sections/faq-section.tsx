@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { faqs } from "@/lib/faq";
 import FaqBlock from "@/components/sections/faq-block";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 
 /**
  * Homepage FAQ. Uses the same `FaqBlock` as the service, industry, industries
@@ -20,8 +21,9 @@ export default function FaqSection() {
     }));
 
     return (
-        <section className="w-full py-8 md:py-12 lg:py-16">
-            <div className="container px-4 md:px-6">
+        <section className="relative overflow-hidden bg-background w-full py-8 md:py-12 lg:py-16">
+            <AmbientRefractiveWash variant="section" />
+            <div className="container relative z-10 px-4 md:px-6">
                 <FaqBlock
                     id="faq"
                     eyebrow={t('eyebrow')}

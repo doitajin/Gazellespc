@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/navigation";
 import { Link } from "@/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, PhoneCall, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Check, PhoneCall, Search, X } from "lucide-react";
 import { industries, type Industry } from "@/lib/industries";
 import {
   INDUSTRY_METADATA,
@@ -20,6 +20,7 @@ import { WhatsappIcon } from "@/components/icons";
 import Breadcrumbs from "@/components/breadcrumbs";
 import FaqBlock from "@/components/sections/faq-block";
 import { useQuoteModal } from "@/hooks/use-quote-modal";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 
 const WHATSAPP_NUMBER = "96879223620";
 
@@ -61,11 +62,8 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-background pb-12 pt-12 md:pb-16 md:pt-24">
       {/* Fades from zero alpha so there is no seam against the fixed header. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(65%_100%_at_50%_0%,hsl(var(--accent)/0)_0%,hsl(var(--accent)/0.1)_20%,transparent_72%)]"
-      />
-      <div className="container relative mx-auto px-4 md:px-6">
+      <AmbientRefractiveWash variant="hero" interactivePointer />
+      <div className="container relative z-10 mx-auto px-4 md:px-6">
         <div className="py-12">
           <Breadcrumbs pageTitle={tHeader("industries")} />
         </div>
@@ -76,7 +74,7 @@ function Hero() {
             {t("hero.eyebrow")}
           </p>
 
-          <h1 className="mt-5 max-w-4xl font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground">
+          <h1 className="mt-5 max-w-4xl text-balance font-headline text-[clamp(2.1rem,5.2vw,3.8rem)] font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground">
             {t("hero.title")}
           </h1>
 
@@ -190,7 +188,7 @@ function SectorCard({
             </div>
 
             {tag ? (
-              <span className="inline-flex items-center rounded-full border border-border/50 bg-secondary/80 px-2.5 py-1 text-xs font-medium tracking-tight text-muted-foreground transition-colors group-hover:text-foreground">
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground transition-colors group-hover:text-foreground">
                 {tag}
               </span>
             ) : null}
@@ -296,24 +294,21 @@ function SectorExplorer() {
       id="sectors"
       className="relative w-full overflow-hidden bg-background py-8 scroll-mt-24 md:py-12 lg:py-16"
     >
-      {/* Ambient backlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -start-32 top-1/3 -z-10 h-80 w-80 rounded-full bg-accent/10 blur-3xl"
-      />
+      <AmbientRefractiveWash variant="section" />
 
-      <div className="container px-4 md:px-6">
+      <div className="container relative z-10 px-4 md:px-6">
         {/* Section header */}
         <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center sm:mb-16">
           <Reveal variant="blur-rise">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wide text-accent-ink">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+            <p className="mb-3 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
               {t("explorer.eyebrow")}
-            </span>
+              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+            </p>
           </Reveal>
 
           <Reveal variant="rise" delay={0.08}>
-            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="text-balance font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {t("explorer.title")}
             </h2>
           </Reveal>
@@ -327,7 +322,7 @@ function SectorExplorer() {
 
         {/* Controls: category pills + instant search */}
         <Reveal variant="rise" delay={0.2} className="mb-6">
-          <div className="flex flex-col items-center justify-between gap-4 rounded-xl border border-border/20 bg-secondary/30 p-2 sm:p-2.5 md:flex-row">
+          <div className="flex flex-col items-center justify-between gap-4 rounded-xl border border-border/45 bg-secondary/45 p-2 sm:p-2.5 md:flex-row">
             <div
               role="group"
               aria-label={t("explorer.filterGroupLabel")}
@@ -341,9 +336,9 @@ function SectorExplorer() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => handleCategoryChange(cat.id)}
-                    className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-medium transition-all duration-200 sm:text-sm ${isActive
+                    className={`cursor-pointer whitespace-nowrap shrink-0 rounded-lg px-4 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm ${isActive
                       ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-card/60 hover:text-foreground"
+                      : "text-muted-foreground hover:bg-card/80 hover:text-foreground"
                       }`}
                   >
                     {t(`explorer.${cat.labelKey}`)}
@@ -481,11 +476,11 @@ function CustomSectorBand() {
             className="flex flex-col items-center justify-between gap-6 rounded-xl p-8 sm:p-10 lg:flex-row"
           >
             <div className="max-w-2xl text-center lg:text-start">
-              <span className="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent-ink">
-                <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+              <p className="mb-2 inline-flex items-center justify-center lg:justify-start gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
                 {t("custom.eyebrow")}
-              </span>
-              <h2 className="font-headline text-xl font-light tracking-tight text-foreground sm:text-2xl lg:text-3xl">
+              </p>
+              <h2 className="text-balance font-headline text-xl font-light tracking-tight text-foreground sm:text-2xl lg:text-3xl">
                 {t("custom.title")}
               </h2>
               <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground sm:text-base">
@@ -526,13 +521,14 @@ function ProcessSection() {
       <div className="container px-4 md:px-6">
         <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center sm:mb-16">
           <Reveal variant="blur-rise">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wide text-accent-ink">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+            <p className="mb-3 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
               {t("process.eyebrow")}
-            </span>
+              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+            </p>
           </Reveal>
           <Reveal variant="rise" delay={0.08}>
-            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="text-balance font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {t("process.title")}
             </h2>
           </Reveal>
@@ -586,13 +582,14 @@ function ServicesStrip() {
       <div className="container px-4 md:px-6">
         <div className="mx-auto mb-10 flex max-w-3xl flex-col items-center text-center">
           <Reveal variant="blur-rise">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wide text-accent-ink">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+            <p className="mb-3 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
               {t("services.eyebrow")}
-            </span>
+              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+            </p>
           </Reveal>
           <Reveal variant="rise" delay={0.08}>
-            <h2 className="font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-balance font-headline text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tight text-foreground sm:text-4xl">
               {t("services.title")}
             </h2>
           </Reveal>

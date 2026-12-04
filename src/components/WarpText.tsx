@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Renderer, Program, Mesh, Triangle, Texture, type OGLRenderingContext } from 'ogl';
+import { detectSoftwareWebGL } from '@/components/canvas/hero-shader-presets';
 
 export type WarpTextLens = 'bulge' | 'pinch' | 'swirl';
 
@@ -482,6 +483,7 @@ const WarpText = ({
     let resizeObserver: ResizeObserver | null = null;
     let intersectionObserver: IntersectionObserver | null = null;
     let raf = 0;
+    let timerId = 0;
     let disposed = false;
     let contextLost = false;
     let visible = true;
@@ -493,6 +495,8 @@ const WarpText = ({
     let lastFrame = 0;
     let frame = 0;
     let lastInk = '';
+    const isSoftwareGl = detectSoftwareWebGL();
+    const targetDpr = () => (isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
 
     const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: 0, activeTarget: 0 };
     const clicks = Array.from({ length: MAX_CLICKS }, () => [0.5, 0.5, 0, 0]);
@@ -504,8 +508,8 @@ const WarpText = ({
         webgl: 2,
         alpha: true,
         premultipliedAlpha: true,
-        antialias: true,
-        dpr: Math.min(window.devicePixelRatio || 1, 2)
+        antialias: !isSoftwareGl,
+        dpr: targetDpr()
       });
       gl = renderer.gl;
     } catch (error) {
@@ -583,7 +587,7 @@ const WarpText = ({
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = targetDpr();
       lastInk = window.getComputedStyle(container).color;
       const raster = buildTextCanvas({
         container,
@@ -596,6 +600,12 @@ const WarpText = ({
       texture.needsUpdate = true;
       program.uniforms.uBackdrop.value = getLuminance(raster.ink) < 0.5 ? 1 : 0;
       textReady = true;
+      if (reduceMotion) {
+        program.uniforms.uIntro.value = 0;
+        program.uniforms.uReveal.value = 1;
+        program.uniforms.uPointerActive.value = 0;
+        program.uniforms.uTime.value = 0;
+      }
       renderOnce();
     };
 
@@ -604,7 +614,7 @@ const WarpText = ({
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
-      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      renderer.dpr = targetDpr();
       renderer.setSize(rect.width, rect.height);
       program.uniforms.uResolution.value[0] = gl.drawingBufferWidth;
       program.uniforms.uResolution.value[1] = gl.drawingBufferHeight;
@@ -636,33 +646,108 @@ const WarpText = ({
       click[3] = reduceMotion ? 0.35 : 1;
     };
 
+    const cancelLoop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      if (timerId) {
+        clearTimeout(timerId);
+        timerId = 0;
+      }
+    };
+
+    const canAnimate = () => !disposed && !contextLost && pageVisible && visible && !reduceMotion;
+
+    const afterOglDraw = (cb: () => void) => {
+      if (!canAnimate()) return;
+      const gl2 =
+        typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext
+          ? gl
+          : null;
+      if (!gl2 || typeof gl2.fenceSync !== 'function') {
+        timerId = window.setTimeout(cb, 80);
+        return;
+      }
+      const sync = gl2.fenceSync(gl2.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl2.flush();
+      if (!sync) {
+        timerId = window.setTimeout(cb, 80);
+        return;
+      }
+      const poll = () => {
+        if (!canAnimate()) {
+          try {
+            gl2.deleteSync(sync);
+          } catch {
+            // ignore
+          }
+          return;
+        }
+        const status = gl2.getSyncParameter(sync, gl2.SYNC_STATUS);
+        if (status === gl2.UNSIGNALED) {
+          timerId = window.setTimeout(poll, 5);
+        } else {
+          try {
+            gl2.deleteSync(sync);
+          } catch {
+            // ignore
+          }
+          timerId = window.setTimeout(cb, 80);
+        }
+      };
+      timerId = window.setTimeout(poll, 5);
+    };
+
+    const scheduleNext = () => {
+      if (!canAnimate()) return;
+      if (isSoftwareGl) {
+        afterOglDraw(() => {
+          if (canAnimate()) raf = requestAnimationFrame(loop);
+        });
+      } else {
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
     const onContextLost = (event: Event): void => {
       event.preventDefault();
       contextLost = true;
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
+      cancelLoop();
       setFailed(true);
     };
 
     const onVisibility = (): void => {
       pageVisible = !document.hidden;
-      if (pageVisible && visible && !raf) raf = requestAnimationFrame(loop);
-      if (!pageVisible && raf) {
-        cancelAnimationFrame(raf);
-        raf = 0;
+      if (canAnimate() && !raf && !timerId) {
+        lastFrame = performance.now();
+        raf = requestAnimationFrame(loop);
+      } else if (!pageVisible) {
+        cancelLoop();
       }
     };
 
     const mediaQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     const onReducedMotion = (event: MediaQueryListEvent): void => {
       reduceMotion = event.matches;
-      if (reduceMotion) introProgress = 1;
       program.uniforms.uMotion.value = reduceMotion ? 0 : 1;
-      renderOnce();
+      if (reduceMotion) {
+        cancelLoop();
+        introProgress = 1;
+        program.uniforms.uIntro.value = 0;
+        program.uniforms.uReveal.value = textReady ? 1 : 0;
+        program.uniforms.uPointerActive.value = 0;
+        program.uniforms.uTime.value = 0;
+        renderOnce();
+      } else if (canAnimate() && !raf && !timerId) {
+        lastFrame = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
     };
 
     const loop = (now: number): void => {
-      if (disposed || contextLost) return;
+      raf = 0;
+      if (!canAnimate()) return;
 
       const elapsed = (now - startTime) * 0.001;
       const delta = lastFrame ? Math.min(now - lastFrame, 50) : 16;
@@ -692,13 +777,13 @@ const WarpText = ({
 
       program.uniforms.uPointer.value[0] = pointer.x;
       program.uniforms.uPointer.value[1] = pointer.y;
-      program.uniforms.uPointerActive.value = reduceMotion ? pointer.active * 0.35 : pointer.active;
-      program.uniforms.uTime.value = reduceMotion ? 0 : elapsed;
+      program.uniforms.uPointerActive.value = pointer.active;
+      program.uniforms.uTime.value = elapsed;
       program.uniforms.uIntro.value = settle * settle * settle;
       program.uniforms.uReveal.value = textReady ? smooth(Math.min(1, introProgress / 0.45)) : 0;
 
       renderOnce();
-      raf = requestAnimationFrame(loop);
+      scheduleNext();
     };
 
     resizeObserver = new ResizeObserver(resize);
@@ -707,10 +792,11 @@ const WarpText = ({
     intersectionObserver = new IntersectionObserver(
       ([entry]: IntersectionObserverEntry[]) => {
         visible = entry.isIntersecting;
-        if (visible && pageVisible && !raf) raf = requestAnimationFrame(loop);
-        if (!visible && raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
+        if (canAnimate() && !raf && !timerId) {
+          lastFrame = performance.now();
+          raf = requestAnimationFrame(loop);
+        } else if (!visible) {
+          cancelLoop();
         }
       },
       { threshold: 0 }
@@ -727,12 +813,14 @@ const WarpText = ({
     syncUniforms(program, propsRef.current);
     contextRef.current = { program, rasterize };
     resize();
-    raf = requestAnimationFrame(loop);
+    if (canAnimate()) {
+      raf = requestAnimationFrame(loop);
+    }
 
     return () => {
       disposed = true;
       contextRef.current = null;
-      if (raf) cancelAnimationFrame(raf);
+      cancelLoop();
       resizeObserver?.disconnect();
       intersectionObserver?.disconnect();
       canvas.removeEventListener('pointermove', onPointerMove);

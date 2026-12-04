@@ -2,13 +2,14 @@
 
 import { Link } from "@/navigation";
 import Image from "next/image";
-import { User, Calendar, ArrowUpRight, Sparkles, BookOpen } from "lucide-react";
+import { User, Calendar, ArrowUpRight, BookOpen } from "lucide-react";
 import { useTranslations, useLocale } from 'next-intl';
 import type { WpPost } from "@/lib/wordpress-types";
 import { getPostImage } from "@/lib/wordpress";
 import { sanitizeTitle } from "@/lib/sanitize-html";
 import { Reveal, RevealStaggerGroup } from "@/components/reveal";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 
 export default function BlogSection({ posts }: { posts: WpPost[] }) {
     const t = useTranslations('HomePage');
@@ -18,22 +19,21 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
 
     return (
         <section id="blog" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
-            {/* Ambient Lighting */}
-            <div className="absolute top-1/4 -start-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="absolute bottom-1/4 -end-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+            {/* Ambient Refractive Glass Wash */}
+            <AmbientRefractiveWash variant="section" />
 
-            <div className="container px-4 md:px-6 relative">
+            <div className="container px-4 md:px-6 relative z-10">
                 {/* Section Header */}
                 <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>{t('blogBadge')}</span>
-                        </div>
+                        <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                            <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+                            {t('blogBadge')}
+                        </p>
                     </Reveal>
 
                     <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
+                        <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('blogTitle')}
                         </h2>
                     </Reveal>
@@ -71,7 +71,7 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
                                         <div className="absolute top-3.5 start-3.5">
-                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-medium border border-white/15">
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-medium uppercase tracking-[0.08em] border border-white/15">
                                                 <BookOpen className="w-3 h-3 text-accent" />
                                                 <span>{t('blogTag')}</span>
                                             </span>
@@ -101,8 +101,8 @@ export default function BlogSection({ posts }: { posts: WpPost[] }) {
                                                         <span className="truncate max-w-[100px]">{author.name}</span>
                                                     </span>
                                                 )}
-                                                <span>•</span>
-                                                <span className="flex items-center gap-1 font-mono">
+                                                <span>·</span>
+                                                <span className="flex items-center gap-1 font-mono tabular-nums">
                                                     <Calendar className="w-3.5 h-3.5" />
                                                     <span>
                                                         {new Date(post.date).toLocaleDateString(locale === 'ar' ? "ar-OM" : "en-US", {

@@ -7,8 +7,9 @@ import { industries } from "@/lib/industries";
 import { INDUSTRY_METADATA, type IndustryCategoryId } from "@/lib/industry-categories";
 import { Reveal } from "@/components/reveal";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, ArrowUpRight, Sparkles, Building2, PhoneCall } from "lucide-react";
+import { Search, X, ArrowUpRight, Building2, PhoneCall } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 
 type CategoryId = IndustryCategoryId;
 
@@ -50,22 +51,21 @@ export default function IndustriesSection() {
 
     return (
         <section id="industries" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
-            {/* Ambient Backlight */}
-            <div className="absolute top-1/3 -start-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="absolute bottom-1/4 -end-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+            {/* Ambient Refractive Glass Wash */}
+            <AmbientRefractiveWash variant="section" />
 
-            <div className="container px-4 md:px-6 relative">
+            <div className="container px-4 md:px-6 relative z-10">
                 {/* Section Header */}
                 <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
                     <Reveal variant="blur-rise">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent-ink text-xs font-medium tracking-wide uppercase mb-4">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>{t('industriesBadge')}</span>
-                        </div>
+                        <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                            <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+                            {t('industriesBadge')}
+                        </p>
                     </Reveal>
 
                     <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
+                        <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
                             {t('industriesTitle')}
                         </h2>
                     </Reveal>
@@ -77,9 +77,9 @@ export default function IndustriesSection() {
                     </Reveal>
                 </div>
 
-                {/* User-Friendly Controls: Filter Pills & Instant Search Bar */}
+                {/* User-Friendly Controls: Filter Tabs & Instant Search Bar */}
                 <Reveal variant="rise" delay={0.2} className="mb-6 sm:mb-8">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-2 sm:p-2.5 rounded-xl bg-secondary/30 border border-border/20 backdrop-blur-sm">
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-2 sm:p-2.5 rounded-xl bg-secondary/45 border border-border/50">
                         {/* Interactive Category Selector */}
                         <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 w-full md:w-auto">
                             {categories.map((cat) => {
@@ -90,10 +90,10 @@ export default function IndustriesSection() {
                                         type="button"
                                         aria-pressed={isActive}
                                         onClick={() => setSelectedCategory(cat.id)}
-                                        className={`relative px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                                        className={`relative whitespace-nowrap shrink-0 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
                                             isActive
                                                 ? "bg-primary text-primary-foreground shadow-sm"
-                                                : "text-muted-foreground hover:text-foreground hover:bg-card/60"
+                                                : "text-muted-foreground hover:text-foreground hover:bg-card/80"
                                         }`}
                                     >
                                         <span>{t(cat.labelKey)}</span>
@@ -167,7 +167,7 @@ export default function IndustriesSection() {
                                                         </div>
 
                                                         {tag && (
-                                                            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary/80 text-muted-foreground text-xs font-medium tracking-tight border border-border/50 group-hover:text-foreground transition-colors">
+                                                            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground group-hover:text-foreground transition-colors">
                                                                 {tag}
                                                             </span>
                                                         )}
@@ -225,11 +225,11 @@ export default function IndustriesSection() {
                 <Reveal variant="rise" delay={0.25} className="mt-8 sm:mt-10">
                     <GlowCard glowColor="blue" customSize className="rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-4">
                             <div className="max-w-2xl text-center lg:text-start">
-                                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink uppercase tracking-wider mb-2">
-                                    <Sparkles className="w-3.5 h-3.5" />
+                                <p className="mb-2 inline-flex items-center justify-center lg:justify-start gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                                    <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
                                     {t('industriesCustomEyebrow')}
-                                </span>
-                                <h3 className="text-xl sm:text-2xl lg:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
+                                </p>
+                                <h3 className="text-balance text-xl sm:text-2xl lg:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
                                     {t('industriesCustomTitle')}
                                 </h3>
                                 <p className="mt-2 text-sm sm:text-base text-muted-foreground font-light leading-relaxed">

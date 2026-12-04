@@ -4,7 +4,6 @@ import { Link } from "@/navigation";
 import { useTranslations } from 'next-intl';
 import { Reveal } from "@/components/reveal";
 import {
-    Sparkles,
     ShieldCheck,
     Clock,
     MapPin,
@@ -13,6 +12,7 @@ import {
     PhoneCall
 } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
 
 export default function InlineCtaBanner() {
     const t = useTranslations('HomePage');
@@ -21,17 +21,17 @@ export default function InlineCtaBanner() {
         <section className="w-full py-8 md:py-12 bg-background relative overflow-hidden">
             <div className="container px-4 md:px-6">
                 <Reveal variant="rise">
-                    <GlowCard glowColor="blue" customSize className="rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-4 relative overflow-hidden">
-                        {/* Ambient internal light */}
-                        <div className="absolute top-0 end-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+                    <GlowCard glowColor="blue" customSize className="rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                        {/* Interactive ambient refractive light bend */}
+                        <AmbientRefractiveWash variant="banner" interactivePointer seamTopFade={false} />
 
-                            <div className="max-w-2xl text-center lg:text-start relative">
-                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent-ink text-xs font-semibold uppercase tracking-wider mb-4 border border-accent/20">
-                                    <Sparkles className="w-3.5 h-3.5" />
+                            <div className="max-w-2xl text-center lg:text-start relative z-10">
+                                <p className="mb-3 inline-flex items-center justify-center lg:justify-start gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                                    <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
                                     <span>{t('ctaBannerBadge')}</span>
-                                </div>
+                                </p>
 
-                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-light font-headline tracking-tight text-foreground leading-[1.28] rtl:leading-[1.36]">
+                                <h3 className="text-balance text-2xl sm:text-3xl lg:text-4xl font-light font-headline tracking-tight text-foreground leading-[1.28] rtl:leading-[1.36]">
                                     {t('ctaTitle')}
                                 </h3>
 
@@ -57,7 +57,7 @@ export default function InlineCtaBanner() {
                             </div>
 
                             {/* Dual Action Buttons */}
-                            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto relative">
+                            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto relative z-10">
                                 <Link
                                     href="/contact"
                                     className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all shadow-md inline-flex items-center justify-center gap-2 group"

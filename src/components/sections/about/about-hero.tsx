@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import BlurText from '@/components/ui/BlurText';
 import { Reveal } from '@/components/reveal';
+import AmbientRefractiveWash from '@/components/canvas/ambient-refractive-wash';
 
 type Stat = {
     value: number | string;
@@ -27,19 +28,16 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
     const t = useTranslations('AboutPage');
 
     return (
-        <section className="relative bg-background pt-12 pb-10 md:pt-24 md:pb-12">
-            {/* Whisper-quiet brand wash — no shader, no layout cost.
-                Starts at zero alpha so the section boundary never shows a seam. */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_100%_at_50%_0%,hsl(var(--accent)/0)_0%,hsl(var(--accent)/0.1)_18%,transparent_70%)]"
-            />
+        <section className="relative overflow-hidden bg-background pt-12 pb-10 md:pt-24 md:pb-12">
+            {/* Whisper-quiet refractive glass wash — auto-paused offscreen and capped to 1 active canvas. */}
+            <AmbientRefractiveWash variant="hero" interactivePointer />
 
-            <div className="container relative mx-auto px-4 md:px-6">
+            <div className="container relative z-10 mx-auto px-4 md:px-6">
                 {breadcrumb ? <div className="py-12">{breadcrumb}</div> : null}
 
                 <Reveal variant="rise" duration={0.5}>
-                    <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent-ink">
+                    <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
+                        <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
                         {t('eyebrow')}
                     </p>
                 </Reveal>
@@ -52,7 +50,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
                             delay={70}
                             animateBy="words"
                             direction="top"
-                            className="!justify-start text-4xl font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline"
+                            className="!justify-start text-balance text-4xl font-light leading-[1.18] md:leading-[1.14] rtl:leading-[1.32] md:rtl:leading-[1.28] tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline"
                         />
                     </div>
 
@@ -101,7 +99,7 @@ export default function AboutHero({ stats, breadcrumb }: AboutHeroProps) {
                                 </dt>
                                 <dd className="mt-2 font-headline text-3xl font-light tracking-tight text-foreground md:text-4xl">
                                     {/* Numerals stay LTR even in RTL layouts */}
-                                    <span dir="ltr" className="inline-block">
+                                    <span dir="ltr" className="inline-block tabular-nums">
                                         {stat.value}
                                         {stat.suffix ? (
                                             <span className="text-accent-ink">{stat.suffix}</span>
