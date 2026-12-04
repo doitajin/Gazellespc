@@ -1,13 +1,15 @@
 /**
- * GPGPU particle system driven by an external 2D screen-space
- * velocity field from three-fluid-fx.
- * Based on artcodev/three-fluid-fx flowParticles
+ * GPGPU volumetric particle system driven by a 2D screen-space velocity field
+ * from three-fluid-fx with beveled 3D depth extrusion, Fresnel rim lighting,
+ * dual-theme color interpolation, and click-burst radial shockwaves.
  */
 import {
   BufferAttribute,
+  BufferGeometry,
   ClampToEdgeWrapping,
   DataTexture,
   DoubleSide,
+  Float32BufferAttribute,
   FloatType,
   HalfFloatType,
   InstancedBufferAttribute,
@@ -15,24 +17,20 @@ import {
   InstancedMesh,
   Matrix3,
   Matrix4,
+  Mesh,
   NearestFilter,
   NormalBlending,
+  OrthographicCamera,
   RGBAFormat,
+  Scene,
   ShaderMaterial,
   Texture,
   Uniform,
+  Vector2,
   Vector3,
   WebGLRenderer,
   WebGLRenderTarget,
-} from 'three';
-// Local FullscreenPass and FULLSCREEN_VERTEX to stay 100% compatible with local Three.js
-import {
-  Scene,
-  OrthographicCamera,
-  BufferGeometry,
-  Float32BufferAttribute,
-  Mesh,
-} from 'three';
+} from "three";
 
 export const FULLSCREEN_VERTEX = /* glsl */ `
 varying vec2 vUv;
@@ -52,12 +50,12 @@ export class LocalFullscreenPass {
   constructor(material: ShaderMaterial) {
     this.material = material;
     this.geometry.setAttribute(
-      'position',
-      new Float32BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)
+      "position",
+      new Float32BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3),
     );
     this.geometry.setAttribute(
-      'uv',
-      new Float32BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2)
+      "uv",
+      new Float32BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2),
     );
     this.mesh = new Mesh(this.geometry, material);
     this.mesh.frustumCulled = false;
@@ -76,8 +74,7 @@ export class LocalFullscreenPass {
   }
 }
 
-
-export type ParticleMode = 'plane2d' | 'cloud3d' | 'letterG';
+export type ParticleMode = "plane2d" | "cloud3d" | "letterG";
 
 interface DoubleFBO {
   read: WebGLRenderTarget;
@@ -97,8 +94,12 @@ const POINT_CENTER_FALLOFF = 0.68;
 const POINT_CENTER_LIGHT_BOOST = 0.28;
 const POINT_CENTER_CHROMA_BOOST = 0.34;
 const POINT_CENTER_ALPHA_BOOST = 0.18;
-const POINT_COLOR_PEAK = 1.35;
 const POINT_DEPTH_ALPHA_CUTOFF = 0.04;
+
+// Pre-allocated math helpers outside animation loop (zero per-frame GC)
+const _invModelRotation = new Matrix3();
+const _modelRotationMatrix = new Matrix4();
+const _identityMatrix = new Matrix4();
 
 export interface FlowParticlesOptions {
   mode: ParticleMode;
@@ -130,11 +131,16 @@ export interface FlowParticlesStepParams {
   perpendicularAngle: number;
   sideVariation: number;
   depthAttenuationScale: number;
+  themeMix?: number;
+  rimIntensity?: number;
+  rimPower?: number;
+  depthSpread?: number;
 }
 
 export interface FlowParticles {
   points: InstancedMesh<InstancedBufferGeometry, ShaderMaterial>;
   step: (params: FlowParticlesStepParams) => void;
+  triggerShockwave: (localX: number, localY: number, strength?: number) => void;
   dispose: () => void;
 }
 
@@ -177,6 +183,10 @@ uniform float uVMaxScale;
 uniform float uSideVariation;
 uniform float uPlaneLock;
 uniform float uDepthScale;
+uniform float uDepthSpread;
+uniform vec2 uShockOrigin;
+uniform float uShockTime;
+uniform float uShockStrength;
 
 float hash(float n) {
   return fract(sin(n) * 43758.5453123);
@@ -190,7 +200,7 @@ void main() {
 
   vec3 pos = position.xyz;
   vec3 vel = velocity.xyz;
-  vec3 dest = destination.xyz;
+  vec3 dest = vec3(destination.xy, destination.z * uDepthSpread);
   float stiffness = destination.w;
   float vmax = attr.y * uVMaxScale;
   float seed = attr.w;
@@ -236,7 +246,7 @@ void main() {
         float sideSign = hash(seed * 12.9898) > 0.5 ? 1.0 : -1.0;
         float perSeed = mix(1.0, mix(0.35, 1.0, hash(seed * 37.719)), clamp(uSideVariation, 0.0, 1.0));
         aFlow += sideDir * sideSign * perSeed * length(flow) * uPerpendicularAngle * uDepthLift;
-        aFlow += forwardLocal * (hash(seed * 91.17) - 0.5) * length(flow) * 0.18 * uDepthLift;
+        aFlow += forwardLocal * (hash(seed * 91.17) - 0.5) * length(flow) * 0.24 * uDepthLift;
       }
 
       vec3 forwardW = normalize(cross(uCameraRight, uCameraUp));
@@ -244,6 +254,23 @@ void main() {
       float behind = max(0.0, -signedDepth) / max(uDepthScale, 0.01);
       aFlow *= exp(-behind * behind);
     }
+  }
+
+  // Click-burst radial volumetric shockwave impulse
+  if (uShockTime >= 0.0 && uShockTime < 1.35 && uShockStrength > 0.001) {
+    vec2 rel = pos.xy - uShockOrigin;
+    float sDist = length(rel);
+    float ringRadius = uShockTime * 2.85;
+    float band = exp(-pow((sDist - ringRadius) * 2.4, 2.0));
+    float decay = 1.0 - smoothstep(0.0, 1.35, uShockTime);
+    vec2 radialDir = sDist > 1e-4 ? (rel / sDist) : vec2(cos(seed * 6.2831), sin(seed * 6.2831));
+    float zSign = dest.z >= 0.0 ? 1.0 : -1.0;
+    float swirlAngle = 0.45 * (hash(seed * 41.3) - 0.5);
+    vec2 twistedDir = vec2(
+      radialDir.x * cos(swirlAngle) - radialDir.y * sin(swirlAngle),
+      radialDir.x * sin(swirlAngle) + radialDir.y * cos(swirlAngle)
+    );
+    aFlow += vec3(twistedDir * 16.5, zSign * 10.5 * (0.45 + hash(seed * 19.7) * 0.55)) * band * decay * uShockStrength;
   }
 
   vec3 acceleration = aCore + aFlow;
@@ -282,13 +309,14 @@ uniform sampler2D uVelocityTexture;
 uniform sampler2D uDestinationTexture;
 uniform float uDeltaTime;
 uniform float uPlaneLock;
+uniform float uDepthSpread;
 
 void main() {
   vec4 pos = texture2D(uPositionTexture, vUv);
   vec3 vel = texture2D(uVelocityTexture, vUv).xyz;
   vec3 dest = texture2D(uDestinationTexture, vUv).xyz;
   pos.xyz += vel * uDeltaTime;
-  pos.z = mix(pos.z, dest.z, uPlaneLock);
+  pos.z = mix(pos.z, dest.z * uDepthSpread, uPlaneLock);
   gl_FragColor = vec4(pos.xyz, 1.0);
 }
 `;
@@ -302,11 +330,17 @@ uniform sampler2D uVelocityTexture;
 uniform sampler2D uAttributeTexture;
 uniform float uPointSize;
 uniform float uTime;
+uniform float uThemeMix;
+uniform vec2 uShockOrigin;
+uniform float uShockTime;
 uniform vec3 uCameraRightLocal;
 uniform vec3 uCameraUpLocal;
 varying vec2 vUv;
 varying vec3 vParticleColor;
 varying vec3 vParticlePalette;
+varying float vRimFactor;
+varying float vDepthNorm;
+varying float vShockGlow;
 
 const float BILLBOARD_WORLD_UNITS_PER_POINT_SIZE = ${BILLBOARD_WORLD_UNITS_PER_POINT_SIZE.toFixed(3)};
 
@@ -341,10 +375,23 @@ void main() {
   vec3 pos = texture2D(uPositionTexture, aParticleUv).xyz;
   float energy = clamp(texture2D(uVelocityTexture, aParticleUv).w, 0.0, 1.0);
   vec4 attr = texture2D(uAttributeTexture, aParticleUv);
-  float worldSize = uPointSize * attr.x * BILLBOARD_WORLD_UNITS_PER_POINT_SIZE;
+
+  float shockGlow = 0.0;
+  if (uShockTime >= 0.0 && uShockTime < 1.35) {
+    float sDist = length(pos.xy - uShockOrigin);
+    float ringRadius = uShockTime * 2.85;
+    float band = exp(-pow((sDist - ringRadius) * 2.5, 2.0));
+    float decay = 1.0 - smoothstep(0.0, 1.35, uShockTime);
+    shockGlow = band * decay;
+  }
+
+  float worldSize = uPointSize * attr.x * BILLBOARD_WORLD_UNITS_PER_POINT_SIZE * (1.0 + shockGlow * 0.34);
   vec3 offset = (uCameraRightLocal * position.x + uCameraUpLocal * position.y) * worldSize;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(pos + offset, 1.0);
   vUv = uv;
+  vRimFactor = attr.z;
+  vDepthNorm = clamp(pos.z * 0.95 + 0.5, 0.0, 1.0);
+  vShockGlow = shockGlow;
 
   float e = smoothstep(0.0, 1.0, energy);
   vec3 patternPos = pos * 0.72;
@@ -356,21 +403,27 @@ void main() {
   float paletteDrift = sin(uTime * 0.11 + aSeed * 6.28318530718) * 0.025;
   float a = fract(aSeed * 0.18 + noise * 0.48 + marble * 0.12 + e * 0.26 + paletteDrift);
   float phase = a * 6.3;
-  vec3 palette = vec3(cos(phase), cos(phase + 83.0), cos(phase + 21.0)) * 0.56 + 0.55;
-  float cyanAmount = smoothstep(0.62, 1.05, palette.z + palette.y * 0.55 - palette.x * 0.7);
-  float whiteAmount = smoothstep(0.72, 1.0, min(min(palette.x, palette.y), palette.z));
-  vec3 paletteWarm = palette * vec3(1.08, 0.93, 0.72) + vec3(0.025, 0.0, 0.0);
-  palette = mix(palette, paletteWarm, min(0.5, cyanAmount * 0.28 + whiteAmount * 0.35));
+  vec3 baseSpectrum = vec3(cos(phase), cos(phase + 83.0), cos(phase + 21.0)) * 0.56 + 0.55;
 
-  // Vibrant high-contrast Gazelle azure / cyan / sapphire saturation
-  vec3 brandBlue = vec3(0.05, 0.46, 0.98);
-  vec3 brandCyan = vec3(0.00, 0.80, 0.96);
-  vec3 brandNavy = vec3(0.02, 0.24, 0.68);
-  vec3 brandColor = mix(brandBlue, brandCyan, sin(a * 6.28) * 0.5 + 0.5);
-  brandColor = mix(brandColor, brandNavy, sin(a * 12.56) * 0.35 + 0.35);
-  palette = mix(palette, brandColor, 0.75);
+  // Dual-theme Gazelle palettes: saturated sapphire ink in light mode, electric azure/cyan in dark mode
+  vec3 lightDeep = vec3(0.015, 0.20, 0.66);
+  vec3 lightMid = vec3(0.03, 0.40, 0.90);
+  vec3 lightCyan = vec3(0.00, 0.66, 0.92);
+  vec3 lightColor = mix(lightDeep, lightMid, sin(a * 6.28) * 0.5 + 0.5);
+  lightColor = mix(lightColor, lightCyan, clamp(vRimFactor * 0.65 + (sin(a * 12.56) * 0.25 + 0.25), 0.0, 1.0));
 
-  float emissionStrength = 1.15 + e * 1.8;
+  vec3 darkDeep = vec3(0.02, 0.24, 0.70);
+  vec3 darkMid = vec3(0.06, 0.48, 0.99);
+  vec3 darkCyan = vec3(0.00, 0.84, 0.98);
+  vec3 darkColor = mix(darkDeep, darkMid, sin(a * 6.28) * 0.5 + 0.5);
+  darkColor = mix(darkColor, darkCyan, clamp(vRimFactor * 0.72 + (sin(a * 12.56) * 0.32 + 0.32), 0.0, 1.0));
+
+  vec3 brandColor = mix(lightColor, darkColor, uThemeMix);
+  vec3 palette = mix(baseSpectrum, brandColor, mix(0.84, 0.78, uThemeMix));
+
+  float lightEmission = 0.92 + e * 0.95 + shockGlow * 0.75;
+  float darkEmission = 1.15 + e * 1.65 + shockGlow * 1.05;
+  float emissionStrength = mix(lightEmission, darkEmission, uThemeMix);
 
   vParticlePalette = palette;
   vParticleColor = palette * emissionStrength;
@@ -382,6 +435,13 @@ precision highp float;
 varying vec2 vUv;
 varying vec3 vParticleColor;
 varying vec3 vParticlePalette;
+varying float vRimFactor;
+varying float vDepthNorm;
+varying float vShockGlow;
+
+uniform float uThemeMix;
+uniform float uRimIntensity;
+uniform float uRimPower;
 
 const float POINT_SHAPE_RADIUS = ${POINT_SHAPE_RADIUS.toFixed(1)};
 const float POINT_EDGE_AA_MIN = ${POINT_EDGE_AA_MIN.toFixed(3)};
@@ -390,7 +450,6 @@ const float POINT_CENTER_FALLOFF = ${POINT_CENTER_FALLOFF.toFixed(2)};
 const float POINT_CENTER_LIGHT_BOOST = ${POINT_CENTER_LIGHT_BOOST.toFixed(2)};
 const float POINT_CENTER_CHROMA_BOOST = ${POINT_CENTER_CHROMA_BOOST.toFixed(2)};
 const float POINT_CENTER_ALPHA_BOOST = ${POINT_CENTER_ALPHA_BOOST.toFixed(2)};
-const float POINT_COLOR_PEAK = ${POINT_COLOR_PEAK.toFixed(2)};
 const float POINT_DEPTH_ALPHA_CUTOFF = ${POINT_DEPTH_ALPHA_CUTOFF.toFixed(2)};
 
 void main() {
@@ -408,16 +467,28 @@ void main() {
   vec3 lightDir = normalize(vec3(-0.42, 0.55, 0.72));
   vec3 halfDir = normalize(vec3(-0.16, 0.22, 1.0));
   float diffuse = max(dot(normal, lightDir), 0.0);
-  float specular = pow(max(dot(normal, halfDir), 0.0), 18.0) * 0.28;
-  float phongShade = (0.74 + diffuse * 0.42) * (0.84 + normalZ * 0.16);
+  float specular = pow(max(dot(normal, halfDir), 0.0), 18.0) * mix(0.24, 0.34, uThemeMix);
+  float phongShade = (0.72 + diffuse * 0.44) * (0.82 + normalZ * 0.18);
 
-  vec3 finalColor = vParticleColor * phongShade + vParticlePalette * specular;
+  // Volumetric depth attenuation + Fresnel refractive rim glow
+  float depthShade = mix(0.74, 1.14, vDepthNorm);
+  float fresnel = pow(1.0 - clamp(normalZ, 0.0, 1.0), max(1.1, uRimPower))
+    * uRimIntensity
+    * (0.45 + vRimFactor * 0.75 + vShockGlow * 0.9);
+  vec3 rimTint = mix(vec3(0.08, 0.64, 0.98), vec3(0.56, 0.94, 1.00), uThemeMix);
+
+  vec3 finalColor = vParticleColor * phongShade * depthShade
+    + vParticlePalette * specular
+    + rimTint * fresnel * mix(0.42, 0.75, uThemeMix);
+
   finalColor = finalColor * (1.0 + centerGradient * POINT_CENTER_LIGHT_BOOST)
     + vParticlePalette * (centerGradient * POINT_CENTER_CHROMA_BOOST);
-  float peak = max(max(finalColor.r, finalColor.g), max(finalColor.b, POINT_COLOR_PEAK));
-  finalColor *= POINT_COLOR_PEAK / peak;
 
-  float visibleAlpha = min(1.0, alpha * (1.0 + centerGradient * POINT_CENTER_ALPHA_BOOST));
+  float peakCap = mix(1.02, 1.38, uThemeMix);
+  float peak = max(max(finalColor.r, finalColor.g), max(finalColor.b, peakCap));
+  finalColor *= peakCap / peak;
+
+  float visibleAlpha = min(1.0, alpha * (1.0 + centerGradient * POINT_CENTER_ALPHA_BOOST + vShockGlow * 0.12));
   if (visibleAlpha <= POINT_DEPTH_ALPHA_CUTOFF) {
     discard;
   }
@@ -457,15 +528,15 @@ function createBillboardGeometry(data: {
   const geometry = new InstancedBufferGeometry();
 
   geometry.setAttribute(
-    'position',
+    "position",
     new BufferAttribute(
       new Float32Array([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0]),
       3,
     ),
   );
-  geometry.setAttribute('uv', new BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
-  geometry.setAttribute('aParticleUv', new InstancedBufferAttribute(data.uvs, 2));
-  geometry.setAttribute('aSeed', new InstancedBufferAttribute(data.seeds, 1));
+  geometry.setAttribute("uv", new BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
+  geometry.setAttribute("aParticleUv", new InstancedBufferAttribute(data.uvs, 2));
+  geometry.setAttribute("aSeed", new InstancedBufferAttribute(data.seeds, 1));
   geometry.setIndex(new BufferAttribute(new Uint16Array([0, 1, 2, 0, 2, 3]), 1));
   geometry.setDrawRange(0, 6);
   geometry.instanceCount = data.seeds.length;
@@ -489,7 +560,7 @@ function hash11(n: number): number {
 
 function createMaterial(
   fragmentShader: string,
-  uniforms: ShaderMaterial['uniforms'],
+  uniforms: ShaderMaterial["uniforms"],
 ): ShaderMaterial {
   return new ShaderMaterial({
     vertexShader: FULLSCREEN_VERTEX,
@@ -501,22 +572,28 @@ function createMaterial(
   });
 }
 
-function sampleGPoints(count: number): Array<{ x: number; y: number; z: number }> {
-  if (typeof document !== 'undefined') {
+interface SampledPoint {
+  x: number;
+  y: number;
+  z: number;
+  rimWeight: number;
+}
+
+function sampleGPoints(count: number): SampledPoint[] {
+  if (typeof document !== "undefined") {
     try {
-      const canvas = document.createElement('canvas');
+      const canvas = document.createElement("canvas");
       const w = 400;
       const h = 500;
       canvas.width = w;
       canvas.height = h;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
       if (ctx) {
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = "#000000";
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = "#ffffff";
 
-        // Draw Gazelle's authentic vector logo 'g' path
-        if (typeof Path2D !== 'undefined') {
+        if (typeof Path2D !== "undefined") {
           const path = new Path2D(GAZELLE_G_PATH);
           ctx.save();
           ctx.translate(40, 20);
@@ -525,55 +602,132 @@ function sampleGPoints(count: number): Array<{ x: number; y: number; z: number }
           ctx.fill(path);
           ctx.restore();
         } else {
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
           ctx.font = 'bold 260px "Inter", "Outfit", system-ui, sans-serif';
-          ctx.fillText('g', w / 2, h / 2 - 20);
+          ctx.fillText("g", w / 2, h / 2 - 20);
         }
 
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
-        const validCoords: Array<[number, number]> = [];
+
+        const step = 2;
+        const gw = Math.floor(w / step);
+        const gh = Math.floor(h / step);
+        const mask = new Uint8Array(gw * gh);
+        const distMap = new Float32Array(gw * gh);
 
         let minX = w;
         let maxX = 0;
         let minY = h;
         let maxY = 0;
 
-        for (let y = 0; y < h; y += 2) {
-          for (let x = 0; x < w; x += 2) {
-            const val = data[(y * w + x) * 4];
+        for (let gy = 0; gy < gh; gy += 1) {
+          const py = gy * step;
+          for (let gx = 0; gx < gw; gx += 1) {
+            const px = gx * step;
+            const val = data[(py * w + px) * 4];
             if (val > 60) {
-              validCoords.push([x, y]);
-              if (x < minX) minX = x;
-              if (x > maxX) maxX = x;
-              if (y < minY) minY = y;
-              if (y > maxY) maxY = y;
+              mask[gy * gw + gx] = 1;
+              if (px < minX) minX = px;
+              if (px > maxX) maxX = px;
+              if (py < minY) minY = py;
+              if (py > maxY) maxY = py;
             }
           }
         }
 
-        if (validCoords.length > 50 && maxX > minX && maxY > minY) {
+        // Two-pass chamfer distance transform on coarse grid to sculpt true 3D beveled Z depth
+        const INF = 1e4;
+        for (let i = 0; i < gw * gh; i += 1) {
+          distMap[i] = mask[i] ? INF : 0;
+        }
+        for (let gy = 1; gy < gh - 1; gy += 1) {
+          for (let gx = 1; gx < gw - 1; gx += 1) {
+            const idx = gy * gw + gx;
+            if (!mask[idx]) continue;
+            distMap[idx] = Math.min(
+              distMap[idx],
+              distMap[idx - 1] + 1,
+              distMap[idx - gw] + 1,
+              distMap[idx - gw - 1] + 1.414,
+              distMap[idx - gw + 1] + 1.414,
+            );
+          }
+        }
+        let maxDist = 1;
+        for (let gy = gh - 2; gy >= 1; gy -= 1) {
+          for (let gx = gw - 2; gx >= 1; gx -= 1) {
+            const idx = gy * gw + gx;
+            if (!mask[idx]) continue;
+            const v = Math.min(
+              distMap[idx],
+              distMap[idx + 1] + 1,
+              distMap[idx + gw] + 1,
+              distMap[idx + gw + 1] + 1.414,
+              distMap[idx + gw - 1] + 1.414,
+            );
+            distMap[idx] = v;
+            if (v > maxDist) maxDist = v;
+          }
+        }
+
+        const validCells: Array<{ x: number; y: number; edge01: number }> = [];
+        const rimCells: Array<{ x: number; y: number; edge01: number }> = [];
+
+        for (let gy = 0; gy < gh; gy += 1) {
+          for (let gx = 0; gx < gw; gx += 1) {
+            const idx = gy * gw + gx;
+            if (!mask[idx]) continue;
+            const edge01 = Math.min(1, distMap[idx] / Math.max(maxDist * 0.85, 1));
+            const cell = { x: gx * step, y: gy * step, edge01 };
+            validCells.push(cell);
+            if (edge01 < 0.35) {
+              rimCells.push(cell);
+            }
+          }
+        }
+
+        if (validCells.length > 50 && maxX > minX && maxY > minY) {
           const gWidth = maxX - minX;
           const gHeight = maxY - minY;
           const centerX = (minX + maxX) / 2;
           const centerY = (minY + maxY) / 2;
           const maxDim = Math.max(gWidth, gHeight);
-          // Scale so the small 'g' spans 3.5 units in 3D world space
           const targetScale = 3.5 / maxDim;
 
-          const results: Array<{ x: number; y: number; z: number }> = [];
-          for (let i = 0; i < count; i++) {
-            const idx = Math.floor(Math.random() * validCoords.length);
-            const [px, py] = validCoords[idx];
-            // Subtle 2D jitter for dense, even particle packing
-            const jx = (Math.random() - 0.5) * 0.02;
-            const jy = (Math.random() - 0.5) * 0.02;
-            const nx = (px - centerX) * targetScale + jx;
-            const ny = -(py - centerY) * targetScale + jy;
-            // Very slim Z depth so it remains 100% sharp and readable!
-            const z = (Math.random() - 0.5) * 0.06;
-            results.push({ x: nx, y: ny, z });
+          const results: SampledPoint[] = [];
+          for (let i = 0; i < count; i += 1) {
+            // Bias ~22% of particles along sculpted outer bevel edges for razor silhouette + Fresnel glow
+            const useRim = rimCells.length > 20 && hash11(i * 19.37 + 0.7) < 0.22;
+            const pool = useRim ? rimCells : validCells;
+            const pick = Math.floor(hash11(i * 73.19 + 4.13) * pool.length);
+            const cell = pool[pick];
+
+            const jx = (hash11(i * 31.7 + 1.1) - 0.5) * 0.022;
+            const jy = (hash11(i * 47.3 + 2.7) - 0.5) * 0.022;
+            const nx = (cell.x - centerX) * targetScale + jx;
+            const ny = -(cell.y - centerY) * targetScale + jy;
+
+            // Curved convex crystal bevel: thin beveled edge (~0.06) rounding to volumetric core (±0.42)
+            const halfZ = 0.06 + Math.sqrt(cell.edge01) * 0.36;
+            const shellRoll = hash11(i * 97.41 + 3.1);
+            let z: number;
+            if (shellRoll < 0.58) {
+              // Front & rear sculpted shell skins
+              const side = shellRoll < 0.29 ? 1 : -1;
+              z = side * halfZ * (0.86 + hash11(i * 13.7) * 0.14);
+            } else {
+              // Interior crystal volume
+              z = (hash11(i * 59.3 + 8.4) * 2 - 1) * halfZ * 0.86;
+            }
+
+            results.push({
+              x: nx,
+              y: ny,
+              z,
+              rimWeight: 1.0 - cell.edge01,
+            });
           }
           return results;
         }
@@ -583,32 +737,27 @@ function sampleGPoints(count: number): Array<{ x: number; y: number; z: number }
     }
   }
 
-  // Pure geometric clean small 'g' fallback
-  const results: Array<{ x: number; y: number; z: number }> = [];
-  for (let i = 0; i < count; i++) {
-    const t = Math.random();
+  // Geometric volumetric small 'g' fallback
+  const results: SampledPoint[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const t = hash11(i * 11.73 + 0.5);
+    const radialFill = hash11(i * 23.11 + 1.9);
+    const bevelProfile = Math.sqrt(Math.max(0.05, 1 - Math.abs(radialFill * 2 - 1)));
+    const z = (hash11(i * 53.7 + 3.3) * 2 - 1) * (0.06 + bevelProfile * 0.28);
+    const rimWeight = Math.abs(radialFill * 2 - 1);
+
     if (t < 0.55) {
-      // Circular upper bowl of small 'g'
-      const angle = Math.random() * Math.PI * 2;
-      const r = 0.72 + (Math.random() - 0.5) * 0.22;
-      const x = Math.cos(angle) * r - 0.05;
-      const y = Math.sin(angle) * r + 0.55;
-      const z = (Math.random() - 0.5) * 0.05;
-      results.push({ x, y, z });
+      const angle = hash11(i * 37.1) * Math.PI * 2;
+      const r = 0.72 + (radialFill - 0.5) * 0.22;
+      results.push({ x: Math.cos(angle) * r - 0.05, y: Math.sin(angle) * r + 0.55, z, rimWeight });
     } else if (t < 0.82) {
-      // Right vertical stem connecting bowl down to descender
-      const x = 0.65 + (Math.random() - 0.5) * 0.2;
-      const y = -1.2 + Math.random() * 2.0;
-      const z = (Math.random() - 0.5) * 0.05;
-      results.push({ x, y, z });
+      const x = 0.65 + (radialFill - 0.5) * 0.2;
+      const y = -1.2 + hash11(i * 41.3) * 2.0;
+      results.push({ x, y, z, rimWeight });
     } else {
-      // Bottom curved hook / tail of small 'g'
-      const angle = -0.15 - Math.random() * (Math.PI * 0.95);
-      const r = 0.65 + (Math.random() - 0.5) * 0.22;
-      const x = Math.cos(angle) * r + 0.02;
-      const y = Math.sin(angle) * r - 1.15;
-      const z = (Math.random() - 0.5) * 0.05;
-      results.push({ x, y, z });
+      const angle = -0.15 - hash11(i * 61.9) * (Math.PI * 0.95);
+      const r = 0.65 + (radialFill - 0.5) * 0.22;
+      results.push({ x: Math.cos(angle) * r + 0.02, y: Math.sin(angle) * r - 1.15, z, rimWeight });
     }
   }
   return results;
@@ -633,7 +782,7 @@ function fillParticleData(
   const uvs = new Float32Array(count * 2);
   const seeds = new Float32Array(count);
   const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
-  const gPoints = mode === 'letterG' ? sampleGPoints(count) : null;
+  const gPoints = mode === "letterG" ? sampleGPoints(count) : null;
 
   for (let i = 0; i < count; i += 1) {
     const u = ((i % size) + 0.5) / size;
@@ -642,18 +791,21 @@ function fillParticleData(
     let x = 0;
     let y = 0;
     let z = 0;
+    let rimWeight = 0.35;
 
-    if (mode === 'plane2d') {
+    if (mode === "plane2d") {
       const angle = i * GOLDEN_ANGLE;
       const r01 = Math.sqrt((i + 0.5) / count);
       const discRadius = 2.0;
       x = Math.cos(angle) * r01 * discRadius;
       y = Math.sin(angle) * r01 * discRadius;
       z = 0;
-    } else if (mode === 'letterG' && gPoints) {
+      rimWeight = r01;
+    } else if (mode === "letterG" && gPoints) {
       x = gPoints[i].x;
       y = gPoints[i].y;
       z = gPoints[i].z;
+      rimWeight = gPoints[i].rimWeight;
     } else {
       const sphereRadius = 2.0;
       const yNorm = 1 - 2 * ((i + 0.5) / count);
@@ -662,6 +814,7 @@ function fillParticleData(
       x = Math.cos(theta) * ring * sphereRadius;
       y = yNorm * sphereRadius;
       z = Math.sin(theta) * ring * sphereRadius;
+      rimWeight = 0.5;
     }
 
     positions[i * 4] = x;
@@ -672,7 +825,7 @@ function fillParticleData(
     destinations[i * 4] = x;
     destinations[i * 4 + 1] = y;
     destinations[i * 4 + 2] = z;
-    destinations[i * 4 + 3] = mode === 'plane2d' ? 1.15 : (mode === 'letterG' ? 0.95 : 0.82);
+    destinations[i * 4 + 3] = mode === "plane2d" ? 1.15 : mode === "letterG" ? 0.96 : 0.82;
 
     velocities[i * 4] = 0;
     velocities[i * 4 + 1] = 0;
@@ -680,9 +833,9 @@ function fillParticleData(
     velocities[i * 4 + 3] = 0;
 
     const sizeRand = hash11(i * 12.9898 + 78.233);
-    attributes[i * 4] = mode === 'plane2d' ? 0.8 + sizeRand * 0.5 : 0.75 + sizeRand * 0.6;
-    attributes[i * 4 + 1] = mode === 'plane2d' ? 3.2 : 2.6;
-    attributes[i * 4 + 2] = 0;
+    attributes[i * 4] = mode === "plane2d" ? 0.8 + sizeRand * 0.5 : 0.72 + sizeRand * 0.58;
+    attributes[i * 4 + 1] = mode === "plane2d" ? 3.2 : 2.85;
+    attributes[i * 4 + 2] = rimWeight;
     attributes[i * 4 + 3] = seed;
 
     uvs[i * 2] = u;
@@ -697,7 +850,7 @@ export function createFlowParticles(
   renderer: WebGLRenderer,
   options: FlowParticlesOptions,
 ): FlowParticles {
-  const size = options.size ?? (options.mode === 'plane2d' ? 160 : 144);
+  const size = options.size ?? (options.mode === "plane2d" ? 160 : 144);
   const data = fillParticleData(options.mode, size);
   const position = makeDouble(size);
   const velocity = makeDouble(size);
@@ -705,6 +858,10 @@ export function createFlowParticles(
   const attributeTexture = makeDataTexture(size, data.attributes);
   const initialPositionTexture = makeDataTexture(size, data.positions);
   const initialVelocityTexture = makeDataTexture(size, data.velocities);
+
+  const shockOrigin = new Vector2(0, 0);
+  let shockTime = -1;
+  let shockStrength = 1;
 
   const copyMaterial = createMaterial(COPY_FRAGMENT, {
     uSource: new Uniform(initialPositionTexture),
@@ -734,21 +891,26 @@ export function createFlowParticles(
     uAMax: new Uniform(24),
     uVMaxScale: new Uniform(1),
     uSideVariation: new Uniform(1),
-    uPlaneLock: new Uniform(options.mode === 'plane2d' ? 1 : 0),
+    uPlaneLock: new Uniform(options.mode === "plane2d" ? 1 : 0),
     uDepthScale: new Uniform(1),
+    uDepthSpread: new Uniform(1),
+    uShockOrigin: new Uniform(shockOrigin),
+    uShockTime: new Uniform(-1),
+    uShockStrength: new Uniform(1),
   });
   const positionMaterial = createMaterial(POSITION_FRAGMENT, {
     uPositionTexture: new Uniform(position.read.texture),
     uVelocityTexture: new Uniform(velocity.read.texture),
     uDestinationTexture: new Uniform(destinationTexture),
     uDeltaTime: new Uniform(0.016),
-    uPlaneLock: new Uniform(options.mode === 'plane2d' ? 1 : 0),
+    uPlaneLock: new Uniform(options.mode === "plane2d" ? 1 : 0),
+    uDepthSpread: new Uniform(1),
   });
+
   const copyPass = new LocalFullscreenPass(copyMaterial);
   const velocityPass = new LocalFullscreenPass(velocityMaterial);
   const positionPass = new LocalFullscreenPass(positionMaterial);
 
-  // Seed the read AND write FBOs of both ping-pong pairs with initial data
   copyMaterial.uniforms.uSource.value = initialPositionTexture;
   copyPass.render(renderer, position.read);
   copyPass.render(renderer, position.write);
@@ -768,6 +930,11 @@ export function createFlowParticles(
       uAttributeTexture: new Uniform(attributeTexture),
       uPointSize: new Uniform(DEFAULT_POINT_SIZE),
       uTime: new Uniform(0.0),
+      uThemeMix: new Uniform(1.0),
+      uRimIntensity: new Uniform(0.78),
+      uRimPower: new Uniform(2.5),
+      uShockOrigin: new Uniform(shockOrigin),
+      uShockTime: new Uniform(-1),
       uCameraRightLocal: new Uniform(new Vector3(1, 0, 0)),
       uCameraUpLocal: new Uniform(new Vector3(0, 1, 0)),
     },
@@ -781,26 +948,38 @@ export function createFlowParticles(
 
   const count = size * size;
   const points = new InstancedMesh(geometry, renderMaterial, count);
-  const identity = new Matrix4();
   for (let i = 0; i < count; i += 1) {
-    points.setMatrixAt(i, identity);
+    points.setMatrixAt(i, _identityMatrix);
   }
   points.instanceMatrix.needsUpdate = true;
   points.frustumCulled = false;
 
   let accumulatedTime = 0.0;
-  const invModelRotation = new Matrix3();
-  const modelRotationMatrix = new Matrix4();
   const rightLocal = renderMaterial.uniforms.uCameraRightLocal.value as Vector3;
   const upLocal = renderMaterial.uniforms.uCameraUpLocal.value as Vector3;
 
   return {
     points,
+    triggerShockwave(localX: number, localY: number, strength = 1.0) {
+      shockOrigin.set(localX, localY);
+      shockTime = 0;
+      shockStrength = strength;
+    },
     step(params) {
       const dt = Math.min(Math.max(params.dt, 1e-6), 1 / 30);
       points.updateWorldMatrix(true, false);
       const modelMatrix = params.modelMatrix ?? points.matrixWorld;
       accumulatedTime += dt;
+
+      if (shockTime >= 0) {
+        shockTime += dt;
+        if (shockTime > 1.45) {
+          shockTime = -1;
+        }
+      }
+
+      const depthSpread = params.depthSpread ?? 1.0;
+
       const u = velocityMaterial.uniforms;
       u.uPositionTexture.value = position.read.texture;
       u.uVelocityTexture.value = velocity.read.texture;
@@ -825,12 +1004,16 @@ export function createFlowParticles(
       u.uPerpendicularAngle.value = params.perpendicularAngle;
       u.uSideVariation.value = params.sideVariation;
       u.uDepthScale.value = params.depthAttenuationScale;
+      u.uDepthSpread.value = depthSpread;
+      u.uShockTime.value = shockTime;
+      u.uShockStrength.value = shockStrength;
       velocityPass.render(renderer, velocity.write);
       swap(velocity);
 
       positionMaterial.uniforms.uPositionTexture.value = position.read.texture;
       positionMaterial.uniforms.uVelocityTexture.value = velocity.read.texture;
       positionMaterial.uniforms.uDeltaTime.value = dt;
+      positionMaterial.uniforms.uDepthSpread.value = depthSpread;
       positionPass.render(renderer, position.write);
       swap(position);
       renderer.setRenderTarget(null);
@@ -839,10 +1022,15 @@ export function createFlowParticles(
       renderMaterial.uniforms.uVelocityTexture.value = velocity.read.texture;
       renderMaterial.uniforms.uPointSize.value = params.pointSize;
       renderMaterial.uniforms.uTime.value = accumulatedTime;
-      modelRotationMatrix.extractRotation(modelMatrix);
-      invModelRotation.setFromMatrix4(modelRotationMatrix).invert();
-      rightLocal.copy(params.cameraRight).applyMatrix3(invModelRotation).normalize();
-      upLocal.copy(params.cameraUp).applyMatrix3(invModelRotation).normalize();
+      renderMaterial.uniforms.uThemeMix.value = params.themeMix ?? 1.0;
+      renderMaterial.uniforms.uRimIntensity.value = params.rimIntensity ?? 0.78;
+      renderMaterial.uniforms.uRimPower.value = params.rimPower ?? 2.5;
+      renderMaterial.uniforms.uShockTime.value = shockTime;
+
+      _modelRotationMatrix.extractRotation(modelMatrix);
+      _invModelRotation.setFromMatrix4(_modelRotationMatrix).invert();
+      rightLocal.copy(params.cameraRight).applyMatrix3(_invModelRotation).normalize();
+      upLocal.copy(params.cameraUp).applyMatrix3(_invModelRotation).normalize();
     },
     dispose() {
       geometry.dispose();
