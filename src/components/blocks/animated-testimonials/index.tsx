@@ -38,6 +38,12 @@ function deriveInitials(name: string): string {
   return (words[0][0] + words[words.length - 1][0]).toUpperCase();
 }
 
+const STACK_ROTATIONS = [-8, 6, -4, 7, -5, 4] as const;
+
+function getStackRotation(index: number): number {
+  return STACK_ROTATIONS[index % STACK_ROTATIONS.length];
+}
+
 export function AnimatedTestimonials({
   testimonials,
   autoplay = false,
@@ -58,13 +64,12 @@ export function AnimatedTestimonials({
   const isActive = (index: number) => index === active;
 
   useEffect(() => {
-    if (autoplay) {
-      const interval = setInterval(handleNext, autoplayInterval);
-      return () => clearInterval(interval);
-    }
+    if (!autoplay || testimonials.length === 0) return;
+    const interval = setInterval(() => {
+      setActive((prev) => (prev + 1) % testimonials.length);
+    }, autoplayInterval);
+    return () => clearInterval(interval);
   }, [autoplay, autoplayInterval, testimonials.length]);
-
-  const randomRotateY = () => Math.floor(Math.random() * 21) - 10;
 
   const activeTestimonial = testimonials[active];
 
@@ -75,34 +80,36 @@ export function AnimatedTestimonials({
         <div className="relative mx-auto w-full max-w-sm">
           <div className="relative h-64 w-full sm:h-80 isolate">
             <AnimatePresence>
-              {testimonials.map((testimonial, index) => (
-                <motion.div
-                  key={testimonial.id ?? testimonial.name}
-                  initial={{
-                    opacity: 0,
-                    scale: 0.9,
-                    z: -100,
-                    rotate: randomRotateY(),
-                  }}
-                  animate={{
-                    opacity: isActive(index) ? 1 : 0.7,
-                    scale: isActive(index) ? 1 : 0.95,
-                    z: isActive(index) ? 0 : -100,
-                    rotate: isActive(index) ? 0 : randomRotateY(),
-                    zIndex: isActive(index)
-                      ? 20
-                      : testimonials.length + 2 - index,
-                    y: isActive(index) ? [0, -60, 0] : 0,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    scale: 0.9,
-                    z: 100,
-                    rotate: randomRotateY(),
-                  }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="absolute inset-0 origin-bottom"
-                >
+              {testimonials.map((testimonial, index) => {
+                const restRotation = getStackRotation(index);
+                return (
+                  <motion.div
+                    key={testimonial.id ?? testimonial.name}
+                    initial={{
+                      opacity: 0,
+                      scale: 0.9,
+                      z: -100,
+                      rotate: restRotation,
+                    }}
+                    animate={{
+                      opacity: isActive(index) ? 1 : 0.7,
+                      scale: isActive(index) ? 1 : 0.95,
+                      z: isActive(index) ? 0 : -100,
+                      rotate: isActive(index) ? 0 : restRotation,
+                      zIndex: isActive(index)
+                        ? 20
+                        : testimonials.length + 2 - index,
+                      y: isActive(index) ? [0, -60, 0] : 0,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.9,
+                      z: 100,
+                      rotate: restRotation,
+                    }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="absolute inset-0 origin-bottom"
+                  >
                   {testimonial.avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -118,8 +125,9 @@ export function AnimatedTestimonials({
                       {deriveInitials(testimonial.name)}
                     </div>
                   )}
-                </motion.div>
-              ))}
+                  </motion.div>
+                );
+              })}
             </AnimatePresence>
           </div>
         </div>

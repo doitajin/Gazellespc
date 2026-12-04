@@ -10,6 +10,13 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  allowedDevOrigins: [
+    'ais-dev-g2lc5gls3easb5rbobqg4o-1027603041069.europe-west2.run.app',
+    '*.europe-west2.run.app',
+    '*.run.app',
+    'localhost',
+    '127.0.0.1',
+  ],
   turbopack: {
     root: __dirname,
   },

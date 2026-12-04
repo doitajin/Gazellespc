@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -68,6 +68,11 @@ export function ClientSocialProofSection() {
     const locale = useLocale();
     const isRtl = locale === 'ar';
     const shouldReduceMotion = useReducedMotion();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     const duplicatedClients = useMemo(() => {
         return [...clients, ...clients];
@@ -169,7 +174,7 @@ export function ClientSocialProofSection() {
                         <motion.div
                             className="flex items-center gap-6 sm:gap-10 whitespace-nowrap"
                             variants={marqueeVariants}
-                            animate={shouldReduceMotion ? undefined : "animate"}
+                            animate={mounted && shouldReduceMotion ? undefined : "animate"}
                         >
                             {duplicatedClients.map((client, index) => {
                                 const image = PlaceHolderImages.find(p => p.id === client.imageId);
