@@ -19,6 +19,8 @@ type BlurTextProps = {
   stepDuration?: number;
   /** HTML element to render. Use `h1` for the hero headline so the page has a proper top-level heading. */
   as?: 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'div';
+  /** Trigger reveal immediately on mount (recommended for above-the-fold hero headings). */
+  immediate?: boolean;
 };
 
 const buildKeyframes = (
@@ -47,15 +49,16 @@ const BlurText: React.FC<BlurTextProps> = ({
     easing = "linear",
     onAnimationComplete,
     stepDuration = 0.35,
-    as: Tag = 'p'
+    as: Tag = 'p',
+    immediate = false
 }) => {
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(immediate);
   const ref = useRef<HTMLParagraphElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (immediate || !ref.current) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -69,7 +72,7 @@ const BlurText: React.FC<BlurTextProps> = ({
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [threshold, rootMargin]);
+  }, [immediate, threshold, rootMargin]);
 
   const defaultFrom = useMemo(
     () =>

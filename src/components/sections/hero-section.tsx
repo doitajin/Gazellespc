@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ShieldCheck, CreditCard, MessageCircle } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import BlurText from "@/components/ui/BlurText";
 import { THESIS_DURATION, THESIS_EASE, staggerContainer } from "@/lib/motion";
 import { useTheme } from "@/components/theme-provider";
@@ -21,7 +21,7 @@ export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
   const { resolvedTheme } = useTheme();
 
-  const [preset, setPreset] = useState<HeroVisualPreset>("sculpt");
+  const [preset] = useState<HeroVisualPreset>("sculpt");
   const [isHeroVisible, setIsHeroVisible] = useState(true);
   const [shockwave, setShockwave] = useState<HeroShockwaveSignal | null>(null);
   const shockCounterRef = useRef(0);
@@ -62,20 +62,11 @@ export default function HeroSection() {
 
   const activeTheme: "light" | "dark" = resolvedTheme === "light" ? "light" : "dark";
 
-  // Guided-scroll parallax: hero content lifts cleanly as reader scrolls down
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -60]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, prefersReducedMotion ? 1 : 0]);
-  const contentScale = useTransform(scrollYProgress, [0, 1], [1, prefersReducedMotion ? 1 : 0.98]);
-
   return (
     <div
       ref={heroRef}
       id="hero"
-      className="relative min-h-[100svh] lg:min-h-[760px] xl:min-h-[820px] w-full overflow-hidden bg-background flex flex-col justify-center"
+      className="relative min-h-[100svh] lg:min-h-[760px] xl:min-h-[820px] w-full overflow-x-clip bg-background flex flex-col justify-center"
       suppressHydrationWarning
     >
       {/* Interactive WebGL refractive glass shader backdrop synced with theme, presets, visibility & shockwaves */}
@@ -92,12 +83,11 @@ export default function HeroSection() {
 
       {/* Split Hero Content Container */}
       <motion.div
-        variants={staggerContainer(0.18, 0.2)}
-        initial="hidden"
+        variants={staggerContainer(0.14, 0.1)}
+        initial={prefersReducedMotion ? false : "hidden"}
         animate="visible"
         transition={{ duration: THESIS_DURATION.enter, ease: THESIS_EASE }}
-        style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
-        className="container px-4 sm:px-6 md:px-8 relative z-20 pt-24 sm:pt-28 pb-20 sm:pb-24 lg:py-28"
+        className="container px-4 sm:px-6 md:px-8 relative z-20 pt-24 sm:pt-28 pb-24 sm:pb-24 lg:py-28"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-14 items-center">
           {/* LEFT COLUMN: Hero Copy, CTAs, and Executive Trust Signals */}
@@ -131,8 +121,9 @@ export default function HeroSection() {
             >
               <BlurText
                 as="h1"
+                immediate
                 text={t("title")}
-                delay={80}
+                delay={60}
                 animateBy="words"
                 direction="top"
                 className="font-headline text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-light tracking-tighter text-primary leading-[1.2] md:leading-[1.16] rtl:leading-[1.34] md:rtl:leading-[1.28] justify-center lg:justify-start"
@@ -210,7 +201,6 @@ export default function HeroSection() {
           >
             <HeroGParticles
               preset={preset}
-              onPresetChange={setPreset}
               theme={activeTheme}
               isActive={isHeroVisible}
               onShockwave={handleShockwave}

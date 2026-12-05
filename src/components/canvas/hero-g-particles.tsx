@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Layers, Sparkles, Waves } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import FluidParticlesCanvas from "./fluid-particles-canvas";
 import { HeroVisualPreset } from "./hero-shader-presets";
 
@@ -14,19 +14,9 @@ interface HeroGParticlesProps {
   onShockwave?: (clientX: number, clientY: number) => void;
 }
 
-const PRESET_OPTIONS: Array<{
-  id: HeroVisualPreset;
-  icon: typeof Layers;
-}> = [
-  { id: "sculpt", icon: Layers },
-  { id: "refractive", icon: Sparkles },
-  { id: "pulse", icon: Waves },
-];
-
 export default function HeroGParticles({
   className = "",
   preset = "sculpt",
-  onPresetChange,
   theme = "dark",
   isActive = true,
   onShockwave,
@@ -54,36 +44,8 @@ export default function HeroGParticles({
         />
       </div>
 
-      {/* Compact Bottom Control Dock & Bilingual Micro-Cue (solid translucent RGBA — no backdrop-blur over WebGL, no pulsating dots) */}
+      {/* Compact Bilingual Micro-Cue */}
       <div className="relative z-20 mt-2 flex flex-col items-center gap-2 max-w-full px-2">
-        {onPresetChange && (
-          <div
-            role="group"
-            aria-label={t("shaderPresets.label")}
-            className="inline-flex items-center gap-1 rounded-xl bg-card/95 border border-border/80 p-1 shadow-sm max-w-full overflow-x-auto scrollbar-none"
-          >
-            {PRESET_OPTIONS.map(({ id, icon: Icon }) => {
-              const isSelected = preset === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => onPresetChange(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    isSelected
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/70"
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t(`shaderPresets.${id}`)}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-
         <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-card/92 border border-border/70 text-xs text-muted-foreground font-medium whitespace-nowrap max-w-full truncate">
           <Sparkles className="w-3.5 h-3.5 text-accent-ink shrink-0" aria-hidden="true" />
           <span>{t("particleCue")}</span>

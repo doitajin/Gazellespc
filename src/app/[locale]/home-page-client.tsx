@@ -7,8 +7,7 @@ import { useTranslations } from 'next-intl';
 import { SectionErrorBoundary } from "@/components/section-error-boundary";
 import { Reveal } from "@/components/reveal";
 import { Skeleton } from "@/components/ui/skeleton";
-import StatGrid from "@/components/ui/stat-grid";
-import { LuCalendar, LuFolderCheck, LuUsers, LuTrendingUp } from 'react-icons/lu';
+import CompanyMetricsBand from "@/components/sections/company-metrics-band";
 import SectionNav from "@/components/section-nav";
 
 import HeroSection from "@/components/sections/hero-section";
@@ -18,8 +17,6 @@ import CaseStudiesCarousel from "@/components/sections/case-studies-carousel";
 import ServicesSection from "@/components/sections/services-stack-section";
 import InlineCtaBanner from "@/components/sections/inline-cta-banner";
 import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
-
-import companyMetrics from "@/lib/metrics/companyMetrics.json";
 
 // Dynamically import non-critical/heavy sections
 const DigitalExperienceSection = dynamic(() => import("@/components/sections/digital-experience-section"));
@@ -62,8 +59,7 @@ function SectionWrapper({ children }: { children: React.ReactNode }) {
 
 export default function HomePageClient({ recentCaseStudies, recentPosts }: HomePageClientProps) {
   const t = useTranslations('HomePage');
-  const tStats = useTranslations('Stats');
-  
+
   return (
     <>
       <SectionNav />
@@ -73,7 +69,7 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
       <section id="company-metrics" className="relative overflow-hidden w-full py-6 md:py-12 lg:py-16 bg-secondary/20">
         <AmbientRefractiveWash variant="section" />
         <div className="container relative z-10 px-4 md:px-6">
-          <Reveal variant="blur-rise" className="mb-6">
+          <Reveal variant="blur-rise" className="mb-6 sm:mb-8">
             <h2 className="text-balance text-3xl font-light leading-[1.22] rtl:leading-[1.34] tracking-tighter sm:text-4xl md:text-5xl font-headline text-primary">
               {t('statsTitle')}
             </h2>
@@ -82,39 +78,8 @@ export default function HomePageClient({ recentCaseStudies, recentPosts }: HomeP
             </p>
           </Reveal>
 
-          <Reveal variant="rise" delay={0.15}>
-          <StatGrid
-            metrics={[
-              {
-                value: companyMetrics.companyOverview.yearsInBusiness,
-                label: tStats('experience'),
-                suffix: "+",
-                icon: LuCalendar,
-                accent: "accent"
-              },
-              {
-                value: companyMetrics.companyOverview.projectsCompleted,
-                label: tStats('portfolio'),
-                suffix: "+",
-                icon: LuFolderCheck,
-                accent: "teal"
-              },
-              {
-                value: companyMetrics.companyOverview.clientSatisfactionRate,
-                label: tStats('satisfaction'),
-                suffix: "%",
-                icon: LuUsers,
-                accent: "amber"
-              },
-              {
-                value: companyMetrics.companyOverview.averageRoi,
-                label: tStats('roi'),
-                suffix: "%",
-                icon: LuTrendingUp,
-                accent: "coral"
-              }
-            ]}
-          />
+          <Reveal variant="rise" delay={0.12}>
+            <CompanyMetricsBand />
           </Reveal>
         </div>
       </section>

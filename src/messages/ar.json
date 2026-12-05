@@ -246,9 +246,14 @@
   },
   "Stats": {
     "experience": "سنوات من الخبرة",
+    "experienceDetail": "خدمة {count} سوقاً إقليمياً",
     "portfolio": "المشاريع المنجزة",
+    "portfolioDetail": "{count} إطلاقاً شهرياً نشطاً",
+    "portfolioCta": "استعرض الأعمال",
     "satisfaction": "رضا العملاء",
-    "roi": "متوسط العائد على الاستثمار"
+    "satisfactionDetail": "{count}% معدل استبقاء سنوي",
+    "roi": "متوسط العائد على الاستثمار",
+    "roiDetail": "{count}% نمو سنوي للنتائج"
   },
   "ProcessSteps": {
     "step1Title": "الاكتشاف والاستراتيجية",

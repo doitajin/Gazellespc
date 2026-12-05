@@ -246,9 +246,14 @@
   },
   "Stats": {
     "experience": "Years of Experience",
+    "experienceDetail": "{count} regional markets served",
     "portfolio": "Projects Completed",
+    "portfolioDetail": "{count} active launches per month",
+    "portfolioCta": "Explore Portfolio",
     "satisfaction": "Client Satisfaction",
-    "roi": "Average ROI"
+    "satisfactionDetail": "{count}% multi-year retention",
+    "roi": "Average ROI",
+    "roiDetail": "{count}% annual pipeline growth"
   },
   "ProcessSteps": {
     "step1Title": "Discovery & Strategy",
