@@ -1,255 +1,118 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Link } from "@/navigation";
-import { useLocale, useTranslations } from 'next-intl';
-import { industries } from "@/lib/industries";
-import { INDUSTRY_METADATA, type IndustryCategoryId } from "@/lib/industry-categories";
-import { Reveal } from "@/components/reveal";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, ArrowUpRight, Building2, PhoneCall } from "lucide-react";
-import { GlowCard } from "@/components/ui/spotlight-card";
-import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
+import { useMemo } from "react";
+import { ArrowUpRight, PhoneCall } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
-type CategoryId = IndustryCategoryId;
+import AmbientRefractiveWash from "@/components/canvas/ambient-refractive-wash";
+import IndustriesBentoExplorer, {
+  type ExplorerLabels,
+} from "@/components/industries/industries-bento-explorer";
+import { Reveal } from "@/components/reveal";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Link } from "@/navigation";
 
 export default function IndustriesSection() {
-    const t = useTranslations('HomePage');
-    const tIndustries = useTranslations('Industries');
-    const locale = useLocale();
-    const isRtl = locale === 'ar';
+  const t = useTranslations("HomePage");
+  const locale = useLocale();
+  const isRtl = locale === "ar";
 
-    const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
-    const [searchQuery, setSearchQuery] = useState("");
+  const labels = useMemo<ExplorerLabels>(
+    () => ({
+      filterGroupLabel: t("industriesFilterGroupLabel"),
+      categories: {
+        all: t("industriesAllFilter"),
+        "energy-industry": t("industriesEnergyFilter"),
+        "commerce-lifestyle": t("industriesCommerceFilter"),
+        "tech-finance": t("industriesTechFilter"),
+        "health-education": t("industriesHealthFilter"),
+      },
+      searchLabel: t("industriesSearchPlaceholder"),
+      searchPlaceholder: t("industriesSearchPlaceholder"),
+      clearSearch: t("industriesResetSearch"),
+      resultCount: (count, total) => t("industriesResultCount", { count, total }),
+      resetFilters: t("industriesResetSearch"),
+      noResultsTitle: t("industriesNoResults"),
+      noResultsHint: t("industriesSubtitle"),
+      spotlightLabel: t("industriesSpotlightLabel"),
+      requestQuote: t("industriesRequestQuote"),
+      exploreLabel: t("industriesExplore"),
+    }),
+    [t]
+  );
 
-    const categories: { id: CategoryId; labelKey: 'industriesAllFilter' | 'industriesEnergyFilter' | 'industriesCommerceFilter' | 'industriesTechFilter' | 'industriesHealthFilter' }[] = [
-        { id: "all", labelKey: "industriesAllFilter" },
-        { id: "energy-industry", labelKey: "industriesEnergyFilter" },
-        { id: "commerce-lifestyle", labelKey: "industriesCommerceFilter" },
-        { id: "tech-finance", labelKey: "industriesTechFilter" },
-        { id: "health-education", labelKey: "industriesHealthFilter" },
-    ];
+  return (
+    <section
+      id="industries"
+      className="relative w-full overflow-x-clip bg-background py-8 md:py-12 lg:py-16"
+    >
+      <AmbientRefractiveWash variant="section" />
 
-    // Filter industries based on active category and search query
-    const filteredIndustries = useMemo(() => {
-        return industries.filter((industry) => {
-            const meta = INDUSTRY_METADATA[industry.slug];
-            const matchesCategory = selectedCategory === "all" || meta?.category === selectedCategory;
+      <div className="container relative z-10 px-4 md:px-6">
+        {/* Section Header */}
+        <div className="mb-8 max-w-3xl">
+          <Reveal variant="blur-rise">
+            <p className="mb-2.5 text-xs font-medium tracking-[0.14em] text-accent-ink uppercase">
+              {t("industriesBadge")}
+            </p>
+          </Reveal>
 
-            if (!matchesCategory) return false;
+          <Reveal variant="rise" delay={0.08}>
+            <h2 className="text-balance font-headline text-3xl font-light leading-[1.22] tracking-tight text-foreground rtl:leading-[1.34] sm:text-4xl lg:text-5xl">
+              {t("industriesTitle")}
+            </h2>
+          </Reveal>
 
-            if (!searchQuery.trim()) return true;
+          <Reveal variant="rise" delay={0.16}>
+            <p className="mt-3 max-w-2xl text-base font-light leading-relaxed text-muted-foreground md:text-lg">
+              {t("industriesSubtitle")}
+            </p>
+          </Reveal>
+        </div>
 
-            const query = searchQuery.toLowerCase().trim();
-            const title = tIndustries(`${industry.slug}.title`).toLowerCase();
-            const desc = tIndustries(`${industry.slug}.shortDescription`).toLowerCase();
-            const tag = tIndustries(`tags.${industry.slug}`).toLowerCase();
+        {/* Asymmetric Bento & Live Sector Spotlight */}
+        <IndustriesBentoExplorer
+          labels={labels}
+          urlSync={false}
+          analyticsContext="homepage"
+        />
 
-            return title.includes(query) || desc.includes(query) || tag.includes(query);
-        });
-    }, [selectedCategory, searchQuery, tIndustries]);
-
-    return (
-        <section id="industries" className="w-full py-8 md:py-12 lg:py-16 bg-background relative overflow-hidden">
-            {/* Ambient Refractive Glass Wash */}
-            <AmbientRefractiveWash variant="section" />
-
-            <div className="container px-4 md:px-6 relative z-10">
-                {/* Section Header */}
-                <div className="flex flex-col items-start max-w-3xl mb-6 sm:mb-8">
-                    <Reveal variant="blur-rise">
-                        <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
-                            <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
-                            {t('industriesBadge')}
-                        </p>
-                    </Reveal>
-
-                    <Reveal variant="rise" delay={0.08}>
-                        <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-headline text-foreground leading-[1.22] rtl:leading-[1.34]">
-                            {t('industriesTitle')}
-                        </h2>
-                    </Reveal>
-
-                    <Reveal variant="rise" delay={0.16}>
-                        <p className="mt-4 text-base md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl">
-                            {t('industriesSubtitle')}
-                        </p>
-                    </Reveal>
-                </div>
-
-                {/* User-Friendly Controls: Filter Tabs & Instant Search Bar */}
-                <Reveal variant="rise" delay={0.2} className="mb-6 sm:mb-8">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-2 sm:p-2.5 rounded-xl bg-secondary/45 border border-border/50">
-                        {/* Interactive Category Selector */}
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 w-full md:w-auto">
-                            {categories.map((cat) => {
-                                const isActive = selectedCategory === cat.id;
-                                return (
-                                    <button
-                                        key={cat.id}
-                                        type="button"
-                                        aria-pressed={isActive}
-                                        onClick={() => setSelectedCategory(cat.id)}
-                                        className={`relative whitespace-nowrap shrink-0 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
-                                            isActive
-                                                ? "bg-primary text-primary-foreground shadow-sm"
-                                                : "text-muted-foreground hover:text-foreground hover:bg-card/80"
-                                        }`}
-                                    >
-                                        <span>{t(cat.labelKey)}</span>
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        {/* Search Input Bar */}
-                        <div className="relative w-full md:w-80">
-                            <div className="absolute inset-y-0 start-3.5 flex items-center pointer-events-none text-muted-foreground">
-                                <Search className="w-4 h-4" />
-                            </div>
-                            <input
-                                type="text"
-                                id="industry-search"
-                                name="industry-search"
-                                aria-label={t('industriesSearchPlaceholder')}
-                                autoComplete="off"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder={t('industriesSearchPlaceholder')}
-                                className="w-full ps-10 pe-9 py-2 rounded-lg bg-card border border-input text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:border-accent transition-all"
-                            />
-                            {searchQuery && (
-                                <button
-                                    type="button"
-                                    onClick={() => setSearchQuery("")}
-                                    className="absolute inset-y-0 end-2.5 flex items-center px-1 text-muted-foreground hover:text-foreground"
-                                    aria-label={t('industriesResetSearch')}
-                                >
-                                    <X className="w-4 h-4" />
-                                </button>
-                            )}
-                        </div>
-                    </div>
-                </Reveal>
-
-                {/* Industries Grid */}
-                {filteredIndustries.length > 0 ? (
-                    <motion.div
-                        layout
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch"
-                    >
-                        <AnimatePresence mode="popLayout">
-                            {filteredIndustries.map((industry) => {
-                                const Icon = industry.icon;
-                                const href = `/industries/${isRtl ? industry.arabicSlug : industry.slug}`;
-                                const tag = tIndustries(`tags.${industry.slug}`);
-
-                                return (
-                                    <motion.div
-                                        key={industry.slug}
-                                        layout
-                                        initial={{ opacity: 0, scale: 0.95 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        exit={{ opacity: 0, scale: 0.95 }}
-                                        transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
-                                        className="h-full"
-                                    >
-                                        <Link href={href} className="block h-full group">
-                                            <GlowCard glowColor="blue" customSize className="h-full rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
-                                                {/* Subtle Corner Glow on Hover */}
-                                                <div className="absolute top-0 end-0 w-28 h-28 bg-accent/5 rounded-bl-full pointer-events-none group-hover:bg-accent/15 transition-colors duration-400" />
-
-                                                <div>
-                                                    {/* Top Row: Icon + Sector Badge */}
-                                                    <div className="flex items-center justify-between gap-3 mb-5">
-                                                        <div className="w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-ink group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300 shadow-xs">
-                                                            <Icon className="h-6 w-6" strokeWidth={1.75} />
-                                                        </div>
-
-                                                        {tag && (
-                                                            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground group-hover:text-foreground transition-colors">
-                                                                {tag}
-                                                            </span>
-                                                        )}
-                                                    </div>
-
-                                                    {/* Industry Title */}
-                                                    <h3 className="text-lg font-semibold font-headline leading-snug tracking-tight text-foreground group-hover:text-accent-ink transition-colors duration-200 mb-2.5">
-                                                        {tIndustries(`${industry.slug}.title`)}
-                                                    </h3>
-
-                                                    {/* Descriptive Pitch */}
-                                                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3">
-                                                        {tIndustries(`${industry.slug}.shortDescription`)}
-                                                    </p>
-                                                </div>
-
-                                                {/* Bottom Action Strip */}
-                                                <div className="pt-4 mt-4 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                                                    <span>{t('industriesExplore')}</span>
-                                                    <div className="w-8 h-8 rounded-full bg-secondary/80 flex items-center justify-center text-foreground group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                                                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
-                                                    </div>
-                                                </div>
-                                            </GlowCard>
-                                        </Link>
-                                    </motion.div>
-                                );
-                            })}
-                        </AnimatePresence>
-                    </motion.div>
-                ) : (
-                    /* Empty Search State */
-                    <div className="rounded-xl border border-dashed border-border/80 p-12 text-center max-w-md mx-auto my-8">
-                        <Building2 className="w-10 h-10 text-muted-foreground/60 mx-auto mb-3" />
-                        <h4 className="text-base font-semibold text-foreground mb-1">
-                            {t('industriesNoResults')}
-                        </h4>
-                        <p className="text-xs text-muted-foreground mb-4">
-                            "{searchQuery}"
-                        </p>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setSearchQuery("");
-                                setSelectedCategory("all");
-                            }}
-                            className="px-4 py-2 rounded-full bg-secondary text-foreground text-xs font-medium hover:bg-secondary/80 transition-all"
-                        >
-                            {t('industriesResetSearch')}
-                        </button>
-                    </div>
-                )}
-
-                {/* Bottom Magnet Banner for Custom / Unlisted GCC Sectors */}
-                <Reveal variant="rise" delay={0.25} className="mt-8 sm:mt-10">
-                    <GlowCard glowColor="blue" customSize className="rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-4">
-                            <div className="max-w-2xl text-center lg:text-start">
-                                <p className="mb-2 inline-flex items-center justify-center lg:justify-start gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
-                                    <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
-                                    {t('industriesCustomEyebrow')}
-                                </p>
-                                <h3 className="text-balance text-xl sm:text-2xl lg:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
-                                    {t('industriesCustomTitle')}
-                                </h3>
-                                <p className="mt-2 text-sm sm:text-base text-muted-foreground font-light leading-relaxed">
-                                    {t('industriesCustomSubtitle')}
-                                </p>
-                            </div>
-
-                            <Link
-                                href="/contact"
-                                className="shrink-0 px-6 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2 group"
-                            >
-                                <PhoneCall className="w-4 h-4" />
-                                <span>{t('industriesCustomCta')}</span>
-                                <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center ms-1">
-                                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-90" />
-                                </div>
-                            </Link>
-                    </GlowCard>
-                </Reveal>
+        {/* Bespoke GCC Sector Callout */}
+        <Reveal variant="rise" delay={0.15} className="mt-8 sm:mt-10">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-secondary/45 p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="mb-1.5 text-xs font-medium tracking-[0.14em] text-accent-ink uppercase">
+                {t("industriesCustomEyebrow")}
+              </p>
+              <h3 className="text-balance font-headline text-xl font-light leading-snug tracking-tight text-foreground sm:text-2xl lg:text-3xl">
+                {t("industriesCustomTitle")}
+              </h3>
+              <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground sm:text-base">
+                {t("industriesCustomSubtitle")}
+              </p>
             </div>
-        </section>
-    );
+
+            <Button
+              size="lg"
+              asChild
+              className="group h-11 shrink-0 rounded-lg px-6 text-xs font-medium whitespace-nowrap sm:text-sm"
+            >
+              <Link href="/contact">
+                <PhoneCall className="me-2 h-4 w-4" aria-hidden="true" />
+                <span>{t("industriesCustomCta")}</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className={cn(
+                    "ms-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                    isRtl && "-scale-x-100 group-hover:-translate-x-0.5"
+                  )}
+                />
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 }

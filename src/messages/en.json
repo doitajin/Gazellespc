@@ -192,6 +192,10 @@
     "blogBadge": "GCC Practical Digital Guides",
     "blogTag": "Market Guide",
     "industriesCustomEyebrow": "Bespoke GCC Sector Architecture",
+    "industriesFilterGroupLabel": "Filter industries by category",
+    "industriesResultCount": "Showing {count} of {total} sectors",
+    "industriesSpotlightLabel": "Sector capabilities",
+    "industriesRequestQuote": "Request Quote",
     "processDeliverables": "Deliverables:",
     "servicesStack": {
       "web-design-company-oman": {
@@ -2509,7 +2513,9 @@
       "explore": "Explore sector",
       "noResults": "No sectors match your search",
       "noResultsHint": "Try a different keyword — or clear the filters to browse all fourteen.",
-      "reset": "Reset filters"
+      "reset": "Reset filters",
+      "spotlightLabel": "Sector capabilities",
+      "requestQuote": "Request Quote"
     },
     "custom": {
       "eyebrow": "Bespoke GCC sectors",
@@ -2889,6 +2895,8 @@
     "phonePlaceholder": "+968 XXXX XXXX"
   },
   "SectionNav": {
+    "openNav": "Section navigation",
+    "drawerTitle": "On this page",
     "hero": "Overview",
     "metrics": "Stats",
     "services": "Services",

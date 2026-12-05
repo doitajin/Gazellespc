@@ -198,6 +198,10 @@
     "blogBadge": "مقالات واستراتيجيات رقمية",
     "blogTag": "دليل عملي",
     "industriesCustomEyebrow": "هندسة قطاعات مخصصة لسوق الخليج",
+    "industriesFilterGroupLabel": "تصفية القطاعات حسب التصنيف",
+    "industriesResultCount": "عرض {count} من {total} قطاعاً",
+    "industriesSpotlightLabel": "قدرات القطاع",
+    "industriesRequestQuote": "اطلب عرض سعر",
     "processDeliverables": "المخرجات:",
     "servicesStack": {
       "web-design-company-oman": {
@@ -2453,7 +2457,9 @@
       "explore": "استكشف القطاع",
       "noResults": "لا توجد قطاعات مطابقة لبحثك",
       "noResultsHint": "جرّب كلمة مختلفة — أو أعد ضبط الفلاتر لاستعراض القطاعات الأربعة عشر.",
-      "reset": "إعادة ضبط الفلاتر"
+      "reset": "إعادة ضبط الفلاتر",
+      "spotlightLabel": "قدرات القطاع",
+      "requestQuote": "اطلب عرض سعر"
     },
     "custom": {
       "eyebrow": "قطاعات خليجية خاصة",
@@ -2833,6 +2839,8 @@
     "phonePlaceholder": "+968 XXXX XXXX"
   },
   "SectionNav": {
+    "openNav": "التنقل بين الأقسام",
+    "drawerTitle": "أقسام الصفحة",
     "hero": "نظرة عامة",
     "metrics": "إحصائيات",
     "services": "الخدمات",

@@ -366,47 +366,6 @@
     display: none;
   }
 
-  @supports not selector(::-webkit-scrollbar) {
-    .mega-scrollbar {
-      scrollbar-width: thin;
-      scrollbar-color: hsl(var(--border) / 0.85) transparent;
-    }
-
-    .dark .mega-scrollbar {
-      scrollbar-color: hsl(var(--border)) transparent;
-    }
-  }
-
-  .mega-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  .mega-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-    margin-block: 4px;
-  }
-
-  .mega-scrollbar::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--border) / 0.85);
-    border-radius: 9999px;
-    border: 1px solid transparent;
-    background-clip: content-box;
-    transition: background-color 180ms ease;
-  }
-
-  .mega-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--accent-ink) / 0.72);
-  }
-
-  .dark .mega-scrollbar::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--border));
-  }
-
-  .dark .mega-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--accent) / 0.75);
-  }
-
   @keyframes shine {
     100% {
       left: 125%;

@@ -91,9 +91,8 @@ const NavigationMenuViewport = React.forwardRef<
     className="pointer-events-none absolute top-full flex w-max max-w-[calc(100vw-2rem)] justify-center pt-2.5"
   >
     <NavigationMenuPrimitive.Viewport
-      data-lenis-prevent
       className={cn(
-        "mega-scrollbar overscroll-contain pointer-events-auto origin-top relative h-[var(--radix-navigation-menu-viewport-height)] max-h-[calc(100dvh-6.25rem)] w-[var(--radix-navigation-menu-viewport-width)] max-w-[calc(100vw-2rem)] overflow-y-auto overflow-x-hidden rounded-2xl border border-border/80 bg-popover/98 text-popover-foreground shadow-[0_24px_64px_-18px_hsl(var(--foreground)/0.16)] dark:shadow-[0_24px_64px_-18px_hsl(0_0%_0%/0.65)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+        "pointer-events-auto origin-top relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border/80 bg-popover/98 text-popover-foreground shadow-[0_24px_64px_-18px_hsl(var(--foreground)/0.16)] dark:shadow-[0_24px_64px_-18px_hsl(0_0%_0%/0.65)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         className
       )}
       ref={ref}
