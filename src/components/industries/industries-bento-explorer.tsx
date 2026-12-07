@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { SectorCategoryMotif } from "@/components/industries/sector-category-motif";
 import { Button } from "@/components/ui/button";
+import { useAutoCycle } from "@/hooks/use-auto-cycle";
 import { useQuoteModal } from "@/hooks/use-quote-modal";
 import { event } from "@/lib/analytics-events";
 import { industries } from "@/lib/industries";
@@ -18,6 +19,8 @@ import {
 } from "@/lib/industry-categories";
 import { cn } from "@/lib/utils";
 import { Link, usePathname } from "@/navigation";
+
+const INDUSTRY_CYCLE_MS = 4000;
 
 export interface IndustryCapabilityItem {
   title: string;
@@ -83,6 +86,9 @@ export default function IndustriesBentoExplorer({
   const gridRef = useRef<HTMLDivElement>(null);
   const gridHighlightRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLElement>(null);
+  const tileRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const tabProgressRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const sectorStepRef = useRef(0);
 
   const hasEnteredRef = useRef(false);
   const hasAnimatedFilterRef = useRef(false);
@@ -147,22 +153,6 @@ export default function IndustriesBentoExplorer({
     [pathname, urlSync]
   );
 
-  const handleCategoryChange = (category: IndustryCategoryId) => {
-    setSelectedCategory(category);
-    syncUrl(category, searchQuery);
-  };
-
-  const handleQueryChange = (value: string) => {
-    setSearchQuery(value);
-    syncUrl(selectedCategory, value);
-  };
-
-  const handleReset = () => {
-    setSelectedCategory("all");
-    setSearchQuery("");
-    syncUrl("all", "");
-  };
-
   const filteredEntries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return entries.filter((entry) => {
@@ -187,6 +177,52 @@ export default function IndustriesBentoExplorer({
   }, [activeSlug, filteredEntries]);
 
   const isFiltered = selectedCategory !== "all" || searchQuery.trim().length > 0;
+
+  const autoCycle = useAutoCycle<HTMLDivElement>({
+    intervalMs: INDUSTRY_CYCLE_MS,
+    enabled: searchQuery.trim().length === 0 && filteredEntries.length > 0,
+    onTick: () => {
+      if (filteredEntries.length === 0) return;
+      const maxStepsInCategory = Math.min(2, filteredEntries.length - 1);
+
+      if (sectorStepRef.current < maxStepsInCategory) {
+        const currentIdx = filteredEntries.findIndex((entry) => entry.slug === activeEntry?.slug);
+        const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % filteredEntries.length : 0;
+        const nextEntry = filteredEntries[nextIdx];
+        if (nextEntry) {
+          sectorStepRef.current += 1;
+          setActiveSlug(nextEntry.slug);
+          return;
+        }
+      }
+
+      sectorStepRef.current = 0;
+      const catIdx = INDUSTRY_CATEGORY_IDS.indexOf(selectedCategory);
+      const nextCat = INDUSTRY_CATEGORY_IDS[(catIdx + 1) % INDUSTRY_CATEGORY_IDS.length];
+      setSelectedCategory(nextCat);
+    },
+  });
+
+  const handleCategoryChange = (category: IndustryCategoryId) => {
+    autoCycle.markManualInteraction();
+    sectorStepRef.current = 0;
+    setSelectedCategory(category);
+    syncUrl(category, searchQuery);
+  };
+
+  const handleQueryChange = (value: string) => {
+    autoCycle.markManualInteraction();
+    sectorStepRef.current = 0;
+    setSearchQuery(value);
+    syncUrl(selectedCategory, value);
+  };
+
+  const handleReset = () => {
+    sectorStepRef.current = 0;
+    setSelectedCategory("all");
+    setSearchQuery("");
+    syncUrl("all", "");
+  };
 
   // Move floating GSAP highlight plane seamlessly under hovered/focused bento tile (LTR & RTL safe)
   const moveGridHighlight = useCallback((tileEl: HTMLElement | null, immediate = false) => {
@@ -247,6 +283,40 @@ export default function IndustriesBentoExplorer({
   useEffect(() => {
     moveGridHighlight(null, true);
   }, [selectedCategory, searchQuery, moveGridHighlight]);
+
+  // Glide highlight onto spotlighted sector when auto-cycling advances
+  useEffect(() => {
+    if (!autoCycle.isRunning || !activeEntry) return;
+    const rafId = window.requestAnimationFrame(() => {
+      const targetTile = tileRefs.current[activeEntry.slug] ?? null;
+      moveGridHighlight(targetTile);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activeEntry, selectedCategory, autoCycle.isRunning, moveGridHighlight]);
+
+  // Animate thin bottom-edge progress sweep on active category tab during automatic cycling
+  useEffect(() => {
+    const activeCatIdx = INDUSTRY_CATEGORY_IDS.indexOf(selectedCategory);
+    tabProgressRefs.current.forEach((bar, idx) => {
+      if (!bar) return;
+      if (!autoCycle.isRunning || idx !== activeCatIdx) {
+        gsap.killTweensOf(bar);
+        gsap.set(bar, { scaleX: 0 });
+      }
+    });
+
+    const activeBar = tabProgressRefs.current[activeCatIdx];
+    if (!autoCycle.isRunning || !activeBar) return;
+
+    const tween = gsap.fromTo(
+      activeBar,
+      { scaleX: 0 },
+      { scaleX: 1, duration: INDUSTRY_CYCLE_MS / 1000, ease: "none" }
+    );
+    return () => {
+      tween.kill();
+    };
+  }, [selectedCategory, activeEntry?.slug, autoCycle.isRunning]);
 
   // One-shot GSAP scroll-triggered entrance cascade
   useEffect(() => {
@@ -376,6 +446,7 @@ export default function IndustriesBentoExplorer({
   };
 
   const handleSpotlightQuote = () => {
+    autoCycle.markManualInteraction();
     openQuoteModal();
     event({
       action: "click_quote",
@@ -384,8 +455,20 @@ export default function IndustriesBentoExplorer({
     });
   };
 
+  const setCombinedRootRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      rootRef.current = node;
+      autoCycle.containerRef.current = node;
+    },
+    [autoCycle.containerRef]
+  );
+
   return (
-    <div ref={rootRef} className="space-y-5">
+    <div
+      ref={setCombinedRootRef}
+      {...autoCycle.containerProps}
+      className="space-y-5"
+    >
       {/* Control Bar: Segmented Category Tabs + Instant Search */}
       <div className="flex flex-col items-stretch justify-between gap-3 rounded-xl bg-secondary/45 p-2 sm:p-2.5 lg:flex-row lg:items-center">
         <div
@@ -393,7 +476,7 @@ export default function IndustriesBentoExplorer({
           aria-label={labels.filterGroupLabel}
           className="flex flex-wrap items-center gap-1.5"
         >
-          {INDUSTRY_CATEGORY_IDS.map((catId) => {
+          {INDUSTRY_CATEGORY_IDS.map((catId, catIdx) => {
             const isActive = selectedCategory === catId;
             return (
               <button
@@ -402,13 +485,20 @@ export default function IndustriesBentoExplorer({
                 aria-pressed={isActive}
                 onClick={() => handleCategoryChange(catId)}
                 className={cn(
-                  "cursor-pointer whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm",
+                  "relative cursor-pointer overflow-hidden whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-card/85 hover:text-foreground"
                 )}
               >
-                {labels.categories[catId]}
+                <span>{labels.categories[catId]}</span>
+                <span
+                  ref={(el) => {
+                    tabProgressRefs.current[catIdx] = el;
+                  }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-start scale-x-0 bg-accent"
+                />
               </button>
             );
           })}
@@ -572,7 +662,13 @@ export default function IndustriesBentoExplorer({
           {/* Asymmetric Bento Matrix */}
           <div
             ref={gridRef}
-            onMouseLeave={() => moveGridHighlight(null)}
+            onMouseLeave={() => {
+              if (autoCycle.isRunning && activeEntry) {
+                moveGridHighlight(tileRefs.current[activeEntry.slug] ?? null);
+              } else {
+                moveGridHighlight(null);
+              }
+            }}
             className="relative order-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:order-1 lg:col-span-7"
           >
             {/* Shared GSAP Gliding Hover Highlight Plane */}
@@ -591,6 +687,9 @@ export default function IndustriesBentoExplorer({
               return (
                 <Link
                   key={entry.slug}
+                  ref={(el) => {
+                    tileRefs.current[entry.slug] = el;
+                  }}
                   href={entry.href}
                   data-bento-tile
                   onMouseEnter={(e) => handleTileEngage(e.currentTarget, entry.slug)}
