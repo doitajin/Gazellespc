@@ -5380,6 +5380,11 @@
     "menu": "Menu",
     "previousTestimonial": "Previous testimonial",
     "nextTestimonial": "Next testimonial",
+    "testimonialCarousel": "Client testimonials carousel",
+    "selectTestimonialAria": "Show testimonial from {name}",
+    "pauseTestimonials": "Pause",
+    "resumeTestimonials": "Play",
+    "dragCarouselHint": "Drag or use arrows",
     "trustedBy": "Trusted by",
     "viewCaseStudy": "View case study"
   },

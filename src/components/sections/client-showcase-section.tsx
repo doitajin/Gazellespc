@@ -435,18 +435,18 @@ export default function ClientShowcaseSection({
           )}
         </div>
 
-        <div className="rounded-2xl border border-border/60 bg-card/75 p-6 sm:p-8 lg:p-10 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border/50 mb-8">
+        <div className="border-t border-border/50 pt-10 md:pt-12">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="inline-flex items-center gap-2.5 text-xs font-medium text-accent-ink uppercase tracking-[0.2em] mb-2">
+              <p className="mb-2 inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-accent-ink">
                 <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
-                <Quote className="w-3.5 h-3.5" />
+                <Quote className="h-3.5 w-3.5" />
                 <span>{tTestimonials("eyebrow")}</span>
               </p>
               <h3 className="text-balance text-2xl sm:text-3xl font-light font-headline leading-snug tracking-tight text-foreground">
                 {tTestimonials("title")}
               </h3>
-              <p className="text-sm sm:text-base text-muted-foreground mt-1 max-w-xl">
+              <p className="mt-1.5 max-w-xl text-sm sm:text-base font-light text-muted-foreground">
                 {tTestimonials("subtitle")}
               </p>
             </div>
@@ -454,7 +454,7 @@ export default function ClientShowcaseSection({
 
           <AnimatedTestimonials
             testimonials={testimonials}
-            autoplay={!effectivePaused}
+            autoplay={!isUserPaused}
           />
         </div>
 

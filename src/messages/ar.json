@@ -5324,6 +5324,11 @@
     "menu": "القائمة",
     "previousTestimonial": "الشهادة السابقة",
     "nextTestimonial": "الشهادة التالية",
+    "testimonialCarousel": "عرض شهادات العملاء",
+    "selectTestimonialAria": "عرض شهادة {name}",
+    "pauseTestimonials": "إيقاف",
+    "resumeTestimonials": "تشغيل",
+    "dragCarouselHint": "اسحب أو استخدم الأسهم",
     "trustedBy": "موثوقون من",
     "viewCaseStudy": "عرض دراسة الحالة"
   },
